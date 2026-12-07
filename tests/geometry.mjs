@@ -10,7 +10,7 @@ const api = sandbox.window.LIVING_GEOMETRY;
 let failed = 0;
 const fail = (msg) => {failed += 1; console.error(msg);};
 
-if (!api || api.version !== '4.1') fail('engine missing');
+if (!api || api.version !== '4.1.1') fail('engine missing');
 if (!api.models.harmonic || api.models.flow) fail('model registry');
 ['flow', 'orbital', 'phyllotaxis', 'convergence', 'transition'].forEach((name) => {
   if (!api.reserved.includes(name) || api.models[name]) fail('reserved ' + name);
@@ -53,6 +53,35 @@ for (let day = 1; day <= 16; day += 1) {
   }
 }
 if (seen.size < 12) fail('daily seeds collapsed to ' + seen.size);
+
+let quietDays = 0;
+let franticDays = 0;
+for (let day = 1; day <= 16; day += 1) {
+  const key = '2026-11-' + String(day).padStart(2, '0');
+  const spec = api.specForKey(key);
+  if (spec.rateA < 0.36 || spec.depth < 0.55 || spec.breath < 0.044 || spec.rotDepth < 0.06) fail(key + ' motion floor');
+  if (spec.rateA > 0.46 || spec.depth > 0.75) fail(key + ' motion ceiling');
+  let maxTravel = 0;
+  for (const start of [0, 4, 8, 12]) {
+    for (const layer of [0.2, 0.55, 0.85]) {
+      for (let step = 0; step < 8; step += 1) {
+        const theta = (step / 8) * Math.PI * 2;
+        const a = api.ambientPoint(spec, 700, layer, theta, start);
+        const b = api.ambientPoint(spec, 700, layer, theta, start + 8);
+        const travel = Math.hypot(a.x - b.x, a.y - b.y);
+        if (travel > maxTravel) maxTravel = travel;
+      }
+    }
+  }
+  if (maxTravel < 36) quietDays += 1;
+  if (maxTravel > 110) franticDays += 1;
+}
+if (quietDays) fail('ambient travel under 36px in 8s on ' + quietDays + ' days');
+if (franticDays) fail('ambient travel over 110px in 8s on ' + franticDays + ' days');
+const unit = 700 * 0.54;
+if (0.7 * unit * api.FORCE.push < 50) fail('pointer deformation is too small');
+if (unit * api.FORCE.wave < 45) fail('click wave is too small');
+if (!source.includes('if (reduced) return') || !source.includes('pauseBtn.disabled = reduced')) fail('reduced motion gate removed');
 
 const yesterday = api.specForKey('2026-12-06');
 const theta = 1.2;

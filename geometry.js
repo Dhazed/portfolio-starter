@@ -1,4 +1,4 @@
-// Living Geometry, v4.1.
+// Living Geometry, v4.1.1.
 // Shared time, interaction, seeding, physics and canvas lifecycle.
 // Section models register here; the hero uses the harmonic field.
 (function (root) {
@@ -8,6 +8,22 @@
   const IMPULSE_LIMIT = 3;
   const IMPULSE_LIFE = 2.6;
   const FIELD_SCALE = 0.54;
+  // Floors keep a few seconds of idle motion readable. Raising them further turns the field into a spinner.
+  const MOTION = {
+    rateA: 0.36,
+    rateASpan: 0.08,
+    rateB: 0.2,
+    rateBSpan: 0.08,
+    depth: 0.55,
+    depthSpan: 0.16,
+    depthB: 0.2,
+    depthBSpan: 0.1,
+    breath: 0.044,
+    breathSpan: 0.018,
+    rotDepth: 0.06,
+    rotDepthSpan: 0.03
+  };
+  const FORCE = { push: 0.28, bend: 0.1, wave: 0.24, speed: 560 };
   const SPARK = 48;
   const PAIRS = [
     [4, 8], [4, 6], [4, 3], [5, 3], [5, 8], [3, 6], [3, 5], [4, 8]
@@ -119,13 +135,13 @@
       phase2: rng() * Math.PI * 2,
       phaseStep: 0.16 + rng() * 0.28,
       rot0: (Math.floor(rng() * lobes) * Math.PI) / lobes,
-      rotDepth: 0.018 + rng() * 0.02,
-      rateA: 0.016 + rng() * 0.008,
-      rateB: 0.011 + rng() * 0.006,
+      rotDepth: MOTION.rotDepth + rng() * MOTION.rotDepthSpan,
+      rateA: MOTION.rateA + rng() * MOTION.rateASpan,
+      rateB: MOTION.rateB + rng() * MOTION.rateBSpan,
       ratePhase: rng() * Math.PI * 2,
-      depth: 0.1 + rng() * 0.1,
-      depthB: 0.045 + rng() * 0.05,
-      breath: 0.01 + rng() * 0.012,
+      depth: MOTION.depth + rng() * MOTION.depthSpan,
+      depthB: MOTION.depthB + rng() * MOTION.depthBSpan,
+      breath: MOTION.breath + rng() * MOTION.breathSpan,
       cx: (rng() - 0.5) * 0.05,
       cy: (rng() - 0.5) * 0.05,
       aspect: 0.975 + rng() * 0.05,
@@ -162,7 +178,7 @@
 
   const out = { x: 0, y: 0 };
   const field = {
-    rot: 0, aspect: 1, unit: 1, cx: 0, cy: 0, sigma: 1, spread: 1, freq: 1, push: 0, pAngle: 0, hot: false
+    rot: 0, aspect: 1, unit: 1, cx: 0, cy: 0, sigma: 1, push: 0, pAngle: 0, hot: false
   };
 
   function mix(blend, previous, a, b) {
@@ -184,11 +200,9 @@
     field.unit = Math.min(frame.width, frame.height) * FIELD_SCALE;
     field.cx = frame.width * 0.5 + cxN * field.unit;
     field.cy = frame.height * 0.5 + cyN * field.unit + frame.scroll * frame.height * 0.012;
-    field.sigma = field.unit * 0.42;
-    field.spread = field.unit * 0.85;
-    field.freq = (Math.PI * 2) / (field.spread * 0.62);
+    field.sigma = field.unit * 0.34;
     field.hot = frame.energy > 0.001 && frame.presence > 0.001 && frame.pointerActive;
-    field.push = frame.energy * frame.presence * field.unit * 0.11;
+    field.push = frame.energy * frame.presence * field.unit * FORCE.push;
     field.pAngle = field.hot ? Math.atan2(frame.pointerY - field.cy, frame.pointerX - field.cx) : 0;
   }
 
@@ -198,7 +212,7 @@
       let dTheta = theta + field.rot - field.pAngle;
       dTheta = Math.atan2(Math.sin(dTheta), Math.cos(dTheta));
       const local = Math.exp(-(dTheta * dTheta) / 0.3528);
-      r -= local * frame.energy * frame.presence * 0.03;
+      r -= local * frame.energy * frame.presence * FORCE.bend;
     }
     const angle = theta + field.rot;
     let x = field.cx + field.unit * r * Math.cos(angle) * field.aspect;
@@ -221,16 +235,27 @@
         const dx = x - item.x;
         const dy = y - item.y;
         const dist = Math.hypot(dx, dy) || 1;
-        const wave = Math.sin(dist * field.freq - item.age * 7.2)
-          * Math.exp(-item.age * 1.2)
-          * Math.exp(-(dist * dist) / (2 * field.spread * field.spread));
-        const mag = wave * item.amp * field.unit * 0.075;
+        const radius = item.age * field.unit * 0.62;
+        const width = field.unit * 0.11;
+        const ring = Math.exp(-((dist - radius) * (dist - radius)) / (2 * width * width));
+        const mag = ring * Math.exp(-item.age * 0.38) * item.amp * field.unit * FORCE.wave;
         x += (dx / dist) * mag;
         y += (dy / dist) * mag;
       }
     }
     out.x = x;
     out.y = y;
+  }
+
+  function ambientPoint(spec, size, layerT, theta, motion) {
+    const unit = size * FIELD_SCALE;
+    const rot = spec.rot0 + Math.sin(motion * spec.rateA * 0.75) * spec.rotDepth;
+    const r = radius(spec, layerT, theta, motion, 0);
+    const angle = theta + rot;
+    return {
+      x: size * 0.5 + spec.cx * unit + unit * r * Math.cos(angle) * spec.aspect,
+      y: size * 0.5 + spec.cy * unit + unit * r * Math.sin(angle)
+    };
   }
 
   function trace(ctx, frame, curves, samples, accentA, accentB, wantAccent) {
@@ -318,6 +343,7 @@
       perturbed: t('hero.state.perturbed'),
       recovering: t('hero.state.recovering'),
       paused: t('hero.state.paused'),
+      reduced: t('hero.state.reduced'),
       idle: t('hero.input.idle'),
       pointer: t('hero.input.pointer'),
       touch: t('hero.input.touch'),
@@ -510,7 +536,8 @@
     }
 
     function currentState() {
-      if (reduced || paused) return 'paused';
+      if (reduced) return 'reduced';
+      if (paused) return 'paused';
       let live = false;
       for (let i = 0; i < impulses.items.length; i += 1) {
         const item = impulses.items[i];
@@ -630,7 +657,7 @@
       ensureSpecs(nowMs);
       const moving = !reduced && pointer.inside && pointer.kind !== 'touch' && nowMs - lastPointerT < 140;
       if (!moving) speedEma = stepToward(speedEma, 0, dt, 7);
-      const target = moving ? 1 - Math.exp(-speedEma / 900) : 0;
+      const target = moving ? 1 - Math.exp(-speedEma / FORCE.speed) : 0;
       energy = stepToward(energy, target, dt, target > energy ? 7.5 : 2.15);
       presence = stepToward(presence, moving ? 1 : 0, dt, moving ? 6 : 3.2);
       impulses.step(dt);
@@ -674,7 +701,7 @@
     function spawn(x, y) {
       if (reduced) return;
       impulses.spawn(x, y, 1);
-      energy = Math.min(1, energy + 0.42);
+      energy = Math.min(1, energy + 0.62);
       pointer.x = x;
       pointer.y = y;
       start();
@@ -782,8 +809,8 @@
         const showResume = paused && !reduced;
         pauseBtn.setAttribute('aria-pressed', String(paused || reduced));
         pauseBtn.disabled = reduced;
-        if (pauseText) pauseText.textContent = reduced ? words.paused : (showResume ? words.resume : words.pause);
-        pauseBtn.setAttribute('aria-label', reduced ? words.paused : (showResume ? words.resumeLabel : words.pauseLabel));
+        if (pauseText) pauseText.textContent = reduced ? words.reduced : (showResume ? words.resume : words.pause);
+        pauseBtn.setAttribute('aria-label', reduced ? words.reduced : (showResume ? words.resumeLabel : words.pauseLabel));
       }
       if (resetBtn) resetBtn.setAttribute('aria-label', words.resetLabel);
       shown.state = '';
@@ -904,7 +931,10 @@
   }
 
   root.LIVING_GEOMETRY = {
-    version: '4.1',
+    version: '4.1.1',
+    MOTION,
+    FORCE,
+    ambientPoint,
     hashString,
     mulberry32,
     utcKey,
