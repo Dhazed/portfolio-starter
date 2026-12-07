@@ -7,9 +7,9 @@ const studies = window.PORTFOLIO_STUDIES;
 const profile = window.PORTFOLIO_PROFILE || {};
 const STORAGE_KEY = 'portfolio-lang';
 const el = (tag, cls, content) => {const node = document.createElement(tag); if (cls) node.className = cls; if (content !== undefined) node.textContent = content; return node;};
-const tagsFor = (tags) => {const node = el('div', 'tags'); tags.forEach(t => node.append(el('span', '', t))); return node;};
 const makeLink = (label, href, cls = 'text-link', external = true) => {const a = el('a', cls, label); a.href = href; if (external) {a.target = '_blank'; a.rel = 'noopener noreferrer';} return a;};
 const fill = (template, tokens) => Object.entries(tokens).reduce((s, [k, v]) => s.split('{' + k + '}').join(v), template);
+const isProject = document.body.dataset.page === 'project';
 function initialLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'it' || q === 'en') return q;
@@ -17,12 +17,26 @@ function initialLang() {
   catch (e) {return 'en';}
 }
 let lang = initialLang();
-let opener = null;
-let openId = null;
 function t(key) {return (copy.ui[lang] && copy.ui[lang][key]) || copy.ui.en[key] || key;}
 function rememberLang() {try {localStorage.setItem(STORAGE_KEY, lang);} catch (e) {}}
+function pageHref(file, hash) {
+  const params = new URLSearchParams();
+  if (lang === 'it') params.set('lang', 'it');
+  const query = params.toString();
+  return file + (query ? '?' + query : '') + (hash || '');
+}
+function projectHref(id) {
+  const params = new URLSearchParams();
+  if (lang === 'it') params.set('lang', 'it');
+  const query = params.toString();
+  return 'project.html' + (query ? '?' + query : '') + '#' + id;
+}
+function refreshHomeLinks() {
+  document.querySelectorAll('[data-home]').forEach((anchor) => {
+    anchor.href = pageHref('index.html', anchor.getAttribute('data-home') || '');
+  });
+}
 const grid = document.querySelector('#project-grid');
-const dialog = document.querySelector('#case-dialog');
 const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
 function renderProjects() {
@@ -42,38 +56,141 @@ function renderProjects() {
     const rule = el('span', 'rule');
     rule.setAttribute('aria-hidden', 'true');
     kicker.append(rule, el('span', 'index', fill(t('project.code'), {n: String(i + 1).padStart(2, '0')})), el('span', 'project-label', text.label));
-    const button = el('button', 'project-button', t('project.view'));
-    button.type = 'button';
-    button.setAttribute('aria-label', fill(t('project.viewLabel'), {title: text.title}));
-    button.addEventListener('click', () => openCase(p, button));
-    body.append(kicker, el('h3', '', text.title), el('p', 'project-summary', text.summary), el('p', 'project-meta', text.role), button);
+    const link = el('a', 'project-button', t('project.view'));
+    link.href = projectHref(p.id);
+    link.setAttribute('aria-label', fill(t('project.viewLabel'), {title: text.title}));
+    body.append(kicker, el('h3', '', text.title), el('p', 'project-summary', text.summary), el('p', 'project-meta', text.role), link);
     card.append(figure, body);
     card.hidden = filter !== 'all' && !p.category.includes(filter);
     grid.append(card);
   });
-  if (openId) opener = grid.querySelector(`[data-id="${openId}"] .project-button`);
 }
-function renderCase(p) {
-  const text = p[lang];
-  const content = document.querySelector('#case-content');
-  content.replaceChildren();
-  const title = el('h2', '', text.title);
-  title.id = 'case-title';
-  content.append(el('p', 'eyebrow', text.label), title, el('p', '', text.role), tagsFor(p.tags));
-  content.append(el('h3', '', t('dialog.challenge')), el('p', '', text.challenge), el('h3', '', t('dialog.contribution')));
+function caseBlock(label, body) {
+  const section = el('section', 'case-block');
+  section.append(el('h2', '', label), body);
+  return section;
+}
+function listOf(items) {
   const list = el('ul');
-  text.contribution.forEach(s => list.append(el('li', '', s)));
-  content.append(list, el('h3', '', t('dialog.architecture')), el('p', '', text.architecture));
-  if (p.url) content.append(makeLink(t('dialog.reference'), p.url));
-  content.append(el('p', 'case-note', t('dialog.note')));
+  items.forEach((item) => list.append(el('li', '', item)));
+  return list;
 }
-function openCase(p, button) {
-  opener = button;
-  openId = p.id;
-  renderCase(p);
-  dialog.showModal();
-  document.body.classList.add('no-scroll');
-  document.querySelector('#close-dialog').focus();
+function stackLine(tags) {
+  const stack = el('p', 'case-stack');
+  tags.forEach((name, index) => {
+    if (index) {
+      stack.append(document.createTextNode(' '));
+      stack.append(el('span', 'discipline-sep', '·'));
+      stack.append(document.createTextNode(' '));
+    }
+    stack.append(el('span', 'discipline-token', name));
+  });
+  return stack;
+}
+function currentProject() {
+  const fromQuery = new URLSearchParams(location.search).get('id');
+  const fromHash = decodeURIComponent(location.hash.replace(/^#/, ''));
+  const id = fromQuery || fromHash;
+  return projects.find((project) => project.id === id) || null;
+}
+function relatedProjects(project) {
+  const shared = projects.filter((item) => item.id !== project.id && item.category.some((cat) => project.category.includes(cat)));
+  if (shared.length) return shared.slice(0, 3);
+  const index = projects.findIndex((item) => item.id === project.id);
+  return [projects[(index - 1 + projects.length) % projects.length], projects[(index + 1) % projects.length]];
+}
+function pagerLink(project, cls, label) {
+  const link = el('a', cls);
+  link.href = projectHref(project.id);
+  link.append(el('span', 'index', label), el('span', 'case-pager-title', project[lang].title));
+  return link;
+}
+function renderDemo(project, parent) {
+  const demos = window.PORTFOLIO_DEMOS || {};
+  const mount = demos[project.id];
+  if (typeof mount !== 'function') return;
+  const section = el('section', 'demo');
+  section.id = 'project-demo';
+  section.setAttribute('aria-label', t('case.demo'));
+  const inner = el('div', 'shell');
+  const stage = el('div', 'demo-stage');
+  inner.append(el('h2', '', t('case.demo')), stage);
+  section.append(inner);
+  parent.append(section);
+  mount(stage, {lang: lang, project: project});
+}
+function renderProjectPage() {
+  const main = document.querySelector('#main');
+  const project = currentProject();
+  main.replaceChildren();
+  const meta = document.querySelector('meta[name="description"]');
+  if (!project) {
+    const missing = el('div', 'shell case-missing');
+    const back = el('a', 'case-back');
+    const mark = el('span', 'case-back-mark', '←');
+    mark.setAttribute('aria-hidden', 'true');
+    back.href = pageHref('index.html', '#work');
+    back.append(mark, document.createTextNode(t('case.back')));
+    missing.append(back, el('h1', '', t('case.missing')));
+    main.append(missing);
+    document.title = t('case.missing');
+    return;
+  }
+  const text = project[lang];
+  const index = projects.findIndex((item) => item.id === project.id);
+  const dark = index % 2 === 0;
+  const article = el('article', 'case ' + (dark ? 'tone-dark' : 'tone-light'));
+  const intro = el('header', 'shell case-intro');
+  const back = el('a', 'case-back');
+  const mark = el('span', 'case-back-mark', '←');
+  mark.setAttribute('aria-hidden', 'true');
+  back.href = pageHref('index.html', '#work');
+  back.append(mark, document.createTextNode(t('case.back')));
+  const kicker = el('p', 'eyebrow');
+  const rule = el('span', 'rule');
+  rule.setAttribute('aria-hidden', 'true');
+  kicker.append(rule, document.createTextNode(text.label));
+  intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
+  const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
+  const frame = el('div', 'shell case-visual-frame');
+  if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual));
+  frame.append(el('figcaption', '', t('project.conceptual')));
+  figure.append(frame);
+  const story = el('div', 'shell case-story');
+  story.append(
+    caseBlock(t('case.challenge'), el('p', '', text.challenge)),
+    caseBlock(t('case.contribution'), listOf(text.contribution)),
+    caseBlock(t('case.architecture'), el('p', '', text.architecture)),
+    caseBlock(t('case.decisions'), listOf(text.decisions))
+  );
+  story.append(el('p', 'case-note', t('case.note')));
+  if (project.url) story.append(makeLink(t('case.reference'), project.url));
+  const demoHost = el('div', 'case-demo-host');
+  renderDemo(project, demoHost);
+  const close = el('div', 'case-close');
+  const closeInner = el('div', 'shell');
+  const relatedSection = el('section', 'case-related');
+  const relatedList = el('ul');
+  relatedProjects(project).forEach((item) => {
+    const li = el('li');
+    const related = el('a', 'text-link', item[lang].title);
+    related.href = projectHref(item.id);
+    li.append(related);
+    relatedList.append(li);
+  });
+  relatedSection.append(el('h2', '', t('case.related')), relatedList);
+  const pager = el('nav', 'case-pager');
+  pager.setAttribute('aria-label', t('case.pager'));
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  pager.append(pagerLink(prev, 'case-prev', t('case.previous')), pagerLink(next, 'case-next', t('case.next')));
+  closeInner.append(relatedSection, pager);
+  close.append(closeInner);
+  article.append(intro, figure, story, demoHost, close);
+  main.append(article);
+  const named = profile.name && profile.name !== 'YOUR NAME' ? profile.name : '';
+  document.title = named ? fill(t('case.metaTitle'), {title: text.title, name: named}) : fill(t('case.metaTitleAnon'), {title: text.title});
+  if (meta) meta.setAttribute('content', text.summary);
 }
 function renderRoles() {
   timeline.replaceChildren();
@@ -85,7 +202,6 @@ function renderRoles() {
     row.append(el('time', '', text.date), details);
     timeline.append(row);
   });
-  timeline.append(el('p', 'muted', t('experience.note')));
 }
 function renderContact() {
   contact.replaceChildren();
@@ -140,10 +256,9 @@ function fillStage(stage) {
     if (link.type === 'project') {
       const project = projects.find(entry => entry.id === link.id);
       if (!project) return;
-      const open = el('button', 'text-link', project[lang].title);
-      open.type = 'button';
+      const open = el('a', 'text-link', project[lang].title);
+      open.href = projectHref(project.id);
       open.setAttribute('aria-label', fill(t('project.viewLabel'), {title: project[lang].title}));
-      open.addEventListener('click', () => openCase(project, open));
       item.append(open);
     } else item.append(makeLink(link[lang], link.href));
     list.append(item);
@@ -220,14 +335,15 @@ function selectDiscipline(id, shouldFocus) {
 function applyAll() {
   applyStatic();
   renderName();
+  refreshHomeLinks();
+  if (isProject) {
+    renderProjectPage();
+    return;
+  }
   renderProjects();
   renderRoles();
   renderContact();
   renderDisciplines();
-  if (openId && dialog.open) {
-    const project = projects.find(p => p.id === openId);
-    if (project) renderCase(project);
-  }
 }
 function setLanguage(next) {
   const value = next === 'it' ? 'it' : 'en';
@@ -245,36 +361,29 @@ document.querySelectorAll('.filter').forEach(button => button.addEventListener('
   grid.classList.toggle('is-filtered', button.dataset.filter !== 'all');
   document.querySelectorAll('.project').forEach(card => {card.hidden = button.dataset.filter !== 'all' && !card.dataset.categories.split(' ').includes(button.dataset.filter);});
 }));
-document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => {if (e.target === dialog) dialog.close();});
-dialog.addEventListener('close', () => {
-  document.body.classList.remove('no-scroll');
-  const target = opener && opener.isConnected && !opener.closest('[hidden]') ? opener : document.querySelector('.filter.active');
-  openId = null;
-  opener = null;
-  target?.focus();
-});
 document.querySelectorAll('[data-set-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.getAttribute('data-set-lang'))));
-disciplineBoard.addEventListener('click', event => {
-  const button = event.target.closest('.discipline-button');
-  if (!button || !disciplineBoard.contains(button)) return;
-  selectDiscipline(button.dataset.discipline, false);
-});
-disciplineBoard.addEventListener('keydown', event => {
-  const button = event.target.closest?.('.discipline-button');
-  if (!button || !disciplineBoard.contains(button)) return;
-  const buttons = [...disciplineBoard.querySelectorAll('.discipline-button')];
-  const index = buttons.indexOf(button);
-  if (index < 0) return;
-  let next = null;
-  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = buttons[(index + 1) % buttons.length];
-  else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = buttons[(index - 1 + buttons.length) % buttons.length];
-  else if (event.key === 'Home') next = buttons[0];
-  else if (event.key === 'End') next = buttons[buttons.length - 1];
-  if (!next) return;
-  event.preventDefault();
-  selectDiscipline(next.dataset.discipline, true);
-});
+if (disciplineBoard) {
+  disciplineBoard.addEventListener('click', event => {
+    const button = event.target.closest('.discipline-button');
+    if (!button || !disciplineBoard.contains(button)) return;
+    selectDiscipline(button.dataset.discipline, false);
+  });
+  disciplineBoard.addEventListener('keydown', event => {
+    const button = event.target.closest?.('.discipline-button');
+    if (!button || !disciplineBoard.contains(button)) return;
+    const buttons = [...disciplineBoard.querySelectorAll('.discipline-button')];
+    const index = buttons.indexOf(button);
+    if (index < 0) return;
+    let next = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = buttons[(index + 1) % buttons.length];
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = buttons[(index - 1 + buttons.length) % buttons.length];
+    else if (event.key === 'Home') next = buttons[0];
+    else if (event.key === 'End') next = buttons[buttons.length - 1];
+    if (!next) return;
+    event.preventDefault();
+    selectDiscipline(next.dataset.discipline, true);
+  });
+}
 disciplineQuery.addEventListener('change', () => {
   const stage = document.getElementById('discipline-stage');
   if (stage) placeStage(stage);
@@ -317,6 +426,9 @@ const closeMenu = () => {nav.classList.remove('open'); toggle.setAttribute('aria
 toggle.addEventListener('click', () => {const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open));});
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => {if (e.key === 'Escape' && nav.classList.contains('open')) {closeMenu(); toggle.focus();}});
+window.addEventListener('hashchange', () => {
+  if (isProject) applyAll();
+});
 rememberLang();
 applyAll();
 mountHeroPlate();

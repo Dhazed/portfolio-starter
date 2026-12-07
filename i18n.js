@@ -38,7 +38,6 @@
       'experience.line1': 'A career built',
       'experience.line2': 'across domains.',
       'experience.intro': 'Enterprise engineering, freelance consultancy and teaching, with a foundation in computer and telecommunications engineering.',
-      'experience.note': '* Freelance activity is listed as ongoing in the supplied CV; confirm before publishing.',
       'about.eyebrow': '04 / ABOUT & RESEARCH',
       'about.line1': 'Curiosity is part',
       'about.line2': 'of the engineering.',
@@ -62,12 +61,22 @@
       'contact.cv': 'Download CV ↓',
       'footer.tagline': 'Designed around engineering, not decoration.',
       'footer.top': 'Back to top',
-      'dialog.close': 'Close case study',
-      'dialog.challenge': 'The challenge',
-      'dialog.contribution': 'My contribution',
-      'dialog.architecture': 'Technical architecture',
-      'dialog.reference': 'Project reference ↗',
-      'dialog.note': 'Case study based on documented responsibilities. Project illustrations are conceptual, not product screenshots.',
+      'case.back': 'Selected work',
+      'case.stack': 'Stack',
+      'case.challenge': 'The challenge',
+      'case.contribution': 'My contribution',
+      'case.architecture': 'Technical architecture',
+      'case.decisions': 'Engineering decisions',
+      'case.related': 'Related work',
+      'case.previous': 'Previous',
+      'case.next': 'Next',
+      'case.pager': 'More projects',
+      'case.reference': 'Project reference ↗',
+      'case.note': 'Case study based on documented responsibilities. Project illustrations are conceptual, not product screenshots.',
+      'case.demo': 'Interactive study',
+      'case.missing': 'This case study is not published.',
+      'case.metaTitle': '{title} | {name}',
+      'case.metaTitleAnon': '{title} | Software Engineer & Technical Lead',
       'project.view': 'View case study ↗',
       'project.viewLabel': 'View case study: {title}',
       'project.code': 'PROJECT / {n}',
@@ -113,7 +122,6 @@
       'experience.line1': 'Una carriera costruita',
       'experience.line2': 'tra più ambiti.',
       'experience.intro': 'Ingegneria enterprise, consulenza freelance e didattica, con una base in ingegneria informatica e delle telecomunicazioni.',
-      'experience.note': "* L'attività freelance risulta in corso nel CV fornito; confermare prima della pubblicazione.",
       'about.eyebrow': '04 / PROFILO E RICERCA',
       'about.line1': 'La curiosità fa parte',
       'about.line2': "dell'ingegneria.",
@@ -137,12 +145,22 @@
       'contact.cv': 'Scarica il CV ↓',
       'footer.tagline': "Progettato intorno all'ingegneria, non alla decorazione.",
       'footer.top': 'Torna su',
-      'dialog.close': 'Chiudi il case study',
-      'dialog.challenge': 'La sfida',
-      'dialog.contribution': 'Il mio contributo',
-      'dialog.architecture': 'Architettura tecnica',
-      'dialog.reference': 'Riferimento del progetto ↗',
-      'dialog.note': 'Case study basato sulle responsabilità documentate. Le illustrazioni dei progetti sono concettuali, non screenshot di prodotto.',
+      'case.back': 'Lavori selezionati',
+      'case.stack': 'Tecnologie',
+      'case.challenge': 'La sfida',
+      'case.contribution': 'Il mio contributo',
+      'case.architecture': 'Architettura tecnica',
+      'case.decisions': 'Decisioni di ingegneria',
+      'case.related': 'Lavori collegati',
+      'case.previous': 'Precedente',
+      'case.next': 'Successivo',
+      'case.pager': 'Altri progetti',
+      'case.reference': 'Riferimento del progetto ↗',
+      'case.note': 'Case study basato sulle responsabilità documentate. Le illustrazioni dei progetti sono concettuali, non screenshot di prodotto.',
+      'case.demo': 'Studio interattivo',
+      'case.missing': 'Questo case study non è pubblicato.',
+      'case.metaTitle': '{title} | {name}',
+      'case.metaTitleAnon': '{title} | Ingegnere software e lead tecnico',
       'project.view': 'Vedi il case study ↗',
       'project.viewLabel': 'Vedi il case study: {title}',
       'project.code': 'PROGETTO / {n}',
@@ -171,7 +189,12 @@
           'Integrated OCR, face matching, digital signatures, QR acquisition and desktop-to-mobile transitions.',
           'Implemented dynamic forms, permission-based visibility, localization and white-label theming.'
         ],
-        architecture: 'Angular v16–20, reactive forms, proprietary UI kit, Tailwind CSS and integration with CI/CD and backend teams.'
+        architecture: 'Angular v16–20, reactive forms, proprietary UI kit, Tailwind CSS and integration with CI/CD and backend teams.',
+        decisions: [
+          'The interface is organized as modular, configurable workflows so different clients, languages and devices can share one platform.',
+          'Dynamic forms, permission-based visibility, localization and white-label theming live in the frontend.',
+          'OCR, face matching, digital signatures, QR acquisition and desktop-to-mobile handoff are integrated into the onboarding flow.'
+        ]
       },
       it: {
         label: 'ENTERPRISE / IDENTITÀ DIGITALE',
@@ -184,7 +207,12 @@
           'Ho integrato OCR, face matching, firme digitali, acquisizione QR e passaggi da desktop a mobile.',
           'Ho implementato form dinamici, visibilità basata sui permessi, localizzazione e theming white-label.'
         ],
-        architecture: 'Angular v16–20, reactive forms, UI kit proprietario, Tailwind CSS e integrazione con CI/CD e i team backend.'
+        architecture: 'Angular v16–20, reactive forms, UI kit proprietario, Tailwind CSS e integrazione con CI/CD e i team backend.',
+        decisions: [
+          'L’interfaccia è organizzata in flussi modulari e configurabili, così clienti, lingue e dispositivi diversi condividono una piattaforma.',
+          'Form dinamici, visibilità basata sui permessi, localizzazione e theming white-label stanno nel frontend.',
+          'OCR, face matching, firme digitali, acquisizione QR e il passaggio da desktop a mobile sono integrati nel flusso di onboarding.'
+        ]
       }
     },
     {
@@ -203,7 +231,12 @@
           'Developed drag-and-drop layout tools, reusable components and configurable machine properties.',
           'Integrated live machine state, alerts, node binding and reporting interfaces.'
         ],
-        architecture: 'Angular, NgRx, Nebular and Tailwind CSS; integrated with a NestJS, Redis, MongoDB and AWS-backed platform.'
+        architecture: 'Angular, NgRx, Nebular and Tailwind CSS; integrated with a NestJS, Redis, MongoDB and AWS-backed platform.',
+        decisions: [
+          'Machine layouts are built by the user, so the frontend includes drag-and-drop editing and configurable machine properties.',
+          'Live state, alerts, node binding and reporting are held in NgRx.',
+          'The virtual plant layout is connected to physical machinery through OPC UA.'
+        ]
       },
       it: {
         label: 'INDUSTRY 4.0 / TEMPO REALE',
@@ -216,7 +249,12 @@
           'Ho sviluppato strumenti di layout drag-and-drop, componenti riutilizzabili e proprietà macchina configurabili.',
           'Ho integrato stato macchina in tempo reale, avvisi, binding dei nodi e interfacce di report.'
         ],
-        architecture: 'Angular, NgRx, Nebular e Tailwind CSS; integrazione con una piattaforma basata su NestJS, Redis, MongoDB e AWS.'
+        architecture: 'Angular, NgRx, Nebular e Tailwind CSS; integrazione con una piattaforma basata su NestJS, Redis, MongoDB e AWS.',
+        decisions: [
+          'I layout macchina sono costruiti dall’utente, quindi il frontend include editing drag-and-drop e proprietà macchina configurabili.',
+          'Stato in tempo reale, avvisi, binding dei nodi e report sono gestiti con NgRx.',
+          'Il layout virtuale di impianto è collegato ai macchinari fisici tramite OPC UA.'
+        ]
       }
     },
     {
@@ -235,7 +273,12 @@
           'Implemented offline loyalty card barcode support and hybrid navigation between native screens and webviews.',
           'Built custom messaging bridges and integrated native permissions, GPS and order-tracking workflows.'
         ],
-        architecture: 'Angular 8, Ionic 4, Cordova, Salesforce and REST API integrations for iOS and Android.'
+        architecture: 'Angular 8, Ionic 4, Cordova, Salesforce and REST API integrations for iOS and Android.',
+        decisions: [
+          'The loyalty-card barcode works offline, so shopping and loyalty survive variable networks.',
+          'Navigation is hybrid, between native screens and webviews, with messaging bridges for permissions, GPS and order tracking.',
+          'The iOS and Android applications use Angular, Ionic, Cordova, Salesforce and REST APIs.'
+        ]
       },
       it: {
         label: 'RETAIL / B2C E B2B',
@@ -248,7 +291,12 @@
           'Ho implementato il supporto offline del barcode della carta loyalty e la navigazione ibrida tra schermate native e webview.',
           'Ho costruito bridge di messaggistica dedicati e integrato permessi nativi, GPS e flussi di tracciamento ordini.'
         ],
-        architecture: 'Angular 8, Ionic 4, Cordova, Salesforce e integrazioni REST API per iOS e Android.'
+        architecture: 'Angular 8, Ionic 4, Cordova, Salesforce e integrazioni REST API per iOS e Android.',
+        decisions: [
+          'Il barcode della carta loyalty funziona offline, così shopping e loyalty reggono reti variabili.',
+          'La navigazione è ibrida, tra schermate native e webview, con bridge di messaggistica per permessi, GPS e tracciamento ordini.',
+          'Le applicazioni per iOS e Android usano Angular, Ionic, Cordova, Salesforce e API REST.'
+        ]
       }
     },
     {
@@ -267,7 +315,12 @@
           'Developed chat, appointment scheduling, prescription workflows and notifications.',
           'Customized Ionic components using Shadow DOM techniques and implemented role-based views and multi-build theming.'
         ],
-        architecture: 'Angular, Ionic, Capacitor, NgRx, Tailwind CSS and a WebSocket API; integrated with NestJS microservices.'
+        architecture: 'Angular, Ionic, Capacitor, NgRx, Tailwind CSS and a WebSocket API; integrated with NestJS microservices.',
+        decisions: [
+          'Clinical workflows are separated with role-based views and multi-build white-label theming.',
+          'Chat, appointments, prescriptions and notifications use a WebSocket API for real-time communication.',
+          'Ionic components were customized with Shadow DOM techniques.'
+        ]
       },
       it: {
         label: 'SANITÀ / WEB E MOBILE',
@@ -280,7 +333,12 @@
           'Ho sviluppato chat, pianificazione degli appuntamenti, flussi di prescrizione e notifiche.',
           'Ho personalizzato componenti Ionic con tecniche Shadow DOM e implementato viste per ruolo e theming multi-build.'
         ],
-        architecture: "Angular, Ionic, Capacitor, NgRx, Tailwind CSS e un'API WebSocket; integrazione con microservizi NestJS."
+        architecture: "Angular, Ionic, Capacitor, NgRx, Tailwind CSS e un'API WebSocket; integrazione con microservizi NestJS.",
+        decisions: [
+          'I flussi clinici sono separati con viste per ruolo e theming white-label multi-build.',
+          'Chat, appuntamenti, prescrizioni e notifiche usano un’API WebSocket per la comunicazione in tempo reale.',
+          'I componenti Ionic sono stati personalizzati con tecniche Shadow DOM.'
+        ]
       }
     },
     {
@@ -300,7 +358,12 @@
           'Worked on a Python/Tornado backend and a subsequent Node.js/Express/Strapi version.',
           'Set up the server environment using Debian, NGINX, PM2 and Git hooks.'
         ],
-        architecture: 'Angular 15, FFmpeg, MySQL and Python or Node.js backend depending on version.'
+        architecture: 'Angular 15, FFmpeg, MySQL and Python or Node.js backend depending on version.',
+        decisions: [
+          'Cuts follow scene-change detection, in place of splitting the video by hand.',
+          'The backend was first Python and Tornado, then Node.js, Express and Strapi.',
+          'Processing runs through FFmpeg and MySQL, on a server with Debian, NGINX, PM2 and Git hooks.'
+        ]
       },
       it: {
         label: 'PROGETTO PERSONALE / VIDEO',
@@ -313,7 +376,12 @@
           'Ho lavorato a un backend Python/Tornado e a una versione successiva in Node.js/Express/Strapi.',
           "Ho configurato l'ambiente server con Debian, NGINX, PM2 e Git hook."
         ],
-        architecture: 'Angular 15, FFmpeg, MySQL e backend Python o Node.js a seconda della versione.'
+        architecture: 'Angular 15, FFmpeg, MySQL e backend Python o Node.js a seconda della versione.',
+        decisions: [
+          'I tagli seguono il rilevamento dei cambi scena, al posto della suddivisione manuale del video.',
+          'Il backend è stato prima Python e Tornado, poi Node.js, Express e Strapi.',
+          'L’elaborazione passa da FFmpeg e MySQL, su un server con Debian, NGINX, PM2 e Git hook.'
+        ]
       }
     },
     {
@@ -333,7 +401,12 @@
           'Worked with LLM responses based on customized data using Haystack.',
           'Contributed to research and development around personalized circuit-generation and simulation outputs.'
         ],
-        architecture: 'OpenAI ChatGPT-3.5-turbo and Haystack, as described in the project entry.'
+        architecture: 'OpenAI ChatGPT-3.5-turbo and Haystack.',
+        decisions: [
+          'The work was testing and development of LLM outputs for circuit generation and simulation.',
+          'Responses were based on customized data through Haystack.',
+          'The model named for this project is OpenAI ChatGPT-3.5-turbo.'
+        ]
       },
       it: {
         label: 'AI APPLICATA / R&S',
@@ -346,7 +419,12 @@
           'Ho lavorato con risposte di LLM basate su dati personalizzati, usando Haystack.',
           'Ho contribuito alla ricerca e sviluppo su output personalizzati per generazione e simulazione di circuiti.'
         ],
-        architecture: 'OpenAI ChatGPT-3.5-turbo e Haystack, come descritto nella scheda del progetto.'
+        architecture: 'OpenAI ChatGPT-3.5-turbo e Haystack.',
+        decisions: [
+          'Il contributo è stato di test e sviluppo di output LLM per la generazione e la simulazione di circuiti.',
+          'Le risposte si basano su dati personalizzati, tramite Haystack.',
+          'Il modello indicato per questo progetto è OpenAI ChatGPT-3.5-turbo.'
+        ]
       }
     }
   ];
@@ -369,8 +447,8 @@
       it: {date: 'set 2021 – mar 2022', title: 'Ingegnere applicazioni mobile', org: 'Progetto applicazioni Carrefour', description: 'Ho sviluppato e mantenuto le applicazioni mobile ufficiali B2C e B2B.'}
     },
     {
-      en: {date: 'Feb 2021 – Present*', title: 'Freelance IT Engineer', org: 'Selected consultancy projects', description: 'Technical leadership and Scrum facilitation for Leonardo / Bit2Win; CTO and development responsibilities for MYCA; web and mobile projects for Meedox, RTM and Psicologia.io.'},
-      it: {date: 'feb 2021 – in corso*', title: 'Ingegnere informatico freelance', org: 'Progetti di consulenza selezionati', description: 'Leadership tecnica e facilitazione Scrum per Leonardo / Bit2Win; responsabilità di CTO e sviluppo per MYCA; progetti web e mobile per Meedox, RTM e Psicologia.io.'}
+      en: {date: 'Feb 2021 – Present', title: 'Freelance IT Engineer', org: 'Selected consultancy projects', description: 'Technical leadership and Scrum facilitation for Leonardo / Bit2Win; CTO and development responsibilities for MYCA; web and mobile projects for Meedox, RTM and Psicologia.io.'},
+      it: {date: 'feb 2021 – in corso', title: 'Ingegnere informatico freelance', org: 'Progetti di consulenza selezionati', description: 'Leadership tecnica e facilitazione Scrum per Leonardo / Bit2Win; responsabilità di CTO e sviluppo per MYCA; progetti web e mobile per Meedox, RTM e Psicologia.io.'}
     },
     {
       en: {date: 'Jan 2021 – Jul 2021', title: 'Front-End Engineer', org: 'DVCI / Industry 4.0 project', description: 'Industrial dashboards, modular components and real-time machine monitoring.'},

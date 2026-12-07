@@ -1,0 +1,319 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let failed = 0;
+const fail = (msg) => {failed += 1; console.error(msg);};
+
+const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const projectHtml = fs.readFileSync(path.join(root, 'project.html'), 'utf8');
+const appSource = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const demoSource = fs.readFileSync(path.join(root, 'demos.js'), 'utf8');
+const cssSource = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+
+if (indexHtml.includes('<dialog') || indexHtml.includes('case-dialog')) fail('home still has a case dialog');
+if (!projectHtml.includes('data-page="project"') || !projectHtml.includes('demos.js')) fail('project page shell');
+if (!appSource.includes('function projectHref') || !appSource.includes('function renderProjectPage') || !appSource.includes('function renderDemo')) fail('case page renderer');
+if (/showModal|openCase|case-dialog/.test(appSource)) fail('modal case studies are still wired');
+if (!demoSource.includes('PORTFOLIO_DEMOS = {}')) fail('demo registry should stay empty');
+['identity', 'industry', 'retail', 'autocat', 'health', 'ai'].forEach((id) => {
+  if (!demoSource.includes(id)) fail('demo slot is not reserved for ' + id);
+});
+if (/function\s+\w+Demo|PORTFOLIO_DEMOS\.\w+\s*=/.test(demoSource)) fail('a demonstration is implemented');
+if (/dialog|\.tags\b|\.no-scroll/.test(cssSource)) fail('dialog or badge styles remain');
+
+function matches(node, sel) {
+  if (!node || node.tag === '#text') return false;
+  let rest = sel.trim();
+  if (/^[a-zA-Z]/.test(rest)) {
+    const tag = rest.match(/^[a-zA-Z0-9-]+/)[0];
+    if (node.tag !== tag) return false;
+    rest = rest.slice(tag.length);
+  }
+  while (rest) {
+    if (rest[0] === '.') {
+      const name = rest.match(/^\.([A-Za-z0-9_-]+)/);
+      if (!name || !node.classList.contains(name[1])) return false;
+      rest = rest.slice(name[0].length);
+    } else if (rest[0] === '#') {
+      const name = rest.match(/^#([A-Za-z0-9_-]+)/);
+      if (!name || node.id !== name[1]) return false;
+      rest = rest.slice(name[0].length);
+    } else if (rest[0] === '[') {
+      const attr = rest.match(/^\[([^\]]+)\]/);
+      if (!attr) return false;
+      const eq = attr[1].match(/^([^=]+)="([^"]*)"$/);
+      if (eq) {
+        if (node.getAttribute(eq[1]) !== eq[2]) return false;
+      } else if (node.getAttribute(attr[1]) === null) return false;
+      rest = rest.slice(attr[0].length);
+    } else return false;
+  }
+  return true;
+}
+
+class El {
+  constructor(tag) {
+    this.tag = tag;
+    this._classes = new Set();
+    this.children = [];
+    this.attrs = {};
+    this.dataset = {};
+    this.textContent = '';
+    this.hidden = false;
+    this.listeners = {};
+    this.style = {setProperty() {}};
+    const classes = this._classes;
+    this.classList = {
+      contains: (name) => classes.has(name),
+      add: (...names) => names.forEach((name) => classes.add(name)),
+      remove: (...names) => names.forEach((name) => classes.delete(name)),
+      toggle: (name, force) => {
+        const on = force === undefined ? !classes.has(name) : Boolean(force);
+        if (on) classes.add(name);
+        else classes.delete(name);
+        return on;
+      }
+    };
+  }
+  get className() {return [...this._classes].join(' ');}
+  set className(value) {
+    this._classes.clear();
+    String(value || '').split(/\s+/).filter(Boolean).forEach((name) => this._classes.add(name));
+  }
+  get id() {return this.attrs.id || '';}
+  set id(value) {this.attrs.id = String(value);}
+  get href() {return this.attrs.href || '';}
+  set href(value) {this.attrs.href = String(value);}
+  setAttribute(key, value) {
+    this.attrs[key] = String(value);
+    if (key === 'class') this.className = String(value);
+    if (key.startsWith('data-')) {
+      const prop = key.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      this.dataset[prop] = String(value);
+    }
+  }
+  getAttribute(key) {return Object.prototype.hasOwnProperty.call(this.attrs, key) ? this.attrs[key] : null;}
+  append(...nodes) {this.children.push(...nodes);}
+  prepend(...nodes) {this.children.unshift(...nodes);}
+  replaceChildren(...nodes) {this.children = nodes;}
+  addEventListener(type, fn) {(this.listeners[type] ||= []).push(fn);}
+  removeEventListener() {}
+  focus() {}
+  contains(node) {return node === this || this.children.some((child) => child.contains?.(node));}
+  closest() {return null;}
+  querySelector(sel) {return this.querySelectorAll(sel)[0] || null;}
+  querySelectorAll(sel) {
+    const found = [];
+    const walk = (node) => node.children.forEach((child) => {if (matches(child, sel)) found.push(child); walk(child);});
+    walk(this);
+    return found;
+  }
+}
+
+function text(node) {
+  if (!node) return '';
+  if (!node.children || node.children.length === 0) return node.textContent || '';
+  return node.children.map(text).join('');
+}
+
+function makeDocument(page) {
+  const html = new El('html');
+  const head = new El('head');
+  const meta = new El('meta');
+  meta.setAttribute('name', 'description');
+  meta.setAttribute('content', 'site');
+  head.append(meta);
+  const body = new El('body');
+  if (page === 'project') body.dataset.page = 'project';
+  const year = new El('span');
+  year.id = 'year';
+  const toggle = new El('button');
+  toggle.className = 'menu-toggle';
+  const nav = new El('nav');
+  nav.id = 'nav-links';
+  const navLink = new El('a');
+  navLink.setAttribute('data-home', '#work');
+  navLink.href = 'index.html#work';
+  nav.append(navLink);
+  const en = new El('button');
+  en.setAttribute('data-set-lang', 'en');
+  const it = new El('button');
+  it.setAttribute('data-set-lang', 'it');
+  const main = new El('main');
+  main.id = 'main';
+  body.append(year, toggle, nav, en, it, main);
+  if (page === 'home') {
+    const hero = new El('section');
+    hero.className = 'hero';
+    const plate = new El('div');
+    plate.className = 'hero-plate';
+    hero.append(plate);
+    const filters = ['all', 'enterprise', 'mobile', 'personal'].map((name) => {
+      const button = new El('button');
+      button.className = name === 'all' ? 'filter active' : 'filter';
+      button.setAttribute('data-filter', name);
+      return button;
+    });
+    const grid = new El('div');
+    grid.id = 'project-grid';
+    const board = new El('div');
+    board.id = 'discipline-board';
+    const timeline = new El('div');
+    timeline.id = 'timeline';
+    const contact = new El('div');
+    contact.id = 'contact-links';
+    const empty = new El('p');
+    empty.id = 'contact-empty';
+    main.append(hero, ...filters, grid, board, timeline, contact, empty);
+  }
+  html.append(head, body);
+  const document = {
+    documentElement: html,
+    body,
+    title: '',
+    activeElement: null,
+    createElement: (tag) => new El(tag),
+    createElementNS: (_ns, tag) => new El(tag),
+    createTextNode: (value) => {const node = new El('#text'); node.textContent = value; return node;},
+    querySelector(sel) {return this.querySelectorAll(sel)[0] || null;},
+    querySelectorAll(sel) {
+      const found = [];
+      const walk = (node) => {if (matches(node, sel)) found.push(node); node.children.forEach(walk);};
+      walk(html);
+      return found;
+    },
+    getElementById(id) {return this.querySelector('#' + id);},
+    addEventListener() {}
+  };
+  return document;
+}
+
+function boot(href, page, beforeApp) {
+  const loc = new URL(href);
+  const storage = new Map();
+  const document = makeDocument(page);
+  const sandbox = {
+    console,
+    document,
+    location: loc,
+    history: {replaceState(_state, _title, url) {loc.href = new URL(url, loc).href;}},
+    localStorage: {
+      getItem(key) {return storage.has(key) ? storage.get(key) : null;},
+      setItem(key, value) {storage.set(key, String(value));}
+    },
+    matchMedia() {return {matches: false, addEventListener() {}, removeEventListener() {}}; },
+    URL,
+    URLSearchParams,
+    Date,
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  sandbox.window = sandbox;
+  for (const file of ['profile.js', 'i18n.js', 'studies.js', 'demos.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, {filename: file});
+  }
+  if (beforeApp) beforeApp(sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'app.js'), 'utf8'), sandbox, {filename: 'app.js'});
+  return {document, location: loc, sandbox};
+}
+
+function click(node) {
+  (node.listeners.click || []).forEach((fn) => fn({target: node, preventDefault() {}}));
+}
+
+const copy = boot('http://localhost/project.html?id=identity', 'project').sandbox.PORTFOLIO_COPY;
+const headings = {
+  en: ['The challenge', 'My contribution', 'Technical architecture', 'Engineering decisions', 'Related work'],
+  it: ['La sfida', 'Il mio contributo', 'Architettura tecnica', 'Decisioni di ingegneria', 'Lavori collegati']
+};
+
+for (const project of copy.projects) {
+  for (const lang of ['en', 'it']) {
+    const href = 'http://localhost/project.html?id=' + project.id + (lang === 'it' ? '&lang=it' : '');
+    let page;
+    try {page = boot(href, 'project');}
+    catch (error) {fail(project.id + ' ' + lang + ' threw ' + error.message); continue;}
+    const {document} = page;
+    const article = document.querySelector('article.case');
+    const h1 = text(document.querySelector('h1'));
+    const h2 = document.querySelectorAll('h2').map(text);
+    const index = copy.projects.findIndex((item) => item.id === project.id);
+    if (!article) fail(project.id + ' ' + lang + ' missing article');
+    if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
+    if (h2.join('|') !== headings[lang].join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
+    if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
+    const figure = document.querySelector('figure');
+    if (!figure || !figure.querySelector('.study')) fail(project.id + ' visual');
+    if (figure && index % 2 === 0 && !figure.classList.contains('on-dark')) fail(project.id + ' dark plate');
+    if (figure && index % 2 === 1 && figure.classList.contains('on-dark')) fail(project.id + ' light plate');
+    if (figure && project.visual === 'mobile' && !figure.classList.contains('is-portrait')) fail('portrait plate');
+    if (text(document.querySelector('figcaption')) !== copy.ui[lang]['project.conceptual']) fail(project.id + ' conceptual label');
+    if (document.querySelector('#project-demo')) fail(project.id + ' demo should not render');
+    if (!document.title.startsWith(project[lang].title + ' |')) fail(project.id + ' metadata ' + document.title);
+    if (document.querySelector('meta').getAttribute('content') !== project[lang].summary) fail(project.id + ' description');
+    const back = document.querySelector('a.case-back');
+    const expectedBack = lang === 'it' ? 'index.html?lang=it#work' : 'index.html#work';
+    if (!back || back.href !== expectedBack) fail(project.id + ' back link ' + back?.href);
+    const prev = copy.projects[(index - 1 + copy.projects.length) % copy.projects.length];
+    const next = copy.projects[(index + 1) % copy.projects.length];
+    const pager = document.querySelector('.case-pager').querySelectorAll('a');
+    const prefix = 'project.html' + (lang === 'it' ? '?lang=it' : '') + '#';
+    if (pager.length !== 2 || pager[0].href !== prefix + prev.id || pager[1].href !== prefix + next.id) {
+      fail(project.id + ' pager ' + pager.map((link) => link.href).join(' '));
+    }
+    const related = document.querySelector('.case-related').querySelectorAll('a').map((link) => link.href);
+    if (!related.length || related.some((link) => link.endsWith('#' + project.id))) fail(project.id + ' related');
+    if (document.querySelector('.tags')) fail(project.id + ' badges');
+    if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
+    if (!project.tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
+  }
+}
+
+const missing = boot('http://localhost/project.html?id=unknown', 'project');
+if (text(missing.document.querySelector('h1')) !== copy.ui.en['case.missing']) fail('unknown project');
+if (missing.document.querySelector('article.case')) fail('unknown project invented a case');
+
+const switched = boot('http://localhost/project.html?id=retail', 'project');
+click(switched.document.querySelector('[data-set-lang="it"]'));
+if (switched.location.search !== '?id=retail&lang=it') fail('language drop ' + switched.location.search);
+if (text(switched.document.querySelector('h1')) !== 'Applicazioni mobile Carrefour') fail('language render');
+if (switched.document.querySelector('#project-demo')) fail('language switch mounted a demo');
+click(switched.document.querySelector('[data-set-lang="en"]'));
+if (switched.location.search !== '?id=retail') fail('english url ' + switched.location.search);
+if (text(switched.document.querySelector('h1')) !== 'Carrefour mobile applications') fail('english render');
+const homeLink = switched.document.querySelector('[data-home="#work"]');
+if (homeLink.href !== 'index.html#work') fail('home link ' + homeLink.href);
+
+const mounted = boot('http://localhost/project.html?id=identity', 'project', (sandbox) => {
+  sandbox.PORTFOLIO_DEMOS.identity = (stage) => stage.append(sandbox.document.createElement('p'));
+});
+if (!mounted.document.querySelector('#project-demo')) fail('demo slot did not mount a registered study');
+
+const hashed = boot('http://localhost/project.html#health', 'project');
+if (text(hashed.document.querySelector('h1')) !== 'Pediatric clinic management') fail('hash url');
+click(hashed.document.querySelector('[data-set-lang="it"]'));
+if (hashed.location.hash !== '#health' || hashed.location.search !== '?lang=it') fail('hash language ' + hashed.location.href);
+if (text(hashed.document.querySelector('h1')) !== 'Gestione di clinica pediatrica') fail('hash language render');
+
+const home = boot('http://localhost/index.html', 'home');
+const links = home.document.querySelectorAll('a.project-button');
+const ids = copy.projects.map((project) => project.id);
+if (links.map((link) => link.href).join(' ') !== ids.map((id) => 'project.html#' + id).join(' ')) fail('home case links');
+if (home.document.querySelector('dialog') || home.document.querySelector('.tags')) fail('home modal or badges');
+const enterprise = home.document.querySelector('[data-filter="enterprise"]');
+click(enterprise);
+const hidden = home.document.querySelectorAll('article.project').filter((card) => card.hidden).map((card) => card.dataset.id);
+if (hidden.join(' ') !== 'autocat ai') fail('enterprise filter ' + hidden.join(' '));
+if (!home.document.querySelector('#project-grid').classList.contains('is-filtered')) fail('filtered layout');
+click(home.document.querySelector('[data-set-lang="it"]'));
+const italianLink = home.document.querySelector('a.project-button');
+if (italianLink.href !== 'project.html?lang=it#identity') fail('italian home link ' + italianLink.href);
+const expertiseHref = home.document.querySelector('#discipline-board').querySelector('.text-link')?.href || '';
+if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
+if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).length !== 0) fail('home demos are not empty');
+
+if (failed) process.exit(1);
+console.log('case ok: 6 projects, both languages, demo slot empty');

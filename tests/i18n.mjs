@@ -22,7 +22,7 @@ for (const key of enKeys) {
   if (typeof ui.it[key] !== 'string' || !ui.it[key].trim()) fail('empty it ' + key);
 }
 
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = [fs.readFileSync(path.join(root, 'index.html'), 'utf8'), fs.readFileSync(path.join(root, 'project.html'), 'utf8')].join('\n');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const used = new Set();
 for (const match of html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) used.add(match[1]);
@@ -37,11 +37,18 @@ for (const project of projects) {
   }
   if (project.en.contribution.length !== project.it.contribution.length) fail(project.id + ' contribution length');
   if (project.en.contribution.some(s => !s) || project.it.contribution.some(s => !s)) fail(project.id + ' empty contribution');
+  if (!project.en.decisions || project.en.decisions.length !== project.it.decisions.length) fail(project.id + ' decisions length');
+  if (project.en.decisions.some(s => !s) || project.it.decisions.some(s => !s)) fail(project.id + ' empty decision');
 }
+const published = JSON.stringify(sandbox.window.PORTFOLIO_COPY);
+['CV entry', 'voce del CV', 'confirm before publishing', 'confermare prima della pubblicazione', 'supplied CV', 'project entry', 'scheda del progetto'].forEach((phrase) => {
+  if (published.includes(phrase)) fail('internal phrase: ' + phrase);
+});
 for (const [index, role] of roles.entries()) {
   for (const field of ['date', 'title', 'org', 'description']) {
     if (!role.en[field] || !role.it[field]) fail('role ' + index + ' ' + field);
   }
+  if (role.en.date.includes('*') || role.it.date.includes('*')) fail('role ' + index + ' date marker');
 }
 
 const expected = ['parametric', 'signal', 'field', 'recursive', 'clock'];
@@ -69,6 +76,7 @@ if (!studies.includes('function hero') || !studies.includes('function chordField
 if (!app.includes('prefers-reduced-motion') || !app.includes('pointermove') || !app.includes('is-static')) fail('hero motion');
 if (!app.includes('studies.project') || !app.includes('is-filtered') || app.includes('shapes')) fail('selected work rendering');
 if (!html.includes('class="section work"') || !html.includes('class="work-stage"') || html.includes('class="projects"')) fail('selected work markup');
+if (html.includes('case-dialog') || html.includes('<dialog')) fail('case study dialog should be gone');
 
 if (failed) process.exit(1);
 console.log(`i18n ok: ${enKeys.length} strings, ${projects.length} projects, ${roles.length} roles, ${disciplines.length} disciplines`);
