@@ -1,4 +1,4 @@
-// Living Geometry, v4.2.
+// Living Geometry, v4.2.1.
 // Shared time, interaction, seeding, physics and canvas lifecycle.
 // Section models register here; the hero uses the harmonic field.
 (function (root) {
@@ -213,8 +213,14 @@
     field.pAngle = field.hot ? Math.atan2(frame.pointerY - field.cy, frame.pointerX - field.cx) : 0;
   }
 
-  function place(frame, theta, layerT) {
-    let r = mixRadius(frame.spec, frame.previous, frame.blend, layerT, theta, frame.motion, frame.scroll);
+  function place(frame, theta, layerT, family) {
+    const spec = frame.spec;
+    let r = mixRadius(spec, frame.previous, frame.blend, layerT, theta, frame.motion, frame.scroll);
+    if (family === 1) {
+      const lobe = 0.5 + 0.5 * Math.cos(spec.k * theta + spec.phase2);
+      const skew = Math.cos((spec.k - 1) * theta + spec.asymPhase);
+      r = 0.08 + (0.08 + layerT * 0.1) * (0.55 + 0.45 * lobe) + spec.asym * skew;
+    }
     if (field.hot) {
       let dTheta = theta + field.rot - field.pAngle;
       dTheta = Math.atan2(Math.sin(dTheta), Math.cos(dTheta));
@@ -278,16 +284,21 @@
   }
 
   function layerOf(index, curves) {
-    const bands = 4;
-    const per = Math.max(1, Math.ceil(curves / bands));
-    const band = Math.min(bands - 1, Math.floor(index / per));
-    const slot = index - band * per;
-    const count = Math.max(1, Math.min(per, curves - band * per));
-    const span = 0.11;
-    const gap = (1 - bands * span) / (bands - 1);
-    const start = band * (span + gap);
-    if (count <= 1) return start + span * 0.5;
-    return start + (slot / (count - 1)) * span;
+    const weights = [0.28, 0.46, 0.26];
+    const starts = [0.0, 0.36, 0.72];
+    const spans = [0.16, 0.22, 0.26];
+    let cursor = 0;
+    for (let band = 0; band < 3; band += 1) {
+      const count = band === 2 ? curves - cursor : Math.max(1, Math.round(curves * weights[band]));
+      if (index < cursor + count || band === 2) {
+        const slot = index - cursor;
+        const t = count <= 1 ? 0.5 : slot / (count - 1);
+        const shaped = band === 1 ? t * t : (band === 2 ? 1 - (1 - t) * (1 - t) : t);
+        return starts[band] + shaped * spans[band];
+      }
+      cursor += count;
+    }
+    return 0.9;
   }
 
   function trace(ctx, frame, curves, samples, accentIndex) {
@@ -307,7 +318,7 @@
   }
 
   function drawAxes(ctx, frame) {
-    const reach = field.unit * 0.98;
+    const reach = field.unit * 0.72;
     ctx.save();
     ctx.strokeStyle = frame.theme.graphite;
     ctx.lineWidth = 0.6;
@@ -337,43 +348,37 @@
       prepareField(frame);
       const curves = resolveCurves(frame.spec, frame.maxCurves || frame.spec.curveCount);
       const samples = Math.max(48, Math.min(frame.samples || 110, 120));
-      const per = Math.max(1, Math.ceil(curves / 4));
-      const accent = Math.min(curves - 1, per + Math.floor((per - 1) / 2));
-      const orbit = field.unit * (frame.spec.rOuter + 0.04);
+      const orbit = field.unit * (frame.spec.rOuter + 0.06);
       drawAxes(ctx, frame);
       ctx.save();
       ctx.strokeStyle = frame.theme.graphite;
-      ctx.lineWidth = 0.7;
-      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 0.55;
+      ctx.setLineDash([2, 5]);
       ctx.beginPath();
       ctx.arc(field.cx, field.cy, orbit, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
-      for (let i = 0; i < 4; i += 1) {
-        const a = i * Math.PI * 0.5;
-        drawDot(ctx, field.cx + Math.cos(a) * orbit, field.cy + Math.sin(a) * orbit, 1.5, frame.theme.ink);
-      }
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.strokeStyle = frame.theme.ink;
       ctx.lineWidth = frame.width < 420 ? 0.4 : 0.5;
       ctx.__accentPass = false;
-      trace(ctx, frame, curves, samples, accent);
-      ctx.strokeStyle = frame.theme.signal;
-      ctx.lineWidth = 0.9;
-      ctx.__accentPass = true;
-      trace(ctx, frame, curves, samples, accent);
-      ctx.__accentPass = false;
-      place(frame, frame.spec.phase0, 0.92);
-      ctx.strokeStyle = frame.theme.signal;
-      ctx.lineWidth = 0.7;
-      ctx.setLineDash([2, 3]);
-      ctx.beginPath();
-      ctx.moveTo(field.cx, field.cy);
-      ctx.lineTo(out.x, out.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      drawDot(ctx, field.cx, field.cy, Math.max(2.1, field.unit * 0.012), frame.theme.signal);
+      trace(ctx, frame, curves, samples, -1);
+      const inner = [0.04, 0.2, 0.42, 0.66, 0.9];
+      const shift = frame.spec.phase2 * 0.22;
+      for (let i = 0; i < inner.length; i += 1) {
+        const accent = i === 2;
+        ctx.beginPath();
+        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
+        ctx.lineWidth = accent ? 0.95 : 0.55;
+        for (let s = 0; s <= samples; s += 1) {
+          place(frame, (s / samples) * Math.PI * 2 + shift, inner[i], 1);
+          if (s === 0) ctx.moveTo(out.x, out.y);
+          else ctx.lineTo(out.x, out.y);
+        }
+        ctx.stroke();
+      }
+      drawDot(ctx, field.cx, field.cy, 1.7, frame.theme.ink);
     }
   };
 
@@ -406,49 +411,61 @@
       drawAxes(ctx, frame);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
+      const orbits = [];
       for (let i = 0; i < count; i += 1) {
-        const rx = field.unit * (0.24 + i * (0.62 / Math.max(1, count - 1)));
-        const ry = rx * spec.tilt;
-        const rot = spec.rot0 + i * 0.42 + Math.sin(frame.motion * spec.rateA) * spec.rotDepth;
-        const accent = i === spec.accent;
+        const ecc = Math.min(0.72, 0.18 + ((spec.tilt + i * 0.13) % 0.48));
+        const major = field.unit * (0.32 + (i % 3) * 0.18);
+        const minor = major * (1 - ecc) * (i % 2 === 0 ? 1 : 0.72);
+        const rot = spec.rot0 + i * (Math.PI * 0.58) + Math.sin(frame.motion * spec.rateA + i * 0.7) * spec.rotDepth;
+        const ox = Math.cos(spec.phase0 + i * 2.05) * field.unit * 0.1;
+        const oy = Math.sin(spec.phase0 * 0.65 + i * 1.65) * field.unit * 0.08;
+        orbits.push({ major, minor, rot, ox, oy, accent: i === spec.accent });
+      }
+      for (let i = 0; i < orbits.length; i += 1) {
+        const orbit = orbits[i];
         ctx.beginPath();
-        const steps = 64;
+        const steps = 72;
         for (let s = 0; s <= steps; s += 1) {
           const a = (s / steps) * Math.PI * 2;
-          const lx = Math.cos(a) * rx;
-          const ly = Math.sin(a) * ry;
-          const x = field.cx + lx * Math.cos(rot) - ly * Math.sin(rot);
-          const y = field.cy + lx * Math.sin(rot) + ly * Math.cos(rot);
+          const lx = Math.cos(a) * orbit.major;
+          const ly = Math.sin(a) * orbit.minor;
+          const x = field.cx + orbit.ox + lx * Math.cos(orbit.rot) - ly * Math.sin(orbit.rot);
+          const y = field.cy + orbit.oy + lx * Math.sin(orbit.rot) + ly * Math.cos(orbit.rot);
           deform(frame, x, y);
           if (s === 0) ctx.moveTo(out.x, out.y);
           else ctx.lineTo(out.x, out.y);
         }
-        ctx.setLineDash(accent ? [] : [3.5, 4]);
-        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
-        ctx.lineWidth = accent ? 1 : 0.6;
+        ctx.setLineDash(orbit.accent ? [] : [2.5, 3.5]);
+        ctx.strokeStyle = orbit.accent ? frame.theme.signal : frame.theme.ink;
+        ctx.lineWidth = orbit.accent ? 1 : 0.55;
         ctx.stroke();
       }
       ctx.setLineDash([]);
-      for (let n = 0; n < spec.nodes; n += 1) {
-        const i = (spec.accent + n) % count;
-        const rx = field.unit * (0.24 + i * (0.62 / Math.max(1, count - 1)));
-        const ry = rx * spec.tilt;
-        const rot = spec.rot0 + i * 0.42 + Math.sin(frame.motion * spec.rateA) * spec.rotDepth;
-        const a = spec.phase0 + frame.motion * spec.rateB * 0.55 + n * 2.399;
-        const lx = Math.cos(a) * rx;
-        const ly = Math.sin(a) * ry;
-        const x = field.cx + lx * Math.cos(rot) - ly * Math.sin(rot);
-        const y = field.cy + lx * Math.sin(rot) + ly * Math.cos(rot);
+      for (let i = 0; i < orbits.length; i += 1) {
+        const orbit = orbits[i];
+        const a = spec.phase0 + frame.motion * spec.rateB * 0.45 + i * 2.15;
+        const lx = Math.cos(a) * orbit.major;
+        const ly = Math.sin(a) * orbit.minor;
+        const x = field.cx + orbit.ox + lx * Math.cos(orbit.rot) - ly * Math.sin(orbit.rot);
+        const y = field.cy + orbit.oy + lx * Math.sin(orbit.rot) + ly * Math.cos(orbit.rot);
         deform(frame, x, y);
-        ctx.strokeStyle = frame.theme.graphite;
-        ctx.lineWidth = 0.6;
-        ctx.beginPath();
-        ctx.moveTo(field.cx, field.cy);
-        ctx.lineTo(out.x, out.y);
-        ctx.stroke();
-        drawDot(ctx, out.x, out.y, n === 0 ? 2.4 : 1.7, n === 0 ? frame.theme.signal : frame.theme.ink);
+        drawDot(ctx, out.x, out.y, orbit.accent ? 2.2 : 1.45, orbit.accent ? frame.theme.signal : frame.theme.ink);
+        if (orbit.accent) {
+          const focus = Math.sqrt(Math.max(0, orbit.major * orbit.major - orbit.minor * orbit.minor));
+          const fx = field.cx + orbit.ox + Math.cos(orbit.rot) * focus;
+          const fy = field.cy + orbit.oy + Math.sin(orbit.rot) * focus;
+          ctx.strokeStyle = frame.theme.graphite;
+          ctx.lineWidth = 0.5;
+          ctx.setLineDash([1.5, 3]);
+          ctx.beginPath();
+          ctx.moveTo(fx, fy);
+          ctx.lineTo(out.x, out.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawDot(ctx, fx, fy, 1.3, frame.theme.ink);
+        }
       }
-      drawDot(ctx, field.cx, field.cy, 1.8, frame.theme.ink);
+      drawDot(ctx, field.cx, field.cy, 1.5, frame.theme.ink);
     }
   };
 
@@ -469,13 +486,32 @@
     };
   }
 
-  function flowAngle(spec, x, y, motion) {
+  function flowDir(spec, x, y, motion, frame) {
     const nx = (x - field.cx) / field.unit;
     const ny = (y - field.cy) / field.unit;
-    const a = Math.sin(nx * spec.freq * 2.1 + motion * spec.rateA + spec.phase0);
-    const b = Math.cos(ny * spec.freqB * 1.8 - motion * spec.rateB);
-    const c = Math.sin((nx - ny) * spec.freqC * 2.4 + motion * spec.rateA * 0.5);
-    return Math.atan2(b + 0.7 * c, a + 0.35 * Math.cos(ny * spec.freq + spec.phase0));
+    const c1x = -0.3 + 0.07 * Math.sin(motion * spec.rateA + spec.phase0);
+    const c1y = 0.18 * Math.cos(spec.phase0);
+    const c2x = 0.28 + 0.05 * Math.cos(motion * spec.rateB);
+    const c2y = -0.16;
+    function gyre(cx, cy, sense, gain) {
+      const dx = nx - cx;
+      const dy = ny - cy;
+      const r2 = dx * dx + dy * dy + 0.06;
+      return [sense * -dy * gain / r2, sense * dx * gain / r2];
+    }
+    const left = gyre(c1x, c1y, 1, 0.18);
+    const right = gyre(c2x, c2y, -1, 0.15);
+    let vx = left[0] + right[0] + 0.11 * Math.cos(spec.phase0 + ny * spec.freq);
+    let vy = left[1] + right[1] + 0.08 * Math.sin(nx * spec.freqB - spec.phase0);
+    if (frame && frame.energy > 0.02 && frame.pointerActive) {
+      const px = (frame.pointerX - field.cx) / field.unit;
+      const py = (frame.pointerY - field.cy) / field.unit;
+      const local = gyre(px, py, 1, 0.22 * frame.energy);
+      vx += local[0];
+      vy += local[1];
+    }
+    const mag = Math.hypot(vx, vy) || 1;
+    return { x: vx / mag, y: vy / mag };
   }
 
   const flow = {
@@ -487,38 +523,18 @@
       const spec = frame.spec;
       drawAxes(ctx, frame);
       ctx.lineCap = 'round';
-      const cols = 6;
-      const rows = 5;
-      for (let j = 0; j < rows; j += 1) {
-        for (let i = 0; i < cols; i += 1) {
-          const x = field.cx + (i / (cols - 1) - 0.5) * field.unit * 1.55;
-          const y = field.cy + (j / (rows - 1) - 0.5) * field.unit * 1.35;
-          const angle = flowAngle(spec, x, y, frame.motion);
-          const len = field.unit * 0.055;
-          deform(frame, x, y);
-          const px = out.x;
-          const py = out.y;
-          ctx.strokeStyle = frame.theme.graphite;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(px - Math.cos(angle) * len, py - Math.sin(angle) * len);
-          ctx.lineTo(px + Math.cos(angle) * len, py + Math.sin(angle) * len);
-          ctx.stroke();
+      ctx.lineJoin = 'round';
+      const seeds = [];
+      for (let row = 0; row < 3; row += 1) {
+        for (let col = 0; col < 3; col += 1) {
+          seeds.push({
+            x: field.cx + ((col + 0.5) / 3 - 0.5) * field.unit * 1.05,
+            y: field.cy + ((row + 0.5) / 3 - 0.5) * field.unit * 0.95
+          });
         }
       }
-      const layout = [[-0.46, -0.28], [-0.12, 0.32], [0.18, -0.22], [0.46, 0.18], [-0.34, 0.06]];
-      const driftX = Math.cos(spec.phase0) * 0.05;
-      const driftY = Math.sin(spec.phase0) * 0.04;
-      const seeds = [];
-      for (let line = 0; line < spec.curveCount; line += 1) {
-        const spot = layout[line % layout.length];
-        seeds.push({
-          x: field.cx + (spot[0] + driftX) * field.unit,
-          y: field.cy + (spot[1] + driftY) * field.unit
-        });
-      }
-      let nearest = Math.floor(spec.phase0 * 2) % spec.curveCount;
-      if (frame.energy > 0.05) {
+      let nearest = Math.floor(spec.phase0 * 3) % seeds.length;
+      if (frame.energy > 0.05 && frame.pointerActive) {
         let nearestD = Infinity;
         for (let line = 0; line < seeds.length; line += 1) {
           const d = Math.hypot(seeds[line].x - frame.pointerX, seeds[line].y - frame.pointerY);
@@ -528,37 +544,48 @@
           }
         }
       }
-      const limitX = field.unit * 0.72;
-      const limitY = field.unit * 0.62;
+      const limitX = field.unit * 0.84;
+      const limitY = field.unit * 0.76;
+      function march(seed, dir) {
+        const pts = [];
+        let x = seed.x;
+        let y = seed.y;
+        const h = field.unit * 0.034 * dir;
+        for (let s = 0; s < 32; s += 1) {
+          if (Math.abs(x - field.cx) > limitX || Math.abs(y - field.cy) > limitY) break;
+          const d1 = flowDir(spec, x, y, frame.motion, frame);
+          const d2 = flowDir(spec, x + d1.x * h * 0.5, y + d1.y * h * 0.5, frame.motion, frame);
+          deform(frame, x, y);
+          pts.push(out.x, out.y);
+          x += d2.x * h;
+          y += d2.y * h;
+          if (s > 12 && Math.hypot(x - seed.x, y - seed.y) < field.unit * 0.035) break;
+        }
+        return pts;
+      }
       for (let line = 0; line < seeds.length; line += 1) {
         const accent = line === nearest;
-        const points = [];
-        let x = seeds[line].x;
-        let y = seeds[line].y;
-        let prev = null;
-        for (let s = 0; s < 12; s += 1) {
-          if (Math.abs(x - field.cx) > limitX || Math.abs(y - field.cy) > limitY) break;
-          const angle = flowAngle(spec, x, y, frame.motion);
-          if (prev != null) {
-            let turn = angle - prev;
-            if (turn > Math.PI) turn -= Math.PI * 2;
-            if (turn < -Math.PI) turn += Math.PI * 2;
-            if (Math.abs(turn) > 0.95) break;
-          }
-          deform(frame, x, y);
-          points.push(out.x, out.y);
-          prev = angle;
-          x += Math.cos(angle) * field.unit * 0.055;
-          y += Math.sin(angle) * field.unit * 0.055;
-        }
-        if (points.length < 4) continue;
+        const forward = march(seeds[line], 1);
+        const back = march(seeds[line], -1);
+        if (forward.length + back.length < 4) continue;
         ctx.beginPath();
         ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
-        ctx.lineWidth = accent ? 1.05 : 0.65;
-        ctx.moveTo(points[0], points[1]);
-        for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+        ctx.lineWidth = accent ? 1 : 0.55;
+        let moved = false;
+        for (let i = back.length - 2; i >= 0; i -= 2) {
+          if (!moved) {
+            ctx.moveTo(back[i], back[i + 1]);
+            moved = true;
+          } else ctx.lineTo(back[i], back[i + 1]);
+        }
+        for (let i = 0; i < forward.length; i += 2) {
+          if (!moved) {
+            ctx.moveTo(forward[i], forward[i + 1]);
+            moved = true;
+          } else ctx.lineTo(forward[i], forward[i + 1]);
+        }
         ctx.stroke();
-        drawDot(ctx, seeds[line].x, seeds[line].y, 1.6, accent ? frame.theme.signal : frame.theme.ink);
+        drawDot(ctx, seeds[line].x, seeds[line].y, accent ? 1.8 : 1.2, accent ? frame.theme.signal : frame.theme.ink);
       }
     }
   };
@@ -580,6 +607,61 @@
     };
   }
 
+  function drawFringe(ctx, frame, f1x, f1y, f2x, f2y, order, lambda, accent) {
+    const mx = (f1x + f2x) * 0.5;
+    const my = (f1y + f2y) * 0.5;
+    let ax = f2x - f1x;
+    let ay = f2y - f1y;
+    const separation = Math.hypot(ax, ay) || 1;
+    ax /= separation;
+    ay /= separation;
+    const px = -ay;
+    const py = ax;
+    const c = separation * 0.5;
+    ctx.beginPath();
+    ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
+    ctx.lineWidth = accent ? 1 : 0.55;
+    ctx.setLineDash([]);
+    if (order === 0) {
+      const span = field.unit * 0.9;
+      for (let s = 0; s <= 32; s += 1) {
+        const t = (s / 32) * 2 - 1;
+        deform(frame, mx + px * t * span, my + py * t * span);
+        if (s === 0) ctx.moveTo(out.x, out.y);
+        else ctx.lineTo(out.x, out.y);
+      }
+      ctx.stroke();
+      return;
+    }
+    const a = Math.abs(order) * lambda * 0.5;
+    if (a >= c * 0.92) return;
+    const b = Math.sqrt(Math.max(0, c * c - a * a));
+    const sign = order > 0 ? 1 : -1;
+    const steps = 40;
+    let started = false;
+    for (let s = 0; s <= steps; s += 1) {
+      const u = (s / steps) * 2.2 - 1.1;
+      const localX = sign * a * Math.cosh(u);
+      const localY = b * Math.sinh(u);
+      const x = mx + ax * localX + px * localY;
+      const y = my + ay * localX + py * localY;
+      if (Math.abs(x - field.cx) > field.unit * 1.02 || Math.abs(y - field.cy) > field.unit * 0.95) {
+        if (started) {
+          ctx.stroke();
+          ctx.beginPath();
+          started = false;
+        }
+        continue;
+      }
+      deform(frame, x, y);
+      if (!started) {
+        ctx.moveTo(out.x, out.y);
+        started = true;
+      } else ctx.lineTo(out.x, out.y);
+    }
+    if (started) ctx.stroke();
+  }
+
   const wave = {
     id: 'wave',
     family: 'hero',
@@ -592,63 +674,158 @@
       const ay = Math.sin(axis);
       const px = -ay;
       const py = ax;
-      const shift = Math.sin(frame.motion * spec.rateB) * field.unit * 0.03;
+      const shift = Math.sin(frame.motion * spec.rateB) * field.unit * 0.035;
       const f1x = field.cx - ax * field.unit * spec.gap + shift * px;
       const f1y = field.cy - ay * field.unit * spec.gap + shift * py;
       const f2x = field.cx + ax * field.unit * spec.gap - shift * px;
       const f2y = field.cy + ay * field.unit * spec.gap - shift * py;
+      const f3x = field.cx + px * field.unit * spec.gap * 0.82 + ax * field.unit * 0.06;
+      const f3y = field.cy + py * field.unit * spec.gap * 0.82 + ay * field.unit * 0.06;
+      const lambda = field.unit * spec.waveK * 0.2 * (1 + 0.035 * Math.sin(frame.motion * spec.rateB + spec.phase0));
       drawAxes(ctx, frame);
       ctx.save();
       ctx.strokeStyle = frame.theme.graphite;
-      ctx.lineWidth = 0.6;
-      ctx.setLineDash([2.5, 4]);
-      for (let ring = 1; ring <= 3; ring += 1) {
-        const pulse = 1 + 0.04 * Math.sin(frame.motion * spec.rateA + ring);
-        const radius = field.unit * spec.waveK * ring * 0.34 * pulse;
-        ctx.beginPath();
-        ctx.arc(f1x, f1y, radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(f2x, f2y, radius, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
-      const orders = [-3, -2, -1, 0, 1, 2, 3];
-      for (let n = 0; n < orders.length; n += 1) {
-        const order = orders[n];
-        const accent = order === 0;
-        ctx.beginPath();
-        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
-        ctx.lineWidth = accent ? 1.05 : 0.6;
-        ctx.setLineDash([]);
-        const span = field.unit * 0.95;
-        const bow = order * field.unit * 0.11;
-        for (let s = 0; s <= 42; s += 1) {
-          const t = (s / 42) * 2 - 1;
-          const along = t * span;
-          const side = bow * Math.sqrt(1 + (t * t) * 1.6);
-          const x = field.cx + ax * along + px * side;
-          const y = field.cy + ay * along + py * side;
-          deform(frame, x, y);
-          if (s === 0) ctx.moveTo(out.x, out.y);
-          else ctx.lineTo(out.x, out.y);
+      ctx.lineWidth = 0.5;
+      ctx.setLineDash([2, 4.5]);
+      [f1x, f2x, f3x].forEach((sx, index) => {
+        const sy = index === 0 ? f1y : (index === 1 ? f2y : f3y);
+        for (let ring = 1; ring <= 2; ring += 1) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, lambda * ring * 0.95, 0, Math.PI * 2);
+          ctx.stroke();
         }
-        ctx.stroke();
+      });
+      ctx.restore();
+      const half = (spec.curveCount - 1) / 2;
+      for (let order = -half; order <= half; order += 1) {
+        drawFringe(ctx, frame, f1x, f1y, f2x, f2y, order, lambda, order === 0);
       }
-      deform(frame, f1x, f1y);
-      const s1x = out.x;
-      const s1y = out.y;
-      deform(frame, f2x, f2y);
-      drawDot(ctx, s1x, s1y, 2.3, frame.energy > 0.2 ? frame.theme.signal : frame.theme.ink);
-      drawDot(ctx, out.x, out.y, 2.3, frame.theme.ink);
+      for (let order = -2; order <= 2; order += 1) {
+        if (order === 0) continue;
+        drawFringe(ctx, frame, f2x, f2y, f3x, f3y, order, lambda * 0.92, false);
+      }
+      const foci = [[f1x, f1y], [f2x, f2y], [f3x, f3y]];
+      let hot = -1;
+      if (frame.energy > 0.15 && frame.pointerActive) {
+        let best = Infinity;
+        for (let i = 0; i < foci.length; i += 1) {
+          const d = Math.hypot(foci[i][0] - frame.pointerX, foci[i][1] - frame.pointerY);
+          if (d < best) { best = d; hot = i; }
+        }
+      }
+      const anchors = [];
+      for (let i = 0; i < foci.length; i += 1) {
+        deform(frame, foci[i][0], foci[i][1]);
+        anchors.push(out.x, out.y);
+        drawDot(ctx, out.x, out.y, i === hot ? 2.3 : (i === 2 ? 1.7 : 2.1), i === hot ? frame.theme.signal : frame.theme.ink);
+      }
       ctx.strokeStyle = frame.theme.graphite;
-      ctx.lineWidth = 0.55;
+      ctx.lineWidth = 0.5;
       ctx.setLineDash([1.5, 3]);
       ctx.beginPath();
-      ctx.moveTo(s1x, s1y);
-      ctx.lineTo(out.x, out.y);
+      ctx.moveTo(anchors[0], anchors[1]);
+      ctx.lineTo(anchors[2], anchors[3]);
       ctx.stroke();
       ctx.setLineDash([]);
+    }
+  };
+
+  function createChaosSpec(rng) {
+    return {
+      curveCount: 1,
+      rateA: MOTION.rateA + rng() * MOTION.rateASpan,
+      rateB: MOTION.rateB + rng() * MOTION.rateBSpan,
+      rot0: (rng() - 0.5) * 0.8,
+      rotDepth: 0.16 + rng() * 0.1,
+      phase0: rng() * Math.PI * 2,
+      sigma: 10,
+      rho: 28,
+      beta: 8 / 3,
+      x0: 0.8 + rng() * 0.6,
+      y0: 0.6 + rng() * 0.8,
+      z0: 20 + rng() * 8,
+      cx: 0,
+      cy: 0,
+      aspect: 1
+    };
+  }
+
+  function lorenzDeriv(spec, x, y, z, nudge) {
+    return [
+      spec.sigma * (y - x),
+      x * (spec.rho - z) - y + nudge,
+      x * y - spec.beta * z
+    ];
+  }
+
+  function lorenzStep(spec, state, dt, nudge) {
+    const x = state[0];
+    const y = state[1];
+    const z = state[2];
+    const k1 = lorenzDeriv(spec, x, y, z, nudge);
+    const k2 = lorenzDeriv(spec, x + k1[0] * dt * 0.5, y + k1[1] * dt * 0.5, z + k1[2] * dt * 0.5, nudge);
+    const k3 = lorenzDeriv(spec, x + k2[0] * dt * 0.5, y + k2[1] * dt * 0.5, z + k2[2] * dt * 0.5, nudge);
+    const k4 = lorenzDeriv(spec, x + k3[0] * dt, y + k3[1] * dt, z + k3[2] * dt, nudge);
+    state[0] = x + (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) * (dt / 6);
+    state[1] = y + (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) * (dt / 6);
+    state[2] = z + (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]) * (dt / 6);
+    if (!Number.isFinite(state[0]) || Math.abs(state[0]) > 55 || Math.abs(state[1]) > 55 || state[2] > 80 || state[2] < 0) {
+      state[0] = spec.x0;
+      state[1] = spec.y0;
+      state[2] = spec.z0;
+    }
+  }
+
+  const chaos = {
+    id: 'chaos',
+    family: 'hero',
+    createSpec: createChaosSpec,
+    draw(ctx, frame) {
+      prepareField(frame);
+      const spec = frame.spec;
+      const dt = 0.008;
+      const steps = 2200;
+      const aim = Math.atan2(frame.pointerY - field.cy, frame.pointerX - field.cx);
+      const nudge = frame.pointerActive ? frame.energy * 0.9 * Math.sin(aim) : 0;
+      const state = [spec.x0, spec.y0, spec.z0];
+      for (let i = 0; i < 700; i += 1) lorenzStep(spec, state, dt, 0);
+      const lead = Math.floor((frame.motion * 16) % 200);
+      for (let i = 0; i < lead; i += 1) lorenzStep(spec, state, dt, 0);
+      const yaw = spec.rot0 + 0.42 + Math.sin(frame.motion * spec.rateA * 0.15) * spec.rotDepth
+        + (frame.pointerActive ? Math.sin(aim) * frame.energy * 0.28 : 0);
+      const pitch = 0.28 + Math.sin(frame.motion * spec.rateB * 0.11) * 0.04;
+      const cyaw = Math.cos(yaw);
+      const syaw = Math.sin(yaw);
+      const cp = Math.cos(pitch);
+      const sp = Math.sin(pitch);
+      const scale = field.unit * 0.026;
+      const pts = new Array(steps * 2);
+      for (let i = 0; i < steps; i += 1) {
+        lorenzStep(spec, state, dt, nudge);
+        const x1 = state[0] * cyaw - state[1] * syaw;
+        const y1 = state[0] * syaw + state[1] * cyaw;
+        const y2 = y1 * cp - (state[2] - 26) * sp;
+        deform(frame, field.cx + x1 * scale, field.cy - y2 * scale);
+        pts[i * 2] = out.x;
+        pts[i * 2 + 1] = out.y;
+      }
+      drawAxes(ctx, frame);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.strokeStyle = frame.theme.ink;
+      ctx.lineWidth = 0.45;
+      ctx.moveTo(pts[0], pts[1]);
+      for (let i = 1; i < steps; i += 1) ctx.lineTo(pts[i * 2], pts[i * 2 + 1]);
+      ctx.stroke();
+      const span = 170;
+      const head = Math.floor((frame.motion * 22 + frame.energy * 36) % (steps - span));
+      ctx.beginPath();
+      ctx.strokeStyle = frame.theme.signal;
+      ctx.lineWidth = 1.05;
+      ctx.moveTo(pts[head * 2], pts[head * 2 + 1]);
+      for (let i = 1; i < span; i += 1) ctx.lineTo(pts[(head + i) * 2], pts[(head + i) * 2 + 1]);
+      ctx.stroke();
     }
   };
 
@@ -663,6 +840,7 @@
   registerModel('orbital', orbital);
   registerModel('flow', flow);
   registerModel('wave', wave);
+  registerModel('chaos', chaos);
 
   function specForModel(name, key) {
     const model = registry[name];
@@ -708,10 +886,12 @@
       orbital: t('hero.model.orbital'),
       flow: t('hero.model.flow'),
       wave: t('hero.model.wave'),
+      chaos: t('hero.model.chaos'),
       figureHarmonic: t('hero.figure'),
       figureOrbital: t('hero.figure.orbital'),
       figureFlow: t('hero.figure.flow'),
-      figureWave: t('hero.figure.wave')
+      figureWave: t('hero.figure.wave'),
+      figureChaos: t('hero.figure.chaos')
     };
     return dict;
   }
@@ -1229,7 +1409,8 @@
       const figureKey = shownModel.id === 'orbital' ? words.figureOrbital
         : shownModel.id === 'flow' ? words.figureFlow
           : shownModel.id === 'wave' ? words.figureWave
-            : words.figureHarmonic;
+            : shownModel.id === 'chaos' ? words.figureChaos
+              : words.figureHarmonic;
       if (caption) caption.textContent = figureKey;
       if (choiceButtons && choiceButtons.length) {
         for (let i = 0; i < choiceButtons.length; i += 1) {
@@ -1383,7 +1564,7 @@
   }
 
   root.LIVING_GEOMETRY = {
-    version: '4.2',
+    version: '4.2.1',
     MOTION,
     FORCE,
     resolveMotion,

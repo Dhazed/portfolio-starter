@@ -10,8 +10,8 @@ const api = sandbox.window.LIVING_GEOMETRY;
 let failed = 0;
 const fail = (msg) => {failed += 1; console.error(msg);};
 
-if (!api || api.version !== '4.2') fail('engine missing');
-['harmonic', 'orbital', 'flow', 'wave'].forEach((name) => {
+if (!api || api.version !== '4.2.1') fail('engine missing');
+['harmonic', 'orbital', 'flow', 'wave', 'chaos'].forEach((name) => {
   if (!api.models[name] || typeof api.models[name].draw !== 'function') fail('missing family ' + name);
 });
 ['phyllotaxis', 'convergence', 'transition'].forEach((name) => {
@@ -84,7 +84,7 @@ const unit = 700 * 0.54;
 const pointerReach = 0.7 * unit * api.FORCE.push;
 if (pointerReach < 28 || pointerReach > 70) fail('pointer deformation out of range ' + pointerReach.toFixed(1));
 if (unit * api.FORCE.wave < 40 || unit * api.FORCE.wave > 80) fail('click wave out of range');
-['orbital', 'flow', 'wave'].forEach((name) => {
+['orbital', 'flow', 'wave', 'chaos'].forEach((name) => {
   const first = api.specForModel(name, '2026-12-07');
   const second = api.specForModel(name, '2026-12-07');
   if (JSON.stringify(first) !== JSON.stringify(second)) fail(name + ' spec is not stable');
@@ -97,6 +97,9 @@ if (orbitalSpec.tilt == null || orbitalSpec.curveCount < 4 || orbitalSpec.curveC
 if (flowSpec.freq == null || flowSpec.curveCount < 4) fail('flow identity');
 if (waveSpec.gap == null || waveSpec.curveCount !== 7) fail('wave identity');
 if (orbitalSpec.k != null || flowSpec.tilt != null || waveSpec.freq != null) fail('families collapsed');
+const chaosSpec = api.specForModel('chaos', '2026-11-03');
+if (chaosSpec.sigma !== 10 || chaosSpec.rho !== 28 || Math.abs(chaosSpec.beta - 8 / 3) > 1e-12 || !Number.isFinite(chaosSpec.x0)) fail('chaos identity');
+if (chaosSpec.k != null || chaosSpec.tilt != null || chaosSpec.gap != null) fail('chaos collapsed');
 const policyCases = [
   [false, null, true, 'running'],
   [true, null, false, 'reduced'],
