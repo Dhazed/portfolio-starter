@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sandbox = {window: {}, console};
+vm.runInNewContext(fs.readFileSync(path.join(root, 'i18n.js'), 'utf8'), sandbox, {filename: 'i18n.js'});
+const {ui, projects, roles, disciplines} = sandbox.window.PORTFOLIO_COPY;
+let failed = 0;
+const fail = (msg) => {failed += 1; console.error(msg);};
+
+const enKeys = Object.keys(ui.en).sort();
+const itKeys = Object.keys(ui.it).sort();
+if (enKeys.join('\n') !== itKeys.join('\n')) {
+  fail('UI key mismatch');
+  enKeys.filter(k => !(k in ui.it)).forEach(k => fail('missing it: ' + k));
+  itKeys.filter(k => !(k in ui.en)).forEach(k => fail('missing en: ' + k));
+}
+for (const key of enKeys) {
+  if (typeof ui.en[key] !== 'string' || !ui.en[key].trim()) fail('empty en ' + key);
+  if (typeof ui.it[key] !== 'string' || !ui.it[key].trim()) fail('empty it ' + key);
+}
+
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const used = new Set();
+for (const match of html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) used.add(match[1]);
+for (const match of app.matchAll(/\bt\(\s*'([^']+)'/g)) used.add(match[1]);
+for (const key of used) if (!(key in ui.en)) fail('missing dictionary key ' + key);
+for (const key of enKeys) if (!used.has(key)) fail('unused dictionary key ' + key);
+
+const fields = ['label', 'title', 'summary', 'role', 'challenge', 'architecture'];
+for (const project of projects) {
+  for (const field of fields) {
+    if (!project.en[field] || !project.it[field]) fail(project.id + ' ' + field);
+  }
+  if (project.en.contribution.length !== project.it.contribution.length) fail(project.id + ' contribution length');
+  if (project.en.contribution.some(s => !s) || project.it.contribution.some(s => !s)) fail(project.id + ' empty contribution');
+}
+for (const [index, role] of roles.entries()) {
+  for (const field of ['date', 'title', 'org', 'description']) {
+    if (!role.en[field] || !role.it[field]) fail('role ' + index + ' ' + field);
+  }
+}
+
+const expected = ['parametric', 'signal', 'field', 'recursive', 'clock'];
+if (!Array.isArray(disciplines) || disciplines.length !== 5) fail('expected 5 disciplines');
+const projectIds = new Set(projects.map(project => project.id));
+disciplines.forEach((discipline, index) => {
+  if (discipline.visual !== expected[index]) fail(discipline.id + ' visual');
+  for (const field of ['title', 'text', 'meta', 'related', 'figure']) {
+    if (!discipline.en[field] || !discipline.it[field]) fail(discipline.id + ' ' + field);
+  }
+  if (!discipline.en.technologies?.length || !discipline.it.technologies?.length) fail(discipline.id + ' technologies');
+  if (!discipline.links?.length) fail(discipline.id + ' links');
+  discipline.links.forEach(link => {
+    if (link.type === 'project' && !projectIds.has(link.id)) fail(discipline.id + ' missing project ' + link.id);
+    if (link.type === 'url' && (!link.href.startsWith('https://') || !link.en || !link.it)) fail(discipline.id + ' url');
+  });
+});
+const studies = fs.readFileSync(path.join(root, 'studies.js'), 'utf8');
+expected.forEach(name => { if (!studies.includes('function ' + name)) fail('missing study ' + name); });
+const htmlDiscipline = html.includes('id="discipline-board"') && !html.includes('expertise-grid');
+if (!htmlDiscipline) fail('expertise markup');
+
+if (failed) process.exit(1);
+console.log(`i18n ok: ${enKeys.length} strings, ${projects.length} projects, ${roles.length} roles, ${disciplines.length} disciplines`);
