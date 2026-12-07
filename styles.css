@@ -347,6 +347,28 @@ p { color: var(--ink); }
   height: 18px;
   flex: none;
 }
+.hero-models {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.15rem;
+  margin-top: 0.15rem;
+}
+.model-choice {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  min-height: 44px;
+  padding: 0.15rem 0.4rem;
+  background: none;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.model-choice[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--orange);
+}
 .hero-footnote {
   display: flex;
   flex-wrap: wrap;

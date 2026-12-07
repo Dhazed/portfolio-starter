@@ -10,9 +10,11 @@ const api = sandbox.window.LIVING_GEOMETRY;
 let failed = 0;
 const fail = (msg) => {failed += 1; console.error(msg);};
 
-if (!api || api.version !== '4.1.2') fail('engine missing');
-if (!api.models.harmonic || api.models.flow) fail('model registry');
-['flow', 'orbital', 'phyllotaxis', 'convergence', 'transition'].forEach((name) => {
+if (!api || api.version !== '4.2') fail('engine missing');
+['harmonic', 'orbital', 'flow', 'wave'].forEach((name) => {
+  if (!api.models[name] || typeof api.models[name].draw !== 'function') fail('missing family ' + name);
+});
+['phyllotaxis', 'convergence', 'transition'].forEach((name) => {
   if (!api.reserved.includes(name) || api.models[name]) fail('reserved ' + name);
 });
 
@@ -39,7 +41,7 @@ for (let day = 1; day <= 16; day += 1) {
   const key = '2026-11-' + String(day).padStart(2, '0');
   const spec = api.specForKey(key);
   seen.add(JSON.stringify(spec));
-  if (spec.curveCount < 30 || spec.curveCount > 60) fail(key + ' curve count ' + spec.curveCount);
+  if (spec.curveCount < 20 || spec.curveCount > 28) fail(key + ' curve count ' + spec.curveCount);
   if (![3, 4, 5].includes(spec.k)) fail(key + ' symmetry');
   for (const layer of [0, 0.35, 0.7, 1]) {
     for (let step = 0; step < 24; step += 1) {
@@ -73,14 +75,28 @@ for (let day = 1; day <= 16; day += 1) {
       }
     }
   }
-  if (maxTravel < 36) quietDays += 1;
+  if (maxTravel < 30) quietDays += 1;
   if (maxTravel > 110) franticDays += 1;
 }
-if (quietDays) fail('ambient travel under 36px in 8s on ' + quietDays + ' days');
+if (quietDays) fail('ambient travel under 30px in 8s on ' + quietDays + ' days');
 if (franticDays) fail('ambient travel over 110px in 8s on ' + franticDays + ' days');
 const unit = 700 * 0.54;
-if (0.7 * unit * api.FORCE.push < 50) fail('pointer deformation is too small');
-if (unit * api.FORCE.wave < 45) fail('click wave is too small');
+const pointerReach = 0.7 * unit * api.FORCE.push;
+if (pointerReach < 28 || pointerReach > 70) fail('pointer deformation out of range ' + pointerReach.toFixed(1));
+if (unit * api.FORCE.wave < 40 || unit * api.FORCE.wave > 80) fail('click wave out of range');
+['orbital', 'flow', 'wave'].forEach((name) => {
+  const first = api.specForModel(name, '2026-12-07');
+  const second = api.specForModel(name, '2026-12-07');
+  if (JSON.stringify(first) !== JSON.stringify(second)) fail(name + ' spec is not stable');
+});
+if (JSON.stringify(api.specForModel('harmonic', '2026-12-07')) !== JSON.stringify(today)) fail('harmonic spec diverged');
+const orbitalSpec = api.specForModel('orbital', '2026-11-03');
+const flowSpec = api.specForModel('flow', '2026-11-03');
+const waveSpec = api.specForModel('wave', '2026-11-03');
+if (orbitalSpec.tilt == null || orbitalSpec.curveCount < 4 || orbitalSpec.curveCount > 6) fail('orbital identity');
+if (flowSpec.freq == null || flowSpec.curveCount < 4) fail('flow identity');
+if (waveSpec.gap == null || waveSpec.curveCount !== 7) fail('wave identity');
+if (orbitalSpec.k != null || flowSpec.tilt != null || waveSpec.freq != null) fail('families collapsed');
 const policyCases = [
   [false, null, true, 'running'],
   [true, null, false, 'reduced'],
@@ -130,7 +146,7 @@ const once = api.createImpulseBuffer(1);
 once.spawn(0, 0, 1);
 once.step(0.5);
 if (Math.abs(aged.items[0].age - once.items[0].age) > 1e-12) fail('impulse age depends on frame size');
-if (api.resolveCurves(today, 36) < 30 || api.resolveCurves(today, 36) > 36) fail('adaptive curve clamp');
+if (api.resolveCurves(today, 36) < 18 || api.resolveCurves(today, 36) > 28) fail('adaptive curve clamp');
 
 if (failed) process.exit(1);
 console.log('geometry ok: ' + seen.size + ' daily fields, blend and damping stable');

@@ -1,4 +1,4 @@
-// Living Geometry, v4.1.2.
+// Living Geometry, v4.2.
 // Shared time, interaction, seeding, physics and canvas lifecycle.
 // Section models register here; the hero uses the harmonic field.
 (function (root) {
@@ -23,7 +23,7 @@
     rotDepth: 0.06,
     rotDepthSpan: 0.03
   };
-  const FORCE = { push: 0.28, bend: 0.1, wave: 0.24, speed: 560 };
+  const FORCE = { push: 0.16, bend: 0.04, wave: 0.15, speed: 560 };
 
   function resolveMotion(systemReduced, userChoice) {
     const choice = userChoice === 'run' || userChoice === 'pause' ? userChoice : null;
@@ -33,7 +33,7 @@
   }
   const SPARK = 48;
   const PAIRS = [
-    [4, 8], [4, 6], [4, 3], [5, 3], [5, 8], [3, 6], [3, 5], [4, 8]
+    [4, 8], [4, 6], [5, 3], [5, 8], [4, 3], [5, 2], [4, 8], [5, 6]
   ];
 
   function hashString(value) {
@@ -131,11 +131,11 @@
     return {
       k: pair[0],
       k2: pair[1],
-      rInner: 0.34 + rng() * 0.04,
-      rOuter: 0.68 + rng() * 0.05,
-      ampInner: 0.11 + rng() * 0.04,
-      ampOuter: 0.055 + rng() * 0.03,
-      amp2: 0.016 + rng() * 0.016,
+      rInner: 0.4 + rng() * 0.04,
+      rOuter: 0.8 + rng() * 0.03,
+      ampInner: 0.042 + rng() * 0.028,
+      ampOuter: 0.026 + rng() * 0.02,
+      amp2: 0.01 + rng() * 0.012,
       asym: 0.008 + rng() * 0.016,
       asymPhase: rng() * Math.PI * 2,
       phase0: rng() * Math.PI * 2,
@@ -152,7 +152,7 @@
       cx: (rng() - 0.5) * 0.05,
       cy: (rng() - 0.5) * 0.05,
       aspect: 0.975 + rng() * 0.05,
-      curveCount: 42 + Math.floor(rng() * 14),
+      curveCount: 20 + Math.floor(rng() * 6),
       accentT: [0.3 + rng() * 0.1, 0.62 + rng() * 0.14]
     };
   }
@@ -180,7 +180,7 @@
   }
 
   function resolveCurves(spec, maxCurves) {
-    return Math.max(30, Math.min(spec.curveCount, maxCurves));
+    return Math.max(18, Math.min(spec.curveCount, maxCurves));
   }
 
   const out = { x: 0, y: 0 };
@@ -207,7 +207,7 @@
     field.unit = Math.min(frame.width, frame.height) * FIELD_SCALE;
     field.cx = frame.width * 0.5 + cxN * field.unit;
     field.cy = frame.height * 0.5 + cyN * field.unit + frame.scroll * frame.height * 0.012;
-    field.sigma = field.unit * 0.34;
+    field.sigma = field.unit * 0.48;
     field.hot = frame.energy > 0.001 && frame.presence > 0.001 && frame.pointerActive;
     field.push = frame.energy * frame.presence * field.unit * FORCE.push;
     field.pAngle = field.hot ? Math.atan2(frame.pointerY - field.cy, frame.pointerX - field.cx) : 0;
@@ -222,36 +222,48 @@
       r -= local * frame.energy * frame.presence * FORCE.bend;
     }
     const angle = theta + field.rot;
-    let x = field.cx + field.unit * r * Math.cos(angle) * field.aspect;
-    let y = field.cy + field.unit * r * Math.sin(angle);
+    deform(frame, field.cx + field.unit * r * Math.cos(angle) * field.aspect, field.cy + field.unit * r * Math.sin(angle));
+  }
+
+  function deform(frame, x, y) {
+    let ox = x;
+    let oy = y;
+    const cap = field.unit * 0.15;
     if (field.hot) {
       const dx = x - frame.pointerX;
       const dy = y - frame.pointerY;
-      const d2 = dx * dx + dy * dy;
-      const influence = Math.exp(-d2 / (2 * field.sigma * field.sigma));
-      const dist = Math.sqrt(d2) || 1;
-      const push = influence * field.push;
-      x += (dx / dist) * push;
-      y += (dy / dist) * push;
+      const dist = Math.hypot(dx, dy) || 1;
+      const influence = Math.exp(-(dist * dist) / (2 * field.sigma * field.sigma));
+      const push = influence * Math.min(field.push, cap);
+      ox += (dx / dist) * push;
+      oy += (dy / dist) * push;
     }
     const impulses = frame.impulses;
     if (impulses) {
       for (let i = 0; i < impulses.length; i += 1) {
         const item = impulses[i];
         if (!item.on) continue;
-        const dx = x - item.x;
-        const dy = y - item.y;
+        const dx = ox - item.x;
+        const dy = oy - item.y;
         const dist = Math.hypot(dx, dy) || 1;
         const radius = item.age * field.unit * 0.62;
-        const width = field.unit * 0.11;
+        const width = field.unit * 0.14;
         const ring = Math.exp(-((dist - radius) * (dist - radius)) / (2 * width * width));
-        const mag = ring * Math.exp(-item.age * 0.38) * item.amp * field.unit * FORCE.wave;
-        x += (dx / dist) * mag;
-        y += (dy / dist) * mag;
+        const mag = ring * Math.exp(-item.age * 0.38) * item.amp * Math.min(field.unit * FORCE.wave, cap);
+        ox += (dx / dist) * mag;
+        oy += (dy / dist) * mag;
       }
     }
-    out.x = x;
-    out.y = y;
+    const dx = ox - x;
+    const dy = oy - y;
+    const moved = Math.hypot(dx, dy);
+    if (moved > cap) {
+      out.x = x + (dx / moved) * cap;
+      out.y = y + (dy / moved) * cap;
+    } else {
+      out.x = ox;
+      out.y = oy;
+    }
   }
 
   function ambientPoint(spec, size, layerT, theta, motion) {
@@ -265,13 +277,25 @@
     };
   }
 
-  function trace(ctx, frame, curves, samples, accentA, accentB, wantAccent) {
+  function layerOf(index, curves) {
+    const bands = 4;
+    const per = Math.max(1, Math.ceil(curves / bands));
+    const band = Math.min(bands - 1, Math.floor(index / per));
+    const slot = index - band * per;
+    const count = Math.max(1, Math.min(per, curves - band * per));
+    const span = 0.11;
+    const gap = (1 - bands * span) / (bands - 1);
+    const start = band * (span + gap);
+    if (count <= 1) return start + span * 0.5;
+    return start + (slot / (count - 1)) * span;
+  }
+
+  function trace(ctx, frame, curves, samples, accentIndex) {
     ctx.beginPath();
     let drew = false;
     for (let i = 0; i < curves; i += 1) {
-      const accent = i === accentA || i === accentB;
-      if (accent !== wantAccent) continue;
-      const layerT = curves === 1 ? 0.5 : i / (curves - 1);
+      if ((i === accentIndex) !== (accentIndex != null && ctx.__accentPass)) continue;
+      const layerT = layerOf(i, curves);
       for (let s = 0; s <= samples; s += 1) {
         place(frame, (s / samples) * Math.PI * 2, layerT);
         if (s === 0) ctx.moveTo(out.x, out.y);
@@ -282,6 +306,28 @@
     if (drew) ctx.stroke();
   }
 
+  function drawAxes(ctx, frame) {
+    const reach = field.unit * 0.98;
+    ctx.save();
+    ctx.strokeStyle = frame.theme.graphite;
+    ctx.lineWidth = 0.6;
+    ctx.setLineDash([1.5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(field.cx - reach, field.cy);
+    ctx.lineTo(field.cx + reach, field.cy);
+    ctx.moveTo(field.cx, field.cy - reach);
+    ctx.lineTo(field.cx, field.cy + reach);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDot(ctx, x, y, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   const harmonic = {
     id: 'harmonic',
     family: 'hero',
@@ -290,24 +336,319 @@
     draw(ctx, frame) {
       prepareField(frame);
       const curves = resolveCurves(frame.spec, frame.maxCurves || frame.spec.curveCount);
-      const samples = Math.max(24, frame.samples || 160);
-      let accentA = Math.round(frame.spec.accentT[0] * (curves - 1));
-      let accentB = Math.round(frame.spec.accentT[1] * (curves - 1));
-      if (accentB === accentA) accentB = Math.min(curves - 1, accentA + 2);
-      const narrow = frame.width < 420;
-      ctx.globalAlpha = 1;
+      const samples = Math.max(48, Math.min(frame.samples || 110, 120));
+      const per = Math.max(1, Math.ceil(curves / 4));
+      const accent = Math.min(curves - 1, per + Math.floor((per - 1) / 2));
+      const orbit = field.unit * (frame.spec.rOuter + 0.04);
+      drawAxes(ctx, frame);
+      ctx.save();
+      ctx.strokeStyle = frame.theme.graphite;
+      ctx.lineWidth = 0.7;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.arc(field.cx, field.cy, orbit, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      for (let i = 0; i < 4; i += 1) {
+        const a = i * Math.PI * 0.5;
+        drawDot(ctx, field.cx + Math.cos(a) * orbit, field.cy + Math.sin(a) * orbit, 1.5, frame.theme.ink);
+      }
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.strokeStyle = frame.theme.ink;
-      ctx.lineWidth = narrow ? 0.8 : 0.95;
-      trace(ctx, frame, curves, samples, accentA, accentB, false);
+      ctx.lineWidth = frame.width < 420 ? 0.4 : 0.5;
+      ctx.__accentPass = false;
+      trace(ctx, frame, curves, samples, accent);
       ctx.strokeStyle = frame.theme.signal;
-      ctx.lineWidth = narrow ? 1.15 : 1.35;
-      trace(ctx, frame, curves, samples, accentA, accentB, true);
-      ctx.fillStyle = frame.theme.signal;
+      ctx.lineWidth = 0.9;
+      ctx.__accentPass = true;
+      trace(ctx, frame, curves, samples, accent);
+      ctx.__accentPass = false;
+      place(frame, frame.spec.phase0, 0.92);
+      ctx.strokeStyle = frame.theme.signal;
+      ctx.lineWidth = 0.7;
+      ctx.setLineDash([2, 3]);
       ctx.beginPath();
-      ctx.arc(field.cx, field.cy, Math.max(2.4, field.unit * 0.014), 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(field.cx, field.cy);
+      ctx.lineTo(out.x, out.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawDot(ctx, field.cx, field.cy, Math.max(2.1, field.unit * 0.012), frame.theme.signal);
+    }
+  };
+
+  function createOrbitalSpec(rng) {
+    const count = 4 + Math.floor(rng() * 3);
+    return {
+      curveCount: count,
+      rateA: MOTION.rateA + rng() * MOTION.rateASpan,
+      rateB: MOTION.rateB + rng() * MOTION.rateBSpan,
+      rot0: rng() * Math.PI,
+      rotDepth: 0.08 + rng() * 0.08,
+      phase0: rng() * Math.PI * 2,
+      nodes: 3 + Math.floor(rng() * 2),
+      tilt: 0.42 + rng() * 0.22,
+      accent: Math.floor(rng() * count),
+      cx: (rng() - 0.5) * 0.04,
+      cy: (rng() - 0.5) * 0.04,
+      aspect: 1
+    };
+  }
+
+  const orbital = {
+    id: 'orbital',
+    family: 'hero',
+    createSpec: createOrbitalSpec,
+    draw(ctx, frame) {
+      prepareField(frame);
+      const spec = frame.spec;
+      const count = spec.curveCount;
+      drawAxes(ctx, frame);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      for (let i = 0; i < count; i += 1) {
+        const rx = field.unit * (0.24 + i * (0.62 / Math.max(1, count - 1)));
+        const ry = rx * spec.tilt;
+        const rot = spec.rot0 + i * 0.42 + Math.sin(frame.motion * spec.rateA) * spec.rotDepth;
+        const accent = i === spec.accent;
+        ctx.beginPath();
+        const steps = 64;
+        for (let s = 0; s <= steps; s += 1) {
+          const a = (s / steps) * Math.PI * 2;
+          const lx = Math.cos(a) * rx;
+          const ly = Math.sin(a) * ry;
+          const x = field.cx + lx * Math.cos(rot) - ly * Math.sin(rot);
+          const y = field.cy + lx * Math.sin(rot) + ly * Math.cos(rot);
+          deform(frame, x, y);
+          if (s === 0) ctx.moveTo(out.x, out.y);
+          else ctx.lineTo(out.x, out.y);
+        }
+        ctx.setLineDash(accent ? [] : [3.5, 4]);
+        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
+        ctx.lineWidth = accent ? 1 : 0.6;
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (let n = 0; n < spec.nodes; n += 1) {
+        const i = (spec.accent + n) % count;
+        const rx = field.unit * (0.24 + i * (0.62 / Math.max(1, count - 1)));
+        const ry = rx * spec.tilt;
+        const rot = spec.rot0 + i * 0.42 + Math.sin(frame.motion * spec.rateA) * spec.rotDepth;
+        const a = spec.phase0 + frame.motion * spec.rateB * 0.55 + n * 2.399;
+        const lx = Math.cos(a) * rx;
+        const ly = Math.sin(a) * ry;
+        const x = field.cx + lx * Math.cos(rot) - ly * Math.sin(rot);
+        const y = field.cy + lx * Math.sin(rot) + ly * Math.cos(rot);
+        deform(frame, x, y);
+        ctx.strokeStyle = frame.theme.graphite;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(field.cx, field.cy);
+        ctx.lineTo(out.x, out.y);
+        ctx.stroke();
+        drawDot(ctx, out.x, out.y, n === 0 ? 2.4 : 1.7, n === 0 ? frame.theme.signal : frame.theme.ink);
+      }
+      drawDot(ctx, field.cx, field.cy, 1.8, frame.theme.ink);
+    }
+  };
+
+  function createFlowSpec(rng) {
+    return {
+      curveCount: 4 + Math.floor(rng() * 2),
+      rateA: MOTION.rateA + rng() * MOTION.rateASpan,
+      rateB: MOTION.rateB + rng() * MOTION.rateBSpan,
+      rot0: 0,
+      rotDepth: 0.02,
+      phase0: rng() * Math.PI * 2,
+      freq: 1.6 + rng() * 0.8,
+      freqB: 1.3 + rng() * 0.7,
+      freqC: 0.8 + rng() * 0.5,
+      cx: 0,
+      cy: 0,
+      aspect: 1
+    };
+  }
+
+  function flowAngle(spec, x, y, motion) {
+    const nx = (x - field.cx) / field.unit;
+    const ny = (y - field.cy) / field.unit;
+    const a = Math.sin(nx * spec.freq * 2.1 + motion * spec.rateA + spec.phase0);
+    const b = Math.cos(ny * spec.freqB * 1.8 - motion * spec.rateB);
+    const c = Math.sin((nx - ny) * spec.freqC * 2.4 + motion * spec.rateA * 0.5);
+    return Math.atan2(b + 0.7 * c, a + 0.35 * Math.cos(ny * spec.freq + spec.phase0));
+  }
+
+  const flow = {
+    id: 'flow',
+    family: 'hero',
+    createSpec: createFlowSpec,
+    draw(ctx, frame) {
+      prepareField(frame);
+      const spec = frame.spec;
+      drawAxes(ctx, frame);
+      ctx.lineCap = 'round';
+      const cols = 6;
+      const rows = 5;
+      for (let j = 0; j < rows; j += 1) {
+        for (let i = 0; i < cols; i += 1) {
+          const x = field.cx + (i / (cols - 1) - 0.5) * field.unit * 1.55;
+          const y = field.cy + (j / (rows - 1) - 0.5) * field.unit * 1.35;
+          const angle = flowAngle(spec, x, y, frame.motion);
+          const len = field.unit * 0.055;
+          deform(frame, x, y);
+          const px = out.x;
+          const py = out.y;
+          ctx.strokeStyle = frame.theme.graphite;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(px - Math.cos(angle) * len, py - Math.sin(angle) * len);
+          ctx.lineTo(px + Math.cos(angle) * len, py + Math.sin(angle) * len);
+          ctx.stroke();
+        }
+      }
+      const layout = [[-0.46, -0.28], [-0.12, 0.32], [0.18, -0.22], [0.46, 0.18], [-0.34, 0.06]];
+      const driftX = Math.cos(spec.phase0) * 0.05;
+      const driftY = Math.sin(spec.phase0) * 0.04;
+      const seeds = [];
+      for (let line = 0; line < spec.curveCount; line += 1) {
+        const spot = layout[line % layout.length];
+        seeds.push({
+          x: field.cx + (spot[0] + driftX) * field.unit,
+          y: field.cy + (spot[1] + driftY) * field.unit
+        });
+      }
+      let nearest = Math.floor(spec.phase0 * 2) % spec.curveCount;
+      if (frame.energy > 0.05) {
+        let nearestD = Infinity;
+        for (let line = 0; line < seeds.length; line += 1) {
+          const d = Math.hypot(seeds[line].x - frame.pointerX, seeds[line].y - frame.pointerY);
+          if (d < nearestD) {
+            nearestD = d;
+            nearest = line;
+          }
+        }
+      }
+      const limitX = field.unit * 0.72;
+      const limitY = field.unit * 0.62;
+      for (let line = 0; line < seeds.length; line += 1) {
+        const accent = line === nearest;
+        const points = [];
+        let x = seeds[line].x;
+        let y = seeds[line].y;
+        let prev = null;
+        for (let s = 0; s < 12; s += 1) {
+          if (Math.abs(x - field.cx) > limitX || Math.abs(y - field.cy) > limitY) break;
+          const angle = flowAngle(spec, x, y, frame.motion);
+          if (prev != null) {
+            let turn = angle - prev;
+            if (turn > Math.PI) turn -= Math.PI * 2;
+            if (turn < -Math.PI) turn += Math.PI * 2;
+            if (Math.abs(turn) > 0.95) break;
+          }
+          deform(frame, x, y);
+          points.push(out.x, out.y);
+          prev = angle;
+          x += Math.cos(angle) * field.unit * 0.055;
+          y += Math.sin(angle) * field.unit * 0.055;
+        }
+        if (points.length < 4) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
+        ctx.lineWidth = accent ? 1.05 : 0.65;
+        ctx.moveTo(points[0], points[1]);
+        for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+        ctx.stroke();
+        drawDot(ctx, seeds[line].x, seeds[line].y, 1.6, accent ? frame.theme.signal : frame.theme.ink);
+      }
+    }
+  };
+
+  function createWaveSpec(rng) {
+    const spread = 0.28 + rng() * 0.16;
+    return {
+      curveCount: 7,
+      rateA: MOTION.rateA + rng() * MOTION.rateASpan,
+      rateB: MOTION.rateB + rng() * MOTION.rateBSpan,
+      rot0: rng() * Math.PI,
+      rotDepth: 0.04 + rng() * 0.04,
+      phase0: rng() * Math.PI * 2,
+      gap: spread,
+      waveK: 0.55 + rng() * 0.25,
+      cx: (rng() - 0.5) * 0.03,
+      cy: (rng() - 0.5) * 0.03,
+      aspect: 1
+    };
+  }
+
+  const wave = {
+    id: 'wave',
+    family: 'hero',
+    createSpec: createWaveSpec,
+    draw(ctx, frame) {
+      prepareField(frame);
+      const spec = frame.spec;
+      const axis = spec.rot0 + Math.sin(frame.motion * spec.rateA) * spec.rotDepth;
+      const ax = Math.cos(axis);
+      const ay = Math.sin(axis);
+      const px = -ay;
+      const py = ax;
+      const shift = Math.sin(frame.motion * spec.rateB) * field.unit * 0.03;
+      const f1x = field.cx - ax * field.unit * spec.gap + shift * px;
+      const f1y = field.cy - ay * field.unit * spec.gap + shift * py;
+      const f2x = field.cx + ax * field.unit * spec.gap - shift * px;
+      const f2y = field.cy + ay * field.unit * spec.gap - shift * py;
+      drawAxes(ctx, frame);
+      ctx.save();
+      ctx.strokeStyle = frame.theme.graphite;
+      ctx.lineWidth = 0.6;
+      ctx.setLineDash([2.5, 4]);
+      for (let ring = 1; ring <= 3; ring += 1) {
+        const pulse = 1 + 0.04 * Math.sin(frame.motion * spec.rateA + ring);
+        const radius = field.unit * spec.waveK * ring * 0.34 * pulse;
+        ctx.beginPath();
+        ctx.arc(f1x, f1y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(f2x, f2y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+      const orders = [-3, -2, -1, 0, 1, 2, 3];
+      for (let n = 0; n < orders.length; n += 1) {
+        const order = orders[n];
+        const accent = order === 0;
+        ctx.beginPath();
+        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
+        ctx.lineWidth = accent ? 1.05 : 0.6;
+        ctx.setLineDash([]);
+        const span = field.unit * 0.95;
+        const bow = order * field.unit * 0.11;
+        for (let s = 0; s <= 42; s += 1) {
+          const t = (s / 42) * 2 - 1;
+          const along = t * span;
+          const side = bow * Math.sqrt(1 + (t * t) * 1.6);
+          const x = field.cx + ax * along + px * side;
+          const y = field.cy + ay * along + py * side;
+          deform(frame, x, y);
+          if (s === 0) ctx.moveTo(out.x, out.y);
+          else ctx.lineTo(out.x, out.y);
+        }
+        ctx.stroke();
+      }
+      deform(frame, f1x, f1y);
+      const s1x = out.x;
+      const s1y = out.y;
+      deform(frame, f2x, f2y);
+      drawDot(ctx, s1x, s1y, 2.3, frame.energy > 0.2 ? frame.theme.signal : frame.theme.ink);
+      drawDot(ctx, out.x, out.y, 2.3, frame.theme.ink);
+      ctx.strokeStyle = frame.theme.graphite;
+      ctx.lineWidth = 0.55;
+      ctx.setLineDash([1.5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(s1x, s1y);
+      ctx.lineTo(out.x, out.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
   };
 
@@ -319,6 +660,16 @@
     registry[name] = model;
   }
   registerModel('harmonic', harmonic);
+  registerModel('orbital', orbital);
+  registerModel('flow', flow);
+  registerModel('wave', wave);
+
+  function specForModel(name, key) {
+    const model = registry[name];
+    if (!model) return null;
+    const salt = name === 'harmonic' ? String(key) : name + ':' + key;
+    return model.createSpec(mulberry32(hashString(salt)));
+  }
 
   function specForKey(key) {
     return harmonic.createSpec(mulberry32(hashString(key)));
@@ -352,7 +703,15 @@
       idle: t('hero.input.idle'),
       pointer: t('hero.input.pointer'),
       touch: t('hero.input.touch'),
-      impulse: t('hero.input.impulse')
+      impulse: t('hero.input.impulse'),
+      harmonic: t('hero.model.harmonic'),
+      orbital: t('hero.model.orbital'),
+      flow: t('hero.model.flow'),
+      wave: t('hero.model.wave'),
+      figureHarmonic: t('hero.figure'),
+      figureOrbital: t('hero.figure.orbital'),
+      figureFlow: t('hero.figure.flow'),
+      figureWave: t('hero.figure.wave')
     };
     return dict;
   }
@@ -363,8 +722,10 @@
     if (!plate) throw new Error('Missing geometry plate');
     const settings = options || {};
     const modelName = settings.model || plate.getAttribute('data-geometry-model') || 'harmonic';
-    const model = registry[modelName];
-    if (!model) throw new Error('Unknown geometry model');
+    if (!registry[modelName]) throw new Error('Unknown geometry model');
+    let shownModel = registry[modelName];
+    let outgoing = null;
+    let fade = 1;
     if (active) active.destroy();
 
     const figure = plate.closest ? plate.closest('figure') : null;
@@ -391,6 +752,8 @@
     const resetBtn = nodes.querySelector('[data-geometry-action="reset"]');
     const playIcon = pauseBtn ? pauseBtn.querySelector('.icon-play') : null;
     const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
+    const caption = nodes.querySelector('.hero-caption');
+    const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
@@ -418,7 +781,7 @@
     const impulses = createImpulseBuffer(IMPULSE_LIMIT);
     const theme = { ink: '#171717', signal: '#CE4C29', graphite: '#85847E' };
     const view = { width: 0, height: 0, dpr: 1 };
-    const quality = { maxCurves: 54, samples: 168, dprCap: 2 };
+    const quality = { maxCurves: 28, samples: 110, dprCap: 2 };
     const sparkBuf = new Float32Array(SPARK);
     let sparkHead = 0;
     let sparkFilled = false;
@@ -478,16 +841,16 @@
       const memory = navigator.deviceMemory || 8;
       const coarse = coarseMedia.matches;
       if (width < 720 || coarse) {
-        quality.maxCurves = 36;
-        quality.samples = 120;
+        quality.maxCurves = 20;
+        quality.samples = 84;
         quality.dprCap = 1.5;
       } else if (width < 1100 || cores <= 4 || memory <= 4) {
-        quality.maxCurves = 44;
-        quality.samples = 148;
+        quality.maxCurves = 24;
+        quality.samples = 96;
         quality.dprCap = 1.75;
       } else {
-        quality.maxCurves = 54;
-        quality.samples = 176;
+        quality.maxCurves = 28;
+        quality.samples = 110;
         quality.dprCap = 2;
       }
     }
@@ -653,8 +1016,6 @@
       ctx.clearRect(0, 0, view.width, view.height);
       env.width = view.width;
       env.height = view.height;
-      env.spec = spec;
-      env.previous = previous;
       env.blend = blend;
       env.motion = motionAt(nowMs);
       env.scroll = scroll;
@@ -665,6 +1026,30 @@
       env.pointerActive = pointer.kind !== 'touch';
       env.samples = quality.samples;
       env.maxCurves = quality.maxCurves;
+      if (outgoing && fade < 0.985) {
+        ctx.save();
+        ctx.globalAlpha = 1 - fade;
+        paintModel(outgoing);
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.globalAlpha = outgoing && fade < 0.985 ? fade : 1;
+      paintModel(shownModel);
+      ctx.restore();
+    }
+
+    function paintModel(model) {
+      const key = todayKey || utcKey(new Date());
+      const prevKey = utcKey(shiftUtcDays(new Date(), -1));
+      if (model.id === 'harmonic') {
+        env.spec = spec;
+        env.previous = previous;
+        env.blend = blend;
+      } else {
+        env.spec = specForModel(model.id, key);
+        env.previous = specForModel(model.id, prevKey);
+        env.blend = 1;
+      }
       model.draw(ctx, env);
     }
 
@@ -676,10 +1061,15 @@
       energy = stepToward(energy, target, dt, target > energy ? 7.5 : 2.15);
       presence = stepToward(presence, moving ? 1 : 0, dt, moving ? 6 : 3.2);
       impulses.step(dt);
+      if (fade < 1) fade = stepToward(fade, 1, dt, 2.8);
+      if (fade > 0.985) {
+        fade = 1;
+        outgoing = null;
+      }
     }
 
     function quiet() {
-      return !engaged() && energy < 0.002 && presence < 0.002 && !impulses.any();
+      return !engaged() && fade >= 1 && energy < 0.002 && presence < 0.002 && !impulses.any();
     }
 
     function stop() {
@@ -826,10 +1216,28 @@
       if (pauseBtn) {
         pauseBtn.setAttribute('aria-pressed', String(on));
         pauseBtn.setAttribute('aria-label', on ? words.pauseLabel : words.activateLabel);
-        if (playIcon) playIcon.hidden = on;
-        if (pauseIcon) pauseIcon.hidden = !on;
+        if (playIcon) {
+          if (on) playIcon.setAttribute('hidden', '');
+          else playIcon.removeAttribute('hidden');
+        }
+        if (pauseIcon) {
+          if (on) pauseIcon.removeAttribute('hidden');
+          else pauseIcon.setAttribute('hidden', '');
+        }
       }
       if (resetBtn) resetBtn.setAttribute('aria-label', words.resetLabel);
+      const figureKey = shownModel.id === 'orbital' ? words.figureOrbital
+        : shownModel.id === 'flow' ? words.figureFlow
+          : shownModel.id === 'wave' ? words.figureWave
+            : words.figureHarmonic;
+      if (caption) caption.textContent = figureKey;
+      if (choiceButtons && choiceButtons.length) {
+        for (let i = 0; i < choiceButtons.length; i += 1) {
+          const button = choiceButtons[i];
+          const selected = button.getAttribute('data-geometry-choice') === shownModel.id;
+          button.setAttribute('aria-pressed', String(selected));
+        }
+      }
       shown.state = '';
       shown.input = '';
       publish(performance.now(), true);
@@ -918,6 +1326,30 @@
     if (coarseMedia.addEventListener) listen(coarseMedia, 'change', syncLabels);
     if (pauseBtn) listen(pauseBtn, 'click', () => setPaused(engaged()));
     if (resetBtn) listen(resetBtn, 'click', resetInteraction);
+    if (choiceButtons && choiceButtons.length) {
+      for (let i = 0; i < choiceButtons.length; i += 1) {
+        const button = choiceButtons[i];
+        listen(button, 'click', () => setModel(button.getAttribute('data-geometry-choice')));
+      }
+    }
+
+    function setModel(name) {
+      const next = registry[name];
+      if (!next || (next === shownModel && fade >= 1)) return;
+      if (!engaged()) {
+        outgoing = null;
+        shownModel = next;
+        fade = 1;
+      } else if (next !== shownModel) {
+        outgoing = fade < 1 && outgoing ? outgoing : shownModel;
+        shownModel = next;
+        fade = 0;
+        start();
+      }
+      plate.setAttribute('data-geometry-model', next.id);
+      syncLabels();
+      render();
+    }
     if (typeof ResizeObserver === 'function') {
       ro = new ResizeObserver(onResize);
       ro.observe(plate);
@@ -951,7 +1383,7 @@
   }
 
   root.LIVING_GEOMETRY = {
-    version: '4.1.2',
+    version: '4.2',
     MOTION,
     FORCE,
     resolveMotion,
@@ -965,11 +1397,12 @@
     createImpulseBuffer,
     resolveCurves,
     specForKey,
+    specForModel,
     mixRadius,
     models: registry,
     registerModel,
     mount,
     syncLabels,
-    reserved: ['flow', 'orbital', 'phyllotaxis', 'convergence', 'transition']
+    reserved: ['phyllotaxis', 'convergence', 'transition']
   };
 })(window);
