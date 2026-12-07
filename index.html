@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Software engineer and technical lead working across frontend architecture, enterprise platforms and mobile engineering.">
-  <meta name="theme-color" content="#F0EFE9">
+  <meta name="theme-color" content="#EFEEE8">
   <title>Software Engineer & Technical Lead | Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,12 +15,13 @@
   <script src="i18n.js" defer></script>
   <script src="studies.js" defer></script>
   <script src="demos.js" defer></script>
+  <script src="geometry.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="header"><div class="shell nav">
-    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 3.5H3.5V8M16 3.5H20.5V8M20.5 16V20.5H16M3.5 16V20.5H8" fill="none" stroke="currentColor" stroke-width="1.25"/><rect x="10.25" y="10.25" width="3.5" height="3.5" fill="#D64B24"/></svg></span><span data-name>YOUR NAME</span></a>
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 3.5H3.5V8M16 3.5H20.5V8M20.5 16V20.5H16M3.5 16V20.5H8" fill="none" stroke="currentColor" stroke-width="1.25"/><rect x="10.25" y="10.25" width="3.5" height="3.5" fill="var(--orange)"/></svg></span><span data-name>YOUR NAME</span></a>
     <div class="nav-actions">
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button"><span data-i18n="nav.menu">Menu</span> <span aria-hidden="true">+</span></button>
       <nav id="nav-links" data-i18n-aria="nav.label" aria-label="Main navigation"><a href="#work" data-i18n="nav.work">Work</a><a href="#expertise" data-i18n="nav.expertise">Expertise</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#about" data-i18n="nav.about">About</a><a class="nav-contact" href="#contact"><span data-i18n="cta.contact">Get in touch</span> <span aria-hidden="true">↗</span></a></nav>
@@ -43,11 +44,36 @@
         </div>
         <p class="hero-description" data-i18n="hero.description">I build scalable digital platforms, enterprise applications and cross-platform mobile experiences — combining hands-on engineering, architectural thinking and technical leadership.</p>
         <div class="actions"><a class="button primary" href="#work"><span data-i18n="cta.work">Explore my work</span> <span aria-hidden="true">↘</span></a><a class="button secondary" href="#contact"><span data-i18n="cta.contact">Get in touch</span> <span aria-hidden="true">↗</span></a></div>
-        <p class="hero-meta"><span data-i18n="hero.meta.place">Based in Italy</span> <span class="meta-rule" aria-hidden="true"></span> <span data-i18n="hero.meta.scope">Working across web, mobile & enterprise</span></p>
+        <p class="hero-meta"><span data-i18n="hero.meta.place">Full Remote</span> <span class="meta-rule" aria-hidden="true"></span> <span data-i18n="hero.meta.scope">Working across web, mobile & enterprise</span></p>
       </div>
       <figure class="hero-figure">
-        <div class="hero-plate"></div>
-        <figcaption data-i18n="hero.figure">FIG. 01  /  COMPOUND PLATE</figcaption>
+        <div class="hero-plate" data-geometry-model="harmonic">
+          <canvas class="living-canvas" aria-hidden="true"></canvas>
+        </div>
+        <p class="visually-hidden" data-geo="live" aria-live="polite"></p>
+        <figcaption>
+          <div class="hero-telemetry" aria-hidden="true">
+            <p class="telemetry-row">
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.system">System</span> <span class="telemetry-value" data-geo="system">001</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.seed">Seed</span> <span class="telemetry-value" data-geo="seed">------</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.phase">Phase</span> <span class="telemetry-value" data-geo="phase">0.00</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.energy">Energy</span> <span class="telemetry-value" data-geo="energy">0.00</span></span>
+              <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
+            </p>
+            <p class="telemetry-row">
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Equilibrium</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.input">Input</span> <span class="telemetry-value" data-geo="input">Idle</span></span>
+            </p>
+          </div>
+          <div class="hero-footnote">
+            <span class="hero-caption" data-i18n="hero.figure">FIG. 01  /  HARMONIC FIELD</span>
+            <div class="hero-controls">
+              <p class="hero-hint" data-i18n="hero.hint">Move to interact · Click to perturb</p>
+              <button type="button" class="hero-control" data-geometry-action="pause" data-i18n-aria="hero.pauseLabel" aria-pressed="false" aria-label="Pause animation"><span data-i18n="hero.pause">Pause</span></button>
+              <button type="button" class="hero-control" data-geometry-action="reset" data-i18n-aria="hero.resetLabel" aria-label="Reset interaction"><span data-i18n="hero.reset">Reset</span></button>
+            </div>
+          </div>
+        </figcaption>
       </figure>
     </section>
     <section class="section work" id="work">

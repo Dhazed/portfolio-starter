@@ -1,15 +1,15 @@
 /* Engineering as a craft.
-   Graphite #777777 is 3.89:1 on paper, so it is reserved for lines.
-   --ink-quiet is a darker graphite so small text stays at WCAG AA. */
+   Graphite is reserved for lines and rules.
+   --ink-quiet carries small text so it stays readable on paper. */
 :root {
   color-scheme: light;
-  --paper: #F0EFE9;
+  --paper: #EFEEE8;
   --ink: #171717;
-  --orange: #D64B24;
-  --graphite: #777777;
-  --grid: #D6D4CD;
-  --ink-quiet: #3C3C3C;
-  --well: #E6E4DC;
+  --orange: #CE4C29;
+  --graphite: #85847E;
+  --grid: #CCCAC2;
+  --ink-quiet: #3A3A38;
+  --well: #E4E2DA;
   --display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   --sans: Inter, "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -62,6 +62,17 @@ p { color: var(--ink); }
   z-index: 40;
 }
 .skip:focus { top: 12px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .header {
   position: sticky;
@@ -164,10 +175,10 @@ p { color: var(--ink); }
   margin-left: max(40px, calc((100% - 1120px) / 2));
   margin-right: max(40px, calc((100% - 1540px) / 2));
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(300px, 1.18fr);
-  column-gap: clamp(0.25rem, 1.6vw, 1.5rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(260px, 1.1fr);
+  column-gap: clamp(1rem, 2.4vw, 2.75rem);
   align-items: center;
-  padding-block: clamp(1.6rem, 3.6vh, 2.8rem) clamp(1.2rem, 2.6vh, 2rem);
+  padding-block: clamp(1.25rem, 3vh, 2.4rem) clamp(1rem, 2.2vh, 1.7rem);
   border-bottom: 1px solid var(--ink);
 }
 .hero-copy {
@@ -245,10 +256,28 @@ p { color: var(--ink); }
 .hero-figure {
   position: relative;
   z-index: 0;
-  margin: 0 0 0 -1.75rem;
+  margin: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
-.hero-plate { min-width: 0; pointer-events: none; display: flex; justify-content: flex-end; }
+.hero-plate,
+.hero-figure figcaption {
+  width: min(100%, calc(100svh - var(--header) - 12.75rem));
+}
+.hero-plate {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  touch-action: pan-y;
+}
+.living-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
 .hero-figure .study {
   width: min(100%, calc(100svh - var(--header) - 9.75rem));
   height: auto;
@@ -278,7 +307,6 @@ p { color: var(--ink); }
 .hero-study.is-static .layer-chords,
 .hero-study.is-static .layer-curves,
 .hero-study.is-static .layer-accent { transform: none; }
-.hero-figure figcaption,
 .discipline-figure figcaption {
   margin-top: 0.85rem;
   padding-top: 0.65rem;
@@ -286,6 +314,86 @@ p { color: var(--ink); }
   font: 500 11px/1.4 var(--mono);
   letter-spacing: 0.14em;
   color: var(--ink-quiet);
+}
+.hero-figure figcaption {
+  margin: 0.45rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.hero-telemetry { min-width: 0; }
+.telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.85rem;
+  margin: 0;
+  font: 500 10px/1.45 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+.telemetry-row + .telemetry-row { margin-top: 0.12rem; }
+.telemetry-item { white-space: nowrap; }
+.telemetry-value {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+.telemetry-value.is-signal { color: var(--orange); }
+.telemetry-spark {
+  display: block;
+  width: 88px;
+  height: 18px;
+  flex: none;
+}
+.hero-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 0.45rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--graphite);
+}
+.hero-caption {
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--ink-quiet);
+}
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.85rem;
+}
+.hero-hint {
+  margin: 0;
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+.hero-control {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  min-height: 44px;
+  padding: 0.2rem 0;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+.hero-control:hover,
+.hero-control[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--orange);
+}
+.hero-control:disabled {
+  color: var(--graphite);
+  border-bottom-color: transparent;
+  cursor: default;
 }
 
 .section { padding-top: clamp(4.5rem, 9vw, 7.25rem); }
@@ -870,7 +978,9 @@ body[data-page="project"] .footer { margin-top: 0; }
     margin-left: 40px;
     margin-right: 40px;
   }
-  .hero-figure { margin-left: 0; max-width: none; }
+  .hero-figure { align-items: stretch; margin-left: 0; max-width: none; }
+  .hero-plate,
+  .hero-figure figcaption { width: 100%; }
   .section-head, .about { grid-template-columns: 1fr; gap: 1rem; }
   .section-head > p { justify-self: start; }
   .discipline-board,
@@ -918,8 +1028,10 @@ body[data-page="project"] .footer { margin-top: 0; }
 
 @media (max-width: 720px) {
   .shell { width: calc(100% - 40px); }
-  .hero { margin-inline: 20px; padding-block: 1.7rem 1.35rem; }
+  .hero { margin-inline: 20px; padding-block: 1.35rem 1.15rem; }
   .hero-description { font-size: 1rem; }
+  .hero-footnote { align-items: flex-start; }
+  .hero-controls { width: 100%; }
   .role { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.15rem 0; }
   .footer { flex-wrap: wrap; gap: 0.7rem; }
   .footer > span:nth-child(2) { display: none; }

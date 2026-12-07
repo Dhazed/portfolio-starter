@@ -24,9 +24,10 @@ for (const key of enKeys) {
 
 const html = [fs.readFileSync(path.join(root, 'index.html'), 'utf8'), fs.readFileSync(path.join(root, 'project.html'), 'utf8')].join('\n');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const geometry = fs.readFileSync(path.join(root, 'geometry.js'), 'utf8');
 const used = new Set();
 for (const match of html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) used.add(match[1]);
-for (const match of app.matchAll(/\bt\(\s*'([^']+)'/g)) used.add(match[1]);
+for (const match of (app + '\n' + geometry).matchAll(/\bt\(\s*'([^']+)'/g)) used.add(match[1]);
 for (const key of used) if (!(key in ui.en)) fail('missing dictionary key ' + key);
 for (const key of enKeys) if (!used.has(key)) fail('unused dictionary key ' + key);
 
@@ -71,9 +72,11 @@ expected.forEach(name => { if (!studies.includes('function ' + name)) fail('miss
 const htmlDiscipline = html.includes('id="discipline-board"') && !html.includes('expertise-grid');
 if (!htmlDiscipline) fail('expertise markup');
 if (html.includes('class="stats"') || html.includes('sin θ') || html.includes('class="plate"')) fail('legacy hero plate or kpi strip');
-if (!html.includes('class="hero-plate"')) fail('hero plate mount');
+if (!html.includes('class="hero-plate"') || !html.includes('living-canvas') || !html.includes('geometry.js')) fail('hero plate mount');
+if (ui.en['hero.meta.place'] !== 'Full Remote' || /italy|italia/i.test(ui.en['hero.meta.place'] + ui.it['hero.meta.place'])) fail('positioning location');
 if (!studies.includes('function hero') || !studies.includes('function chordField')) fail('missing hero study');
-if (!app.includes('prefers-reduced-motion') || !app.includes('pointermove') || !app.includes('is-static')) fail('hero motion');
+if (!geometry.includes('prefers-reduced-motion') || !geometry.includes('pointermove') || !geometry.includes('is-static')) fail('hero motion');
+if (/geolocation|navigator\.sendBeacon|fetch\(/.test(geometry)) fail('geometry should stay local');
 if (!app.includes('studies.project') || !app.includes('is-filtered') || app.includes('shapes')) fail('selected work rendering');
 if (!html.includes('class="section work"') || !html.includes('class="work-stage"') || html.includes('class="projects"')) fail('selected work markup');
 if (html.includes('case-dialog') || html.includes('<dialog')) fail('case study dialog should be gone');

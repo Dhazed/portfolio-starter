@@ -228,6 +228,7 @@ function applyStatic() {
   document.title = named ? fill(t('meta.titleNamed'), {name: profile.name}) : t('meta.title');
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', t('meta.description'));
+  if (window.LIVING_GEOMETRY && typeof window.LIVING_GEOMETRY.syncLabels === 'function') window.LIVING_GEOMETRY.syncLabels();
 }
 let activeDiscipline = 'frontend';
 const disciplineBoard = document.querySelector('#discipline-board');
@@ -391,33 +392,18 @@ disciplineQuery.addEventListener('change', () => {
 function mountHeroPlate() {
   const hero = document.querySelector('.hero');
   const slot = hero && hero.querySelector('.hero-plate');
-  if (!slot || !studies || typeof studies.hero !== 'function') return;
-  const svg = studies.hero();
-  slot.replaceChildren(svg);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = window.matchMedia('(pointer: fine)');
-  const reset = () => {
-    svg.style.setProperty('--px', '0');
-    svg.style.setProperty('--py', '0');
-  };
-  const sync = () => {
-    const still = reduced.matches || !fine.matches;
-    svg.classList.toggle('is-static', still);
-    if (still) reset();
-  };
-  sync();
-  hero.addEventListener('pointermove', (event) => {
-    if (svg.classList.contains('is-static')) return;
-    const rect = hero.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const x = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
-    const y = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
-    svg.style.setProperty('--px', x.toFixed(4));
-    svg.style.setProperty('--py', y.toFixed(4));
-  });
-  hero.addEventListener('pointerleave', reset);
-  reduced.addEventListener('change', sync);
-  fine.addEventListener('change', sync);
+  if (!slot) return;
+  const geometry = window.LIVING_GEOMETRY;
+  if (geometry && typeof geometry.mount === 'function') {
+    try {
+      geometry.mount(slot);
+      return;
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  if (!studies || typeof studies.hero !== 'function') return;
+  slot.replaceChildren(studies.hero());
 }
 document.querySelector('#year').textContent = new Date().getFullYear();
 const toggle = document.querySelector('.menu-toggle');
