@@ -63,6 +63,12 @@ const studies = fs.readFileSync(path.join(root, 'studies.js'), 'utf8');
 expected.forEach(name => { if (!studies.includes('function ' + name)) fail('missing study ' + name); });
 const htmlDiscipline = html.includes('id="discipline-board"') && !html.includes('expertise-grid');
 if (!htmlDiscipline) fail('expertise markup');
+if (html.includes('class="stats"') || html.includes('sin θ') || html.includes('class="plate"')) fail('legacy hero plate or kpi strip');
+if (!html.includes('class="hero-plate"')) fail('hero plate mount');
+if (!studies.includes('function hero') || !studies.includes('function chordField')) fail('missing hero study');
+if (!app.includes('prefers-reduced-motion') || !app.includes('pointermove') || !app.includes('is-static')) fail('hero motion');
+if (!app.includes('studies.project') || !app.includes('is-filtered') || app.includes('shapes')) fail('selected work rendering');
+if (!html.includes('class="section work"') || !html.includes('class="work-stage"') || html.includes('class="projects"')) fail('selected work markup');
 
 if (failed) process.exit(1);
 console.log(`i18n ok: ${enKeys.length} strings, ${projects.length} projects, ${roles.length} roles, ${disciplines.length} disciplines`);

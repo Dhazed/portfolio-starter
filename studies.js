@@ -36,13 +36,7 @@
   }
 
   // Equal chords on a circle. Their envelope is an inner circle of radius R * cos(alpha / 2).
-  function parametric() {
-    const svg = rootSvg('study study-parametric');
-    const cx = 260;
-    const cy = 200;
-    const radius = 156;
-    const steps = 148;
-    const caustic = 0.32;
+  function chordField(cx, cy, radius, steps, caustic) {
     const alpha = 2 * Math.acos(caustic);
     let d = '';
     for (let i = 0; i < steps; i += 1) {
@@ -51,7 +45,33 @@
       d += `M${n(cx + radius * Math.cos(a1))} ${n(cy + radius * Math.sin(a1))}`;
       d += `L${n(cx + radius * Math.cos(a2))} ${n(cy + radius * Math.sin(a2))}`;
     }
-    svg.append(path(d, 'ink draw'), circle(cx, cy, 4.25, 'datum'));
+    return d;
+  }
+
+  function parametricPath(steps, pointAt) {
+    let d = '';
+    for (let i = 0; i <= steps; i += 1) {
+      const p = pointAt((i / steps) * Math.PI * 2);
+      d += `${i ? 'L' : 'M'}${n(p[0])} ${n(p[1])}`;
+    }
+    return d;
+  }
+
+  // Hypocycloid traced by a circle of radius R/k rolling inside a circle of radius R.
+  function hypocycloid(cx, cy, radius, cusps, rot) {
+    const r = radius / cusps;
+    const cos = Math.cos(rot);
+    const sin = Math.sin(rot);
+    return parametricPath(cusps * 160, (t) => {
+      const x = (radius - r) * Math.cos(t) + r * Math.cos(((radius - r) / r) * t);
+      const y = (radius - r) * Math.sin(t) - r * Math.sin(((radius - r) / r) * t);
+      return [cx + x * cos - y * sin, cy + x * sin + y * cos];
+    });
+  }
+
+  function parametric() {
+    const svg = rootSvg('study study-parametric');
+    svg.append(path(chordField(260, 200, 156, 148, 0.32), 'ink draw'), circle(260, 200, 4.25, 'datum'));
     return svg;
   }
 
@@ -208,5 +228,332 @@
     return svg;
   }
 
-  root.PORTFOLIO_STUDIES = {parametric, signal, field, recursive, clock};
+  // Hero plate. The chord field and the curve share one circle: the caustic is the
+  // envelope of the chords, and one astroid is inscribed in that envelope.
+  // Chords are sampled sparsely so the envelope stays readable.
+  // The orange curve is the deltoid (R / r = 3).
+  function hero() {
+    const svg = svgEl('svg', {
+      viewBox: '0 0 700 700',
+      class: 'study hero-study',
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+    const cx = 350;
+    const cy = 348;
+    const radius = 286;
+    const caustic = 0.8;
+    const envelope = radius * caustic;
+    const curveR = envelope * 0.96;
+    const arm = 16;
+    const frame = radius + 30;
+    const x0 = cx - frame;
+    const y0 = cy - frame;
+    const x1 = cx + frame;
+    const y1 = cy + frame;
+    const marks = [
+      `M${n(x0)} ${n(y0 + arm)}V${n(y0)}H${n(x0 + arm)}`,
+      `M${n(x1 - arm)} ${n(y0)}H${n(x1)}V${n(y0 + arm)}`,
+      `M${n(x0)} ${n(y1 - arm)}V${n(y1)}H${n(x0 + arm)}`,
+      `M${n(x1 - arm)} ${n(y1)}H${n(x1)}V${n(y1 - arm)}`
+    ].join('');
+    let ticks = '';
+    for (let i = 0; i < 24; i += 1) {
+      const a = (i / 24) * Math.PI * 2;
+      const inner = radius + 8;
+      const outer = radius + (i % 6 === 0 ? 22 : 14);
+      ticks += `M${n(cx + inner * Math.cos(a))} ${n(cy + inner * Math.sin(a))}`;
+      ticks += `L${n(cx + outer * Math.cos(a))} ${n(cy + outer * Math.sin(a))}`;
+    }
+    const reach = radius + 48;
+    const axes = `M${n(cx - reach)} ${n(cy)}H${n(cx + reach)}M${n(cx)} ${n(cy - reach)}V${n(cy + reach)}`;
+    const still = svgEl('g', {class: 'layer layer-still'});
+    still.append(
+      path(marks, 'quiet'),
+      path(ticks, 'quiet'),
+      path(axes, 'quiet'),
+      circle(cx, cy, radius, 'quiet'),
+      circle(cx, cy, envelope, 'quiet')
+    );
+    const chords = svgEl('g', {class: 'layer layer-chords'});
+    chords.append(path(chordField(cx, cy, radius, 32, caustic), 'ink draw'));
+    const curves = svgEl('g', {class: 'layer layer-curves'});
+    curves.append(path(hypocycloid(cx, cy, curveR, 4, 0), 'ink draw draw-late'));
+    const accent = svgEl('g', {class: 'layer layer-accent'});
+    accent.append(path(hypocycloid(cx, cy, curveR * 0.84, 3, Math.PI / 6), 'signal draw draw-late'));
+    const anchor = svgEl('g', {class: 'layer layer-still'});
+    anchor.append(svgEl('rect', {
+      x: n(cx - 5),
+      y: n(cy - 5),
+      width: '10',
+      height: '10',
+      class: 'datum'
+    }));
+    svg.append(still, chords, curves, accent, anchor);
+    return svg;
+  }
+
+  function plateSvg(name, w, h) {
+    return svgEl('svg', {
+      viewBox: `0 0 ${w} ${h}`,
+      class: `study study-project study-${name}`,
+      'aria-hidden': 'true',
+      focusable: 'false'
+    });
+  }
+
+  function rectPath(x, y, w, h) {
+    return `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}Z`;
+  }
+
+  function cornerMarks(x0, y0, x1, y1, arm) {
+    return [
+      `M${n(x0)} ${n(y0 + arm)}V${n(y0)}H${n(x0 + arm)}`,
+      `M${n(x1 - arm)} ${n(y0)}H${n(x1)}V${n(y0 + arm)}`,
+      `M${n(x0)} ${n(y1 - arm)}V${n(y1)}H${n(x0 + arm)}`,
+      `M${n(x1 - arm)} ${n(y1)}H${n(x1)}V${n(y1 - arm)}`
+    ].join('');
+  }
+
+  // Configurable modules crossed by one active workflow.
+  function identityPlate() {
+    const svg = plateSvg('identity', 880, 560);
+    const marks = cornerMarks(28, 24, 852, 536, 16);
+    const guides = 'M300 24V536M620 24V536';
+    const record = rectPath(64, 72, 196, 416);
+    let fields = '';
+    for (let i = 0; i < 5; i += 1) {
+      const y = 148 + i * 64;
+      fields += `M${n(92)} ${n(y)}H${n(232)}`;
+    }
+    let matrix = '';
+    for (let row = 0; row < 2; row += 1) {
+      for (let col = 0; col < 2; col += 1) {
+        matrix += rectPath(332 + col * 132, 88 + row * 148, 112, 128);
+      }
+    }
+    const active = rectPath(464, 236, 112, 128);
+    let gates = '';
+    [88, 236, 384].forEach((y) => {gates += rectPath(668, y, 140, 88);});
+    const spine = `M${n(738)} ${n(176)}V${n(236)}M${n(738)} ${n(324)}V${n(384)}`;
+    const route = `M${n(260)} ${n(280)}H${n(668)}`;
+    svg.append(
+      path(marks + guides, 'quiet'),
+      path(record + fields + matrix + gates + spine, 'ink draw'),
+      path(route + active, 'signal draw draw-late'),
+      svgText(76, 108, '01'),
+      svgText(344, 124, '02'),
+      svgText(684, 124, '03')
+    );
+    svg.append(svgEl('rect', {x: n(512), y: n(292), width: '16', height: '16', class: 'datum'}));
+    return svg;
+  }
+
+  // Plant cells on a measured grid, with one live channel on the bus.
+  function industryPlate() {
+    const svg = plateSvg('industry', 860, 540);
+    const cols = 4;
+    const rows = 3;
+    const cw = 156;
+    const ch = 92;
+    const x0 = 48;
+    const y0 = 36;
+    const gx = 32;
+    const gy = 22;
+    const activeCol = 1;
+    const activeRow = 2;
+    let cells = '';
+    let drops = '';
+    for (let j = 0; j < rows; j += 1) {
+      for (let i = 0; i < cols; i += 1) {
+        const x = x0 + i * (cw + gx);
+        const y = y0 + j * (ch + gy);
+        if (!(i === activeCol && j === activeRow)) cells += rectPath(x, y, cw, ch);
+      }
+    }
+    const activeX = x0 + activeCol * (cw + gx);
+    const activeY = y0 + activeRow * (ch + gy);
+    const busY = 456;
+    for (let i = 0; i < cols; i += 1) {
+      const cx = x0 + i * (cw + gx) + cw / 2;
+      const top = y0 + rows * ch + (rows - 1) * gy;
+      if (i !== activeCol) drops += `M${n(cx)} ${n(top)}V${n(busY)}`;
+    }
+    const liveX = activeX + cw / 2;
+    const bus = `M${n(36)} ${n(busY)}H${n(824)}`;
+    const live = `M${n(liveX)} ${n(activeY + ch)}V${n(busY)}M${n(liveX - 70)} ${n(busY)}H${n(liveX + 70)}`;
+    svg.append(
+      path(bus + drops, 'quiet'),
+      path(cells, 'ink draw'),
+      path(rectPath(activeX, activeY, cw, ch) + live, 'signal draw draw-late')
+    );
+    for (let i = 0; i < cols; i += 1) {
+      const label = svgText(x0 + i * (cw + gx) + cw / 2, busY + 36, String(i + 1).padStart(2, '0'));
+      label.setAttribute('text-anchor', 'middle');
+      svg.append(label);
+    }
+    svg.append(svgEl('rect', {
+      x: n(activeX + cw / 2 - 7),
+      y: n(activeY + ch / 2 - 7),
+      width: '14',
+      height: '14',
+      class: 'datum'
+    }));
+    return svg;
+  }
+
+  // Two surfaces and the bridge between them. Geometry only — no interface chrome.
+  function mobilePlate() {
+    const svg = plateSvg('mobile', 500, 620);
+    const left = rectPath(28, 20, 188, 576);
+    const right = rectPath(276, 56, 188, 508);
+    let bars = '';
+    let x = 52;
+    [12, 9, 15, 8, 14, 10, 13, 9, 16, 11].forEach((gap) => {
+      bars += `M${n(x)} ${n(64)}V${n(248)}M${n(x)} ${n(332)}V${n(548)}`;
+      x += gap;
+    });
+    const dial = `M${n(370)} ${n(196)}m-48 0a48 48 0 1 0 96 0a48 48 0 1 0 -96 0`;
+    const cross = `M${n(370)} ${n(136)}V${n(256)}M${n(310)} ${n(196)}H${n(430)}`;
+    const route = `M${n(312)} ${n(330)}H${n(428)}V${n(404)}H${n(324)}V${n(492)}H${n(428)}`;
+    const bridge = `M${n(216)} ${n(290)}H${n(276)}`;
+    svg.append(
+      path(left + right + bars + dial + cross + route, 'ink draw'),
+      path(bridge, 'signal draw draw-late'),
+      svgEl('rect', {x: n(238), y: n(282), width: '16', height: '16', class: 'datum'})
+    );
+    return svg;
+  }
+
+  // Two parties, a message crossing the gap, and an appointment on the dial.
+  function healthPlate() {
+    const svg = plateSvg('health', 860, 500);
+    const clinic = rectPath(40, 36, 300, 420);
+    const patient = rectPath(530, 92, 286, 308);
+    const cx = 190;
+    const cy = 230;
+    const radius = 78;
+    let ticks = '';
+    for (let i = 0; i < 12; i += 1) {
+      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      const inner = radius + 8;
+      const outer = radius + (i % 3 === 0 ? 22 : 14);
+      ticks += `M${n(cx + inner * Math.cos(a))} ${n(cy + inner * Math.sin(a))}`;
+      ticks += `L${n(cx + outer * Math.cos(a))} ${n(cy + outer * Math.sin(a))}`;
+    }
+    const dial = `M${n(cx - radius)} ${n(cy)}a${n(radius)} ${n(radius)} 0 1 0 ${n(radius * 2)} 0a${n(radius)} ${n(radius)} 0 1 0 ${n(-radius * 2)} 0`;
+    let notes = '';
+    [140, 188, 236].forEach((y, index) => {
+      notes += `M${n(574)} ${n(y)}H${n(574 + 180 - index * 28)}`;
+    });
+    let packets = '';
+    [[352, 150, 150], [372, 214, 128], [360, 278, 146], [384, 342, 112]].forEach(([x, y, w]) => {
+      packets += `M${n(x)} ${n(y)}H${n(x + w)}`;
+    });
+    const mark = (2 / 12) * Math.PI * 2 - Math.PI / 2;
+    const accent = `M${n(cx + (radius + 8) * Math.cos(mark))} ${n(cy + (radius + 8) * Math.sin(mark))}`;
+    const accentLine = `${accent}L${n(cx + (radius + 26) * Math.cos(mark))} ${n(cy + (radius + 26) * Math.sin(mark))}M${n(348)} ${n(246)}H${n(530)}`;
+    svg.append(
+      path(ticks + packets, 'quiet'),
+      path(clinic + patient + dial + notes, 'ink draw'),
+      path(accentLine, 'signal draw draw-late'),
+      svgEl('rect', {x: n(cx - 6), y: n(cy - 6), width: '12', height: '12', class: 'datum'})
+    );
+    return svg;
+  }
+
+  // A strip of frames and the scene cuts that split it.
+  function videoPlate() {
+    const svg = plateSvg('video', 900, 460);
+    const count = 8;
+    const fw = 86;
+    const fh = 148;
+    const gap = 16;
+    const x0 = 40;
+    const y0 = 48;
+    let frames = '';
+    const cuts = [];
+    for (let i = 0; i < count; i += 1) {
+      const x = x0 + i * (fw + gap);
+      frames += rectPath(x, y0, fw, fh);
+      if (i === 2 || i === 5) cuts.push(x + fw + gap / 2);
+    }
+    const baseY = 292;
+    const axis = `M${n(x0)} ${n(baseY)}H${n(x0 + count * fw + (count - 1) * gap)}`;
+    let ticks = '';
+    for (let i = 0; i <= count; i += 1) {
+      const x = x0 + i * (fw + gap) - (i === count ? gap : 0);
+      ticks += `M${n(i === 0 ? x0 : x0 + i * (fw + gap) - gap / 2)} ${n(baseY)}v${n(i % 2 === 0 ? 12 : 7)}`;
+    }
+    const spikes = cuts.map((x) => `M${n(x)} ${n(y0 - 16)}V${n(baseY)}M${n(x - 36)} ${n(baseY)}L${n(x)} ${n(baseY - 86)}L${n(x + 36)} ${n(baseY)}`).join('');
+    svg.append(
+      path(axis + ticks, 'quiet'),
+      path(frames, 'ink draw'),
+      path(spikes, 'signal draw draw-late'),
+      svgText(x0, 430, 't'),
+      svgText(820, 430, 't′')
+    );
+    return svg;
+  }
+
+  // A sparse network and the waveform it generates.
+  function aiPlate() {
+    const svg = plateSvg('ai', 880, 480);
+    const columns = [
+      {x: 100, ys: [120, 240, 360]},
+      {x: 320, ys: [80, 180, 280, 380]},
+      {x: 540, ys: [140, 250, 360]}
+    ];
+    const nearest = (y, ys, k) => ys
+      .map((ty, index) => ({ty, index, d: Math.abs(ty - y)}))
+      .sort((a, b) => a.d - b.d || a.index - b.index)
+      .slice(0, k);
+    let edges = '';
+    for (let c = 0; c < columns.length - 1; c += 1) {
+      columns[c].ys.forEach((y) => {
+        nearest(y, columns[c + 1].ys, 2).forEach((target) => {
+          edges += `M${n(columns[c].x)} ${n(y)}L${n(columns[c + 1].x)} ${n(target.ty)}`;
+        });
+      });
+    }
+    const route = [
+      [100, 240],
+      [320, 180],
+      [540, 250],
+      [660, 250]
+    ];
+    let accent = '';
+    route.forEach((point, index) => {
+      accent += `${index ? 'L' : 'M'}${n(point[0])} ${n(point[1])}`;
+    });
+    const pulse = `M${n(660)} ${n(268)}V${n(232)}H${n(708)}V${n(268)}H${n(756)}V${n(232)}H${n(804)}`;
+    const axis = `M${n(640)} ${n(250)}H${n(840)}`;
+    svg.append(path(edges + axis, 'quiet'), path(pulse, 'ink draw'));
+    svg.append(path(accent, 'signal draw draw-late'));
+    columns.forEach((column, colIndex) => {
+      column.ys.forEach((y) => {
+        const onRoute = route.some((point) => point[0] === column.x && point[1] === y);
+        svg.append(circle(column.x, y, onRoute ? 7 : 5.5, onRoute ? 'datum' : 'dot'));
+        if (colIndex === 0 && y === 120) svg.append(svgText(column.x - 28, 64, 'in'));
+      });
+    });
+    svg.append(svgText(792, 64, 'out'));
+    return svg;
+  }
+
+  const projectPlates = {
+    identity: identityPlate,
+    industry: industryPlate,
+    mobile: mobilePlate,
+    health: healthPlate,
+    video: videoPlate,
+    ai: aiPlate
+  };
+
+  function project(id) {
+    const draw = projectPlates[id] || identityPlate;
+    return draw();
+  }
+
+  root.PORTFOLIO_STUDIES = {parametric, signal, field, recursive, clock, hero, project};
 })(typeof window !== 'undefined' ? window : globalThis);

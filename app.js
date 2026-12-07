@@ -6,14 +6,6 @@ const disciplines = copy.disciplines;
 const studies = window.PORTFOLIO_STUDIES;
 const profile = window.PORTFOLIO_PROFILE || {};
 const STORAGE_KEY = 'portfolio-lang';
-const shapes = {
- identity:'<rect x="26" y="18" width="132" height="84" rx="8"/><rect x="38" y="31" width="35" height="34" rx="4"/><circle cx="55" cy="42" r="6"/><path d="M45 60q10-15 20 0M85 35h57M85 47h45M85 59h52M38 81h105"/><rect x="148" y="61" width="45" height="34" rx="5" fill="#171717"/><path d="m159 78 7 7 16-17" stroke="#D64B24"/>',
- industry:'<rect x="18" y="16" width="175" height="90" rx="7"/><path d="M30 33h151M79 40v53M30 93h151M38 77l12-15 10 5 10-18"/><rect x="92" y="45" width="36" height="19" rx="3"/><rect x="144" y="70" width="31" height="19" rx="3"/><path d="M128 55h31v15M110 64v14h34" stroke="#D64B24"/>',
- mobile:'<rect x="40" y="8" width="58" height="104" rx="10"/><rect x="116" y="8" width="58" height="104" rx="10"/><path d="M54 19h30M130 19h30M52 48h34M52 73h34M128 45h34M128 68h34M128 87h23"/><path d="M54 55v11m5-11v11m6-11v11m4-11v11m8-11v11m5-11v11" stroke="#D64B24"/>',
- health:'<rect x="16" y="18" width="120" height="83" rx="7"/><path d="M28 34h96M45 44v45M58 48h55M58 60h55M58 72h35"/><rect x="121" y="31" width="63" height="80" rx="8" fill="#171717"/><path d="M136 45h33M151 52v19m-9-9h18M135 82h35M135 92h25" stroke="#D64B24"/>',
- video:'<rect x="18" y="19" width="175" height="67" rx="6"/><path d="M34 32h42v40H34zM84 32h42v40H84zM134 32h42v40h-42zM18 98h175"/><path d="m50 44 14 8-14 8zM106 87v23M154 87v23" stroke="#D64B24"/>',
- ai:'<rect x="22" y="40" width="45" height="38" rx="5"/><rect x="88" y="29" width="45" height="58" rx="5"/><rect x="154" y="40" width="45" height="38" rx="5"/><path d="M67 59h21M133 59h21M110 29V15h67v25M110 87v17H44V78"/><path d="m98 58 8-9 7 17 10-9M33 53h23M33 62h18M166 51h20M166 63h20" stroke="#D64B24"/>'
-};
 const el = (tag, cls, content) => {const node = document.createElement(tag); if (cls) node.className = cls; if (content !== undefined) node.textContent = content; return node;};
 const tagsFor = (tags) => {const node = el('div', 'tags'); tags.forEach(t => node.append(el('span', '', t))); return node;};
 const makeLink = (label, href, cls = 'text-link', external = true) => {const a = el('a', cls, label); a.href = href; if (external) {a.target = '_blank'; a.rel = 'noopener noreferrer';} return a;};
@@ -35,31 +27,27 @@ const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
 function renderProjects() {
   const filter = document.querySelector('.filter.active')?.dataset.filter || 'all';
+  grid.classList.toggle('is-filtered', filter !== 'all');
   grid.replaceChildren();
   projects.forEach((p, i) => {
     const text = p[lang];
     const card = el('article', 'project');
     card.dataset.id = p.id;
     card.dataset.categories = p.category.join(' ');
-    const visual = el('div', 'project-visual');
-    visual.setAttribute('aria-hidden', 'true');
-    visual.append(el('span', 'visual-code', fill(t('project.code'), {n: String(i + 1).padStart(2, '0')})));
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 220 120');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', '#171717');
-    svg.setAttribute('stroke-width', '1.6');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    svg.innerHTML = shapes[p.visual];
-    visual.append(svg);
-    const body = el('div', 'project-body');
+    const figure = el('figure', 'project-visual');
+    if (studies && typeof studies.project === 'function') figure.append(studies.project(p.visual));
+    figure.append(el('figcaption', '', t('project.conceptual')));
+    const body = el('div', 'project-copy');
+    const kicker = el('p', 'project-kicker');
+    const rule = el('span', 'rule');
+    rule.setAttribute('aria-hidden', 'true');
+    kicker.append(rule, el('span', 'index', fill(t('project.code'), {n: String(i + 1).padStart(2, '0')})), el('span', 'project-label', text.label));
     const button = el('button', 'project-button', t('project.view'));
     button.type = 'button';
     button.setAttribute('aria-label', fill(t('project.viewLabel'), {title: text.title}));
     button.addEventListener('click', () => openCase(p, button));
-    body.append(el('span', 'index', text.label), el('h3', '', text.title), el('p', '', text.summary), tagsFor(p.tags), button);
-    card.append(visual, body);
+    body.append(kicker, el('h3', '', text.title), el('p', 'project-summary', text.summary), el('p', 'project-meta', text.role), button);
+    card.append(figure, body);
     card.hidden = filter !== 'all' && !p.category.includes(filter);
     grid.append(card);
   });
@@ -254,6 +242,7 @@ function setLanguage(next) {
 }
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('.filter').forEach(b => {b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button));});
+  grid.classList.toggle('is-filtered', button.dataset.filter !== 'all');
   document.querySelectorAll('.project').forEach(card => {card.hidden = button.dataset.filter !== 'all' && !card.dataset.categories.split(' ').includes(button.dataset.filter);});
 }));
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
@@ -290,6 +279,37 @@ disciplineQuery.addEventListener('change', () => {
   const stage = document.getElementById('discipline-stage');
   if (stage) placeStage(stage);
 });
+function mountHeroPlate() {
+  const hero = document.querySelector('.hero');
+  const slot = hero && hero.querySelector('.hero-plate');
+  if (!slot || !studies || typeof studies.hero !== 'function') return;
+  const svg = studies.hero();
+  slot.replaceChildren(svg);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = window.matchMedia('(pointer: fine)');
+  const reset = () => {
+    svg.style.setProperty('--px', '0');
+    svg.style.setProperty('--py', '0');
+  };
+  const sync = () => {
+    const still = reduced.matches || !fine.matches;
+    svg.classList.toggle('is-static', still);
+    if (still) reset();
+  };
+  sync();
+  hero.addEventListener('pointermove', (event) => {
+    if (svg.classList.contains('is-static')) return;
+    const rect = hero.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
+    const y = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
+    svg.style.setProperty('--px', x.toFixed(4));
+    svg.style.setProperty('--py', y.toFixed(4));
+  });
+  hero.addEventListener('pointerleave', reset);
+  reduced.addEventListener('change', sync);
+  fine.addEventListener('change', sync);
+}
 document.querySelector('#year').textContent = new Date().getFullYear();
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#nav-links');
@@ -299,3 +319,4 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => {if (e.key === 'Escape' && nav.classList.contains('open')) {closeMenu(); toggle.focus();}});
 rememberLang();
 applyAll();
+mountHeroPlate();
