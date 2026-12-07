@@ -10,7 +10,7 @@ const api = sandbox.window.LIVING_GEOMETRY;
 let failed = 0;
 const fail = (msg) => {failed += 1; console.error(msg);};
 
-if (!api || api.version !== '4.1.1') fail('engine missing');
+if (!api || api.version !== '4.1.2') fail('engine missing');
 if (!api.models.harmonic || api.models.flow) fail('model registry');
 ['flow', 'orbital', 'phyllotaxis', 'convergence', 'transition'].forEach((name) => {
   if (!api.reserved.includes(name) || api.models[name]) fail('reserved ' + name);
@@ -81,7 +81,20 @@ if (franticDays) fail('ambient travel over 110px in 8s on ' + franticDays + ' da
 const unit = 700 * 0.54;
 if (0.7 * unit * api.FORCE.push < 50) fail('pointer deformation is too small');
 if (unit * api.FORCE.wave < 45) fail('click wave is too small');
-if (!source.includes('if (reduced) return') || !source.includes('pauseBtn.disabled = reduced')) fail('reduced motion gate removed');
+const policyCases = [
+  [false, null, true, 'running'],
+  [true, null, false, 'reduced'],
+  [true, 'run', true, 'running'],
+  [false, 'pause', false, 'paused'],
+  [true, 'pause', false, 'paused'],
+  [false, 'run', true, 'running']
+];
+policyCases.forEach((entry) => {
+  const result = api.resolveMotion(entry[0], entry[1]);
+  if (!result || result.engaged !== entry[2] || result.mode !== entry[3]) fail('motion policy ' + entry[0] + ' ' + entry[1]);
+});
+if (source.includes('pauseBtn.disabled') || source.includes('localStorage') || source.includes('sessionStorage')) fail('activation is disabled or stored');
+if (!source.includes('userChoice') || !source.includes('resolveMotion') || !source.includes('systemReduced')) fail('motion policy is not wired');
 
 const yesterday = api.specForKey('2026-12-06');
 const theta = 1.2;

@@ -1,4 +1,4 @@
-// Living Geometry, v4.1.1.
+// Living Geometry, v4.1.2.
 // Shared time, interaction, seeding, physics and canvas lifecycle.
 // Section models register here; the hero uses the harmonic field.
 (function (root) {
@@ -24,6 +24,13 @@
     rotDepthSpan: 0.03
   };
   const FORCE = { push: 0.28, bend: 0.1, wave: 0.24, speed: 560 };
+
+  function resolveMotion(systemReduced, userChoice) {
+    const choice = userChoice === 'run' || userChoice === 'pause' ? userChoice : null;
+    const engaged = choice === 'run' || (choice !== 'pause' && !systemReduced);
+    const mode = choice === 'pause' ? 'paused' : (engaged ? 'running' : 'reduced');
+    return { engaged, mode };
+  }
   const SPARK = 48;
   const PAIRS = [
     [4, 8], [4, 6], [4, 3], [5, 3], [5, 8], [3, 6], [3, 5], [4, 8]
@@ -334,12 +341,10 @@
     dict = {
       hint: t('hero.hint'),
       hintTouch: t('hero.hintTouch'),
-      pause: t('hero.pause'),
-      resume: t('hero.resume'),
+      activateLabel: t('hero.activateLabel'),
       pauseLabel: t('hero.pauseLabel'),
-      resumeLabel: t('hero.resumeLabel'),
       resetLabel: t('hero.resetLabel'),
-      equilibrium: t('hero.state.equilibrium'),
+      running: t('hero.state.running'),
       perturbed: t('hero.state.perturbed'),
       recovering: t('hero.state.recovering'),
       paused: t('hero.state.paused'),
@@ -384,12 +389,13 @@
     const hintNode = nodes.querySelector('.hero-hint');
     const pauseBtn = nodes.querySelector('[data-geometry-action="pause"]');
     const resetBtn = nodes.querySelector('[data-geometry-action="reset"]');
-    const pauseText = pauseBtn ? pauseBtn.querySelector('span') : null;
+    const playIcon = pauseBtn ? pauseBtn.querySelector('.icon-play') : null;
+    const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
-    let reduced = reducedMedia.matches;
-    let paused = reduced;
+    let systemReduced = reducedMedia.matches;
+    let userChoice = null;
     let dead = false;
     let onScreen = true;
     let pageVisible = !document.hidden;
@@ -492,8 +498,16 @@
       scroll = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     }
 
+    function policy() {
+      return resolveMotion(systemReduced, userChoice);
+    }
+
+    function engaged() {
+      return policy().engaged;
+    }
+
     function motionAt(nowMs) {
-      if (reduced || paused) return frozenMotion;
+      if (!engaged()) return frozenMotion;
       return nowMs / 1000 - clockOffset;
     }
 
@@ -536,8 +550,9 @@
     }
 
     function currentState() {
-      if (reduced) return 'reduced';
-      if (paused) return 'paused';
+      const mode = policy().mode;
+      if (mode === 'reduced') return 'reduced';
+      if (mode === 'paused') return 'paused';
       let live = false;
       for (let i = 0; i < impulses.items.length; i += 1) {
         const item = impulses.items[i];
@@ -545,7 +560,7 @@
       }
       if (energy > 0.2 || live) return 'perturbed';
       if (energy > 0.035) return 'recovering';
-      return 'equilibrium';
+      return 'running';
     }
 
     function pushSpark(value) {
@@ -655,7 +670,7 @@
 
     function step(dt, nowMs) {
       ensureSpecs(nowMs);
-      const moving = !reduced && pointer.inside && pointer.kind !== 'touch' && nowMs - lastPointerT < 140;
+      const moving = engaged() && pointer.inside && pointer.kind !== 'touch' && nowMs - lastPointerT < 140;
       if (!moving) speedEma = stepToward(speedEma, 0, dt, 7);
       const target = moving ? 1 - Math.exp(-speedEma / FORCE.speed) : 0;
       energy = stepToward(energy, target, dt, target > energy ? 7.5 : 2.15);
@@ -664,7 +679,7 @@
     }
 
     function quiet() {
-      return paused && energy < 0.002 && presence < 0.002 && !impulses.any();
+      return !engaged() && energy < 0.002 && presence < 0.002 && !impulses.any();
     }
 
     function stop() {
@@ -680,7 +695,7 @@
       step(dt, nowMs);
       render();
       publish(nowMs, false);
-      if (reduced || !onScreen || !pageVisible || quiet()) {
+      if (!onScreen || !pageVisible || quiet()) {
         raf = 0;
         return;
       }
@@ -688,7 +703,7 @@
     }
 
     function start() {
-      if (dead || reduced || raf || !onScreen || !pageVisible) return;
+      if (dead || raf || !onScreen || !pageVisible || quiet()) return;
       lastTick = performance.now();
       raf = requestAnimationFrame(tick);
     }
@@ -699,7 +714,7 @@
     }
 
     function spawn(x, y) {
-      if (reduced) return;
+      if (!engaged()) return;
       impulses.spawn(x, y, 1);
       energy = Math.min(1, energy + 0.62);
       pointer.x = x;
@@ -709,7 +724,7 @@
     }
 
     function onMove(event) {
-      if (reduced || dead) return;
+      if (!engaged() || dead) return;
       const point = localPoint(event);
       const nowMs = performance.now();
       if (event.pointerType === 'touch') {
@@ -739,7 +754,7 @@
     }
 
     function onDown(event) {
-      if (reduced || dead || event.button > 0) return;
+      if (!engaged() || dead || event.button > 0) return;
       const point = localPoint(event);
       pointer.x = point.x;
       pointer.y = point.y;
@@ -773,17 +788,19 @@
     }
 
     function setPaused(next) {
-      if (reduced || dead) return;
-      if (next === paused) return;
-      if (next) {
-        frozenMotion = performance.now() / 1000 - clockOffset;
-        paused = true;
+      if (dead) return;
+      const hold = Boolean(next);
+      if (hold === !engaged()) return;
+      const now = performance.now() / 1000;
+      if (hold) {
+        frozenMotion = now - clockOffset;
+        userChoice = 'pause';
       } else {
-        clockOffset = performance.now() / 1000 - frozenMotion;
-        paused = false;
+        userChoice = 'run';
+        clockOffset = now - frozenMotion;
         start();
       }
-      plate.classList.toggle('is-static', paused);
+      plate.classList.toggle('is-static', !engaged());
       syncLabels();
       render();
     }
@@ -801,16 +818,16 @@
     function syncLabels() {
       dictLang = '';
       const words = dictionary();
+      const on = engaged();
       if (hintNode) {
-        hintNode.hidden = reduced;
-        if (!reduced) hintNode.textContent = coarseMedia.matches ? words.hintTouch : words.hint;
+        hintNode.hidden = !on;
+        if (on) hintNode.textContent = coarseMedia.matches ? words.hintTouch : words.hint;
       }
       if (pauseBtn) {
-        const showResume = paused && !reduced;
-        pauseBtn.setAttribute('aria-pressed', String(paused || reduced));
-        pauseBtn.disabled = reduced;
-        if (pauseText) pauseText.textContent = reduced ? words.reduced : (showResume ? words.resume : words.pause);
-        pauseBtn.setAttribute('aria-label', reduced ? words.reduced : (showResume ? words.resumeLabel : words.pauseLabel));
+        pauseBtn.setAttribute('aria-pressed', String(on));
+        pauseBtn.setAttribute('aria-label', on ? words.pauseLabel : words.activateLabel);
+        if (playIcon) playIcon.hidden = on;
+        if (pauseIcon) pauseIcon.hidden = !on;
       }
       if (resetBtn) resetBtn.setAttribute('aria-label', words.resetLabel);
       shown.state = '';
@@ -857,8 +874,11 @@
           seed: todayKey,
           blend,
           energy,
-          paused,
-          reduced,
+          systemReduced,
+          userChoice,
+          engaged: policy().engaged,
+          paused: policy().mode === 'paused',
+          reduced: policy().mode === 'reduced',
           state: currentState(),
           curves: spec ? resolveCurves(spec, quality.maxCurves) : 0
         };
@@ -880,23 +900,23 @@
     });
     if (reducedMedia.addEventListener) {
       listen(reducedMedia, 'change', () => {
-        reduced = reducedMedia.matches;
-        if (reduced) {
-          stop();
-          paused = true;
-          frozenMotion = canonicalNoon(new Date());
-        } else if (paused) {
-          paused = false;
-          clockOffset = performance.now() / 1000 - Date.now() / 1000;
+        systemReduced = reducedMedia.matches;
+        if (userChoice === null) {
+          if (systemReduced) {
+            stop();
+            frozenMotion = canonicalNoon(new Date());
+          } else {
+            clockOffset = performance.now() / 1000 - Date.now() / 1000;
+          }
         }
-        plate.classList.toggle('is-static', reduced || paused);
+        plate.classList.toggle('is-static', !engaged());
         syncLabels();
         render();
         start();
       });
     }
     if (coarseMedia.addEventListener) listen(coarseMedia, 'change', syncLabels);
-    if (pauseBtn) listen(pauseBtn, 'click', () => setPaused(!paused));
+    if (pauseBtn) listen(pauseBtn, 'click', () => setPaused(engaged()));
     if (resetBtn) listen(resetBtn, 'click', resetInteraction);
     if (typeof ResizeObserver === 'function') {
       ro = new ResizeObserver(onResize);
@@ -911,13 +931,13 @@
       io.observe(plate);
     }
 
-    plate.classList.toggle('is-static', reduced || paused);
+    plate.classList.toggle('is-static', !engaged());
     measureQuality();
     readTheme();
     readScroll();
     fitCanvas();
     ensureSpecs(performance.now());
-    if (reduced) frozenMotion = canonicalNoon(new Date());
+    if (!engaged()) frozenMotion = canonicalNoon(new Date());
     render();
     syncLabels();
     start();
@@ -931,9 +951,10 @@
   }
 
   root.LIVING_GEOMETRY = {
-    version: '4.1.1',
+    version: '4.1.2',
     MOTION,
     FORCE,
+    resolveMotion,
     ambientPoint,
     hashString,
     mulberry32,

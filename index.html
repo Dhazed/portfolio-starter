@@ -61,16 +61,22 @@
               <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
             </p>
             <p class="telemetry-row">
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Equilibrium</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Reduced motion</span></span>
               <span class="telemetry-item"><span data-i18n="hero.telemetry.input">Input</span> <span class="telemetry-value" data-geo="input">Idle</span></span>
             </p>
           </div>
           <div class="hero-footnote">
             <span class="hero-caption" data-i18n="hero.figure">FIG. 01  /  HARMONIC FIELD</span>
             <div class="hero-controls">
-              <p class="hero-hint" data-i18n="hero.hint">Move to interact · Click to perturb</p>
-              <button type="button" class="hero-control" data-geometry-action="pause" data-i18n-aria="hero.pauseLabel" aria-pressed="false" aria-label="Pause animation"><span data-i18n="hero.pause">Pause</span></button>
-              <button type="button" class="hero-control" data-geometry-action="reset" data-i18n-aria="hero.resetLabel" aria-label="Reset interaction"><span data-i18n="hero.reset">Reset</span></button>
+              <p class="hero-hint" data-i18n="hero.hint" hidden>Move to interact · Click to perturb</p>
+              <button type="button" class="hero-control" data-geometry-action="pause" data-i18n-aria="hero.activateLabel" aria-pressed="false" aria-label="Activate animation">
+                <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.75v8.5L12.25 8z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/></svg>
+                <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" hidden><path d="M5.5 3.75v8.5M10.5 3.75v8.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
+              </button>
+              <button type="button" class="hero-control" data-geometry-action="reset" data-i18n-aria="hero.resetLabel" aria-label="Reset interaction">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 3.25a4.75 4.75 0 1 0 3.2 1.35" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M11.1 2.15v2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/></svg>
+                <span class="visually-hidden" data-i18n="hero.reset">Reset</span>
+              </button>
             </div>
           </div>
         </figcaption>

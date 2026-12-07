@@ -376,14 +376,22 @@ p { color: var(--ink); }
   color: var(--ink-quiet);
 }
 .hero-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-bottom: 1px solid transparent;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0.2rem 0;
-  font: 500 10px/1 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 0;
   color: var(--ink-quiet);
+}
+.hero-control svg {
+  width: 14px;
+  height: 14px;
+}
+.hero-control svg[hidden] {
+  display: none;
 }
 .hero-control:hover,
 .hero-control[aria-pressed="true"] {
