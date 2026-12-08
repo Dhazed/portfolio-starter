@@ -339,46 +339,67 @@
     ctx.fill();
   }
 
+  // Reference visual: 24 evenly spaced, phase-shifted contours combining
+  // fifth and third harmonics. The shared animation/interaction lifecycle
+  // remains unchanged, including pause, reduced motion and crossfades.
+  function harmonicReferenceRadius(index, theta, phase) {
+    return 0.25 + index * 0.027
+      + 0.12 * Math.sin(theta * 5 + index * 0.16 + phase)
+      + 0.07 * Math.cos(theta * 3 - index * 0.12 - phase * 0.6);
+  }
+
   const harmonic = {
     id: 'harmonic',
     family: 'hero',
     createSpec,
     radius,
+    referenceRadius: harmonicReferenceRadius,
     draw(ctx, frame) {
-      prepareField(frame);
-      const curves = resolveCurves(frame.spec, frame.maxCurves || frame.spec.curveCount);
-      const samples = Math.max(48, Math.min(frame.samples || 110, 120));
-      const orbit = field.unit * (frame.spec.rOuter + 0.06);
-      drawAxes(ctx, frame);
+      const s = Math.min(frame.width, frame.height) * 0.37;
+      const cx = frame.width * 0.5;
+      const cy = frame.height * 0.5;
+      const seedPhase = mix(frame.blend, frame.previous, frame.spec.phase0,
+        frame.previous ? frame.previous.phase0 : frame.spec.phase0);
+      // One shared phase offset preserves the daily seed without changing
+      // the reference curve family or its silhouette.
+      const t = (frame.motion * 0.6 + seedPhase) % (10 * Math.PI);
+      const samples = frame.samples < 100 ? 180 : 300;
+      field.unit = s;
+      field.cx = cx;
+      field.cy = cy;
+      field.sigma = s * Math.sqrt(0.14);
+      field.hot = frame.energy > 0.001 && frame.presence > 0.001 && frame.pointerActive;
+      field.push = frame.energy * frame.presence * 26;
+
       ctx.save();
-      ctx.strokeStyle = frame.theme.graphite;
-      ctx.lineWidth = 0.55;
+      ctx.strokeStyle = '#c8c6bd';
+      ctx.lineWidth = 0.5;
       ctx.setLineDash([2, 5]);
       ctx.beginPath();
-      ctx.arc(field.cx, field.cy, orbit, 0, Math.PI * 2);
+      ctx.arc(cx, cy, s * 1.12, 0, Math.PI * 2);
+      ctx.moveTo(cx - s * 1.25, cy);
+      ctx.lineTo(cx + s * 1.25, cy);
+      ctx.moveTo(cx, cy - s * 1.2);
+      ctx.lineTo(cx, cy + s * 1.2);
       ctx.stroke();
       ctx.restore();
+      ctx.setLineDash([]);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
-      ctx.strokeStyle = frame.theme.ink;
-      ctx.lineWidth = frame.width < 420 ? 0.4 : 0.5;
-      ctx.__accentPass = false;
-      trace(ctx, frame, curves, samples, -1);
-      const inner = [0.04, 0.2, 0.42, 0.66, 0.9];
-      const shift = frame.spec.phase2 * 0.22;
-      for (let i = 0; i < inner.length; i += 1) {
-        const accent = i === 2;
+      for (let i = 0; i < 24; i += 1) {
         ctx.beginPath();
-        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
-        ctx.lineWidth = accent ? 0.95 : 0.55;
-        for (let s = 0; s <= samples; s += 1) {
-          place(frame, (s / samples) * Math.PI * 2 + shift, inner[i], 1);
-          if (s === 0) ctx.moveTo(out.x, out.y);
+        for (let j = 0; j <= samples; j += 1) {
+          const theta = j / samples * Math.PI * 2;
+          const r = s * harmonicReferenceRadius(i, theta, t);
+          deform(frame, cx + r * Math.cos(theta), cy + r * Math.sin(theta));
+          if (j === 0) ctx.moveTo(out.x, out.y);
           else ctx.lineTo(out.x, out.y);
         }
+        ctx.strokeStyle = i === 9 || i === 19 ? frame.theme.signal : 'rgba(23,23,23,.64)';
+        ctx.lineWidth = i === 9 ? 1.15 : 0.65;
         ctx.stroke();
       }
-      drawDot(ctx, field.cx, field.cy, 1.7, frame.theme.ink);
+      drawDot(ctx, cx, cy, 2.7, frame.theme.signal);
     }
   };
 
@@ -1477,7 +1498,7 @@
           paused: policy().mode === 'paused',
           reduced: policy().mode === 'reduced',
           state: currentState(),
-          curves: spec ? resolveCurves(spec, quality.maxCurves) : 0
+          curves: spec ? (shownModel.id === 'harmonic' ? 24 : specForModel(shownModel.id, todayKey).curveCount) : 0
         };
       }
     };

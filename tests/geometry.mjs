@@ -151,5 +151,43 @@ once.step(0.5);
 if (Math.abs(aged.items[0].age - once.items[0].age) > 1e-12) fail('impulse age depends on frame size');
 if (api.resolveCurves(today, 36) < 18 || api.resolveCurves(today, 36) > 28) fail('adaptive curve clamp');
 
+
+/* Check the actual reference renderer rather than only the legacy seeded math. */
+function recordHarmonic(overrides = {}) {
+  const strokes = [], fills = [];
+  let points = [], arcs = [];
+  const ctx = {
+    save(){}, restore(){}, setLineDash(){},
+    beginPath(){points=[];arcs=[];},
+    moveTo(x,y){points.push([x,y]);}, lineTo(x,y){points.push([x,y]);},
+    arc(x,y,r){arcs.push([x,y,r]);},
+    stroke(){strokes.push({color:this.strokeStyle,width:this.lineWidth,points:points.slice(),arcs:arcs.slice()});},
+    fill(){fills.push({color:this.fillStyle,arcs:arcs.slice()});}
+  };
+  api.models.harmonic.draw(ctx,{width:500,height:400,spec:today,previous:null,blend:1,motion:0,
+    samples:110,energy:0,presence:0,pointerActive:false,pointerX:250,pointerY:200,
+    impulses:[],theme:{signal:'#ce4c29',ink:'#171717',graphite:'#85847E'},...overrides});
+  return {strokes,fills};
+}
+const ref = recordHarmonic();
+if(ref.strokes.length!==25)fail('reference: guide plus 24 contours');
+if(ref.strokes.slice(1).filter(s=>s.color==='#ce4c29').length!==2)fail('reference: two orange contours');
+if(ref.strokes[10].width!==1.15||ref.strokes[20].width!==0.65)fail('reference: accent weights');
+if(ref.strokes[0].arcs[0][2]!==400*0.37*1.12)fail('reference: guide radius');
+if(ref.fills[0].arcs[0].join(',')!=='250,200,2.7')fail('reference: orange central anchor');
+for(let i=0;i<24;i++){
+  const p=ref.strokes[i+1].points;
+  if(p.length!==301||p.some(x=>x.some(v=>!Number.isFinite(v))))fail('reference: contour samples '+i);
+  if(Math.hypot(p[0][0]-p[300][0],p[0][1]-p[300][1])>1e-8)fail('reference: closed contour '+i);
+  const expected=400*0.37*(.25+i*.027+.12*Math.sin(i*.16+today.phase0)+.07*Math.cos(-i*.12-today.phase0*.6));
+  if(Math.abs(p[0][0]-250-expected)>1e-8)fail('reference: exact supplied formula '+i);
+}
+const moved=recordHarmonic({energy:1,presence:1,pointerActive:true,pointerX:290,pointerY:190});
+if(JSON.stringify(moved.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: pointer deformation');
+const ripple=recordHarmonic({impulses:[{on:true,x:290,y:190,age:.4,amp:1}]});
+if(JSON.stringify(ripple.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: click deformation');
+const animated=recordHarmonic({motion:2});
+if(JSON.stringify(animated.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: time evolution');
+
 if (failed) process.exit(1);
 console.log('geometry ok: ' + seen.size + ' daily fields, blend and damping stable');
