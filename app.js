@@ -41,7 +41,7 @@ const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
 function renderProjects() {
   const filter = document.querySelector('.filter.active')?.dataset.filter || 'all';
-  grid.classList.toggle('is-filtered', filter !== 'all');
+  grid.classList.toggle('is-filtered', filter !== 'all' && filter !== 'featured');
   grid.replaceChildren();
   projects.forEach((p, i) => {
     const text = p[lang];
@@ -359,7 +359,7 @@ function setLanguage(next) {
 }
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('.filter').forEach(b => {b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button));});
-  grid.classList.toggle('is-filtered', button.dataset.filter !== 'all');
+  grid.classList.toggle('is-filtered', button.dataset.filter !== 'all' && filter !== 'featured');
   document.querySelectorAll('.project').forEach(card => {card.hidden = button.dataset.filter !== 'all' && !card.dataset.categories.split(' ').includes(button.dataset.filter);});
 }));
 document.querySelectorAll('[data-set-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.getAttribute('data-set-lang'))));

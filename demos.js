@@ -1,12 +1,16 @@
-(function (root) {
-  'use strict';
-  // Future interactive studies mount here as PORTFOLIO_DEMOS[projectId].
-  // Leave each value unset until that demonstration is implemented.
-  // identity — Digital Onboarding: simulated identity verification workflow
-  // industry — Industry 4.0: simulated machine state and sensor interaction
-  // retail — Carrefour: offline loyalty card demonstration
-  // autocat — AUTOCaT: scene detection threshold visualization
-  // health — Neostar: simulated real-time communication
-  // ai — MastroGPT: conceptual LLM processing pipeline
-  root.PORTFOLIO_DEMOS = {};
-})(typeof window !== 'undefined' ? window : globalThis);
+(function(root){
+'use strict';
+function energy(stage,{lang}){
+const it=lang==='it',say=(a,b)=>it?b:a,node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const loads=[['Heater','Riscaldatore',1800],['Appliance','Elettrodomestico',1200],['Computer','Computer',450],['Lighting','Illuminazione',200]];
+const panel=node('div');panel.className='energy-demo';panel.append(node('p',say('Simplified educational model using synthetic loads; no real devices connected.','Modello didattico semplificato con carichi sintetici; nessun dispositivo reale collegato.')));
+function slider(label,min,max,value,step){const row=node('label');row.className='energy-control';const input=node('input');input.setAttribute('type','range');input.min=min;input.max=max;input.step=step;input.value=String(value);const output=node('output',value+' W');row.append(node('span',label),input,output);panel.append(row);return {input,output};}
+const limit=slider(say('Power limit','Limite di potenza'),500,5000,3000,100);
+const autoLabel=node('label');autoLabel.className='energy-auto';const auto=node('input');auto.setAttribute('type','checkbox');auto.checked=true;autoLabel.append(auto,node('span',say('Automatic load shedding','Distacco automatico')));panel.append(autoLabel);
+const controls=loads.map((load,i)=>{const s=slider(say(load[0],load[1]),0,2000,load[2],50);const row=node('label');row.className='energy-control';const priority=node('select');for(let p=1;p<=4;p++){const opt=node('option',String(p));opt.value=String(p);priority.append(opt);}priority.value=String(i+1);row.append(node('span',say('Priority (1 = first off)','Priorità (1 = primo distacco)')+' / '+say(load[0],load[1])),priority);panel.append(row);return {...s,priority};});
+const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');const reset=node('button',say('Reset experiment','Ripristina esperimento'));reset.type='button';reset.className='button secondary';panel.append(result,reset);stage.append(panel);
+function update(){const cap=Number(limit.input.value);limit.output.textContent=cap+' W';const demand=controls.map(c=>Number(c.input.value));controls.forEach((c,i)=>c.output.textContent=demand[i]+' W');const total=demand.reduce((a,b)=>a+b,0);let active=total;const off=[];if(auto.checked){const order=controls.map((c,i)=>i).sort((a,b)=>Number(controls[a].priority.value)-Number(controls[b].priority.value)||a-b);for(const i of order){if(active<=cap)break;if(demand[i]>0){active-=demand[i];off.push(i);}}}const list=node('ul');loads.forEach((l,i)=>list.append(node('li',say(l[0],l[1])+': '+(off.includes(i)?say('disconnected','scollegato'):demand[i]+' W'))));result.replaceChildren(node('h3',active>cap?say('Overload','Sovraccarico'):off.length?say('Load shedding active','Distacco attivo'):say('Within limit','Entro il limite')),node('p',say('Requested: ','Richiesta: ')+total+' W / '+say('Connected: ','Collegata: ')+active+' W'),list);}
+limit.input.addEventListener('input',update);auto.addEventListener('change',update);controls.forEach(c=>{c.input.addEventListener('input',update);c.priority.addEventListener('change',update);});reset.addEventListener('click',()=>{limit.input.value='3000';auto.checked=true;controls.forEach((c,i)=>{c.input.value=String(loads[i][2]);c.priority.value=String(i+1);});update();});update();
+}
+root.PORTFOLIO_DEMOS={energy};
+})(typeof window!=='undefined'?window:globalThis);

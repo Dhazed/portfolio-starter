@@ -236,47 +236,47 @@
 
   const projects = [
     {
-      id: 'identity',
-      category: ['enterprise'],
-      tags: ['Angular', 'TypeScript', 'Reactive Forms', 'Tailwind CSS', 'OIDC'],
-      visual: 'identity',
-      en: {
-        label: 'ENTERPRISE / DIGITAL IDENTITY',
-        title: 'Digital onboarding platform',
-        summary: 'Modular B2B workflows for identity verification, document automation and secure onboarding.',
-        role: 'Front-End Engineer · September 2024 – June 2026',
-        challenge: 'Build a configurable platform for different clients, languages and device contexts while supporting complex identity and document workflows.',
-        contribution: [
-          'Led frontend development of modular onboarding workflows and configurable UI components.',
-          'Integrated OCR, face matching, digital signatures, QR acquisition and desktop-to-mobile transitions.',
-          'Implemented dynamic forms, permission-based visibility, localization and white-label theming.'
-        ],
-        architecture: 'Angular v16–20, reactive forms, proprietary UI kit, Tailwind CSS and integration with CI/CD and backend teams.',
-        decisions: [
-          'The interface is organized as modular, configurable workflows so different clients, languages and devices can share one platform.',
-          'Dynamic forms, permission-based visibility, localization and white-label theming live in the frontend.',
-          'OCR, face matching, digital signatures, QR acquisition and desktop-to-mobile handoff are integrated into the onboarding flow.'
-        ]
-      },
-      it: {
-        label: 'ENTERPRISE / IDENTITÀ DIGITALE',
-        title: 'Piattaforma di onboarding digitale',
-        summary: "Flussi B2B modulari per verifica dell'identità, automazione documentale e onboarding sicuro.",
-        role: 'Ingegnere front-end · settembre 2024 – giugno 2026',
-        challenge: 'Costruire una piattaforma configurabile per clienti, lingue e contesti dispositivo diversi, sostenendo flussi complessi di identità e documenti.',
-        contribution: [
-          'Ho guidato lo sviluppo frontend di flussi di onboarding modulari e di componenti UI configurabili.',
-          'Ho integrato OCR, face matching, firme digitali, acquisizione QR e passaggi da desktop a mobile.',
-          'Ho implementato form dinamici, visibilità basata sui permessi, localizzazione e theming white-label.'
-        ],
-        architecture: 'Angular v16–20, reactive forms, UI kit proprietario, Tailwind CSS e integrazione con CI/CD e i team backend.',
-        decisions: [
-          'L’interfaccia è organizzata in flussi modulari e configurabili, così clienti, lingue e dispositivi diversi condividono una piattaforma.',
-          'Form dinamici, visibilità basata sui permessi, localizzazione e theming white-label stanno nel frontend.',
-          'OCR, face matching, firme digitali, acquisizione QR e il passaggio da desktop a mobile sono integrati nel flusso di onboarding.'
-        ]
-      }
-    },
+  "id": "identity",
+  "category": [
+    "enterprise"
+  ],
+  "tags": [
+    "Angular",
+    "TypeScript",
+    "Component engineering"
+  ],
+  "visual": "identity",
+  "en": {
+    "label": "ENTERPRISE / CONSULTING",
+    "title": "Enterprise application engineering",
+    "summary": "Frontend development and reusable components across enterprise applications.",
+    "role": "Independent Software Consultant · 2024–2026",
+    "challenge": "Work within a multi-project enterprise development environment.",
+    "contribution": [
+      "Frontend application development.",
+      "Reusable component engineering and collaboration with technical teams."
+    ],
+    "architecture": "General frontend engineering and application integration.",
+    "decisions": [
+      "Client and product-specific details are withheld."
+    ]
+  },
+  "it": {
+    "label": "ENTERPRISE / CONSULENZA",
+    "title": "Ingegneria applicativa enterprise",
+    "summary": "Sviluppo frontend e componenti riutilizzabili in applicazioni enterprise.",
+    "role": "Consulente software indipendente · 2024–2026",
+    "challenge": "Operare in un contesto enterprise multiprogetto.",
+    "contribution": [
+      "Sviluppo applicativo frontend.",
+      "Componenti riutilizzabili e collaborazione con team tecnici."
+    ],
+    "architecture": "Ingegneria frontend e integrazione applicativa a livello generale.",
+    "decisions": [
+      "I dettagli specifici del cliente e dei prodotti non sono divulgati."
+    ]
+  }
+},
     {
       id: 'industry',
       category: ['enterprise'],
@@ -493,8 +493,8 @@
 
   const roles = [
     {
-      en: {date: 'Sep 2024 – Jun 2026', title: 'Front-End Engineer', org: 'Digital Solutions Company', description: 'Enterprise identity, onboarding and document automation; contribution to more than 20 frontend projects.'},
-      it: {date: 'set 2024 – giu 2026', title: 'Ingegnere front-end', org: 'Digital Solutions Company', description: 'Identità enterprise, onboarding e automazione documentale; contributo a più di 20 progetti frontend.'}
+      en: {date: 'Sep 2024 – Jun 2026', title: 'Front-End Engineer', org: 'Digital Solutions Company', description: 'Frontend development in an enterprise environment.'},
+      it: {date: 'set 2024 – giu 2026', title: 'Ingegnere front-end', org: 'Digital Solutions Company', description: 'Sviluppo frontend in ambiente enterprise.'}
     },
     {
       en: {date: 'May 2024 – Aug 2024', title: 'Web Architecture & Backend Development Instructor', org: 'Steve Jobs Academy · Catania', description: 'Taught JavaScript, Node.js, Express.js, APIs and middleware for server-side web development.'},
@@ -649,5 +649,741 @@
     }
   ];
 
+
+  // V2 editorial taxonomy. Categories describe project context, not employment status.
+  const updates = {
+  "hero.eyebrow": [
+    "INDEPENDENT SOFTWARE ENGINEER & CONSULTANT",
+    "INGEGNERE SOFTWARE INDIPENDENTE E CONSULENTE"
+  ],
+  "hero.line1": [
+    "From first",
+    "Dai principi"
+  ],
+  "hero.line2": [
+    "principles to",
+    "ai sistemi"
+  ],
+  "hero.line3": [
+    "working systems.",
+    "operativi."
+  ],
+  "hero.description": [
+    "I design, build and integrate software systems across infrastructure, applications and physical devices.",
+    "Progetto, sviluppo e integro sistemi software: dalle infrastrutture alle applicazioni, fino ai dispositivi fisici."
+  ],
+  "hero.meta.scope": [
+    "Infrastructure / Applications / Devices",
+    "Infrastrutture / Applicazioni / Dispositivi"
+  ],
+  "work.line1": [
+    "Selected projects.",
+    "Progetti selezionati."
+  ],
+  "work.line2": [
+    "Engineering in practice.",
+    "Ingegneria applicata."
+  ],
+  "work.intro": [
+    "Professional commissions, independent products and research. Explore the problem, constraints, implementation and my contribution.",
+    "Commesse professionali, prodotti indipendenti e ricerca. Esplora il problema, i vincoli, la realizzazione e il mio contributo."
+  ],
+  "filters.all": [
+    "All projects",
+    "Tutti i progetti"
+  ],
+  "filters.featured": [
+    "Featured",
+    "In evidenza"
+  ],
+  "filters.freelance": [
+    "Freelance & startup",
+    "Freelance e startup"
+  ],
+  "filters.independent": [
+    "Independent",
+    "Indipendenti"
+  ],
+  "filters.academic": [
+    "Academic",
+    "Universitari"
+  ],
+  "filters.personal": [
+    "Research",
+    "Ricerca"
+  ],
+  "expertise.line1": [
+    "Engineering",
+    "Ingegneria"
+  ],
+  "expertise.line2": [
+    "across the stack.",
+    "su più livelli."
+  ],
+  "expertise.intro": [
+    "Architecture, implementation and integration across software, operating environments and devices.",
+    "Architettura, implementazione e integrazione tra software, ambienti operativi e dispositivi."
+  ],
+  "experience.line1": [
+    "Professional",
+    "Percorso"
+  ],
+  "experience.line2": [
+    "practice.",
+    "professionale."
+  ],
+  "about.line1": [
+    "Research &",
+    "Ricerca e"
+  ],
+  "about.line2": [
+    "education.",
+    "formazione."
+  ],
+  "about.p1": [
+    "My background is in computer and telecommunications engineering, with published research on FPGA reconfiguration and practical work in embedded systems and software.",
+    "La mia formazione è in ingegneria informatica e delle telecomunicazioni, con ricerca pubblicata sulla riconfigurazione FPGA ed esperienza pratica nei sistemi embedded e nel software."
+  ],
+  "about.p2": [
+    "I have taught backend development and web architecture alongside my professional engineering and consulting work.",
+    "Ho insegnato sviluppo backend e architetture web parallelamente all'attività di ingegneria e consulenza."
+  ],
+  "contact.line1": [
+    "Discuss a",
+    "Parliamo di un"
+  ],
+  "contact.line2": [
+    "technical project.",
+    "progetto tecnico."
+  ],
+  "contact.text": [
+    "For software engineering roles, development and technical consulting.",
+    "Per ruoli di ingegneria software, sviluppo e consulenza tecnica."
+  ],
+  "footer.tagline": [
+    "Independent software engineering.",
+    "Ingegneria software indipendente."
+  ],
+  "meta.title": [
+    "Independent Software Engineer & Consultant | Portfolio",
+    "Ingegnere software indipendente e consulente | Portfolio"
+  ],
+  "meta.titleNamed": [
+    "{name} | Independent Software Engineer & Consultant",
+    "{name} | Ingegnere software indipendente e consulente"
+  ],
+  "case.metaTitleAnon": [
+    "{title} | Independent Software Engineer & Consultant",
+    "{title} | Ingegnere software indipendente e consulente"
+  ],
+  "meta.description": [
+    "Independent software engineer and consultant: infrastructure, application architecture, web and mobile engineering.",
+    "Ingegnere software indipendente e consulente: infrastrutture, architettura applicativa, web e mobile."
+  ],
+  "method.label": [
+    "Engineering process",
+    "Processo ingegneristico"
+  ],
+  "method.1": [
+    "Understand",
+    "Comprendere"
+  ],
+  "method.2": [
+    "Model",
+    "Modellare"
+  ],
+  "method.3": [
+    "Design",
+    "Progettare"
+  ],
+  "method.4": [
+    "Implement",
+    "Realizzare"
+  ],
+  "method.5": [
+    "Validate",
+    "Validare"
+  ],
+  "method.6": [
+    "Operate",
+    "Rendere operativo"
+  ],
+  "case.note": [
+    "Original conceptual diagrams, not client screenshots. Responsibilities are described at a general level.",
+    "Diagrammi concettuali originali, non screenshot dei clienti. Le responsabilità sono descritte a livello generale."
+  ],
+  "project.conceptual": [
+    "Conceptual reconstruction",
+    "Ricostruzione concettuale"
+  ]
+};
+  for(const [key, values] of Object.entries(updates)){ui.en[key]=values[0];ui.it[key]=values[1];}
+  const added=[
+  {
+    "id": "myca",
+    "category": [
+      "featured",
+      "freelance"
+    ],
+    "tags": [
+      "Debian",
+      "NGINX",
+      "Postfix",
+      "Dovecot",
+      "Angular",
+      "Strapi",
+      "MongoDB",
+      "PM2"
+    ],
+    "visual": "infrastructure",
+    "en": {
+      "label": "STARTUP / SYSTEM ENGINEERING",
+      "title": "MYCA — From server to application",
+      "summary": "An interconnected digital environment, from Linux and mail services to a custom web application.",
+      "role": "CTO · Full-stack engineering · DevOps",
+      "challenge": "Limited startup resources, direct control and customization motivated a self-managed environment instead of exclusively managed services.",
+      "contribution": [
+        "Selected a Debian VPS and configured services from the command line.",
+        "Set up NGINX, mail infrastructure and mailboxes associated with Linux users.",
+        "Developed Strapi services, MongoDB persistence and an Angular SSR frontend with custom UI/UX.",
+        "Coordinated development and delivery."
+      ],
+      "architecture": "Debian VPS, NGINX, Postfix, Dovecot, Strapi, MongoDB, Angular SSR, Git hooks and PM2.",
+      "decisions": [
+        "Self-management traded operational responsibility for cost control and customization.",
+        "A headless CMS separated content management from frontend presentation.",
+        "The project required learning and integrating a complete server environment."
+      ]
+    },
+    "it": {
+      "label": "STARTUP / INGEGNERIA DEI SISTEMI",
+      "title": "MYCA — Dal server all’applicazione",
+      "summary": "Un ambiente digitale integrato, da Linux e dai servizi di posta all’applicazione web personalizzata.",
+      "role": "CTO · Full stack · DevOps",
+      "challenge": "Risorse limitate, controllo e personalizzazione hanno motivato la scelta di un ambiente autogestito.",
+      "contribution": [
+        "Ho scelto una VPS Debian e configurato i servizi da terminale.",
+        "Ho configurato NGINX, la posta e le caselle associate agli utenti Linux.",
+        "Ho sviluppato servizi Strapi, persistenza MongoDB e frontend Angular SSR con UI/UX personalizzata.",
+        "Ho coordinato sviluppo e delivery."
+      ],
+      "architecture": "VPS Debian, NGINX, Postfix, Dovecot, Strapi, MongoDB, Angular SSR, Git hooks e PM2.",
+      "decisions": [
+        "L’autogestione comportava responsabilità operative in cambio di controllo sui costi e personalizzazione.",
+        "Un CMS headless separava i contenuti dal frontend.",
+        "Il progetto ha richiesto di apprendere e integrare un intero ambiente server."
+      ]
+    }
+  },
+  {
+    "id": "energy",
+    "category": [
+      "featured",
+      "academic"
+    ],
+    "tags": [
+      "Embedded systems",
+      "IoT",
+      "Load shedding"
+    ],
+    "visual": "energy",
+    "en": {
+      "label": "ACADEMIC / EMBEDDED CONTROL",
+      "title": "Adaptive energy control",
+      "summary": "An academic prototype for monitoring individual outlets and managing total power demand.",
+      "role": "University engineering project",
+      "challenge": "Monitor consumption at outlet level and avoid exceeding a user-defined power threshold.",
+      "contribution": [
+        "Monitored individual outlet consumption.",
+        "Designed load disconnection according to configurable priorities.",
+        "Explored reducing lighting intensity as an alternative."
+      ],
+      "architecture": "Connected outlet modules, per-outlet measurements and priority-based control.",
+      "decisions": [
+        "A configurable power limit defines the objective.",
+        "Priority determines which load may be disconnected first.",
+        "The interactive model uses synthetic values, not original measurements."
+      ]
+    },
+    "it": {
+      "label": "UNIVERSITÀ / CONTROLLO EMBEDDED",
+      "title": "Controllo energetico adattivo",
+      "summary": "Prototipo universitario per monitorare le singole prese e gestire la potenza complessiva.",
+      "role": "Progetto universitario",
+      "challenge": "Monitorare i consumi delle prese ed evitare il superamento della soglia impostata dall’utente.",
+      "contribution": [
+        "Monitoraggio dei consumi per singola presa.",
+        "Logica di distacco dei carichi secondo priorità configurabili.",
+        "Studio della riduzione dell’intensità luminosa come alternativa."
+      ],
+      "architecture": "Moduli collegati alle prese, misure per singola utenza e controllo per priorità.",
+      "decisions": [
+        "Una soglia configurabile definisce l’obiettivo.",
+        "La priorità determina quale carico scollegare per primo.",
+        "Il modello interattivo usa valori sintetici, non misure originali."
+      ]
+    }
+  },
+  {
+    "id": "travel",
+    "category": [
+      "featured",
+      "enterprise"
+    ],
+    "tags": [
+      "Angular",
+      "PHP",
+      "MySQL",
+      "MariaDB",
+      "Scrum"
+    ],
+    "visual": "travel",
+    "en": {
+      "label": "ENTERPRISE / TRAVEL",
+      "title": "OTO — Travel technology",
+      "summary": "Booking interfaces, travel partner portals and agency management software.",
+      "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
+      "challenge": "Support customer-facing and agency-facing travel products with different operational needs.",
+      "contribution": [
+        "Developed the Carnival Italy frontend.",
+        "Maintained and implemented features for CostaExtra and Welcome Travel Group.",
+        "Started an internal agency CMS for vouchers, flights, buses and itineraries."
+      ],
+      "architecture": "Angular, PHP and relational databases; project coordination, DevOps and code review.",
+      "decisions": [
+        "Maintain existing systems while introducing features.",
+        "Model travel services and itineraries for agency operations."
+      ]
+    },
+    "it": {
+      "label": "ENTERPRISE / TURISMO",
+      "title": "OTO — Sistemi per il turismo",
+      "summary": "Interfacce di prenotazione, portali per partner e software gestionale per agenzie.",
+      "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
+      "challenge": "Supportare prodotti per clienti e agenzie con esigenze operative differenti.",
+      "contribution": [
+        "Ho sviluppato il frontend di Carnival Italia.",
+        "Ho mantenuto e sviluppato funzionalità per CostaExtra e Welcome Travel Group.",
+        "Ho avviato un CMS interno per agenzie, voucher, voli, bus e itinerari."
+      ],
+      "architecture": "Angular, PHP e database relazionali; coordinamento, DevOps e code review.",
+      "decisions": [
+        "Mantenere sistemi esistenti introducendo funzionalità.",
+        "Modellare servizi e itinerari per le agenzie."
+      ]
+    },
+    "url": "https://www.crocierecarnival.it/"
+  },
+  {
+    "id": "metallens",
+    "category": [
+      "independent"
+    ],
+    "tags": [
+      "Rust",
+      "Tauri",
+      "React",
+      "Linux"
+    ],
+    "visual": "hardware",
+    "en": {
+      "label": "INDEPENDENT / PROTOTYPE",
+      "title": "MetalLens",
+      "summary": "Personal prototype for hardware diagnostics and system inventory.",
+      "role": "Independent project · Prototype",
+      "challenge": "Explore hardware information independently of a conventional installed operating system.",
+      "contribution": [
+        "Developed a desktop prototype.",
+        "Explored hardware inventory and Linux integration."
+      ],
+      "architecture": "Rust, Tauri and React; Linux-oriented hardware access.",
+      "decisions": [
+        "Separate hardware access from the interface.",
+        "A bootable product is an intended direction, not a released feature."
+      ]
+    },
+    "it": {
+      "label": "INDIPENDENTE / PROTOTIPO",
+      "title": "MetalLens",
+      "summary": "Prototipo personale per diagnostica e inventario hardware.",
+      "role": "Progetto indipendente · Prototipo",
+      "challenge": "Esplorare le informazioni hardware indipendentemente da un sistema operativo convenzionale installato.",
+      "contribution": [
+        "Sviluppo di un prototipo desktop.",
+        "Sperimentazione sull’inventario hardware e integrazione Linux."
+      ],
+      "architecture": "Rust, Tauri e React; accesso hardware orientato a Linux.",
+      "decisions": [
+        "Separare accesso hardware e interfaccia.",
+        "Il prodotto avviabile è un obiettivo, non una funzionalità rilasciata."
+      ]
+    }
+  },
+  {
+    "id": "concurrent",
+    "category": [
+      "academic"
+    ],
+    "tags": [
+      "C",
+      "Sockets",
+      "Threads",
+      "Semaphores"
+    ],
+    "visual": "network",
+    "en": {
+      "label": "ACADEMIC / OPERATING SYSTEMS",
+      "title": "Concurrent chat server",
+      "summary": "Text chat client/server exercise in C.",
+      "role": "University project",
+      "challenge": "Explore concurrent network communication.",
+      "contribution": [
+        "Implemented a socket-based chat exercise.",
+        "Worked with threads and semaphores."
+      ],
+      "architecture": "C, client/server sockets and synchronization primitives.",
+      "decisions": [
+        "Coordinate concurrent execution."
+      ]
+    },
+    "it": {
+      "label": "UNIVERSITÀ / SISTEMI OPERATIVI",
+      "title": "Server chat concorrente",
+      "summary": "Esercizio di chat testuale client/server in C.",
+      "role": "Progetto universitario",
+      "challenge": "Esplorare la comunicazione di rete concorrente.",
+      "contribution": [
+        "Ho implementato una chat basata su socket.",
+        "Ho lavorato con thread e semafori."
+      ],
+      "architecture": "C, socket client/server e primitive di sincronizzazione.",
+      "decisions": [
+        "Coordinare l’esecuzione concorrente."
+      ]
+    }
+  },
+  {
+    "id": "fpga",
+    "category": [
+      "personal",
+      "academic"
+    ],
+    "tags": [
+      "FPGA",
+      "Partial reconfiguration",
+      "IoT"
+    ],
+    "visual": "hardware",
+    "en": {
+      "label": "RESEARCH / PUBLICATION",
+      "title": "FPGA energy efficiency",
+      "summary": "Published research on energy efficiency of dynamic partial reconfiguration.",
+      "role": "Research · 2018",
+      "challenge": "Investigate when reconfigurable hardware can yield energy savings in complex IoT computing tasks.",
+      "contribution": [
+        "Contributed to the published study."
+      ],
+      "architecture": "Dynamic partial reconfiguration of field-programmable gate arrays.",
+      "decisions": [
+        "Evaluate energy efficiency under different operating conditions."
+      ]
+    },
+    "it": {
+      "label": "RICERCA / PUBBLICAZIONE",
+      "title": "Efficienza energetica FPGA",
+      "summary": "Ricerca pubblicata sull’efficienza energetica della riconfigurazione dinamica parziale.",
+      "role": "Ricerca · 2018",
+      "challenge": "Studiare quando l’hardware riconfigurabile possa ridurre i consumi in compiti IoT complessi.",
+      "contribution": [
+        "Contributo allo studio pubblicato."
+      ],
+      "architecture": "Riconfigurazione dinamica parziale delle FPGA.",
+      "decisions": [
+        "Valutare l’efficienza energetica in condizioni operative diverse."
+      ]
+    },
+    "url": "https://doi.org/10.3390/en11040739"
+  },
+  {
+    "id": "leonardo",
+    "category": [
+      "enterprise",
+      "freelance"
+    ],
+    "tags": [
+      "React",
+      "Python",
+      "Docker",
+      "Scrum"
+    ],
+    "visual": "network",
+    "en": {
+      "label": "ENTERPRISE / CONSULTING",
+      "title": "Leonardo / Bit2Win",
+      "summary": "Customization of an enterprise platform for Leonardo.",
+      "role": "Technical Lead · Scrum Master",
+      "challenge": "Adapt an existing platform to client-specific needs.",
+      "contribution": [
+        "Technical coordination and Scrum facilitation."
+      ],
+      "architecture": "React frontend, Python backend and Docker infrastructure.",
+      "decisions": [
+        "Work within an existing platform and coordinate delivery."
+      ]
+    },
+    "it": {
+      "label": "ENTERPRISE / CONSULENZA",
+      "title": "Leonardo / Bit2Win",
+      "summary": "Personalizzazione di una piattaforma enterprise per Leonardo.",
+      "role": "Tech Lead · Scrum Master",
+      "challenge": "Adattare una piattaforma esistente alle esigenze del cliente.",
+      "contribution": [
+        "Coordinamento tecnico e facilitazione Scrum."
+      ],
+      "architecture": "Frontend React, backend Python e infrastruttura Docker.",
+      "decisions": [
+        "Operare su una piattaforma esistente e coordinare la delivery."
+      ]
+    }
+  },
+  {
+    "id": "meedox",
+    "category": [
+      "freelance",
+      "mobile"
+    ],
+    "tags": [
+      "Ionic",
+      "Capacitor",
+      "Angular",
+      "React",
+      "NgRx"
+    ],
+    "visual": "health",
+    "en": {
+      "label": "FREELANCE / DIGITAL HEALTH",
+      "title": "Meedox",
+      "summary": "Mobile and frontend development in digital health.",
+      "role": "Freelance developer",
+      "challenge": "Contribute to software for the medical domain.",
+      "contribution": [
+        "Mobile and frontend development."
+      ],
+      "architecture": "Ionic, Capacitor, Angular/React, NgRx/Redux and Tailwind CSS.",
+      "decisions": [
+        "Work across mobile and web application layers."
+      ]
+    },
+    "it": {
+      "label": "FREELANCE / SANITÀ DIGITALE",
+      "title": "Meedox",
+      "summary": "Sviluppo mobile e frontend in ambito medicale.",
+      "role": "Sviluppatore freelance",
+      "challenge": "Contribuire a software in ambito medicale.",
+      "contribution": [
+        "Sviluppo mobile e frontend."
+      ],
+      "architecture": "Ionic, Capacitor, Angular/React, NgRx/Redux e Tailwind CSS.",
+      "decisions": [
+        "Operare sui livelli applicativi mobile e web."
+      ]
+    }
+  },
+  {
+    "id": "rtm",
+    "category": [
+      "freelance",
+      "mobile"
+    ],
+    "tags": [
+      "Vue",
+      "Ionic",
+      "Capacitor",
+      "Laravel",
+      "api.video"
+    ],
+    "visual": "video",
+    "en": {
+      "label": "FREELANCE / MEDIA",
+      "title": "RTM streaming application",
+      "summary": "Cross-platform application for video streaming.",
+      "role": "PM · Team Lead · Developer",
+      "challenge": "Deliver a media application across web and mobile.",
+      "contribution": [
+        "Project management and team coordination.",
+        "Web and mobile application development."
+      ],
+      "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL and external video services.",
+      "decisions": [
+        "Integrate external video services."
+      ]
+    },
+    "it": {
+      "label": "FREELANCE / MEDIA",
+      "title": "Applicazione streaming RTM",
+      "summary": "Applicazione cross-platform per lo streaming video.",
+      "role": "PM · Team Lead · Developer",
+      "challenge": "Realizzare un’applicazione media su web e mobile.",
+      "contribution": [
+        "Gestione progetto e coordinamento del team.",
+        "Sviluppo applicativo web e mobile."
+      ],
+      "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL e servizi video esterni.",
+      "decisions": [
+        "Integrare servizi video esterni."
+      ]
+    }
+  },
+  {
+    "id": "psicologia",
+    "category": [
+      "freelance",
+      "mobile"
+    ],
+    "tags": [
+      "Vue",
+      "Ionic",
+      "Capacitor",
+      "Laravel",
+      "Drupal API"
+    ],
+    "visual": "mobile",
+    "en": {
+      "label": "FREELANCE / DIGITAL HEALTH",
+      "title": "Psicologia.io",
+      "summary": "Mobile application with payments and API integrations.",
+      "role": "PM · Team Lead · Mobile Developer",
+      "challenge": "Integrate mobile workflows with external payment and content services.",
+      "contribution": [
+        "Project management and team coordination.",
+        "Mobile development and API integration."
+      ],
+      "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL, Drupal API, Apple Pay and Google Pay.",
+      "decisions": [
+        "Integrate external services with the mobile experience."
+      ]
+    },
+    "it": {
+      "label": "FREELANCE / SANITÀ DIGITALE",
+      "title": "Psicologia.io",
+      "summary": "Applicazione mobile con pagamenti e integrazioni API.",
+      "role": "PM · Team Lead · Mobile Developer",
+      "challenge": "Integrare flussi mobile con servizi esterni di pagamento e contenuti.",
+      "contribution": [
+        "Gestione progetto e coordinamento del team.",
+        "Sviluppo mobile e integrazione API."
+      ],
+      "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL, Drupal API, Apple Pay e Google Pay.",
+      "decisions": [
+        "Integrare i servizi esterni nell’esperienza mobile."
+      ]
+    }
+  },
+  {
+    "id": "cami",
+    "category": [
+      "freelance"
+    ],
+    "tags": [
+      "Service digitization"
+    ],
+    "visual": "network",
+    "en": {
+      "label": "CONSULTING / HEALTH & FITNESS",
+      "title": "C.A.M.I.",
+      "summary": "Digitization of fitness and health services.",
+      "role": "Technical Director · 2020",
+      "challenge": "Support digitization of an integrated motor activity center.",
+      "contribution": [
+        "Technical direction for service digitization."
+      ],
+      "architecture": "Digital service workflows.",
+      "decisions": [
+        "Align digitization with the needs of the center."
+      ]
+    },
+    "it": {
+      "label": "CONSULENZA / SALUTE E FITNESS",
+      "title": "C.A.M.I.",
+      "summary": "Digitalizzazione dei servizi fitness e salute.",
+      "role": "Direttore tecnico · 2020",
+      "challenge": "Supportare la digitalizzazione di un centro di attività motoria integrata.",
+      "contribution": [
+        "Direzione tecnica della digitalizzazione dei servizi."
+      ],
+      "architecture": "Flussi di servizio digitali.",
+      "decisions": [
+        "Allineare la digitalizzazione alle esigenze del centro."
+      ]
+    }
+  },
+  {
+    "id": "banking",
+    "category": [
+      "enterprise"
+    ],
+    "tags": [
+      "Java EE",
+      "Spring",
+      "Oracle",
+      "Angular"
+    ],
+    "visual": "network",
+    "en": {
+      "label": "ENTERPRISE / BANKING",
+      "title": "Reply / banking software",
+      "summary": "Full-stack enterprise development in risk management.",
+      "role": "Full Stack Developer · 2017–2018",
+      "challenge": "Contribute to banking software in a structured enterprise context.",
+      "contribution": [
+        "Full-stack application development."
+      ],
+      "architecture": "Java EE, Spring, Spring Boot, Oracle, WebSphere and Angular.",
+      "decisions": [
+        "Work within enterprise application and deployment constraints."
+      ]
+    },
+    "it": {
+      "label": "ENTERPRISE / BANCARIO",
+      "title": "Reply / software bancario",
+      "summary": "Sviluppo enterprise full stack nell’area risk management.",
+      "role": "Full Stack Developer · 2017–2018",
+      "challenge": "Contribuire a software bancario in un contesto enterprise strutturato.",
+      "contribution": [
+        "Sviluppo applicativo full stack."
+      ],
+      "architecture": "Java EE, Spring, Spring Boot, Oracle, WebSphere e Angular.",
+      "decisions": [
+        "Operare entro i vincoli applicativi e di distribuzione enterprise."
+      ]
+    }
+  }
+];
+  const original=Object.fromEntries(projects.map(p=>[p.id,p]));
+  original.industry.category=['featured','enterprise'];
+  original.industry.en.title='DVCI — Visual modeling for industrial plants';
+  original.industry.it.title='DVCI — Modellazione visuale di impianti';
+  original.industry.en.decisions=['Configurable layouts represent physical machinery as reusable visual components.','Machine state, alerts and reporting are integrated with the frontend; OPC UA connects the platform to physical machinery.','An editor separates configuration from operational monitoring.'];
+  original.industry.it.decisions=['Layout configurabili rappresentano macchinari fisici come componenti visuali riutilizzabili.','Stato macchina, notifiche e report sono integrati nel frontend; OPC UA collega la piattaforma ai macchinari.','Un editor separa la configurazione dal monitoraggio operativo.'];
+  original.retail.category=['featured','enterprise','mobile'];
+  original.retail.en.contribution.push('Worked on native permission handling and the integration of device capabilities with the hybrid application.');
+  original.retail.it.contribution.push('Ho lavorato sulla gestione dei permessi nativi e sull’integrazione delle funzionalità del dispositivo nell’app ibrida.');
+  original.health.category=['freelance','mobile'];
+  original.autocat.category=['independent'];
+  original.ai.category=['personal'];
+  original.ai.en.role='Tester-Developer · 2024 · Alpha experiment';
+  original.ai.it.role='Tester-sviluppatore · 2024 · Esperimento alpha';
+  original.ai.en.summary='An alpha experiment for LLM-assisted circuit generation and simulation using the existing Nuvolaris framework.';
+  original.ai.it.summary='Esperimento alpha di generazione e simulazione di circuiti assistita da LLM, usando il framework Nuvolaris preesistente.';
+  original.ai.en.decisions=['Used the existing Nuvolaris framework as a starting point.','Explored customized LLM output for circuit generation.','The experiment was discontinued; the alpha is not a released product.'];
+  original.ai.it.decisions=['Ho utilizzato il framework Nuvolaris preesistente come punto di partenza.','Ho esplorato output LLM personalizzati per generare circuiti.','La sperimentazione è stata interrotta; l’alpha non è un prodotto rilasciato.'];
+  delete original.ai.url;
+  const byId={...original,...Object.fromEntries(added.map(p=>[p.id,p]))};
+  projects.splice(0,projects.length,...['myca','industry','retail','energy','travel','identity','health','leonardo','banking','meedox','rtm','psicologia','cami','metallens','autocat','concurrent','fpga','ai'].map(id=>byId[id]));
+  roles[0].en={date:'2024 – 2026',title:'Independent Software Consultant',org:'Enterprise consulting',description:'Frontend application development and reusable component engineering.'};
+  roles[0].it={date:'2024 – 2026',title:'Consulente software indipendente',org:'Consulenza enterprise',description:'Sviluppo applicativo frontend e componenti riutilizzabili.'};
+  disciplines.find(d=>d.id==='systems').links.unshift({type:'project',id:'myca'});
+  disciplines.find(d=>d.id==='leadership').links.unshift({type:'project',id:'leonardo'});
+  disciplines.find(d=>d.id==='research').links.unshift({type:'project',id:'energy'});
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);

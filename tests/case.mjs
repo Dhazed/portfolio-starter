@@ -243,7 +243,7 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    if (h2.join('|') !== headings[lang].join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
+    if (h2.join('|') !== (project.id === 'energy' ? [...headings[lang].slice(0,4),copy.ui[lang]['case.demo'],...headings[lang].slice(4)] : headings[lang]).join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
     const figure = document.querySelector('figure');
     if (!figure || !figure.querySelector('.study')) fail(project.id + ' visual');
@@ -251,7 +251,7 @@ for (const project of copy.projects) {
     if (figure && index % 2 === 1 && figure.classList.contains('on-dark')) fail(project.id + ' light plate');
     if (figure && project.visual === 'mobile' && !figure.classList.contains('is-portrait')) fail('portrait plate');
     if (text(document.querySelector('figcaption')) !== copy.ui[lang]['project.conceptual']) fail(project.id + ' conceptual label');
-    if (document.querySelector('#project-demo')) fail(project.id + ' demo should not render');
+    if (Boolean(document.querySelector('#project-demo')) !== (project.id === 'energy')) fail(project.id + ' ' + lang + ' demo mounting');
     if (!document.title.startsWith(project[lang].title + ' |')) fail(project.id + ' metadata ' + document.title);
     if (document.querySelector('meta').getAttribute('content') !== project[lang].summary) fail(project.id + ' description');
     const back = document.querySelector('a.case-back');
@@ -306,14 +306,14 @@ if (home.document.querySelector('dialog') || home.document.querySelector('.tags'
 const enterprise = home.document.querySelector('[data-filter="enterprise"]');
 click(enterprise);
 const hidden = home.document.querySelectorAll('article.project').filter((card) => card.hidden).map((card) => card.dataset.id);
-if (hidden.join(' ') !== 'autocat ai') fail('enterprise filter ' + hidden.join(' '));
+if (hidden.join(' ') !== copy.projects.filter(p => !p.category.includes('enterprise')).map(p=>p.id).join(' ')) fail('enterprise filter ' + hidden.join(' '));
 if (!home.document.querySelector('#project-grid').classList.contains('is-filtered')) fail('filtered layout');
 click(home.document.querySelector('[data-set-lang="it"]'));
 const italianLink = home.document.querySelector('a.project-button');
-if (italianLink.href !== 'project.html?lang=it#identity') fail('italian home link ' + italianLink.href);
+if (italianLink.href !== 'project.html?lang=it#' + copy.projects[0].id) fail('italian home link ' + italianLink.href);
 const expertiseHref = home.document.querySelector('#discipline-board').querySelector('.text-link')?.href || '';
 if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
-if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).length !== 0) fail('home demos are not empty');
+if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).join(' ') !== 'energy') fail('home demos are not empty');
 
 if (failed) process.exit(1);
-console.log('case ok: 6 projects, both languages, demo slot empty');
+console.log('case ok: updated projects, both languages, energy demo');
