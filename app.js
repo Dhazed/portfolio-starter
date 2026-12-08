@@ -75,7 +75,7 @@ function renderFeatured(){
   });
 }
 function refreshStudio(){
-  document.querySelectorAll('[data-project-link]').forEach(a=>{a.href=projectHref(a.getAttribute('data-project-link'));});
+  document.querySelectorAll('[data-project-link]').forEach(a=>{a.href='project.html?id='+encodeURIComponent(a.getAttribute('data-project-link'))+(lang==='it'?'&lang=it':'')+'#project-demo';});
   const plate=document.querySelector('#studio-geometry');
   if(plate&&window.PORTFOLIO_STUDIO)window.PORTFOLIO_STUDIO.mount(plate,lang);
 }

@@ -45,7 +45,7 @@ const curveGroup = nodes.find(node => cls(node).split(' ').includes('layer-curve
 const curvePaths = curveGroup.children.filter(node => node.name === 'path');
 if (curvePaths.length !== 1) fail('expected one construction curve, got ' + curvePaths.length);
 if (nodes.some(node => cls(node).includes('is-nested'))) fail('nested curve should be omitted');
-const visuals = ['identity', 'industry', 'mobile', 'health', 'video', 'ai'];
+const visuals = ['identity', 'industry', 'mobile', 'health', 'video', 'ai', 'infrastructure', 'energy', 'travel'];
 visuals.forEach((id) => {
   const drawn = studies.project(id);
   const parts = walk(drawn);

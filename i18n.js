@@ -1447,8 +1447,8 @@
     "02 / ARCHIVIO PROGETTI"
   ],
   "archive.title": [
-    "Work by context.",
-    "Progetti per contesto."
+    "Project index.",
+    "Archivio dei progetti."
   ],
   "archive.intro": [
     "Professional commissions, independent products, academic work and research. Filter by context or search by name and technology.",

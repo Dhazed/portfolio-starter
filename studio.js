@@ -5,7 +5,7 @@ const element=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.clas
 const svgEl=(tag,attrs)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n;};
 const TAU=Math.PI*2;
 function harmonicPoint(theta,band,{lobes,amplitude,phase,twist}){
-  const u=band/25, base=42+u*132;
+  const u=band/25, base=34+u*101;
   const a=amplitude*(.55+.45*u);
   const r=base*(1+a*Math.cos(lobes*theta+phase+twist*u)+.07*Math.sin((lobes-1)*theta-phase));
   return [240+r*Math.cos(theta),205+r*Math.sin(theta)];
@@ -32,7 +32,7 @@ function mount(host,lang){
  host.append(top,svg,tabs,controls,eq,note,reset);
  function render(){
   const paths=[];for(let band=0;band<26;band++){
-   let d='';for(let j=0;j<=240;j++){const theta=j/240*TAU;let point;if(state.mode==='harmonic'){point=harmonicPoint(theta,band,state);}else{const u=band/25,base=35+u*145,r=base*(1+state.amplitude*(Math.sin(state.lobes*theta+state.phase)+Math.sin((state.lobes+1)*theta-state.twist*u))*.5);point=[240+r*Math.cos(theta),205+r*Math.sin(theta)];}d+=(j===0?'M':'L')+point.map(x=>x.toFixed(2)).join(' ');}paths.push(svgEl('path',{d:d+'Z',fill:'none',stroke:band===8||band===19?'#CE4C29':'#242422','stroke-width':band===8||band===19?1.35:.68,opacity:band===8||band===19?1:.76}));}
+   let d='';for(let j=0;j<=240;j++){const theta=j/240*TAU;let point;if(state.mode==='harmonic'){point=harmonicPoint(theta,band,state);}else{const u=band/25,base=35+u*100,r=base*(1+state.amplitude*(Math.sin(state.lobes*theta+state.phase)+Math.sin((state.lobes+1)*theta-state.twist*u))*.5);point=[240+r*Math.cos(theta),205+r*Math.sin(theta)];}d+=(j===0?'M':'L')+point.map(x=>x.toFixed(2)).join(' ');}paths.push(svgEl('path',{d:d+'Z',fill:'none',stroke:band===8||band===19?'#CE4C29':'#242422','stroke-width':band===8||band===19?1.35:.68,opacity:band===8||band===19?1:.76}));}
   traces.replaceChildren(...paths);
   for(const [k,s] of Object.entries(sliders))s.output.textContent=k==='lobes'?String(state[k]):state[k].toFixed(2);
   for(const [m,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(state.mode===m));

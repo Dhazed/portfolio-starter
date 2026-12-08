@@ -27,3 +27,11 @@ Starter v1 — English, responsive, dependency-free HTML/CSS/JavaScript. Based o
 ## AI workflow
 
 `AGENTS.md` is the project brief; `AI-PROMPTS.md` contains copy/paste prompts for Cursor, Claude and ChatGPT. Use Git and make small commits. Review each diff before accepting it. No framework migration unless you decide it is worthwhile.
+
+## Portfolio V2 — editorial engineering notebook
+
+The V2 homepage separates five selected studies from a searchable index of all 18 cases. The new parametric instrument exposes harmonic order, amplitude, phase and contour twist. Three independent interactive studies model load shedding, industrial component/node mapping and service dependencies. All diagrams and example values are conceptual reconstructions, not client screenshots or production data.
+
+Run locally with `python3 -m http.server 8000` and open `http://localhost:8000/`. No build step or external runtime dependencies.
+
+Checks: `node tests/i18n.mjs`, `node tests/case.mjs`, `node tests/hero.mjs`, `node tests/geometry.mjs`, `node tests/studio.mjs`.
