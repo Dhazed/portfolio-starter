@@ -29,7 +29,7 @@ const used = new Set();
 for (const match of html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) used.add(match[1]);
 for (const match of (app + '\n' + geometry).matchAll(/\bt\(\s*'([^']+)'/g)) used.add(match[1]);
 for (const key of used) if (!(key in ui.en)) fail('missing dictionary key ' + key);
-// Keep keys for the standalone legacy geometry study and previous layouts; active keys are checked above.
+for(const mode of ['harmonic','orbital','flow','wave','chaos'])for(const lang of ['en','it'])if(!ui[lang]['hero.explain.'+mode])fail('missing model explanation '+mode+' '+lang);
 
 const fields = ['label', 'title', 'summary', 'role', 'challenge', 'architecture'];
 for (const project of projects) {

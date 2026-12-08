@@ -38,3 +38,5 @@ Checks: `node tests/i18n.mjs`, `node tests/case.mjs`, `node tests/hero.mjs`, `no
 
 ### Living models and illustrated case studies
 The original pointer-reactive geometry engine is restored, with model-specific explanations in English and Italian. Each of the 18 cases includes context, an engineering walkthrough, an engineering perspective and scope notes. Original SVG domain illustrations and glyphs replace generic visual studies on the case pages; all figures are conceptual, never client screenshots.
+
+The DVCI study also supports drag-and-drop addition/reordering, with click and arrow-button alternatives. Device and service illustrations are used in the interactive models as well as the project plates.

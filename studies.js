@@ -702,7 +702,7 @@
     phoneBody(s,65,75,218,360,true);
     textAt(s,87,119,'HYBRID APPLICATION','eyebrow');
     symbol(s,'bag',92,133,40);textAt(s,145,157,'Shopping','label');
-    rect(s,86,188,176,94,'surface');symbol(s,'barcode',112,196,126,true);textAt(s,174,268,'LOYALTY / OFFLINE','eyebrow','middle');
+    rect(s,86,188,176,94,'surface');symbol(s,'barcode',127,192,94,true);textAt(s,174,271,'LOYALTY / OFFLINE','eyebrow','middle');
     symbol(s,'pin',93,304,35,true);textAt(s,137,324,'Location','label');
     symbol(s,'camera',93,349,35);textAt(s,137,369,'Camera','label');
     disc(s,438,252,65,true);symbol(s,'network',399,213,78,true);
@@ -728,7 +728,7 @@
       if(off){stroke(s,'M'+(x-12)+' 278l24 9','quiet');}
       symbol(s,'plug',x+31,y+20,24,false);textAt(s,x,410,label,'eyebrow','middle');textAt(s,x,439,watts,'metric','middle');textAt(s,x,459,off?'DISCONNECTED':'CONNECTED','small','middle');
     });
-    stroke(s,'M120 265V277M120 289V287M333 265V287M546 265V287M759 265V287','signal');
+    stroke(s,'M120 265V277M333 265V287M546 265V287M759 265V287','signal');
     return s;
   }
   function travelAtlas(){
@@ -761,7 +761,7 @@
       mark(s,'camera',132,210,'MEDIA SOURCE','Input',false,55);mark(s,'play',440,210,'VIDEO SERVICES','api.video / bunny.net',true,55);mark(s,'phone',748,210,'CLIENT','Web / mobile',false,55);
       stroke(s,'M187 210H385M495 210H693','signal');stroke(s,'M132 300V350H748V300','ink');textAt(s,440,395,'APPLICATION / LARAVEL · VUE','label','middle');
     }else{
-      const names=['mountain','building','waves','night'];
+      
       for(let i=0;i<6;i++){const x=37+i*137;rect(s,x,85,120,125,'surface');symbol(s,'film',x+8,94,22,false);
         const yy=132+(i%3)*8;
         if(i<2)stroke(s,'M'+(x+10)+' 190l26-42 26 26 22-35 26 51','ink');

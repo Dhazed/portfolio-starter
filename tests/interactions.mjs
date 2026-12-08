@@ -37,6 +37,7 @@ for(const lang of ['en','it']){
  firstPalette.children[2].fire('click');
  let components=all(plant,n=>n.className.split(' ').includes('plant-node'));
  check(components.length===3,'add plant component');
+ check(components.every(n=>n.draggable===true),'plant components support pointer reordering');
  const binding=all(plant,n=>n.tagName==='select')[0];
  binding.value='2';binding.fire('change');
  components=all(plant,n=>n.className.split(' ').includes('plant-node'));

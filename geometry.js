@@ -1413,7 +1413,13 @@
             : shownModel.id === 'chaos' ? words.figureChaos
               : words.figureHarmonic;
       if (caption) caption.textContent = figureKey;
-      if (explanation) explanation.textContent = t('hero.explain.' + shownModel.id);
+      if (explanation) {
+        const descriptions = {
+          harmonic: t('hero.explain.harmonic'), orbital: t('hero.explain.orbital'),
+          flow: t('hero.explain.flow'), wave: t('hero.explain.wave'), chaos: t('hero.explain.chaos')
+        };
+        explanation.textContent = descriptions[shownModel.id] || descriptions.harmonic;
+      }
       if (choiceButtons && choiceButtons.length) {
         for (let i = 0; i < choiceButtons.length; i += 1) {
           const button = choiceButtons[i];

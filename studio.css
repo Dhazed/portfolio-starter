@@ -202,3 +202,32 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .case-visual .study{width:100%;height:auto}.case-spread .case-visual.is-portrait .study{width:100%}
 .case-spread .case-visual{padding:clamp(.65rem,1.8vw,1.4rem)}
 @media(max-width:760px){.feature-case .feature-visual .study{max-height:none}.feature-visual{padding:.75rem}.method-icon .theme-icon{width:27px;height:27px}}
+
+/* Functional model icons, grouped device controls and a visual production line. */
+.energy-load-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.energy-device{padding:1rem;background:var(--well);border:1px solid var(--grid);display:grid;gap:.8rem;min-width:0}
+.energy-device.is-off{border-style:dashed;background:transparent}
+.energy-device .energy-control{grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
+.energy-device .energy-control input{grid-row:2;grid-column:1/-1}.energy-device .energy-control output{grid-row:1;grid-column:2}
+.energy-control-label{display:flex;align-items:center;gap:.45rem;min-width:0}
+.energy-control-label .theme-icon{width:24px;height:24px;color:var(--orange)}
+.energy-device .energy-control-label .theme-icon{width:26px;height:26px}
+.energy-priority{display:flex;gap:.3rem;align-items:center;justify-content:space-between;font-size:11px}
+.energy-priority select{border:1px solid var(--grid);padding:.35rem;background:var(--paper);color:var(--ink)}
+.energy-device-status{font:500 10px/1.5 var(--mono);letter-spacing:.03em;color:var(--ink)}
+.energy-device.is-off .energy-device-status{color:#ac3218}
+.service-icon-row{display:flex;align-items:flex-start;justify-content:space-between}
+.service-icon-row .theme-icon{width:37px;height:37px;color:var(--ink)}
+.service-button:not(.is-off) .service-icon-row .theme-icon{color:var(--orange)}
+.plant-hint{font-size:.92rem;line-height:1.55}
+.plant-palette .button{display:flex;align-items:center;gap:.65rem;cursor:grab}
+.plant-palette .theme-icon{width:30px;height:30px}
+.plant-canvas{position:relative;align-items:center;padding:1.5rem;min-height:180px}
+.plant-node{cursor:grab;position:relative;min-height:135px;justify-content:center;box-shadow:0 3px 0 var(--grid)}
+.plant-node .machine-symbol{border:0;width:58px;height:58px}
+.plant-node .machine-symbol .theme-icon{width:52px;height:52px}
+.plant-node.running .machine-symbol{color:#ac3218}
+.plant-node .machine-state{padding:.25rem .4rem;border:1px solid var(--grid);letter-spacing:.05em}
+.plant-node.running .machine-state{background:var(--orange);color:white;border-color:var(--orange)}
+@media(max-width:1000px){.energy-load-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:460px){.energy-load-grid{grid-template-columns:1fr}.plant-canvas{padding:1rem}}
