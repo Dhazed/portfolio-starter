@@ -661,7 +661,7 @@
     textAt(s,43,82,'DEBIAN / VPS','eyebrow');
     symbol(s,'globe',51,113,45);textAt(s,74,175,'HTTPS','small','middle');
     symbol(s,'shield',144,111,48,true);textAt(s,168,175,'NGINX','label','middle');
-    stroke(s,'M98 135H144M192 135H231V106H265M231 135V197H265M231 197V289H265','signal');
+    stroke(s,'M98 135H144M192 135H231V120H265M231 135V211H265M231 211V302H265M550 211H629M550 302H629','signal');
     const rows=[
       {y:85,icon:'monitor',name:'STATIC FRONTENDS',sub:'Angular / document root'},
       {y:176,icon:'code',name:'NODE.JS / STRAPI',sub:'PM2 / systemd'},
@@ -670,13 +670,12 @@
     rows.forEach(v=>{rect(s,265,v.y,285,70,'surface',7);symbol(s,v.icon,279,v.y+15,40,true);textAt(s,331,v.y+29,v.name,'label');textAt(s,331,v.y+51,v.sub,'small');});
     symbol(s,'database',629,185,54);textAt(s,699,208,'MongoDB','label');textAt(s,699,228,'MYCA data','small');
     symbol(s,'database',629,276,54);textAt(s,699,299,'MariaDB','label');textAt(s,699,319,'PHP data','small');
-    stroke(s,'M550 211H629M550 302H629','signal');
     stroke(s,'M42 351H838','quiet');
     symbol(s,'mail',49,369,36);textAt(s,94,384,'MAIL','eyebrow');textAt(s,94,402,'SMTP / IMAP','small');
     symbol(s,'mail',225,367,32,true);textAt(s,267,387,'Postfix','label');
     symbol(s,'user',420,367,32);textAt(s,462,387,'Dovecot','label');
     symbol(s,'shield',621,367,32);textAt(s,663,387,'OpenDKIM','label');
-    stroke(s,'M178 390H221M357 390H414M553 390H615','quiet');
+    stroke(s,'M178 390H221M194 390V414H414V390M357 390V359H615V390','ink');
     textAt(s,43,433,'SSH · Linux users · UFW · Fail2ban · TLS · systemd','small');
     textAt(s,34,479,'CONCEPTUAL SYNTHESIS / TWO ENVIRONMENTS','eyebrow');
     textAt(s,846,479,'WEB · DATA · MAIL','eyebrow','end');
