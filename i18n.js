@@ -1385,5 +1385,235 @@
   disciplines.find(d=>d.id==='systems').links.unshift({type:'project',id:'myca'});
   disciplines.find(d=>d.id==='leadership').links.unshift({type:'project',id:'leonardo'});
   disciplines.find(d=>d.id==='research').links.unshift({type:'project',id:'energy'});
+  const studioCopy = {
+  "hero.eyebrow": [
+    "INDEPENDENT SOFTWARE ENGINEER & CONSULTANT",
+    "INGEGNERE SOFTWARE INDIPENDENTE E CONSULENTE"
+  ],
+  "hero.line1": [
+    "Engineering",
+    "Ingegneria"
+  ],
+  "hero.line2": [
+    "software from",
+    "software, dalle"
+  ],
+  "hero.line3": [
+    "the ground up.",
+    "fondamenta."
+  ],
+  "hero.description": [
+    "I build and integrate software systems, from Linux infrastructure and application architecture to mobile devices and industrial interfaces. Independent consulting, hands-on development and technical leadership since 2017.",
+    "Progetto e integro sistemi software: dall’infrastruttura Linux all’architettura applicativa, dai dispositivi mobili alle interfacce industriali. Consulenza indipendente, sviluppo e coordinamento tecnico dal 2017."
+  ],
+  "hero.meta.scope": [
+    "Infrastructure / Applications / Devices",
+    "Infrastrutture / Applicazioni / Dispositivi"
+  ],
+  "nav.work": [
+    "Projects",
+    "Progetti"
+  ],
+  "nav.expertise": [
+    "Practice",
+    "Competenze"
+  ],
+  "nav.about": [
+    "Research",
+    "Ricerca"
+  ],
+  "nav.lab": [
+    "Lab",
+    "Lab"
+  ],
+  "work.eyebrow": [
+    "01 / SELECTED ENGINEERING",
+    "01 / INGEGNERIA APPLICATA"
+  ],
+  "work.line1": [
+    "The work.",
+    "I progetti."
+  ],
+  "work.line2": [
+    "From constraints to systems.",
+    "Dai vincoli ai sistemi."
+  ],
+  "work.intro": [
+    "Five projects, five different engineering problems. Each case documents the context, technical contribution and decisions.",
+    "Cinque progetti, cinque problemi ingegneristici diversi. Ogni caso racconta contesto, contributo tecnico e decisioni."
+  ],
+  "archive.label": [
+    "02 / PROJECT INDEX",
+    "02 / ARCHIVIO PROGETTI"
+  ],
+  "archive.title": [
+    "Work by context.",
+    "Progetti per contesto."
+  ],
+  "archive.intro": [
+    "Professional commissions, independent products, academic work and research. Filter by context or search by name and technology.",
+    "Commesse professionali, prodotti indipendenti, progetti universitari e ricerca. Filtra per contesto o cerca per nome e tecnologia."
+  ],
+  "archive.search": [
+    "Search projects or technologies",
+    "Cerca progetti o tecnologie"
+  ],
+  "archive.name": [
+    "Project / scope",
+    "Progetto / ambito"
+  ],
+  "archive.role": [
+    "Role / contribution",
+    "Ruolo / contributo"
+  ],
+  "archive.none": [
+    "No matching projects.",
+    "Nessun progetto corrispondente."
+  ],
+  "lab.label": [
+    "03 / ENGINEERING LAB",
+    "03 / LABORATORIO"
+  ],
+  "lab.title": [
+    "Models that do something.",
+    "Modelli che fanno qualcosa."
+  ],
+  "lab.intro": [
+    "Change a parameter, observe the output, understand the dependency. These are original, simplified demonstrations, not client applications.",
+    "Modifica un parametro, osserva il risultato, comprendi la dipendenza. Dimostrazioni originali e semplificate, non applicazioni dei clienti."
+  ],
+  "lab.energy": [
+    "Energy control",
+    "Controllo energetico"
+  ],
+  "lab.energy.text": [
+    "Change the available power and load priorities. Observe which outlets are disconnected.",
+    "Modifica la potenza disponibile e le priorità. Osserva quali prese vengono scollegate."
+  ],
+  "lab.industry": [
+    "Industrial layout",
+    "Layout industriale"
+  ],
+  "lab.industry.text": [
+    "Compose a virtual line, bind machine components to simulated nodes and monitor their state.",
+    "Componi una linea virtuale, associa i componenti a nodi simulati e osserva lo stato."
+  ],
+  "lab.infrastructure": [
+    "Service dependencies",
+    "Dipendenze dei servizi"
+  ],
+  "lab.infrastructure.text": [
+    "Interrupt a service and trace which requests fail in a simplified server environment.",
+    "Interrompi un servizio e osserva quali richieste falliscono in un ambiente server semplificato."
+  ],
+  "lab.open": [
+    "Open experiment ↗",
+    "Apri esperimento ↗"
+  ],
+  "expertise.eyebrow": [
+    "04 / ENGINEERING PRACTICE",
+    "04 / COMPETENZE"
+  ],
+  "expertise.line1": [
+    "What I work on.",
+    "Gli ambiti"
+  ],
+  "expertise.intro": [
+    "System boundaries, application architecture, native integration, infrastructure and technical coordination.",
+    "Confini di sistema, architetture applicative, integrazione nativa, infrastrutture e coordinamento tecnico."
+  ],
+  "experience.eyebrow": [
+    "05 / PROFESSIONAL RECORD",
+    "05 / PERCORSO PROFESSIONALE"
+  ],
+  "experience.line1": [
+    "Experience",
+    "Esperienza"
+  ],
+  "experience.line2": [
+    "& consulting.",
+    "e consulenza."
+  ],
+  "experience.intro": [
+    "Enterprise work, independent commissions and teaching since 2017.",
+    "Esperienze enterprise, commesse indipendenti e docenza dal 2017."
+  ],
+  "about.eyebrow": [
+    "06 / RESEARCH & EDUCATION",
+    "06 / RICERCA E FORMAZIONE"
+  ],
+  "contact.eyebrow": [
+    "07 / CONTACT",
+    "07 / CONTATTI"
+  ],
+  "method.label": [
+    "THE ENGINEERING PROCESS",
+    "IL PROCESSO INGEGNERISTICO"
+  ],
+  "method.1.text": [
+    "Requirements and constraints",
+    "Requisiti e vincoli"
+  ],
+  "method.2.text": [
+    "States and boundaries",
+    "Stati e confini"
+  ],
+  "method.3.text": [
+    "Architecture and trade-offs",
+    "Architettura e compromessi"
+  ],
+  "method.4.text": [
+    "Code and integration",
+    "Codice e integrazione"
+  ],
+  "method.5.text": [
+    "Testing and behavior",
+    "Test e comportamento"
+  ],
+  "method.6.text": [
+    "Deployment and evolution",
+    "Rilascio ed evoluzione"
+  ],
+  "case.challenge": [
+    "Problem & constraints",
+    "Problema e vincoli"
+  ],
+  "case.contribution": [
+    "Implementation & responsibility",
+    "Realizzazione e responsabilità"
+  ],
+  "case.architecture": [
+    "System architecture",
+    "Architettura del sistema"
+  ],
+  "case.decisions": [
+    "Engineering decisions",
+    "Decisioni ingegneristiche"
+  ],
+  "case.note": [
+    "Original conceptual reconstruction. No proprietary screenshots, code or production data.",
+    "Ricostruzione concettuale originale. Nessuno screenshot, codice o dato di produzione proprietario."
+  ],
+  "profile.placeholder": [
+    "ENGINEERING / PORTFOLIO",
+    "INGEGNERIA / PORTFOLIO"
+  ]
+};
+  for(const [key, values] of Object.entries(studioCopy)){ui.en[key]=values[0];ui.it[key]=values[1];}
+  const workIndex = Object.fromEntries(projects.map(p=>[p.id,p]));
+  workIndex.myca.en.title='MYCA / An entire digital ecosystem';
+  workIndex.myca.it.title='MYCA / Un intero ecosistema digitale';
+  workIndex.myca.en.summary='A startup needed more than a website: web services, mail, data and applications had to coexist on a self-managed Linux environment.';
+  workIndex.myca.it.summary='Una startup aveva bisogno di più di un sito: servizi web, posta, dati e applicazioni dovevano convivere in un ambiente Linux autogestito.';
+  workIndex.industry.en.title='DVCI / Making machinery configurable';
+  workIndex.industry.it.title='DVCI / Modellare le macchine';
+  workIndex.industry.en.summary='A visual editor for configuring industrial environments, mapping machine components to OPC UA nodes and monitoring live states.';
+  workIndex.industry.it.summary='Un editor visuale per configurare ambienti industriali, associare componenti a nodi OPC UA e monitorare gli stati in tempo reale.';
+  workIndex.energy.en.title='Adaptive energy control';
+  workIndex.energy.it.title='Controllo energetico adattivo';
+  workIndex.health.en.label='FREELANCE / HEALTHCARE';
+  workIndex.health.it.label='FREELANCE / SANITÀ';
+  ui.en['expertise.line2']='Engineering disciplines.';
+  ui.it['expertise.line2']='dell’ingegneria.';
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);
