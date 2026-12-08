@@ -655,22 +655,31 @@
     stroke(s,'M'+(x+6)+' '+(y+h)+'v8M'+(x+w-6)+' '+(y+h)+'v8','ink');
   }
   function infrastructureAtlas(){
-    const s=atlas('infrastructure','01 / SYSTEM INFRASTRUCTURE','SERVICE RELATIONSHIPS');
-    // physical server silhouette and distinctly shaped infrastructure symbols
-    rect(s,245,80,393,348,'boundary',10);textAt(s,264,103,'DEBIAN VPS','eyebrow');
-    rack(s,369,141,137,199);textAt(s,437,369,'HOST / PM2','label','middle');
-    mark(s,'globe',101,148,'HTTP','Web requests',true);
-    mark(s,'mail',101,331,'SMTP / IMAP','Mail traffic');
-    mark(s,'shield',294,150,'NGINX','Reverse proxy',true,30);
-    mark(s,'mail',294,330,'POSTFIX','Delivery',false,30);
-    mark(s,'monitor',749,126,'ANGULAR','SSR frontend',true,36);
-    mark(s,'code',749,263,'STRAPI','Custom API',false,36);
-    mark(s,'database',749,400,'MONGODB','Data layer',false,36);
-    mark(s,'user',585,332,'DOVECOT','Linux mailboxes',false,30);
-    stroke(s,'M139 148H264M324 150H369M530 150H660V126H713M749 162V227M749 299V364','signal');
-    stroke(s,'M139 331H264M324 330H369M506 330H555M506 242H660V263H713','ink');
-    [ [245,148],[638,150],[749,227],[749,364] ].forEach(([x,y])=>dot(s,x,y,true));
-    textAt(s,34,479,'CONCEPTUAL INFRASTRUCTURE MAP','eyebrow');textAt(s,846,479,'WEB · MAIL · DATA','eyebrow','end');
+    const s=atlas('infrastructure','01 / SELF-MANAGED INFRASTRUCTURE','MYCA + PERSONAL VPS');
+    // Conceptual synthesis of two environments, not a production network map.
+    rect(s,25,61,830,391,'boundary',10);
+    textAt(s,43,82,'DEBIAN / VPS','eyebrow');
+    symbol(s,'globe',51,113,45);textAt(s,74,175,'HTTPS','small','middle');
+    symbol(s,'shield',144,111,48,true);textAt(s,168,175,'NGINX','label','middle');
+    stroke(s,'M98 135H144M192 135H231V106H265M231 135V197H265M231 197V289H265','signal');
+    const rows=[
+      {y:85,icon:'monitor',name:'STATIC FRONTENDS',sub:'Angular / document root'},
+      {y:176,icon:'code',name:'NODE.JS / STRAPI',sub:'PM2 / systemd'},
+      {y:267,icon:'gear',name:'PHP-FPM',sub:'WordPress / WooCommerce'}
+    ];
+    rows.forEach(v=>{rect(s,265,v.y,285,70,'surface',7);symbol(s,v.icon,279,v.y+15,40,true);textAt(s,331,v.y+29,v.name,'label');textAt(s,331,v.y+51,v.sub,'small');});
+    symbol(s,'database',629,185,54);textAt(s,699,208,'MongoDB','label');textAt(s,699,228,'MYCA data','small');
+    symbol(s,'database',629,276,54);textAt(s,699,299,'MariaDB','label');textAt(s,699,319,'PHP data','small');
+    stroke(s,'M550 211H629M550 302H629','signal');
+    stroke(s,'M42 351H838','quiet');
+    symbol(s,'mail',49,369,36);textAt(s,94,384,'MAIL','eyebrow');textAt(s,94,402,'SMTP / IMAP','small');
+    symbol(s,'mail',225,367,32,true);textAt(s,267,387,'Postfix','label');
+    symbol(s,'user',420,367,32);textAt(s,462,387,'Dovecot','label');
+    symbol(s,'shield',621,367,32);textAt(s,663,387,'OpenDKIM','label');
+    stroke(s,'M178 390H221M357 390H414M553 390H615','quiet');
+    textAt(s,43,433,'SSH · Linux users · UFW · Fail2ban · TLS · systemd','small');
+    textAt(s,34,479,'CONCEPTUAL SYNTHESIS / TWO ENVIRONMENTS','eyebrow');
+    textAt(s,846,479,'WEB · DATA · MAIL','eyebrow','end');
     return s;
   }
   function industrialAtlas(){

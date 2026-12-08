@@ -32,6 +32,9 @@ for(const lang of ['en','it']){
  buttons[2].fire('click');
  check(textOf(system).includes(lang==='it'?'Bloccata: MongoDB':'Blocked: MongoDB'),'database failure affects web request');
  check(buttons[2].getAttribute('aria-pressed')==='false','service switch state');
+ check(buttons.length===8,'extended infrastructure switches');
+ buttons[5].fire('click');check(textOf(system).includes(lang==='it'?'Bloccata: PHP-FPM':'Blocked: PHP-FPM'),'PHP runtime failure affects commerce');
+ buttons[7].fire('click');check(textOf(system).includes(lang==='it'?'Bloccata: OpenDKIM':'Blocked: OpenDKIM'),'DKIM signing dependency');
  const plant=new Node('main');demos.industry(plant,{lang});
  const firstPalette=all(plant,n=>n.className==='plant-palette')[0];
  firstPalette.children[2].fire('click');

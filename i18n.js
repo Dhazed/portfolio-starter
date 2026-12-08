@@ -2378,5 +2378,148 @@
 };
   for(const [key, values] of Object.entries(explanatoryCopy)){ui.en[key]=values[0];ui.it[key]=values[1];}
   for(const project of projects){project.en.detail=narrativeCopy[project.id].en;project.it.detail=narrativeCopy[project.id].it;}
+  // MYCA and the independently reproduced personal VPS infrastructure.
+  Object.assign(projects.find(p=>p.id==='myca'), {
+  "tags": [
+    "Debian",
+    "NGINX",
+    "PHP-FPM",
+    "MariaDB",
+    "WordPress",
+    "WooCommerce",
+    "Angular",
+    "Node.js",
+    "Strapi",
+    "MongoDB",
+    "PM2",
+    "systemd",
+    "OVHcloud",
+    "TLS",
+    "SSH",
+    "UFW",
+    "Fail2ban",
+    "Postfix",
+    "Dovecot",
+    "OpenDKIM"
+  ],
+  "en": {
+    "label": "STARTUP / SYSTEM ENGINEERING",
+    "title": "MYCA / An entire digital ecosystem",
+    "summary": "From a self-managed startup infrastructure to a personal OVHcloud VPS: web hosting, e-commerce, full-stack applications, mail and Linux service administration.",
+    "role": "CTO · Full-stack engineering · DevOps",
+    "challenge": "Design and operate a multi-service Linux environment with control over costs, deployment, access and application configuration, without relying exclusively on managed hosting.",
+    "contribution": [
+      "Configured Debian VPS environments independently, entirely through the command line.",
+      "Configured NGINX virtual hosts, domains, document roots, static hosting, Node.js reverse proxy and HTTPS redirects.",
+      "Deployed Angular and Strapi applications; integrated PHP-FPM, MariaDB, WordPress and WooCommerce in the VPS work.",
+      "Managed application processes with PM2 and systemd; configured SSH, Linux users and groups, administrative privileges, UFW and Fail2ban.",
+      "Configured Postfix, Dovecot and OpenDKIM, including Linux-user-associated mailboxes in the MYCA environment.",
+      "Managed shell deployments, application directories, service lifecycle and troubleshooting using logs and system tools; coordinated MYCA development and delivery."
+    ],
+    "architecture": "Self-managed Debian VPS hosting. NGINX serves static content and routes Node.js applications; PHP-FPM and MariaDB support WordPress/WooCommerce. PM2 and systemd manage application processes. Mail services use Postfix, Dovecot and OpenDKIM. MYCA also involved Angular SSR, custom Strapi APIs, MongoDB and Git hooks. OVHcloud is the hosting context for the personal VPS.",
+    "decisions": [
+      "Self-managed hosting traded operational responsibility for cost control, direct configuration and the opportunity to learn the complete stack.",
+      "Separate virtual hosts, document roots and reverse-proxy routes allow different application runtimes to coexist.",
+      "PHP-FPM and Node.js require distinct execution models; persistent services and application processes have distinct lifecycle requirements.",
+      "TLS, operating-system identities, firewall rules and access protection are infrastructure concerns, not frontend features.",
+      "Rebuilding the environment on a personal VPS demonstrates repeatable system administration rather than a one-off application deployment."
+    ],
+    "detail": {
+      "context": "MYCA was a startup and creative agency where I worked as CTO, project coordinator and hands-on engineer. I chose to build a self-managed Debian server environment instead of relying exclusively on managed hosting, both to contain startup costs and to gain direct control and practical knowledge of the complete system. I later reproduced this kind of infrastructure on my own OVHcloud VPS, configuring it entirely through the command line to host websites, an e-commerce installation and full-stack applications with different runtimes.",
+      "steps": [
+        {
+          "title": "Linux foundation and access",
+          "text": "I configured Debian from the shell, managing SSH access, Linux users and groups, administrative privileges and application directory structure. UFW provided firewall management and Fail2ban protected access against repeated failed attempts. These were system administration tasks, distinct from application development."
+        },
+        {
+          "title": "Virtual hosts, routing and HTTPS",
+          "text": "I configured NGINX virtual hosts for domains and document roots. Static frontends were served directly, while reverse-proxy rules forwarded requests to Node.js services. TLS certificates and HTTP-to-HTTPS redirects formed the encrypted web entry point. The separation of routing from execution allowed different applications to coexist on one host."
+        },
+        {
+          "title": "PHP and e-commerce runtime",
+          "text": "In the broader VPS work, I integrated NGINX with PHP-FPM and MariaDB to run WordPress and WooCommerce. Unlike a static site, a PHP application needs an execution service and a database. This required managing the relationships between the web server, PHP runtime and persistent data rather than treating WordPress as a preconfigured hosting product."
+        },
+        {
+          "title": "JavaScript applications and process lifecycle",
+          "text": "I deployed Angular frontends and Node.js/Strapi backends. PM2 managed application processes, with systemd used for startup. In MYCA, the application stack also included Angular SSR, custom Strapi API functionality and MongoDB, with custom UI/UX work. The server had to accommodate multiple application types rather than a single runtime."
+        },
+        {
+          "title": "Mail infrastructure and domain identity",
+          "text": "I configured Postfix, Dovecot and OpenDKIM. Postfix handles SMTP delivery, Dovecot exposes mailbox access and OpenDKIM supports signing messages for domain authentication. In the MYCA environment, mailboxes were associated with Linux users. Receiving mail, reading mail and authenticating outgoing messages are related but separate responsibilities."
+        },
+        {
+          "title": "Deployment and troubleshooting",
+          "text": "I performed deployments directly from the shell, organized application directories, managed service lifecycles and diagnosed issues through logs and system tools. Git hooks were part of the MYCA delivery setup. The operational work did not end when the frontend was published: the infrastructure and applications needed to remain manageable together."
+        },
+        {
+          "title": "Reproduction on an independent VPS",
+          "text": "I repeated the infrastructure work on my own OVHcloud Debian VPS, bringing together website hosting, e-commerce and JavaScript applications. This personal implementation is distinct from the MYCA client environment. It demonstrates the ability to configure and operate an entire server independently across different technology stacks."
+        }
+      ],
+      "value": "The engineering value is not simply deploying a website. It is integrating different execution environments, data stores, access controls, mail protocols and service lifecycles on a self-managed operating system. The central trade-off is control and flexibility versus responsibility for configuration, maintenance and troubleshooting. Reproducing the environment independently turns that experience into a reusable technical capability.",
+      "scope": "This case combines the MYCA professional experience with the subsequent personal VPS implementation. The illustration shows a conceptual synthesis of documented services across both environments, not an exact production topology or a claim that every service ran together in MYCA. No domains, IP addresses, credentials or performance metrics are published.",
+      "diagram": "The web path splits after NGINX into static Angular delivery, Node.js/Strapi with its data layer, and PHP-FPM with WordPress/WooCommerce and MariaDB. The mail path is separate: Postfix, Dovecot and OpenDKIM. SSH, Linux identities, UFW, Fail2ban, TLS and systemd belong to the surrounding infrastructure and operations layer."
+    }
+  },
+  "it": {
+    "label": "STARTUP / INGEGNERIA DEI SISTEMI",
+    "title": "MYCA / Un intero ecosistema digitale",
+    "summary": "Dall’infrastruttura autogestita di una startup alla mia VPS OVHcloud: hosting web, e-commerce, applicazioni full stack, posta e amministrazione Linux.",
+    "role": "CTO · Full stack · DevOps",
+    "challenge": "Progettare e gestire un ambiente Linux multiservizio mantenendo controllo su costi, deployment, accessi e configurazione applicativa, senza dipendere esclusivamente da hosting gestiti.",
+    "contribution": [
+      "Ho configurato autonomamente ambienti VPS Debian, interamente da riga di comando.",
+      "Ho configurato virtual host NGINX, domini, document root, hosting statico, reverse proxy Node.js e redirect HTTPS.",
+      "Ho pubblicato applicazioni Angular e Strapi; nel lavoro sulle VPS ho integrato PHP-FPM, MariaDB, WordPress e WooCommerce.",
+      "Ho gestito i processi con PM2 e systemd; configurato SSH, utenti e gruppi Linux, privilegi amministrativi, UFW e Fail2ban.",
+      "Ho configurato Postfix, Dovecot e OpenDKIM, con caselle associate agli utenti Linux nell’ambiente MYCA.",
+      "Ho gestito deploy da shell, directory applicative, servizi e troubleshooting tramite log e strumenti di sistema; ho coordinato sviluppo e delivery di MYCA."
+    ],
+    "architecture": "Hosting autogestito su VPS Debian. NGINX serve contenuti statici e instrada le applicazioni Node.js; PHP-FPM e MariaDB supportano WordPress/WooCommerce. PM2 e systemd gestiscono i processi applicativi. I servizi email utilizzano Postfix, Dovecot e OpenDKIM. MYCA comprendeva anche Angular SSR, API Strapi personalizzate, MongoDB e Git hooks. OVHcloud è il contesto di hosting della VPS personale.",
+    "decisions": [
+      "L’autogestione comportava responsabilità operative in cambio di controllo sui costi, configurabilità e apprendimento dell’intero stack.",
+      "Virtual host, document root e percorsi reverse proxy distinti consentono la convivenza di runtime differenti.",
+      "PHP-FPM e Node.js richiedono modelli di esecuzione distinti; servizi persistenti e processi applicativi hanno esigenze di gestione differenti.",
+      "TLS, identità del sistema operativo, firewall e protezione degli accessi riguardano l’infrastruttura, non il frontend.",
+      "Riprodurre l’ambiente su una VPS personale dimostra una capacità di amministrazione replicabile, non un singolo deployment."
+    ],
+    "detail": {
+      "context": "MYCA era una startup e agenzia creativa in cui ho ricoperto il ruolo di CTO, coordinatore di progetto e sviluppatore operativo. Ho scelto di costruire un ambiente server Debian autogestito anziché affidarmi esclusivamente a hosting gestiti, sia per contenere i costi della startup sia per acquisire controllo e conoscenza pratica dell’intero sistema. Ho poi riprodotto questo tipo di infrastruttura sulla mia VPS OVHcloud, configurandola interamente da riga di comando per ospitare siti, un e-commerce e applicazioni full stack con runtime differenti.",
+      "steps": [
+        {
+          "title": "Fondamenti Linux e accessi",
+          "text": "Ho configurato Debian da shell, gestendo accessi SSH, utenti e gruppi Linux, privilegi amministrativi e organizzazione delle directory applicative. UFW gestiva il firewall e Fail2ban proteggeva gli accessi dai tentativi falliti ripetuti. Si tratta di attività di amministrazione del sistema, distinte dallo sviluppo applicativo."
+        },
+        {
+          "title": "Virtual host, instradamento e HTTPS",
+          "text": "Ho configurato i virtual host NGINX associando domini e document root. I frontend statici venivano serviti direttamente, mentre le regole di reverse proxy inoltravano le richieste ai servizi Node.js. Certificati TLS e reindirizzamenti HTTP verso HTTPS costituivano il punto di accesso web cifrato. Separare instradamento ed esecuzione consentiva la convivenza di applicazioni diverse sullo stesso host."
+        },
+        {
+          "title": "Runtime PHP ed e-commerce",
+          "text": "Nel più ampio lavoro sulle VPS ho integrato NGINX con PHP-FPM e MariaDB per eseguire WordPress e WooCommerce. A differenza di un sito statico, un’applicazione PHP richiede un servizio di esecuzione e un database. Ho quindi gestito le relazioni fra web server, runtime PHP e persistenza, senza affidarmi a un hosting WordPress preconfigurato."
+        },
+        {
+          "title": "Applicazioni JavaScript e ciclo di vita dei processi",
+          "text": "Ho pubblicato frontend Angular e backend Node.js/Strapi. PM2 gestiva i processi applicativi, con avvio mediante systemd. In MYCA lo stack comprendeva anche Angular SSR, API Strapi personalizzate e MongoDB, oltre alla UI/UX custom. Il server doveva accogliere tipologie applicative differenti, non un solo runtime."
+        },
+        {
+          "title": "Infrastruttura email e identità del dominio",
+          "text": "Ho configurato Postfix, Dovecot e OpenDKIM. Postfix gestisce la consegna SMTP, Dovecot l’accesso alle caselle e OpenDKIM supporta la firma dei messaggi per l’autenticazione del dominio. Nell’ambiente MYCA le caselle erano associate agli utenti Linux. Ricevere, leggere e autenticare la posta in uscita sono responsabilità correlate ma distinte."
+        },
+        {
+          "title": "Deployment e troubleshooting",
+          "text": "Ho effettuato deploy direttamente da shell, organizzato le directory applicative, gestito il ciclo di vita dei servizi e diagnosticato problemi tramite log e strumenti di sistema. I Git hooks facevano parte del setup di delivery MYCA. Il lavoro operativo non terminava con la pubblicazione del frontend: infrastruttura e applicazioni dovevano restare gestibili insieme."
+        },
+        {
+          "title": "Replica su una VPS indipendente",
+          "text": "Ho ripetuto il lavoro infrastrutturale sulla mia VPS Debian OVHcloud, riunendo hosting di siti, e-commerce e applicazioni JavaScript. L’implementazione personale è distinta dall’ambiente cliente MYCA. Dimostra la capacità di configurare e gestire autonomamente un intero server con stack tecnologici differenti."
+        }
+      ],
+      "value": "Il valore ingegneristico non consiste semplicemente nel pubblicare un sito, ma nell’integrare ambienti di esecuzione, persistenze, controlli di accesso, protocolli di posta e cicli di vita dei servizi su un sistema operativo autogestito. Il compromesso centrale è controllo e flessibilità in cambio di responsabilità su configurazione, manutenzione e troubleshooting. La replica indipendente rende l’esperienza una competenza tecnica riutilizzabile.",
+      "scope": "Il case study riunisce l’esperienza professionale MYCA e la successiva implementazione sulla VPS personale. L’illustrazione sintetizza concettualmente i servizi documentati nei due ambienti: non è una topologia di produzione esatta né implica che tutti i servizi fossero presenti contemporaneamente in MYCA. Non sono pubblicati domini, IP, credenziali o metriche prestazionali.",
+      "diagram": "Dopo NGINX il percorso web si divide fra frontend Angular statici, Node.js/Strapi con il relativo livello dati e PHP-FPM con WordPress/WooCommerce e MariaDB. Il percorso della posta è separato: Postfix, Dovecot e OpenDKIM. SSH, identità Linux, UFW, Fail2ban, TLS e systemd appartengono al livello infrastrutturale e operativo."
+    }
+  }
+});
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);

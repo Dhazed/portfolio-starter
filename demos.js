@@ -16,16 +16,16 @@ limit.input.addEventListener('input',update);auto.addEventListener('change',upda
 }
 function myca(stage,{lang}){
  const it=lang==='it',T=(a,b)=>it?b:a,E=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
- const services=[['proxy','NGINX',T('Web entry point','Ingresso web')],['app','Strapi',T('Application API','API applicativa')],['db','MongoDB',T('Data persistence','Persistenza dati')],['smtp','Postfix',T('Mail reception','Ricezione posta')],['imap','Dovecot',T('Mailbox access','Accesso caselle')]];
+ const services=[['proxy','NGINX',T('Web entry point','Ingresso web')],['app','Strapi',T('Application API','API applicativa')],['db','MongoDB',T('Data persistence','Persistenza dati')],['smtp','Postfix',T('Mail reception','Ricezione posta')],['imap','Dovecot',T('Mailbox access','Accesso caselle')],['php','PHP-FPM',T('PHP runtime','Runtime PHP')],['sql','MariaDB',T('E-commerce data','Dati e-commerce')],['dkim','OpenDKIM',T('Mail signing','Firma posta')]];
  const state=Object.fromEntries(services.map(s=>[s[0],true]));
- const box=E('div','system-demo');box.append(E('p','demo-disclaimer',T('Educational reconstruction. No connection to the original infrastructure.','Ricostruzione didattica. Nessun collegamento all’infrastruttura originale.')));
+ const box=E('div','system-demo');box.append(E('p','demo-disclaimer',T('Simplified dependency model across both VPS environments. No live services are connected.','Modello semplificato delle dipendenze nei due ambienti VPS. Nessun servizio reale è collegato.')));
  const racks=E('div','service-rack'), results=E('div','service-results');results.setAttribute('aria-live','polite');const buttons=[];
- services.forEach(([id,name,desc])=>{const b=E('button','service-button');b.type='button';const header=E('span','service-icon-row');addGlyph(header,({proxy:'shield',app:'code',db:'database',smtp:'mail',imap:'user'})[id]);header.append(E('span','service-led'));b.append(header,E('strong','',name),E('small','',desc),E('span','service-state'));b.addEventListener('click',()=>{state[id]=!state[id];update();});racks.append(b);buttons.push(b);});
+ services.forEach(([id,name,desc])=>{const b=E('button','service-button');b.type='button';const header=E('span','service-icon-row');addGlyph(header,({proxy:'shield',app:'code',db:'database',smtp:'mail',imap:'user',php:'gear',sql:'database',dkim:'shield'})[id]);header.append(E('span','service-led'));b.append(header,E('strong','',name),E('small','',desc),E('span','service-state'));b.addEventListener('click',()=>{state[id]=!state[id];update();});racks.append(b);buttons.push(b);});
  const reset=E('button','button secondary',T('Restore services','Ripristina servizi'));reset.type='button';reset.addEventListener('click',()=>{services.forEach(s=>state[s[0]]=true);update();});
  box.append(racks,results,reset);stage.append(box);
  function update(){
   buttons.forEach((b,i)=>{const on=state[services[i][0]];b.classList.toggle('is-off',!on);b.setAttribute('aria-pressed',String(on));b.querySelector('.service-state').textContent=on?'ON':'OFF';});
-  const requests=[[T('Web request','Richiesta web'),['proxy','app','db']],[T('Incoming email','Posta in ingresso'),['smtp']],[T('Read mailbox','Lettura casella'),['imap']]];
+  const requests=[[T('Web request','Richiesta web'),['proxy','app','db']],[T('Static frontend','Frontend statico'),['proxy']],[T('WordPress / WooCommerce','WordPress / WooCommerce'),['proxy','php','sql']],[T('Incoming email','Posta in ingresso'),['smtp']],[T('Read mailbox','Lettura casella'),['imap']],[T('DKIM-signed outgoing mail','Posta in uscita con firma DKIM'),['smtp','dkim']]];
   results.replaceChildren(...requests.map(([label,ids])=>{const missing=ids.filter(id=>!state[id]);const row=E('div','service-result');row.append(E('strong','',label),E('span',missing.length?'failure':'success',missing.length?T('Blocked: ','Bloccata: ')+missing.map(id=>services.find(s=>s[0]===id)[1]).join(', '):T('Available','Disponibile')));return row;}));
  }update();
 }
