@@ -2521,5 +2521,38 @@
     }
   }
 });
+  // Connect the personal VPS case to its actual hosted application.
+  const hostedAutocat = projects.find(p=>p.id==='autocat');
+  const hostedMyca = projects.find(p=>p.id==='myca');
+  const mycaHosting = {
+  "en": {
+    "architecture": "Self-managed Debian VPS hosting. NGINX serves static content and routes Node.js applications; PHP-FPM and MariaDB support WordPress/WooCommerce. PM2 and systemd manage application processes. Mail services use Postfix, Dovecot and OpenDKIM. MYCA also involved Angular SSR, custom Strapi APIs, MongoDB and Git hooks. OVHcloud is the hosting context for the personal VPS. The personal VPS hosts AUTOCaT and its dedicated Strapi backend.",
+    "step": "I repeated the infrastructure work on my own OVHcloud Debian VPS, bringing together website hosting, e-commerce and JavaScript applications. This personal implementation is distinct from the MYCA client environment. It demonstrates the ability to configure and operate an entire server independently across different technology stacks. A concrete example is AUTOCaT: the video segmentation application and its dedicated Strapi backend run on this personal VPS."
+  },
+  "it": {
+    "architecture": "Hosting autogestito su VPS Debian. NGINX serve contenuti statici e instrada le applicazioni Node.js; PHP-FPM e MariaDB supportano WordPress/WooCommerce. PM2 e systemd gestiscono i processi applicativi. I servizi email utilizzano Postfix, Dovecot e OpenDKIM. MYCA comprendeva anche Angular SSR, API Strapi personalizzate, MongoDB e Git hooks. OVHcloud è il contesto di hosting della VPS personale. La VPS personale ospita AUTOCaT e il suo backend Strapi dedicato.",
+    "step": "Ho ripetuto il lavoro infrastrutturale sulla mia VPS Debian OVHcloud, riunendo hosting di siti, e-commerce e applicazioni JavaScript. L’implementazione personale è distinta dall’ambiente cliente MYCA. Dimostra la capacità di configurare e gestire autonomamente un intero server con stack tecnologici differenti. Un esempio concreto è AUTOCaT: l’applicazione di segmentazione video e il suo backend Strapi dedicato girano su questa VPS personale."
+  }
+};
+  const autocatHosting = {
+  "en": {
+    "architecture": "Angular 15, FFmpeg, MySQL and Python or Node.js backend depending on version. AUTOCaT and its dedicated Strapi backend run on my self-managed Debian VPS at OVHcloud.",
+    "step": "I developed the Angular 15 frontend and set up Debian hosting, NGINX, PM2 and Git hooks. AUTOCaT and its dedicated Strapi backend run on my own OVHcloud VPS, configured entirely from the command line.",
+    "scope": "No accuracy, speed or usage metrics are claimed. Hosting is described from my direct knowledge; public availability has not been independently checked."
+  },
+  "it": {
+    "architecture": "Angular 15, FFmpeg, MySQL e backend Python o Node.js a seconda della versione. AUTOCaT e il suo backend Strapi dedicato girano sulla mia VPS Debian OVHcloud autogestita.",
+    "step": "Ho sviluppato il frontend Angular 15 e configurato hosting Debian, NGINX, PM2 e Git hooks. AUTOCaT e il suo backend Strapi dedicato girano sulla mia VPS OVHcloud, configurata interamente da riga di comando.",
+    "scope": "Non vengono dichiarate metriche di precisione, velocità o utilizzo. L’hosting è descritto sulla base della mia esperienza diretta; la disponibilità pubblica non è stata verificata indipendentemente."
+  }
+};
+  for(const lang of ['en','it']){
+    hostedMyca[lang].architecture=mycaHosting[lang].architecture;
+    hostedMyca[lang].detail.steps[6].text=mycaHosting[lang].step;
+    hostedAutocat[lang].architecture=autocatHosting[lang].architecture;
+    hostedAutocat[lang].detail.steps[2].text=autocatHosting[lang].step;
+    hostedAutocat[lang].detail.scope=autocatHosting[lang].scope;
+  }
+  if(!hostedAutocat.tags.includes('OVHcloud'))hostedAutocat.tags.push('OVHcloud');
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);

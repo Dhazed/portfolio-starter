@@ -664,7 +664,7 @@
     stroke(s,'M98 135H144M192 135H231V120H265M231 135V211H265M231 211V302H265M550 211H629M550 302H629','signal');
     const rows=[
       {y:85,icon:'monitor',name:'STATIC FRONTENDS',sub:'Angular / document root'},
-      {y:176,icon:'code',name:'NODE.JS / STRAPI',sub:'PM2 / systemd'},
+      {y:176,icon:'code',name:'NODE.JS / STRAPI',sub:'AUTOCaT / PM2 / systemd'},
       {y:267,icon:'gear',name:'PHP-FPM',sub:'WordPress / WooCommerce'}
     ];
     rows.forEach(v=>{rect(s,265,v.y,285,70,'surface',7);symbol(s,v.icon,279,v.y+15,40,true);textAt(s,331,v.y+29,v.name,'label');textAt(s,331,v.y+51,v.sub,'small');});
