@@ -2320,28 +2320,28 @@
 };
   const explanatoryCopy={
   "hero.explain.harmonic": [
-    "Nested harmonic contours evolve continuously. Pointer movement injects a local deformation; damping gradually restores the underlying structure.",
-    "Contorni armonici concentrici evolvono nel tempo. Il movimento del mouse introduce una deformazione locale; lo smorzamento riporta gradualmente le curve alla struttura di base."
+    "The superposition of sinusoidal functions generates complex geometric shapes from simple mathematical rules.",
+    "La sovrapposizione di funzioni sinusoidali genera forme geometriche complesse a partire da semplici regole matematiche."
   ],
   "hero.explain.orbital": [
-    "Several rotating elliptical trajectories share a reference frame. Move the pointer to perturb the orbits and observe how their geometry changes together.",
-    "Diverse traiettorie ellittiche ruotano in un riferimento comune. Muovi il puntatore per perturbare le orbite e osservare come cambia la loro geometria."
+    "Animated elliptical trajectories explore eccentricity, rotation and motion along parametric paths.",
+    "Traiettorie ellittiche animate esplorano eccentricità, rotazione e movimento lungo percorsi parametrici."
   ],
   "hero.explain.flow": [
-    "Streamlines are traced by stepping through a computational vector field. The pointer changes the local direction and highlights the nearest trajectory.",
-    "Le linee di flusso vengono tracciate integrando un campo vettoriale computazionale. Il puntatore modifica localmente la direzione e mette in evidenza la traiettoria più vicina."
+    "A set of trajectories reveals the behavior of a numerically computed vector field.",
+    "Un insieme di traiettorie rende visibile il comportamento di un campo di direzioni calcolato numericamente."
   ],
   "hero.explain.wave": [
-    "Interference fringes represent differences in distance between several moving sources. The highlighted pattern shows where the wave contributions align.",
-    "Le frange di interferenza rappresentano differenze di distanza tra più sorgenti in movimento. La curva evidenziata mostra una condizione di allineamento dei contributi ondulatori."
+    "Interference fringes visualize phase differences associated with waves from multiple sources.",
+    "Le frange di interferenza visualizzano le differenze di fase associate alle onde provenienti da più sorgenti."
   ],
   "hero.explain.chaos": [
-    "A numerical integration of the Lorenz system produces a projected attractor. Movement introduces a small perturbation into the model, revealing changing trajectories.",
-    "L’integrazione numerica del sistema di Lorenz produce un attrattore proiettato sul piano. Il movimento introduce una piccola perturbazione nel modello, mostrando traiettorie differenti."
+    "The Lorenz attractor shows how deterministic equations can produce complex trajectories sensitive to perturbations.",
+    "L’attrattore di Lorenz mostra come un sistema di equazioni deterministiche possa produrre traiettorie complesse e sensibili alle perturbazioni."
   ],
   "hero.explain.connection": [
-    "A computational study, not a physical measurement: inputs alter a model, state changes over time, and the response can be observed. The same perspective guides my approach to software systems.",
-    "Uno studio computazionale, non una misura fisica: gli input modificano un modello, lo stato evolve nel tempo e il comportamento diventa osservabile. È lo stesso approccio che applico ai sistemi software."
+    "An exploration of mathematics through code, driven by curiosity about how mathematical models behave and how we can interact with them visually.",
+    "Un’esplorazione della matematica attraverso il codice, nata dalla curiosità di osservare e manipolare visivamente il comportamento dei modelli matematici."
   ],
   "hero.hint": [
     "Move the mouse · Click to perturb",
@@ -2554,5 +2554,7 @@
     hostedAutocat[lang].detail.scope=autocatHosting[lang].scope;
   }
   if(!hostedAutocat.tags.includes('OVHcloud'))hostedAutocat.tags.push('OVHcloud');
+  ui.en['hero.explain.title'] = "Living Geometry — A computational playground";
+  ui.it['hero.explain.title'] = "Living Geometry — Un laboratorio computazionale";
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);
