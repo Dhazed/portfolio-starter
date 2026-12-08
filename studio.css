@@ -133,3 +133,5 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .archive-section.work .filters .filter.active:hover{color:var(--paper)}
 .archive-table-head span:last-child{white-space:nowrap;font-size:9px}
 @media(max-width:760px){.archive-section.work .work-stage:not(.is-filtered) .project[data-id="myca"]{grid-template-columns:1.8rem minmax(0,1fr) 1.5rem;gap:.6rem;}.feature-case .feature-visual .study{max-height:none;}}
+
+.case-spread .case-visual.is-portrait .study,.case-spread .case-visual.is-portrait figcaption{width:100%;margin-inline:0;}

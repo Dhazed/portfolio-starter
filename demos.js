@@ -38,7 +38,7 @@ function industry(stage,{lang}){
  box.append(palette,canvas,inspector,signals);stage.append(box);
  function draw(){
   canvas.replaceChildren();
-  items.forEach((item,index)=>{const b=E('button','plant-node'+(selected===item.key?' selected':''));b.type='button';const bound=nodes[item.node];b.append(E('span','machine-symbol',types[item.type][2]),E('strong','',types[item.type][1]+' '+(index+1)),E('small',bound?(bound.on?'RUN':'STOP'):'UNBOUND'));b.setAttribute('aria-pressed',String(selected===item.key));b.classList.toggle('running',Boolean(bound?.on));b.addEventListener('click',()=>{selected=item.key;draw();});canvas.append(b);});
+  items.forEach((item,index)=>{const b=E('button','plant-node'+(selected===item.key?' selected':''));b.type='button';const bound=nodes[item.node];b.append(E('span','machine-symbol',types[item.type][2]),E('strong','',types[item.type][1]+' '+(index+1)),E('small','machine-state',bound?(bound.on?'RUN':'STOP'):'UNBOUND'));b.setAttribute('aria-pressed',String(selected===item.key));b.classList.toggle('running',Boolean(bound?.on));b.addEventListener('click',()=>{selected=item.key;draw();});canvas.append(b);});
   inspector.replaceChildren();
   const item=items.find(i=>i.key===selected);
   if(item){

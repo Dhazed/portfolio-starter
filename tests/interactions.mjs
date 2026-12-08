@@ -1,0 +1,55 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+class Node {
+ constructor(tag){this.tagName=tag;this.children=[];this.textContent='';this.attrs={};this.listeners={};this.className='';this.value='';this.checked=false;this.classList={toggle:(name,on)=>{let names=this.className.split(/\s+/).filter(Boolean).filter(n=>n!==name);if(on)names.push(name);this.className=names.join(' ');}};}
+ append(...nodes){this.children.push(...nodes)}
+ replaceChildren(...nodes){this.children=nodes}
+ setAttribute(k,v){this.attrs[k]=String(v)}
+ getAttribute(k){return this.attrs[k]??null}
+ addEventListener(k,fn){(this.listeners[k]??=[]).push(fn)}
+ fire(k){for(const fn of this.listeners[k]??[])fn({target:this})}
+ querySelector(selector){return all(this,n=>selector.startsWith('.')?n.className.split(' ').includes(selector.slice(1)):n.tagName===selector)[0]??null}
+}
+function all(node,predicate){return [...(predicate(node)?[node]:[]),...node.children.flatMap(n=>all(n,predicate))]}
+const textOf=n=>n.textContent+n.children.map(textOf).join(' ');
+const document={createElement:t=>new Node(t),createElementNS:(_,t)=>new Node(t)};
+const sandbox={window:{},document};
+vm.runInNewContext(fs.readFileSync(new URL('../demos.js',import.meta.url),'utf8'),sandbox);
+vm.runInNewContext(fs.readFileSync(new URL('../studio.js',import.meta.url),'utf8'),sandbox);
+const demos=sandbox.window.PORTFOLIO_DEMOS;
+const check=(condition,message)=>{if(!condition)throw Error(message);};
+for(const lang of ['en','it']){
+ const energy=new Node('main');demos.energy(energy,{lang});
+ const energyInputs=all(energy,n=>n.tagName==='input');
+ check(textOf(energy).includes('1850 W'),'default load shedding');
+ energyInputs[0].value='500';energyInputs[0].fire('input');
+ check(textOf(energy).includes('200 W'),'power limit updates connected load');
+ energyInputs[1].checked=false;energyInputs[1].fire('change');
+ check(textOf(energy).includes('3650 W'),'automatic toggle restores requested loads');
+ const system=new Node('main');demos.myca(system,{lang});
+ const buttons=all(system,n=>n.className.split(' ').includes('service-button'));
+ buttons[2].fire('click');
+ check(textOf(system).includes(lang==='it'?'Bloccata: MongoDB':'Blocked: MongoDB'),'database failure affects web request');
+ check(buttons[2].getAttribute('aria-pressed')==='false','service switch state');
+ const plant=new Node('main');demos.industry(plant,{lang});
+ const firstPalette=all(plant,n=>n.className==='plant-palette')[0];
+ firstPalette.children[2].fire('click');
+ let components=all(plant,n=>n.className.split(' ').includes('plant-node'));
+ check(components.length===3,'add plant component');
+ const binding=all(plant,n=>n.tagName==='select')[0];
+ binding.value='2';binding.fire('change');
+ components=all(plant,n=>n.className.split(' ').includes('plant-node'));
+ check(textOf(components[2]).includes('STOP'),'selected node bound to inactive signal');
+ const signals=all(plant,n=>n.className==='signal-switch');
+ signals[2].fire('click');
+ components=all(plant,n=>n.className.split(' ').includes('plant-node'));
+ check(textOf(components[2]).includes('RUN'),'signal propagates to bound component');
+ const host=new Node('main');sandbox.window.PORTFOLIO_STUDIO.mount(host,lang);
+ const original=all(host,n=>n.tagName==='path').map(n=>n.getAttribute('d')).join('');
+ const sliders=all(host,n=>n.tagName==='input');sliders[0].value='3';sliders[0].fire('input');
+ check(original!==all(host,n=>n.tagName==='path').map(n=>n.getAttribute('d')).join(''),'geometry responds to parameter');
+ const tabs=all(host,n=>n.className==='instrument-tab');tabs[1].fire('click');
+ check(tabs[1].getAttribute('aria-pressed')==='true','interference model selectable');
+}
+console.log('interactive: three system demos and parametric instrument respond in both languages');

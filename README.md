@@ -34,4 +34,4 @@ The V2 homepage separates five selected studies from a searchable index of all 1
 
 Run locally with `python3 -m http.server 8000` and open `http://localhost:8000/`. No build step or external runtime dependencies.
 
-Checks: `node tests/i18n.mjs`, `node tests/case.mjs`, `node tests/hero.mjs`, `node tests/geometry.mjs`, `node tests/studio.mjs`.
+Checks: `node tests/i18n.mjs`, `node tests/case.mjs`, `node tests/hero.mjs`, `node tests/geometry.mjs`, `node tests/studio.mjs`, `node tests/interactions.mjs`.
