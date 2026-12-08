@@ -189,5 +189,18 @@ if(JSON.stringify(ripple.strokes[10].points)===JSON.stringify(ref.strokes[10].po
 const animated=recordHarmonic({motion:2});
 if(JSON.stringify(animated.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: time evolution');
 
+// All five readouts are populated by the actual draw routine.
+for (const id of ['harmonic','orbital','flow','wave','chaos']) {
+  const mock = {save(){},restore(){},setLineDash(){},beginPath(){},moveTo(){},lineTo(){},arc(){},stroke(){},fill(){}};
+  const base = {width:500,height:400,spec:api.specForModel(id,'2026-12-08'),previous:null,blend:1,motion:0,scroll:0,samples:110,energy:0,presence:0,pointerActive:true,pointerX:290,pointerY:190,impulses:[],theme:{signal:'#ce4c29',ink:'#171717',graphite:'#85847E'}};
+  const idle={},hot={},animated={};
+  api.models[id].draw(mock,{...base,mathReadout:idle});
+  api.models[id].draw(mock,{...base,energy:1,presence:1,impulses:[{on:true,x:290,y:190,age:.4,amp:1}],mathReadout:hot});
+  api.models[id].draw(mock,{...base,motion:2,mathReadout:animated});
+  if(idle.id!==id||!idle.equations.length||!idle.parameters.length)fail(id+' missing live math');
+  if(idle.peak!==0||!(hot.peak>0)||hot.peak>hot.cap+1e-8||hot.rings!==1||hot.ringRadius<=0)fail(id+' invalid perturbation readout');
+  if(JSON.stringify(idle.parameters)===JSON.stringify(animated.parameters))fail(id+' stale animated parameters');
+  if(hot.parameters.some(p=>typeof p[1]==='number'&&!Number.isFinite(p[1])))fail(id+' nonfinite parameter');
+}
 if (failed) process.exit(1);
 console.log('geometry ok: ' + seen.size + ' daily fields, blend and damping stable');

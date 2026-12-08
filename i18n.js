@@ -2556,5 +2556,28 @@
   if(!hostedAutocat.tags.includes('OVHcloud'))hostedAutocat.tags.push('OVHcloud');
   ui.en['hero.explain.title'] = "Living Geometry — A computational playground";
   ui.it['hero.explain.title'] = "Living Geometry — Un laboratorio computazionale";
+  const equationLabels = {
+  "hero.math.title": [
+    "Model equations",
+    "Equazioni del modello"
+  ],
+  "hero.math.parameters": [
+    "Live parameters",
+    "Parametri in tempo reale"
+  ],
+  "hero.math.disturbance": [
+    "Pointer deformation + click waves",
+    "Deformazione del puntatore + onde al clic"
+  ],
+  "hero.math.help": [
+    "Parameter guide",
+    "Guida ai parametri"
+  ],
+  "hero.math.note": [
+    "The equations define the model; the numbers are actual rendering parameters. A is the pointer-push amplitude, σᴅ its spread, p the pointer relative to the center, N the number of active click waves, R the latest wave radius and B its amplitude. The maximum displacement is measured across rendered samples, after the displacement cap. Lengths are in canvas pixels, not physical measurements. Orbital values refer to the highlighted ellipse. For the flow equation, q, p and the vortex centers are normalized by the field scale, and J rotates a vector by 90°.",
+    "Le equazioni definiscono il modello; i numeri sono i parametri effettivi del rendering. A è l’ampiezza della spinta del puntatore, σᴅ la sua estensione, p la posizione del puntatore rispetto al centro, N il numero di onde attive, R il raggio dell’ultima onda e B la sua ampiezza. Lo spostamento massimo è misurato sui punti disegnati, dopo l’applicazione del limite. Le lunghezze sono in pixel del canvas, non misure fisiche. Per Orbital i valori si riferiscono all’ellisse evidenziata. Nel campo vettoriale, q, p e i centri dei vortici sono normalizzati rispetto alla scala del campo e J ruota un vettore di 90°."
+  ]
+};
+  for(const [key, values] of Object.entries(equationLabels)){ui.en[key]=values[0];ui.it[key]=values[1];}
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);

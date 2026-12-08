@@ -82,6 +82,17 @@
             </div>
           </div>
           <div class="model-explanation"><p class="model-description" data-i18n="hero.explain.title">Living Geometry — A computational playground</p><p data-i18n="hero.explain.connection">An exploration of mathematics through code, driven by curiosity about how mathematical models behave and how we can interact with them visually.</p><p class="model-description" data-geometry-description data-i18n="hero.explain.harmonic">The superposition of sinusoidal functions generates complex geometric shapes from simple mathematical rules.</p></div>
+          <div class="geometry-math">
+            <p class="geometry-math-label" data-i18n="hero.math.title">Model equations</p>
+            <div class="geometry-equation" data-geometry-formula>rᵢ/s = 0.25 + 0.027i + 0.12 sin(5θ + 0.16i + φ) + 0.07 cos(3θ − 0.12i − 0.6φ)</div>
+            <p class="geometry-math-label" data-i18n="hero.math.parameters">Live parameters</p>
+            <p class="geometry-parameters" data-geometry-parameters>—</p>
+            <p class="geometry-math-label" data-i18n="hero.math.disturbance">Pointer deformation + click waves</p>
+            <div class="geometry-deformation">Δqₘ = A exp(−‖q−p‖² / 2σᴅ²) û<br>Δq𝓌 = B exp(−(d−R)² / 2w²) û</div>
+            <p class="geometry-parameters" data-geometry-perturbation>—</p>
+            <p class="geometry-measured" data-geometry-measured>—</p>
+            <details class="geometry-math-note"><summary data-i18n="hero.math.help">Parameter guide</summary><p data-i18n="hero.math.note">The equations define the model; the numbers are actual rendering parameters. A is the pointer-push amplitude, σᴅ its spread, p the pointer relative to the center, N the number of active click waves, R the latest wave radius and B its amplitude. The maximum displacement is measured across rendered samples, after the displacement cap. Lengths are in canvas pixels, not physical measurements. Orbital values refer to the highlighted ellipse. For the flow equation, q, p and the vortex centers are normalized by the field scale, and J rotates a vector by 90°.</p></details>
+          </div>
         </figcaption>
       </figure>
     </section>

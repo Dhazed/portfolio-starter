@@ -231,6 +231,24 @@
     deform(frame, field.cx + field.unit * r * Math.cos(angle) * field.aspect, field.cy + field.unit * r * Math.sin(angle));
   }
 
+  // Readouts are taken from the same frame and variables used to draw.
+  function captureMath(frame, id, equations, parameters) {
+    if (!frame.mathReadout) return;
+    const cap = field.unit * 0.15;
+    const active = (frame.impulses || []).filter(item => item.on);
+    const latest = active.reduce((a,b) => !a || b.age < a.age ? b : a, null);
+    Object.assign(frame.mathReadout, {
+      id, equations, parameters,
+      push: field.hot ? Math.min(field.push, cap) : 0,
+      sigma: field.sigma, cap,
+      pointerX: frame.pointerX - field.cx, pointerY: frame.pointerY - field.cy,
+      rings: active.length, ringRadius: latest ? latest.age * field.unit * 0.62 : null,
+      ringWidth: field.unit * 0.14,
+      ringAmplitude: latest ? Math.exp(-latest.age * 0.38) * latest.amp * Math.min(field.unit * FORCE.wave, cap) : 0,
+      peak: 0
+    });
+  }
+  function mathNumber(v) { return Number.isFinite(v) ? v.toFixed(2) : '—'; }
   function deform(frame, x, y) {
     let ox = x;
     let oy = y;
@@ -263,6 +281,7 @@
     const dx = ox - x;
     const dy = oy - y;
     const moved = Math.hypot(dx, dy);
+    if (frame.mathReadout) frame.mathReadout.peak = Math.max(frame.mathReadout.peak, Math.min(moved, cap));
     if (moved > cap) {
       out.x = x + (dx / moved) * cap;
       out.y = y + (dy / moved) * cap;
@@ -370,7 +389,12 @@
       field.sigma = s * Math.sqrt(0.14);
       field.hot = frame.energy > 0.001 && frame.presence > 0.001 && frame.pointerActive;
       field.push = frame.energy * frame.presence * 26;
-
+      captureMath(frame, 'harmonic', [
+        'rᵢ/s = 0.25 + 0.027i',
+        '+ 0.12 sin(5θ + 0.16i + φ)',
+        '+ 0.07 cos(3θ − 0.12i − 0.6φ)',
+        'qᵢ = rᵢ (cos θ, sin θ)'
+      ], [['φ', t, 'rad'], ['s', s, 'px'], ['i', '0…23', '']]);
       ctx.save();
       ctx.strokeStyle = '#c8c6bd';
       ctx.lineWidth = 0.5;
@@ -441,6 +465,14 @@
         const ox = Math.cos(spec.phase0 + i * 2.05) * field.unit * 0.1;
         const oy = Math.sin(spec.phase0 * 0.65 + i * 1.65) * field.unit * 0.08;
         orbits.push({ major, minor, rot, ox, oy, accent: i === spec.accent });
+      }
+      if (frame.mathReadout) {
+        const orbit = orbits.find(o => o.accent) || orbits[0];
+        const angle = spec.phase0 + frame.motion * spec.rateB * 0.45 + orbits.indexOf(orbit) * 2.15;
+        captureMath(frame, 'orbital', [
+          'q(θ) = o + R(α) (a cos θ, b sin θ)',
+          'θ(t) = φ₀ + 0.45 ωt + 2.15i'
+        ], [['a', orbit.major, 'px'], ['b', orbit.minor, 'px'], ['α', orbit.rot, 'rad'], ['θ', angle % (2*Math.PI), 'rad']]);
       }
       for (let i = 0; i < orbits.length; i += 1) {
         const orbit = orbits[i];
@@ -564,6 +596,18 @@
             nearest = line;
           }
         }
+      }
+      if (frame.mathReadout) {
+        const c1x = -0.3 + 0.07 * Math.sin(frame.motion * spec.rateA + spec.phase0);
+        const c1y = 0.18 * Math.cos(spec.phase0);
+        const c2x = 0.28 + 0.05 * Math.cos(frame.motion * spec.rateB);
+        const gain = frame.energy > 0.02 && frame.pointerActive ? 0.22 * frame.energy : 0;
+        captureMath(frame, 'flow', [
+          'G(q,c) = J(q−c) / (‖q−c‖² + 0.06)',
+          'v = 0.18G(q,c₁) − 0.15G(q,c₂)',
+          '+ (0.11 cos(φ₀ + f qᵧ), 0.08 sin(g qₓ − φ₀))',
+          '+ κ G(q,p) ; dq/dℓ = v/‖v‖'
+        ], [['c₁', '('+mathNumber(c1x)+', '+mathNumber(c1y)+')',''], ['c₂', '('+mathNumber(c2x)+', −0.16)',''], ['φ₀', spec.phase0, 'rad'], ['f', spec.freq, ''], ['g', spec.freqB, ''], ['κ', gain, '']]);
       }
       const limitX = field.unit * 0.84;
       const limitY = field.unit * 0.76;
@@ -717,6 +761,11 @@
         }
       });
       ctx.restore();
+      captureMath(frame, 'wave', [
+        '|‖q−f₁‖ − ‖q−f₂‖| = |m| λ',
+        'a = |m|λ/2 ; b = √(c²−a²)',
+        'x = ±a cosh u ; y = b sinh u'
+      ], [['λ₁₂', lambda, 'px'], ['λ₂₃', lambda * 0.92, 'px'], ['c₁₂', Math.hypot(f2x-f1x,f2y-f1y)/2, 'px'], ['α', axis, 'rad']]);
       const half = (spec.curveCount - 1) / 2;
       for (let order = -half; order <= half; order += 1) {
         drawFringe(ctx, frame, f1x, f1y, f2x, f2y, order, lambda, order === 0);
@@ -820,6 +869,11 @@
       const cp = Math.cos(pitch);
       const sp = Math.sin(pitch);
       const scale = field.unit * 0.026;
+      captureMath(frame, 'chaos', [
+        'ẋ = σ(y − x)',
+        'ẏ = x(ρ − z) − y + ε',
+        'ż = xy − βz'
+      ], [['σ', spec.sigma, ''], ['ρ', spec.rho, ''], ['β', spec.beta, ''], ['ε', nudge, ''], ['yaw', yaw, 'rad'], ['pitch', pitch, 'rad']]);
       const pts = new Array(steps * 2);
       for (let i = 0; i < steps; i += 1) {
         lorenzStep(spec, state, dt, nudge);
@@ -955,6 +1009,12 @@
     const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
     const caption = nodes.querySelector('.hero-caption');
     const explanation = nodes.querySelector('[data-geometry-description]');
+    const formula = nodes.querySelector('[data-geometry-formula]');
+    const parameters = nodes.querySelector('[data-geometry-parameters]');
+    const perturbation = nodes.querySelector('[data-geometry-perturbation]');
+    const measured = nodes.querySelector('[data-geometry-measured]');
+    let lastMath = -Infinity;
+    let mathId = '';
     const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1252,7 +1312,25 @@
         env.previous = specForModel(model.id, prevKey);
         env.blend = 1;
       }
+      const now = performance.now();
+      const readMath = model === shownModel && formula && (mathId !== model.id || now - lastMath >= 125);
+      env.mathReadout = readMath ? {} : null;
       model.draw(ctx, env);
+      if (readMath && env.mathReadout.id) {
+        const m = env.mathReadout;
+        lastMath = now;
+        if (mathId !== m.id) formula.textContent = m.equations.join('\n');
+        mathId = m.id;
+        if (parameters) parameters.textContent = m.parameters.map(([key,value,unit]) =>
+          key + ' = ' + (typeof value === 'number' ? mathNumber(value) : value) + (unit ? ' ' + unit : '')
+        ).join('   ·   ');
+        if (perturbation) perturbation.textContent =
+          'A = ' + mathNumber(m.push) + ' px  ·  σᴅ = ' + mathNumber(m.sigma) + ' px\n' +
+          'p = (' + mathNumber(m.pointerX) + ', ' + mathNumber(m.pointerY) + ') px\n' +
+          'N = ' + m.rings + '  ·  R = ' + mathNumber(m.ringRadius) + ' px  ·  B = ' + mathNumber(m.ringAmplitude) + ' px';
+        if (measured) measured.textContent = 'max ‖Δq‖ = ' + mathNumber(m.peak) + ' px';
+      }
+      env.mathReadout = null;
     }
 
     function step(dt, nowMs) {
@@ -1403,6 +1481,7 @@
       presence = 0;
       pointer.inside = false;
       impulses.clear();
+      lastMath = -Infinity;
       render();
       publish(performance.now(), true);
     }
@@ -1557,6 +1636,7 @@
         start();
       }
       plate.setAttribute('data-geometry-model', next.id);
+      lastMath = -Infinity;
       syncLabels();
       render();
     }

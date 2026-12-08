@@ -235,3 +235,13 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 /* Eight service switches in the extended infrastructure model. */
 .service-rack{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.service-rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Mathematical instrument readout — sampled from the actual render. */
+.geometry-math{margin-top:.85rem;padding:1rem 0 0;border-top:1px solid var(--grid);display:grid;gap:.45rem;min-width:0}
+.geometry-math-label{font:500 10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-quiet);margin-top:.35rem}
+.geometry-equation,.geometry-deformation{font:400 clamp(11px,1.1vw,13px)/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums}
+.geometry-equation{min-height:6.8em;padding:.6rem .7rem;border-left:2px solid var(--orange);background:var(--well)}
+.geometry-parameters{font:500 11px/1.7 var(--mono);font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--orange);min-height:1.7em}
+.geometry-measured{font:500 11px/1.5 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);border-top:1px solid var(--grid);padding-top:.5rem}
+.geometry-math-note{font-size:.77rem;line-height:1.55;color:var(--ink-quiet)}.geometry-math-note summary{cursor:pointer;min-height:28px;display:list-item;padding:.35rem 0}
+.geometry-math-note p{margin:.35rem 0 .6rem}
