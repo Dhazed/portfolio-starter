@@ -171,3 +171,34 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .case-boundary{grid-column:1/-1;padding:1.5rem 0;max-width:65rem}.case-boundary p:not(.index){font-size:.9rem;line-height:1.7;color:var(--ink-quiet)}
 .case-demo-link{display:inline-block;margin-top:1.5rem;padding-bottom:.25rem;border-bottom:1px solid var(--orange);font-weight:500}
 @media(max-width:760px){.hero .hero-plate{aspect-ratio:1}.hero .hero-footnote{flex-wrap:wrap}.hero .hero-hint{max-width:9rem}.case-narrative{grid-template-columns:1fr;gap:1.25rem}.case-narrative-shell{padding-top:1.8rem}.walkthrough-step{grid-template-columns:2.3rem minmax(0,1fr);gap:.8rem}.walkthrough-body p{font-size:1rem}.case-walkthrough{padding-top:1.6rem}}
+
+/* Domain illustrations / iconography. Monochrome pictograms with one signal color. */
+.domain-glyph{stroke:currentColor;fill:none}.domain-glyph.domain-accent{stroke:var(--orange)}
+.theme-icon{display:inline-block;width:24px;height:24px;flex:none;vertical-align:middle;overflow:visible}
+.feature-label>.theme-icon{width:26px;height:26px;color:var(--orange)}
+.archive-category{display:flex!important;align-items:center;gap:.45rem}
+.archive-category .theme-icon{width:19px;height:19px;color:var(--orange)}
+.case-intro .eyebrow .theme-icon{width:28px;height:28px;color:var(--orange)}
+.method-icon{color:var(--ink);display:block;margin:.2rem 0 .35rem}.method-icon .theme-icon{width:31px;height:31px}
+.lab-icon{color:var(--paper)}.lab-icon .theme-icon{width:67px;height:67px}
+.study .atlas-eyebrow{font:500 13px var(--mono);letter-spacing:.04em;fill:currentColor;opacity:.76}
+.study .atlas-label{font:500 19px var(--display);letter-spacing:-.02em;fill:currentColor}
+.study .atlas-small{font:400 13px var(--mono);letter-spacing:0;fill:currentColor;opacity:.8}
+.study .atlas-metric{font:500 30px var(--mono);letter-spacing:-.055em;fill:currentColor}
+.atlas-surface,.atlas-screen{fill:currentColor;fill-opacity:.035;stroke:currentColor;stroke-width:1;stroke-opacity:.55}
+.atlas-boundary{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:6 6;opacity:.65}
+.atlas-selected{fill:var(--orange);fill-opacity:.08;stroke:var(--orange);stroke-width:1.75}
+.atlas-machine,.atlas-phone,.atlas-face{fill:currentColor;fill-opacity:.07;stroke:currentColor;stroke-width:1.2}
+.atlas-side{fill:currentColor;fill-opacity:.13;stroke:currentColor;stroke-width:1}
+.atlas-slot,.atlas-roller{fill:currentColor;fill-opacity:.04;stroke:currentColor;stroke-opacity:.5;stroke-width:1}
+.atlas-disc{fill:currentColor;fill-opacity:.035;stroke:currentColor;stroke-opacity:.28;stroke-width:1.25}
+.atlas-disc-accent{fill:var(--orange);fill-opacity:.10;stroke:var(--orange);stroke-width:1.5}
+.atlas-dot{fill:currentColor}.atlas-dot-accent{fill:var(--orange)}
+.feature-visual{padding:1.1rem;background:var(--well)}
+.feature-case .feature-visual .study{max-height:380px}
+.feature-case:first-child .feature-visual .study{max-height:500px}
+.feature-case:first-child .feature-visual .study text,.case-visual.on-dark .study text{fill:var(--paper)}
+.feature-case:first-child .domain-accent,.case-visual.on-dark .domain-accent{stroke:#f18a66}
+.case-visual .study{width:100%;height:auto}.case-spread .case-visual.is-portrait .study{width:100%}
+.case-spread .case-visual{padding:clamp(.65rem,1.8vw,1.4rem)}
+@media(max-width:760px){.feature-case .feature-visual .study{max-height:none}.feature-visual{padding:.75rem}.method-icon .theme-icon{width:27px;height:27px}}

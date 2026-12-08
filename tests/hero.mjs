@@ -70,3 +70,7 @@ if (!ink.attrs.d.startsWith(expected)) fail('parametric chord field changed: ' +
 
 if (failed) process.exit(1);
 console.log(`hero ok: ${vbW}×${vbH}, ${moves} chords`);
+
+const domainCases=[['infrastructure','myca'],['industry','industry'],['mobile','retail'],['energy','energy'],['travel','travel'],['health','health'],['hardware','metallens'],['hardware','fpga'],['video','autocat'],['video','rtm'],['ai','ai'],['network','concurrent'],['network','banking'],['health','meedox'],['mobile','psicologia'],['network','cami'],['network','leonardo'],['identity','identity']];
+for(const [visual,id] of domainCases){const plate=studies.project(visual,id);const nodes=walk(plate);if(!nodes.some(node=>cls(node).includes('domain-glyph')))throw Error(id+' missing domain illustration');const symbol=studies.projectIcon(id);if(!cls(symbol).includes('theme-icon'))throw Error(id+' missing project icon');}
+console.log('all 18 case illustrations and project glyphs verified');

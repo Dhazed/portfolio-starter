@@ -52,7 +52,8 @@ function renderProjects() {
     card.hidden=(filter!=='all'&&!p.category.includes(filter))||!searchText.includes(query);
     if(!card.hidden) visible++;
     const link=el('a','project-button',text.title);link.href=projectHref(p.id);link.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
-    const body=el('div','archive-name');body.append(el('span','project-label',text.label),link,el('p','archive-summary',text.summary));
+    const body=el('div','archive-name');
+    const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.summary));
     const role=el('div','archive-role');role.append(el('p','project-meta',text.role),el('p','archive-tech',p.tags.slice(0,4).join(' · ')));
     const arrow=el('a','archive-arrow','↗');arrow.href=projectHref(p.id);arrow.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
     card.append(el('span','index',String(i+1).padStart(2,'0')),body,role,arrow);grid.append(card);
@@ -66,21 +67,22 @@ function renderFeatured(){
   target.replaceChildren();
   projects.filter(p=>p.category.includes('featured')).forEach((p,i)=>{
     const text=p[lang],card=el('article','feature-case feature-'+p.id),figure=el('figure','feature-visual'),caption=el('figcaption','index',t('project.conceptual'));
-    if(studies?.project)figure.append(studies.project(p.visual));figure.append(caption);
+    if(studies?.project)figure.append(studies.project(p.visual,p.id));figure.append(caption);
     const content=el('div','feature-copy');
-    const lead=el('p','feature-label');lead.append(el('span','feature-no','0'+(i+1)),el('span','index',text.label));
+    const lead=el('p','feature-label');lead.append(el('span','feature-no','0'+(i+1)));if(studies?.projectIcon)lead.append(studies.projectIcon(p.id));lead.append(el('span','index',text.label));
     const link=el('a','feature-link',t('project.view'));link.href=projectHref(p.id);
     content.append(lead,el('h3','',text.title),el('p','feature-summary',text.summary),el('p','feature-challenge',text.challenge),el('p','feature-tech',p.tags.slice(0,6).join(' / ')),link);
     card.append(figure,content);target.append(card);
   });
 }
 function refreshStudio(){
+  document.querySelectorAll('[data-theme-icon]').forEach(node=>{if(studies?.icon)node.replaceChildren(studies.icon(node.getAttribute('data-theme-icon')));});
   document.querySelectorAll('[data-project-link]').forEach(a=>{a.href='project.html?id='+encodeURIComponent(a.getAttribute('data-project-link'))+(lang==='it'?'&lang=it':'')+'#project-demo';});
 
 }
 function caseBlock(label, body) {
   const section = el('section', 'case-block');
-  section.append(el('h2', '', label), body);
+  const heading=el('h2','',label);section.append(heading,body);
   return section;
 }
 function listOf(items) {
@@ -162,12 +164,12 @@ function renderProjectPage() {
   const kicker = el('p', 'eyebrow');
   const rule = el('span', 'rule');
   rule.setAttribute('aria-hidden', 'true');
-  kicker.append(rule, document.createTextNode(text.label));
+  kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
   intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
   if(typeof window.PORTFOLIO_DEMOS?.[project.id]==='function')intro.append(makeLink(t('case.try'),'#project-demo','case-demo-link',false));
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
   const frame = el('div', 'shell case-visual-frame');
-  if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual));
+  if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual,project.id));
   frame.append(el('figcaption', '', t('project.conceptual')));
   figure.append(frame);
   const story = el('div', 'shell case-story');
@@ -175,7 +177,7 @@ function renderProjectPage() {
   const narrative=el('div','case-narrative');
   if(detail){
     const overview=el('section','case-context');
-    overview.append(el('p','index',t('case.context')),el('p','case-context-text',detail.context));
+    const contextLabel=el('p','index',t('case.context'));overview.append(contextLabel,el('p','case-context-text',detail.context));
     const reading=el('aside','diagram-reading');
     reading.append(el('p','index',t('case.diagram')),el('p','',detail.diagram));
     narrative.append(overview,reading);
