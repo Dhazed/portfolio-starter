@@ -933,6 +933,7 @@
     const playIcon = pauseBtn ? pauseBtn.querySelector('.icon-play') : null;
     const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
     const caption = nodes.querySelector('.hero-caption');
+    const explanation = nodes.querySelector('[data-geometry-description]');
     const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1412,6 +1413,7 @@
             : shownModel.id === 'chaos' ? words.figureChaos
               : words.figureHarmonic;
       if (caption) caption.textContent = figureKey;
+      if (explanation) explanation.textContent = t('hero.explain.' + shownModel.id);
       if (choiceButtons && choiceButtons.length) {
         for (let i = 0; i < choiceButtons.length; i += 1) {
           const button = choiceButtons[i];

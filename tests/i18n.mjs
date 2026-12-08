@@ -36,6 +36,7 @@ for (const project of projects) {
   for (const field of fields) {
     if (!project.en[field] || !project.it[field]) fail(project.id + ' ' + field);
   }
+  for (const lang of ['en','it']) {const d=project[lang].detail;if(!d?.context||!d.steps?.length||!d.value||!d.scope||!d.diagram)fail(project.id+' '+lang+' narrative');}
   if (project.en.contribution.length !== project.it.contribution.length) fail(project.id + ' contribution length');
   if (project.en.contribution.some(s => !s) || project.it.contribution.some(s => !s)) fail(project.id + ' empty contribution');
   if (!project.en.decisions || project.en.decisions.length !== project.it.decisions.length) fail(project.id + ' decisions length');
@@ -72,7 +73,7 @@ expected.forEach(name => { if (!studies.includes('function ' + name)) fail('miss
 const htmlDiscipline = html.includes('id="discipline-board"') && !html.includes('expertise-grid');
 if (!htmlDiscipline) fail('expertise markup');
 if (html.includes('class="stats"') || html.includes('sin θ') || html.includes('class="plate"')) fail('legacy hero plate or kpi strip');
-if (!html.includes('id="studio-geometry"') || !html.includes('studio.js')) fail('parametric instrument mount');
+if (!html.includes('living-canvas') || !html.includes('geometry.js') || !html.includes('data-geometry-description')) fail('living geometry mount and explanation');
 if (ui.en['hero.meta.place'] !== 'Full Remote' || /italy|italia/i.test(ui.en['hero.meta.place'] + ui.it['hero.meta.place'])) fail('positioning location');
 if (!studies.includes('function hero') || !studies.includes('function chordField')) fail('missing hero study');
 if (!geometry.includes('prefers-reduced-motion') || !geometry.includes('pointermove') || !geometry.includes('is-static')) fail('hero motion');

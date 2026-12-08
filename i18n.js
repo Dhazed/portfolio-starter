@@ -1615,5 +1615,768 @@
   workIndex.health.it.label='FREELANCE / SANITÀ';
   ui.en['expertise.line2']='Engineering disciplines.';
   ui.it['expertise.line2']='dell’ingegneria.';
+  // Detailed engineering narratives, with an explicit documentation boundary.
+  const narrativeCopy={
+  "myca": {
+    "en": {
+      "context": "MYCA was a startup and creative agency for which I worked as CTO, project coordinator and hands-on engineer. The challenge extended beyond frontend development: application services, data, website content and email needed to coexist. Budget and control mattered, and I deliberately chose a self-managed Debian VPS to learn and assemble the infrastructure rather than relying exclusively on managed products.",
+      "steps": [
+        {
+          "title": "Infrastructure as a foundation",
+          "text": "I configured Debian from the command line, including NGINX as the entry point, UFW for firewall management and the application runtime. Working directly on the server meant adapting services to the startup while taking responsibility for their operation."
+        },
+        {
+          "title": "Mail as an independent service",
+          "text": "Postfix and Dovecot handled the mail side of the environment. Mailboxes were associated with Linux users. This required understanding the distinction between receiving messages, exposing mailbox access and managing accounts."
+        },
+        {
+          "title": "Application and data layers",
+          "text": "I used a headless Strapi backend with custom API functionality, MongoDB persistence and an Angular SSR frontend. Separating content and API concerns from presentation made it possible to design the user experience independently. I worked on custom UI/UX."
+        },
+        {
+          "title": "Delivery and operation",
+          "text": "Git hooks and PM2 supported application deployment and process management; NGINX routed requests to the hosted services. I coordinated the project while continuing to implement and configure its technical components."
+        }
+      ],
+      "value": "The central trade-off was control versus operational responsibility. Building the environment directly reduced dependence on managed platforms and increased configurability, but made server configuration, service dependencies and maintainability part of the work. The project connects backend development, Linux operations, UX and technical coordination.",
+      "scope": "The diagram reconstructs service relationships, not the original network configuration. No availability, cost savings or security performance figures are claimed.",
+      "diagram": "Follow the orange route from web entry through NGINX to Angular and Strapi. MongoDB, mail delivery and mailbox access are distinct services in the Debian environment."
+    },
+    "it": {
+      "context": "MYCA era una startup e agenzia creativa per cui ho ricoperto il ruolo di CTO, coordinatore di progetto e sviluppatore operativo. La sfida andava oltre il frontend: servizi applicativi, dati, contenuti web e posta dovevano convivere. Costi e controllo erano importanti; ho scelto intenzionalmente una VPS Debian autogestita per imparare a costruire l’infrastruttura.",
+      "steps": [
+        {
+          "title": "L’infrastruttura come fondamento",
+          "text": "Ho configurato Debian da terminale, includendo NGINX come punto di ingresso, UFW per il firewall e l’ambiente di esecuzione applicativo. Lavorare direttamente sul server mi permetteva di adattare i servizi alle esigenze della startup, assumendomi però la responsabilità del loro funzionamento."
+        },
+        {
+          "title": "La posta come servizio indipendente",
+          "text": "Postfix e Dovecot gestivano la posta. Le caselle erano associate agli utenti Linux. Occorreva distinguere ricezione dei messaggi, accesso alle caselle e gestione degli account."
+        },
+        {
+          "title": "Applicazione e dati",
+          "text": "Ho utilizzato un backend headless Strapi con API personalizzate, persistenza MongoDB e frontend Angular SSR. Separare contenuti e API dalla presentazione permetteva di progettare l’esperienza utente indipendentemente dal backend. Mi sono occupato della UI/UX personalizzata."
+        },
+        {
+          "title": "Rilascio e operatività",
+          "text": "Git hooks e PM2 supportavano il rilascio applicativo e la gestione dei processi; NGINX instradava le richieste verso i servizi ospitati. Ho coordinato il progetto continuando a implementarne e configurarne i componenti tecnici."
+        }
+      ],
+      "value": "Il compromesso centrale era controllo contro responsabilità operativa. Costruire direttamente l’ambiente limitava la dipendenza da piattaforme gestite e aumentava la configurabilità, ma rendeva configurazione, dipendenze fra servizi e manutenibilità parte del lavoro. Un’esperienza che unisce backend, operatività Linux, UX e coordinamento tecnico.",
+      "scope": "Il diagramma ricostruisce le relazioni tra servizi, non la configurazione originale della rete. Non vengono dichiarate metriche di disponibilità, risparmio o sicurezza.",
+      "diagram": "Segui il percorso arancione dall’ingresso web, attraverso NGINX, verso Angular e Strapi. MongoDB, consegna della posta e accesso alle caselle sono servizi distinti nell’ambiente Debian."
+    }
+  },
+  "industry": {
+    "en": {
+      "context": "DVCI was an Industry 4.0 platform organized around industrial environments and the machinery contained in them. Between January and July 2021 I worked on frontend architecture and application behavior. Operators needed an interface configurable around their own physical installations, rather than a fixed dashboard designed for one machine.",
+      "steps": [
+        {
+          "title": "From physical equipment to visual components",
+          "text": "I developed frontend logic for composing environments and production lines. Machine representations could be positioned and configured through reusable visual components and drag-and-drop interaction. The design included distinct creation, editing and viewing flows, configurable properties and templates."
+        },
+        {
+          "title": "Connecting the model to the plant",
+          "text": "The value of the virtual layout was the link to physical equipment through OPC UA. Visual components were associated with machine or sensor nodes. Their represented states could change as live information arrived. The editable representation and real-time machine state had to be distinguished."
+        },
+        {
+          "title": "Configuration and live state",
+          "text": "I used Angular and NgRx for complex application state. Configurable components, node associations, alert states, permissions and interface modes made state management especially important. A user editing an environment needed different behavior from an operator monitoring it."
+        },
+        {
+          "title": "Operational analysis",
+          "text": "Reporting complemented the environment editor with charts, configurable data sources and analytical views. I worked on frontend interfaces for reporting and alerts as well as monitoring."
+        }
+      ],
+      "value": "The core engineering problem was mapping a physical system to a configurable software model. A motor icon is not useful by itself: its configuration, binding, current state and permitted interactions determine whether the interface can represent the plant. This connects editable structures with live information.",
+      "scope": "The layout is an original reconstruction inspired by the documented interaction flows. The original drag-and-drop screen is unavailable; the nodes and states in the lab are simulated.",
+      "diagram": "The component library supplies machine types. An editable line arranges them; an inspector associates components with nodes. A change in the simulated signal updates the visual state."
+    },
+    "it": {
+      "context": "DVCI era una piattaforma Industry 4.0 organizzata intorno agli ambienti industriali e ai macchinari presenti al loro interno. Tra gennaio e luglio 2021 ho lavorato all’architettura frontend e al comportamento applicativo. Gli operatori avevano bisogno di un’interfaccia configurabile intorno al proprio impianto fisico, anziché una dashboard fissa pensata per un solo macchinario.",
+      "steps": [
+        {
+          "title": "Dai macchinari ai componenti visuali",
+          "text": "Ho sviluppato la logica frontend per comporre ambienti e linee produttive. Le rappresentazioni dei macchinari potevano essere posizionate e configurate tramite componenti visuali riutilizzabili e interazione drag-and-drop. Il design prevedeva flussi distinti di creazione, modifica e visualizzazione, proprietà configurabili e template."
+        },
+        {
+          "title": "Collegare il modello all’impianto",
+          "text": "Il valore del layout virtuale nasceva dal collegamento alle apparecchiature fisiche attraverso OPC UA. I componenti visuali venivano associati a nodi relativi a macchine o sensori; lo stato rappresentato poteva aggiornarsi all’arrivo dei dati. La rappresentazione modificabile andava distinta dallo stato in tempo reale."
+        },
+        {
+          "title": "Configurazione e stato live",
+          "text": "Ho utilizzato Angular e NgRx per gestire lo stato applicativo complesso. Componenti configurabili, associazioni ai nodi, alert, permessi e modalità dell’interfaccia rendevano centrale lo state management. L’utente che modificava un ambiente aveva esigenze diverse da chi lo monitorava."
+        },
+        {
+          "title": "Analisi operativa",
+          "text": "La reportistica completava l’editor degli ambienti con grafici, sorgenti dati configurabili e viste analitiche. Ho lavorato alle interfacce frontend per report, alert e monitoraggio."
+        }
+      ],
+      "value": "Il problema centrale era tradurre un sistema fisico in un modello software configurabile. L’icona di un motore non basta: configurazione, associazione, stato e interazioni consentite determinano se l’interfaccia rappresenta davvero l’impianto. Un caso di integrazione fra strutture modificabili e dati live.",
+      "scope": "Il layout è una ricostruzione originale ispirata ai flussi documentati. La schermata originale del drag-and-drop non è disponibile; nodi e stati del laboratorio sono simulati.",
+      "diagram": "La libreria fornisce i tipi di macchinari. La linea configurabile li dispone; l’inspector associa i componenti ai nodi. Una variazione del segnale simulato modifica lo stato visualizzato."
+    }
+  },
+  "retail": {
+    "en": {
+      "context": "During the Carrefour assignment I was the sole mobile developer in a small cross-functional team. The work covered customer shopping and loyalty applications and an internal application for store operations. Unlike a responsive website, these applications needed to interact with native capabilities and account for changing connectivity and permissions.",
+      "steps": [
+        {
+          "title": "Two operating contexts",
+          "text": "Customer-facing functions included shopping and loyalty, while store-facing workflows supported order tracking on handheld devices. The assignment required reasoning about consumer devices as well as operational hardware used by employees."
+        },
+        {
+          "title": "The native–web boundary",
+          "text": "The application combined Ionic and Angular with Cordova and native WebView integration. I worked on messaging between web and native contexts and hardware-dependent capabilities, including camera access, GPS, permissions and push notifications. The bridge was important because a JavaScript interface alone could not substitute for operating-system behavior."
+        },
+        {
+          "title": "Permission lifecycle",
+          "text": "A permission is not simply a Boolean: an application may need to ask the user, handle refusal, explain why a capability is needed and return from native settings. I worked on native permission management and tested the feature in December 2021. Different operating systems and iOS store constraints mattered."
+        },
+        {
+          "title": "Offline behavior and service integration",
+          "text": "The loyalty barcode could be used offline, avoiding a live request for that workflow. I integrated Salesforce REST services and worked on the mobile order-tracking flow. Device integration, offline behavior and API state had to be considered together."
+        }
+      ],
+      "value": "Hybrid architecture provides a shared development layer, but native behavior still requires explicit handling and testing. Network changes, native permission state, hardware compatibility, WebView messages and store constraints all form part of the engineering problem.",
+      "scope": "Client recordings are not included. Plugin integration is described without claiming ownership of the original Cordova plugin code or a specific store approval outcome.",
+      "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
+    },
+    "it": {
+      "context": "Durante la commessa Carrefour ero l’unico sviluppatore mobile in un piccolo team multidisciplinare. Il lavoro riguardava le applicazioni cliente per acquisti e fidelizzazione e un’app interna per le operazioni nei punti vendita. A differenza di un sito responsive, queste app dovevano interagire con funzionalità native e considerare variazioni di connettività e permessi.",
+      "steps": [
+        {
+          "title": "Due contesti operativi",
+          "text": "Le funzionalità B2C riguardavano acquisti e fidelizzazione, mentre i flussi destinati ai dipendenti supportavano il tracciamento degli ordini su palmari. La commessa richiedeva di ragionare sui dispositivi consumer e sull’hardware operativo dei punti vendita."
+        },
+        {
+          "title": "Il confine nativo–web",
+          "text": "L’applicazione univa Ionic e Angular a Cordova e all’integrazione con WebView native. Ho lavorato sullo scambio di messaggi tra contesti web e nativi e sulle funzionalità dipendenti dall’hardware: fotocamera, GPS, permessi e notifiche push. L’interfaccia JavaScript da sola non poteva sostituire il comportamento del sistema operativo."
+        },
+        {
+          "title": "Ciclo di vita dei permessi",
+          "text": "Un permesso non è semplicemente un valore booleano: l’app può doverlo richiedere, gestire il rifiuto, spiegarne il motivo e rientrare dalle impostazioni native. Ho lavorato alla gestione dei permessi e testato la feature a dicembre 2021. Occorreva considerare i diversi sistemi operativi e i vincoli dello store iOS."
+        },
+        {
+          "title": "Offline e integrazione dei servizi",
+          "text": "Il codice a barre della carta fedeltà era utilizzabile offline, evitando una dipendenza da una richiesta di rete per quel flusso. Ho integrato servizi REST Salesforce e lavorato sul tracciamento mobile degli ordini. Integrazione con il dispositivo, offline e stato delle API dovevano essere considerati insieme."
+        }
+      ],
+      "value": "Un’architettura ibrida offre uno strato di sviluppo condiviso, ma richiede comunque gestione e test espliciti del comportamento nativo. Rete, permessi, compatibilità hardware, messaggi WebView e vincoli degli store fanno parte del problema ingegneristico.",
+      "scope": "Non vengono pubblicate registrazioni delle app cliente. Non attribuisco a me la paternità del codice originale dei plugin Cordova o esiti specifici di approvazione negli store.",
+      "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
+    }
+  },
+  "energy": {
+    "en": {
+      "context": "The academic energy-control project explored how connected modules could monitor individual outlets in a room or house and react when combined demand exceeded a user-defined limit. It joined measurement, communication and control logic in a cyber-physical prototype.",
+      "steps": [
+        {
+          "title": "Measurement",
+          "text": "Each outlet was treated as a distinct source of consumption. Measuring separately makes it possible to identify the contribution of individual devices rather than only the total."
+        },
+        {
+          "title": "Define the objective",
+          "text": "The user could set the maximum total power. Comparing combined demand with the threshold determines whether the system needs to act."
+        },
+        {
+          "title": "Priority-based intervention",
+          "text": "Control could disconnect outlets according to a priority order or reduce lighting intensity. Not all loads have equal importance, and not every intervention needs a complete disconnection."
+        },
+        {
+          "title": "Observe the response",
+          "text": "The educational experiment below reconstructs load shedding. Adjust synthetic loads, assign priorities and reduce allowed power. The model calculates connected outlets and total demand; it does not model real relay timing, mains safety or the original circuitry."
+        }
+      ],
+      "value": "The system needs an observation, an objective, a policy and a response; a dashboard alone would only expose the observation. This project translates a physical problem into software and embedded control logic.",
+      "scope": "Original component specifications and measurements are unavailable. The lab uses synthetic wattages and simplified rules, not original firmware or wiring instructions.",
+      "diagram": "The controller compares a power limit with demand. Orange marks indicate intervention, and each outlet reports modeled connected power."
+    },
+    "it": {
+      "context": "Il progetto universitario studiava come moduli connessi potessero misurare il consumo delle singole prese di una stanza o abitazione e reagire quando la domanda complessiva superava una soglia impostata dall’utente. Riuniva misura, comunicazione e controllo in un prototipo cyber-fisico.",
+      "steps": [
+        {
+          "title": "Misurazione",
+          "text": "Ogni presa era una sorgente di consumo distinta. Misurare separatamente i carichi permette di conoscere il contributo dei singoli dispositivi, anziché soltanto il totale."
+        },
+        {
+          "title": "Definire l’obiettivo",
+          "text": "L’utente poteva impostare la potenza massima. Il confronto tra domanda aggregata e soglia determinava quando intervenire."
+        },
+        {
+          "title": "Intervento per priorità",
+          "text": "Il controllo poteva scollegare le prese secondo un ordine di priorità oppure ridurre l’intensità luminosa. Non tutti i carichi hanno la stessa importanza e non tutti gli interventi richiedono un distacco completo."
+        },
+        {
+          "title": "Osservare la risposta",
+          "text": "L’esperimento ricostruisce il distacco dei carichi: modifica i consumi sintetici, assegna le priorità e riduci la potenza disponibile. Il modello calcola quali prese restano collegate e il totale risultante; non simula tempi dei relè, sicurezza della rete elettrica o circuito originale."
+        }
+      ],
+      "value": "Servono un’osservazione, un obiettivo, una politica e una risposta; una dashboard mostrerebbe soltanto l’osservazione. Il progetto traduce un problema fisico in software e logica embedded.",
+      "scope": "Non sono disponibili specifiche originali dei componenti o misurazioni. Il laboratorio usa potenze sintetiche e regole semplificate, non il firmware originale né istruzioni di cablaggio.",
+      "diagram": "Il controller confronta il limite di potenza con la domanda. I segni arancioni indicano l’intervento e ogni presa mostra la potenza connessa nel modello."
+    }
+  },
+  "travel": {
+    "en": {
+      "context": "OTO Travel Technology was my main professional context between October 2018 and February 2021. My work covered public travel websites, B2B partner applications and the beginning of an internal agency management system. Costa Crociere and Welcome Travel Group were consultancy assignments within OTO, not separate employers.",
+      "steps": [
+        {
+          "title": "Carnival Italy",
+          "text": "I worked on the frontend of the Italian Carnival cruise website. This was the customer-facing part of the travel ecosystem. The public website is included as a project reference, not as a claim about its present implementation."
+        },
+        {
+          "title": "CostaExtra",
+          "text": "I maintained existing software and implemented new features. New functionality had to fit into the current product, existing interfaces and operational workflows rather than starting from a clean slate."
+        },
+        {
+          "title": "Welcome Travel Group",
+          "text": "I contributed to maintenance and feature development in the same OTO context. Work on existing travel systems involved understanding domain-specific behavior and evolving the software without replacing its whole foundation."
+        },
+        {
+          "title": "Internal agency CMS",
+          "text": "I began developing an internal system intended to let agencies manage vouchers, flights, bus transfers and holiday itineraries. The challenge was representing a trip as distinct services, each with its own information, rather than as one undifferentiated booking."
+        },
+        {
+          "title": "Engineering and coordination",
+          "text": "My role also included senior full-stack development, team leadership, project management, Scrum, DevOps and code review. The environment spanned AngularJS, Angular 9, PHP middleware and MySQL/MariaDB."
+        }
+      ],
+      "value": "This experience covers different points in the product lifecycle: public interfaces, ongoing development of existing B2B software and the early stages of an operational system. It also combined delivery with technical coordination and review.",
+      "scope": "The original agency CMS was in development during my contribution. Its current name, final features and present deployment are not asserted; the public Carnival site may differ from the version I contributed to.",
+      "diagram": "The diagram distinguishes public and partner interfaces from the agency workflow, then illustrates a trip assembled from vouchers, flights, transfers and stays."
+    },
+    "it": {
+      "context": "OTO Travel Technology è stato il mio contesto professionale principale tra ottobre 2018 e febbraio 2021. Il lavoro riguardava siti turistici pubblici, applicazioni B2B e l’avvio di un gestionale interno per agenzie. Costa Crociere e Welcome Travel Group erano commesse di consulenza nell’ambito di OTO, non datori di lavoro separati.",
+      "steps": [
+        {
+          "title": "Carnival Italia",
+          "text": "Ho lavorato al frontend del sito italiano delle crociere Carnival. Era la parte dell’ecosistema rivolta al cliente finale. Il sito pubblico è inserito come riferimento, senza attribuirmi la sua implementazione attuale."
+        },
+        {
+          "title": "CostaExtra",
+          "text": "Mi sono occupato della manutenzione del software esistente e dello sviluppo di nuove funzionalità. Le feature dovevano integrarsi nel prodotto, nelle interfacce e nei flussi operativi già presenti."
+        },
+        {
+          "title": "Welcome Travel Group",
+          "text": "Ho contribuito alla manutenzione e allo sviluppo di funzionalità, sempre nel contesto OTO. Evolvere sistemi esistenti richiedeva di comprenderne i comportamenti di dominio senza sostituire l’intera base applicativa."
+        },
+        {
+          "title": "Gestionale interno per agenzie",
+          "text": "Ho avviato lo sviluppo di un sistema interno pensato per gestire voucher, voli, trasferimenti in bus e itinerari di vacanza. La sfida era rappresentare il viaggio come composizione di servizi distinti, ognuno con informazioni proprie, anziché come una prenotazione indistinta."
+        },
+        {
+          "title": "Ingegneria e coordinamento",
+          "text": "Il ruolo comprendeva sviluppo full stack senior, leadership tecnica, gestione progetto, Scrum, DevOps e code review. Lo stack comprendeva AngularJS, Angular 9, middleware PHP e MySQL/MariaDB."
+        }
+      ],
+      "value": "L’esperienza riguarda momenti diversi del ciclo di vita: interfacce pubbliche, evoluzione di software B2B esistente e avvio di un sistema operativo per le agenzie. Univa sviluppo, coordinamento tecnico e revisione del codice.",
+      "scope": "Il gestionale era in sviluppo durante il mio contributo: non vengono attribuiti nome attuale, funzionalità finali o deployment corrente. Il sito Carnival pubblico può differire dalla versione a cui ho contribuito.",
+      "diagram": "Il diagramma distingue interfacce pubbliche e per i partner dal flusso gestionale, illustrando un viaggio composto da voucher, voli, trasferimenti e soggiorni."
+    }
+  },
+  "health": {
+    "en": {
+      "context": "Neoped / Neostar was a third-party healthcare commission undertaken as an independent consultant between September 2022 and June 2023. I led mobile development and contributed to frontend architecture for a pediatric clinic environment connecting medical professionals and patients.",
+      "steps": [
+        {
+          "title": "Clinical workflows",
+          "text": "I developed functionality around messaging, file exchange, appointment calendars, prescriptions and notifications. These are related flows, but each has a different user action and data context."
+        },
+        {
+          "title": "Real-time communication",
+          "text": "WebSocket integration supported real-time communication, particularly chat. Angular and NgRx provided application structure and state management. The mobile app integrated with the wider NestJS backend environment."
+        },
+        {
+          "title": "White-label builds",
+          "text": "I worked on multiple builds and white-label configuration, including role-based views and custom styling. Customizing Ionic components through Shadow DOM techniques helped adapt the UI while retaining a shared component library."
+        },
+        {
+          "title": "Cross-platform delivery",
+          "text": "Ionic, Angular and Capacitor formed the mobile stack. Leading mobile development meant coordinating application architecture with the wider product."
+        }
+      ],
+      "value": "A health application combines several interaction models: asynchronous records, appointment scheduling, communication and access roles. The challenge is to make them coherent while preserving distinctions between user contexts and build configurations.",
+      "scope": "This was a client commission, not my own healthcare product. No patient information, clinical data or regulatory certification claims are included.",
+      "diagram": "The figure represents the clinic–patient relationship, with messaging, scheduling and prescription workflows connected by the application layer."
+    },
+    "it": {
+      "context": "Neoped / Neostar era una commessa sanitaria per terzi svolta come consulente indipendente tra settembre 2022 e giugno 2023. Ho guidato lo sviluppo mobile e contribuito all’architettura frontend di un ambiente per la clinica pediatrica che collegava professionisti sanitari e pazienti.",
+      "steps": [
+        {
+          "title": "Flussi clinici",
+          "text": "Ho sviluppato funzionalità di messaggistica, scambio di file, calendari per appuntamenti, prescrizioni e notifiche. Sono flussi correlati, ma ciascuno ha azioni e contesti dati distinti."
+        },
+        {
+          "title": "Comunicazione in tempo reale",
+          "text": "L’integrazione WebSocket supportava la comunicazione in tempo reale, in particolare la chat. Angular e NgRx fornivano struttura applicativa e gestione dello stato. L’app si integrava nell’ambiente backend NestJS."
+        },
+        {
+          "title": "Build white-label",
+          "text": "Ho lavorato su build multiple e configurazioni white-label, con viste basate sui ruoli e personalizzazione grafica. Intervenire sui componenti Ionic attraverso Shadow DOM permetteva di adattare la UI mantenendo una libreria condivisa."
+        },
+        {
+          "title": "Sviluppo cross-platform",
+          "text": "Ionic, Angular e Capacitor costituivano lo stack mobile. Guidare lo sviluppo mobile significava coordinarne l’architettura con il resto del prodotto."
+        }
+      ],
+      "value": "Un’app sanitaria riunisce modelli diversi: dati e documenti asincroni, appuntamenti, comunicazione e ruoli di accesso. La sfida è renderli coerenti mantenendo le distinzioni tra utenti e configurazioni di build.",
+      "scope": "Era una commessa cliente, non un mio prodotto sanitario. Non vengono pubblicati dati dei pazienti, schermate o dichiarazioni di certificazione normativa.",
+      "diagram": "La figura rappresenta la relazione clinica–paziente, con messaggistica, appuntamenti e prescrizioni collegati attraverso il livello applicativo."
+    }
+  },
+  "autocat": {
+    "en": {
+      "context": "AUTOCaT was an independent web application developed in January 2023 to automate dividing video into clips. Scene changes supplied candidate segmentation points instead of requiring a user to manually specify every cut.",
+      "steps": [
+        {
+          "title": "Processing pipeline",
+          "text": "FFmpeg handled video processing. Scene changes supplied candidate segmentation points; the web interface exposed the processing flow."
+        },
+        {
+          "title": "Backend evolution",
+          "text": "The first backend used Python and Tornado. A subsequent version used Node.js, Express and Strapi, with MySQL for persistence. These were successive versions of the same product."
+        },
+        {
+          "title": "Deployment",
+          "text": "I developed the Angular 15 frontend and set up Debian hosting, NGINX, PM2 and Git hooks."
+        }
+      ],
+      "value": "Video processing, backend orchestration and a usable interface are distinct engineering layers. AUTOCaT required integrating them into a single workflow.",
+      "scope": "No accuracy, speed or usage metrics are claimed. Current service availability has not been verified.",
+      "diagram": "The frame strip represents sequential input; candidate transitions correspond to cut positions along the timeline."
+    },
+    "it": {
+      "context": "AUTOCaT era un’applicazione web indipendente sviluppata nel gennaio 2023 per automatizzare la suddivisione di video in clip. I cambi di scena fornivano punti candidati alla segmentazione anziché dover indicare manualmente ogni taglio.",
+      "steps": [
+        {
+          "title": "Pipeline di elaborazione",
+          "text": "FFmpeg gestiva l’elaborazione video. I cambi di scena fornivano i punti candidati al taglio; l’interfaccia web esponeva il flusso."
+        },
+        {
+          "title": "Evoluzione backend",
+          "text": "La prima versione backend era basata su Python e Tornado. Una versione successiva utilizzava Node.js, Express e Strapi, con MySQL per la persistenza. Erano versioni successive dello stesso prodotto."
+        },
+        {
+          "title": "Deployment",
+          "text": "Ho sviluppato il frontend Angular 15 e configurato hosting Debian, NGINX, PM2 e Git hooks."
+        }
+      ],
+      "value": "Elaborazione media, orchestrazione backend e interfaccia sono livelli ingegneristici distinti. AUTOCaT richiedeva di integrarli in un unico flusso.",
+      "scope": "Non vengono dichiarate metriche di precisione, velocità o utilizzo. La disponibilità attuale del servizio non è verificata.",
+      "diagram": "La sequenza di fotogrammi rappresenta l’input; i cambi di scena candidati corrispondono ai punti di taglio sulla timeline."
+    }
+  },
+  "ai": {
+    "en": {
+      "context": "MastroGPT was an alpha-stage experiment from February to April 2024 in LLM-assisted circuit generation and simulation. I participated as a tester-developer, starting from the existing Nuvolaris starter framework.",
+      "steps": [
+        {
+          "title": "Grounding the model",
+          "text": "The experiment used OpenAI GPT-3.5-turbo with Haystack to work with customized data and investigate circuit-oriented outputs."
+        },
+        {
+          "title": "Generation and simulation",
+          "text": "The intended flow connected a user request, customized model context and output related to circuit generation and simulation. I tested and contributed to the alpha behavior."
+        },
+        {
+          "title": "Prototype boundary",
+          "text": "A functioning alpha was reached, but development was discontinued. It remains an experiment, not a production system."
+        }
+      ],
+      "value": "A language-model response is not proof that a circuit is valid or behaves correctly. Generation and validation are separate engineering tasks.",
+      "scope": "The Nuvolaris starter and external circuit software are not presented as my original work. No accuracy or reliability benchmark is available.",
+      "diagram": "The diagram separates customized input context, model-generated circuit-oriented output and simulation or validation."
+    },
+    "it": {
+      "context": "MastroGPT era un esperimento alpha tra febbraio e aprile 2024 sulla generazione e simulazione di circuiti assistita da LLM. Ho partecipato come tester-sviluppatore partendo dallo starter Nuvolaris esistente.",
+      "steps": [
+        {
+          "title": "Contesto del modello",
+          "text": "L’esperimento usava OpenAI GPT-3.5-turbo con Haystack per lavorare su dati personalizzati e investigare output orientati ai circuiti."
+        },
+        {
+          "title": "Generazione e simulazione",
+          "text": "Il flusso collegava richiesta dell’utente, contesto personalizzato e output relativo alla generazione e simulazione di circuiti. Ho testato e contribuito al comportamento alpha."
+        },
+        {
+          "title": "Perimetro del prototipo",
+          "text": "È stata raggiunta un’alpha funzionante, ma lo sviluppo è stato interrotto. Resta un esperimento, non un sistema di produzione."
+        }
+      ],
+      "value": "La risposta di un LLM non dimostra da sola la correttezza o il funzionamento del circuito. Generazione e validazione sono operazioni diverse.",
+      "scope": "Lo starter Nuvolaris e il software circuitale esterno non sono presentati come miei lavori originali. Non sono disponibili benchmark di precisione o affidabilità.",
+      "diagram": "La figura separa il contesto di input personalizzato, l’output generato e la simulazione o validazione."
+    }
+  },
+  "metallens": {
+    "en": {
+      "context": "MetalLens is an independent hardware-inventory and diagnostics prototype. Its longer-term concept is a bootable Linux USB diagnostic environment independent of the installed operating system. The implementation so far is a desktop prototype using Tauri, Rust and React.",
+      "steps": [
+        {
+          "title": "Hardware access",
+          "text": "The Linux inventory work reads system information from /proc, /sys and a limited set of commands. It is read-only inspection, not direct control of hardware."
+        },
+        {
+          "title": "Application boundary",
+          "text": "Rust handles system-facing operations while React exposes the results. Tauri connects the desktop interface to the native implementation."
+        },
+        {
+          "title": "Current milestone",
+          "text": "Linux inventory is the implemented direction; Windows behavior is mocked. The bootable USB environment is a future goal rather than a completed feature."
+        }
+      ],
+      "value": "A diagnostic application must separate observed hardware information from its presentation and the operating environment required to collect it.",
+      "scope": "The project is private and experimental; the repository and internal implementation are not published here.",
+      "diagram": "The visual shows hardware and system interfaces feeding a local inventory layer and desktop UI."
+    },
+    "it": {
+      "context": "MetalLens è un prototipo indipendente per inventario e diagnostica hardware. Il concetto a lungo termine è un ambiente diagnostico Linux avviabile da USB, indipendente dal sistema operativo installato. L’implementazione attuale è un prototipo desktop con Tauri, Rust e React.",
+      "steps": [
+        {
+          "title": "Accesso hardware",
+          "text": "L’inventario Linux legge informazioni da /proc, /sys e da un insieme limitato di comandi. Si tratta di ispezione in sola lettura, non controllo diretto."
+        },
+        {
+          "title": "Confine applicativo",
+          "text": "Rust gestisce le operazioni vicine al sistema, React presenta i risultati e Tauri collega la UI desktop all’implementazione nativa."
+        },
+        {
+          "title": "Milestone attuale",
+          "text": "L’inventario Linux è la direzione implementata; Windows è simulato. L’ambiente avviabile da USB resta un obiettivo futuro."
+        }
+      ],
+      "value": "Un’app diagnostica deve separare informazioni hardware osservate, presentazione e ambiente operativo necessario per raccoglierle.",
+      "scope": "Il progetto è privato e sperimentale; repository e implementazione interna non sono pubblicati qui.",
+      "diagram": "La figura mostra hardware e interfacce di sistema che alimentano un livello di inventario locale e la UI desktop."
+    }
+  },
+  "identity": {
+    "en": {
+      "context": "Professional enterprise consulting from September 2024 to June 2026, involving frontend development across several applications.",
+      "steps": [
+        {
+          "title": "Application engineering",
+          "text": "I worked with reusable components, application architecture and collaboration with technical teams."
+        }
+      ],
+      "value": "Maintaining consistency across multiple applications is an important architectural and delivery concern.",
+      "scope": "Client, product names and implementation details remain confidential.",
+      "diagram": "The visual is an abstract representation of shared application modules."
+    },
+    "it": {
+      "context": "Consulenza enterprise da settembre 2024 a giugno 2026, con sviluppo frontend su più applicazioni.",
+      "steps": [
+        {
+          "title": "Ingegneria applicativa",
+          "text": "Ho lavorato su componenti riutilizzabili, architettura applicativa e collaborazione con team tecnici."
+        }
+      ],
+      "value": "Mantenere coerenza tra più applicazioni è una questione di architettura e delivery.",
+      "scope": "Nomi del cliente, prodotti e dettagli implementativi restano riservati.",
+      "diagram": "La figura rappresenta in modo astratto moduli applicativi condivisi."
+    }
+  },
+  "leonardo": {
+    "en": {
+      "context": "Enterprise freelance commission for a client-specific customization of the Bit2Win platform for Leonardo.",
+      "steps": [
+        {
+          "title": "Technical leadership",
+          "text": "My role combined technical coordination with Scrum facilitation within an existing platform context. The project stack included React, Python and Docker."
+        }
+      ],
+      "value": "Customization requires coordination between existing platform constraints and client requirements.",
+      "scope": "The specific configuration and business rules of the customization are not documented here.",
+      "diagram": "The illustration represents adapting a platform within an enterprise delivery process."
+    },
+    "it": {
+      "context": "Commessa enterprise freelance per una personalizzazione Bit2Win destinata a Leonardo.",
+      "steps": [
+        {
+          "title": "Leadership tecnica",
+          "text": "Il ruolo univa coordinamento tecnico e facilitazione Scrum nel contesto di una piattaforma esistente. Lo stack comprendeva React, Python e Docker."
+        }
+      ],
+      "value": "Personalizzare una piattaforma enterprise richiede di coordinare vincoli esistenti e requisiti del cliente.",
+      "scope": "Configurazione e regole di business specifiche non sono documentate qui.",
+      "diagram": "La figura rappresenta l’adattamento di una piattaforma in una delivery enterprise."
+    }
+  },
+  "banking": {
+    "en": {
+      "context": "My first professional assignment at Reply, between October 2017 and October 2018, involved banking software in risk management.",
+      "steps": [
+        {
+          "title": "Enterprise stack",
+          "text": "I worked across Java EE, Spring, Spring Boot, Oracle, WebSphere, Angular 2 and the existing proprietary XFrame environment."
+        }
+      ],
+      "value": "The experience introduced full-stack development within an established enterprise software environment.",
+      "scope": "Specific banking workflows, data and proprietary implementation are omitted.",
+      "diagram": "The visual separates application, service and persistence layers."
+    },
+    "it": {
+      "context": "Il primo incarico professionale in Reply, tra ottobre 2017 e ottobre 2018, riguardava software bancario nell’ambito risk management.",
+      "steps": [
+        {
+          "title": "Stack enterprise",
+          "text": "Ho lavorato con Java EE, Spring, Spring Boot, Oracle, WebSphere, Angular 2 e l’ambiente proprietario XFrame esistente."
+        }
+      ],
+      "value": "L’esperienza mi ha introdotto allo sviluppo full stack in un ambiente enterprise consolidato.",
+      "scope": "Flussi bancari specifici, dati e implementazioni proprietarie non vengono riportati.",
+      "diagram": "La figura distingue applicazione, servizi e persistenza."
+    }
+  },
+  "meedox": {
+    "en": {
+      "context": "Meedox was a third-party digital health commission in my freelance activity.",
+      "steps": [
+        {
+          "title": "Mobile and frontend contribution",
+          "text": "The work involved Ionic, Capacitor, Angular/React, NgRx/Redux and Tailwind CSS across mobile and frontend development."
+        }
+      ],
+      "value": "The focus was application and state-management work in a medical product context.",
+      "scope": "The exact features I implemented are not yet documented in detail.",
+      "diagram": "The visual represents digital health application layers, not a product screenshot."
+    },
+    "it": {
+      "context": "Meedox era una commessa di sanità digitale per terzi nella mia attività freelance.",
+      "steps": [
+        {
+          "title": "Contributo mobile e frontend",
+          "text": "Il lavoro comprendeva Ionic, Capacitor, Angular/React, NgRx/Redux e Tailwind CSS nello sviluppo mobile e frontend."
+        }
+      ],
+      "value": "Il focus era lo sviluppo applicativo e la gestione dello stato in un contesto medicale.",
+      "scope": "Le specifiche funzionalità implementate direttamente non sono ancora documentate nel dettaglio.",
+      "diagram": "La figura rappresenta livelli applicativi in ambito sanitario, non una schermata del prodotto."
+    }
+  },
+  "rtm": {
+    "en": {
+      "context": "RTM (Radio Trasmissioni Modica) was a freelance video-streaming commission for a media organization.",
+      "steps": [
+        {
+          "title": "Cross-platform application",
+          "text": "The web and mobile stack included Vue, Vite, Ionic 6 and Capacitor; Laravel 9 and MySQL supported the backend side."
+        },
+        {
+          "title": "Media integration",
+          "text": "The architecture involved api.video and bunny.net. My responsibilities included project management, team leadership and application development."
+        }
+      ],
+      "value": "The project brought together media services, cross-platform delivery and project coordination.",
+      "scope": "Specific streaming protocols, audience figures and production performance are not documented.",
+      "diagram": "The visual illustrates media delivery and the client application boundary."
+    },
+    "it": {
+      "context": "RTM (Radio Trasmissioni Modica) era una commessa freelance di video streaming per una realtà media.",
+      "steps": [
+        {
+          "title": "Applicazione cross-platform",
+          "text": "Lo stack web e mobile comprendeva Vue, Vite, Ionic 6 e Capacitor; Laravel 9 e MySQL supportavano il backend."
+        },
+        {
+          "title": "Integrazione media",
+          "text": "L’architettura coinvolgeva api.video e bunny.net. Le mie responsabilità comprendevano gestione progetto, team leadership e sviluppo applicativo."
+        }
+      ],
+      "value": "Il progetto univa servizi media, delivery cross-platform e coordinamento.",
+      "scope": "Protocolli specifici, dati di pubblico e prestazioni in produzione non sono documentati.",
+      "diagram": "La figura illustra il flusso media e il confine dell’app client."
+    }
+  },
+  "psicologia": {
+    "en": {
+      "context": "Psicologia.io was a third-party mobile application commission within my independent consulting work.",
+      "steps": [
+        {
+          "title": "Mobile platform",
+          "text": "I worked with Vue, Vite, Ionic 6 and Capacitor, alongside Laravel 9 and MySQL."
+        },
+        {
+          "title": "External integrations",
+          "text": "The project involved a Drupal API and payment integrations including Apple Pay and Google Pay. My responsibilities included project management, team leadership and mobile development."
+        }
+      ],
+      "value": "A mobile application must integrate platform-dependent payment capabilities with external content and backend services.",
+      "scope": "Specific payment flows and clinical features are not disclosed.",
+      "diagram": "The visual separates the application, payment provider and external service layers."
+    },
+    "it": {
+      "context": "Psicologia.io era una commessa mobile per terzi nell’ambito della consulenza indipendente.",
+      "steps": [
+        {
+          "title": "Piattaforma mobile",
+          "text": "Ho lavorato con Vue, Vite, Ionic 6 e Capacitor, insieme a Laravel 9 e MySQL."
+        },
+        {
+          "title": "Integrazioni esterne",
+          "text": "Il progetto coinvolgeva API Drupal e integrazioni di pagamento tra cui Apple Pay e Google Pay. Le mie responsabilità comprendevano gestione progetto, team leadership e sviluppo mobile."
+        }
+      ],
+      "value": "Un’app mobile deve integrare capacità di pagamento dipendenti dalla piattaforma con servizi backend e contenuti esterni.",
+      "scope": "Non vengono riportati flussi specifici di pagamento o funzionalità cliniche.",
+      "diagram": "La figura distingue app, servizi di pagamento e servizi esterni."
+    }
+  },
+  "cami": {
+    "en": {
+      "context": "C.A.M.I. was a health and fitness digitization initiative in 2020 in which I acted as technical engineering director.",
+      "steps": [
+        {
+          "title": "Technical direction",
+          "text": "The work focused on digitization in an integrated motor-activity context."
+        }
+      ],
+      "value": "The project connected the needs of a physical service organization with technical planning.",
+      "scope": "The precise feature set and technology stack have not been documented.",
+      "diagram": "The figure is a conceptual view of digital service coordination."
+    },
+    "it": {
+      "context": "C.A.M.I. era un’iniziativa di digitalizzazione in ambito salute e fitness nel 2020, in cui ho ricoperto il ruolo di direttore tecnico ingegneristico.",
+      "steps": [
+        {
+          "title": "Direzione tecnica",
+          "text": "Il lavoro riguardava la digitalizzazione in un contesto di attività motoria integrata."
+        }
+      ],
+      "value": "Il progetto collegava esigenze di un servizio fisico e pianificazione tecnica.",
+      "scope": "Funzionalità specifiche e stack non sono documentati.",
+      "diagram": "La figura rappresenta concettualmente il coordinamento dei servizi digitali."
+    }
+  },
+  "concurrent": {
+    "en": {
+      "context": "An operating systems course project focused on implementing a textual chat using C.",
+      "steps": [
+        {
+          "title": "Network communication",
+          "text": "The exercise used a client/server socket architecture for exchanging messages."
+        },
+        {
+          "title": "Concurrency",
+          "text": "Threads and semaphores were used to work with concurrent execution and synchronization."
+        }
+      ],
+      "value": "The project explored system concepts beneath conventional application frameworks: connections, execution units and synchronization.",
+      "scope": "Original source code and exact protocol specifications are unavailable.",
+      "diagram": "The visual illustrates clients connected to a server and coordinated execution."
+    },
+    "it": {
+      "context": "Progetto universitario del corso di sistemi operativi dedicato all’implementazione di una chat testuale in C.",
+      "steps": [
+        {
+          "title": "Comunicazione di rete",
+          "text": "L’esercizio utilizzava un’architettura client/server basata su socket per lo scambio dei messaggi."
+        },
+        {
+          "title": "Concorrenza",
+          "text": "Thread e semafori erano utilizzati per lavorare con esecuzione concorrente e sincronizzazione."
+        }
+      ],
+      "value": "Il progetto esplorava concetti di sistema al di sotto dei framework applicativi: connessioni di rete, unità di esecuzione e sincronizzazione.",
+      "scope": "Non sono disponibili sorgenti originali o specifiche esatte del protocollo.",
+      "diagram": "La figura illustra client collegati a un server ed esecuzione coordinata."
+    }
+  },
+  "fpga": {
+    "en": {
+      "context": "Research published in Energies in 2018: Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays.",
+      "steps": [
+        {
+          "title": "Research question",
+          "text": "The study evaluated energy efficiency of dynamic partial reconfiguration in FPGA-based hardware acceleration for IoT contexts."
+        },
+        {
+          "title": "Scientific reference",
+          "text": "The paper is the authoritative source for methodology, measurements and conclusions. Read it via the DOI below."
+        }
+      ],
+      "value": "Partial reconfiguration makes hardware configuration a variable in system design. Energy efficiency depends on costs and benefits of reconfiguring hardware for a workload.",
+      "scope": "This page does not claim individual ownership of all research tasks or introduce additional numerical results.",
+      "diagram": "The figure illustrates fixed and reconfigurable logic regions, not the original experimental device."
+    },
+    "it": {
+      "context": "Ricerca pubblicata su Energies nel 2018: Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays.",
+      "steps": [
+        {
+          "title": "Domanda di ricerca",
+          "text": "Lo studio valutava l’efficienza energetica della riconfigurazione dinamica parziale nell’accelerazione hardware FPGA per contesti IoT."
+        },
+        {
+          "title": "Riferimento scientifico",
+          "text": "L’articolo è la fonte per metodologia, misure e conclusioni. È consultabile tramite il DOI riportato sotto."
+        }
+      ],
+      "value": "La riconfigurazione parziale rende la configurazione hardware una variabile della progettazione. L’efficienza energetica dipende dai costi e benefici della riconfigurazione rispetto al carico.",
+      "scope": "La pagina non attribuisce al singolo autore la totalità dei compiti di ricerca né introduce risultati numerici ulteriori.",
+      "diagram": "La figura illustra regioni logiche fisse e riconfigurabili, non il dispositivo sperimentale originale."
+    }
+  }
+};
+  const explanatoryCopy={
+  "hero.explain.harmonic": [
+    "Nested harmonic contours evolve continuously. Pointer movement injects a local deformation; damping gradually restores the underlying structure.",
+    "Contorni armonici concentrici evolvono nel tempo. Il movimento del mouse introduce una deformazione locale; lo smorzamento riporta gradualmente le curve alla struttura di base."
+  ],
+  "hero.explain.orbital": [
+    "Several rotating elliptical trajectories share a reference frame. Move the pointer to perturb the orbits and observe how their geometry changes together.",
+    "Diverse traiettorie ellittiche ruotano in un riferimento comune. Muovi il puntatore per perturbare le orbite e osservare come cambia la loro geometria."
+  ],
+  "hero.explain.flow": [
+    "Streamlines are traced by stepping through a computational vector field. The pointer changes the local direction and highlights the nearest trajectory.",
+    "Le linee di flusso vengono tracciate integrando un campo vettoriale computazionale. Il puntatore modifica localmente la direzione e mette in evidenza la traiettoria più vicina."
+  ],
+  "hero.explain.wave": [
+    "Interference fringes represent differences in distance between several moving sources. The highlighted pattern shows where the wave contributions align.",
+    "Le frange di interferenza rappresentano differenze di distanza tra più sorgenti in movimento. La curva evidenziata mostra una condizione di allineamento dei contributi ondulatori."
+  ],
+  "hero.explain.chaos": [
+    "A numerical integration of the Lorenz system produces a projected attractor. Movement introduces a small perturbation into the model, revealing changing trajectories.",
+    "L’integrazione numerica del sistema di Lorenz produce un attrattore proiettato sul piano. Il movimento introduce una piccola perturbazione nel modello, mostrando traiettorie differenti."
+  ],
+  "hero.explain.connection": [
+    "A computational study, not a physical measurement: inputs alter a model, state changes over time, and the response can be observed. The same perspective guides my approach to software systems.",
+    "Uno studio computazionale, non una misura fisica: gli input modificano un modello, lo stato evolve nel tempo e il comportamento diventa osservabile. È lo stesso approccio che applico ai sistemi software."
+  ],
+  "hero.hint": [
+    "Move the mouse · Click to perturb",
+    "Muovi il mouse · Clicca per perturbare"
+  ],
+  "hero.hintTouch": [
+    "Tap the figure to perturb it",
+    "Tocca la figura per perturbarla"
+  ],
+  "case.context": [
+    "Context & scope",
+    "Contesto e perimetro"
+  ],
+  "case.workflow": [
+    "Engineering walkthrough",
+    "Percorso di realizzazione"
+  ],
+  "case.value": [
+    "Engineering perspective",
+    "Valore ingegneristico"
+  ],
+  "case.scope": [
+    "Documentation boundary",
+    "Perimetro della documentazione"
+  ],
+  "case.diagram": [
+    "Reading the diagram",
+    "Come leggere il diagramma"
+  ],
+  "case.try": [
+    "Explore the interactive model ↘",
+    "Esplora il modello interattivo ↘"
+  ]
+};
+  for(const [key, values] of Object.entries(explanatoryCopy)){ui.en[key]=values[0];ui.it[key]=values[1];}
+  for(const project of projects){project.en.detail=narrativeCopy[project.id].en;project.it.detail=narrativeCopy[project.id].it;}
   root.PORTFOLIO_COPY = {ui, projects, roles, disciplines};
 })(typeof window !== 'undefined' ? window : globalThis);

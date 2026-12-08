@@ -76,8 +76,7 @@ function renderFeatured(){
 }
 function refreshStudio(){
   document.querySelectorAll('[data-project-link]').forEach(a=>{a.href='project.html?id='+encodeURIComponent(a.getAttribute('data-project-link'))+(lang==='it'?'&lang=it':'')+'#project-demo';});
-  const plate=document.querySelector('#studio-geometry');
-  if(plate&&window.PORTFOLIO_STUDIO)window.PORTFOLIO_STUDIO.mount(plate,lang);
+
 }
 function caseBlock(label, body) {
   const section = el('section', 'case-block');
@@ -165,18 +164,42 @@ function renderProjectPage() {
   rule.setAttribute('aria-hidden', 'true');
   kicker.append(rule, document.createTextNode(text.label));
   intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
+  if(typeof window.PORTFOLIO_DEMOS?.[project.id]==='function')intro.append(makeLink(t('case.try'),'#project-demo','case-demo-link',false));
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
   const frame = el('div', 'shell case-visual-frame');
   if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual));
   frame.append(el('figcaption', '', t('project.conceptual')));
   figure.append(frame);
   const story = el('div', 'shell case-story');
+  const detail=text.detail;
+  const narrative=el('div','case-narrative');
+  if(detail){
+    const overview=el('section','case-context');
+    overview.append(el('p','index',t('case.context')),el('p','case-context-text',detail.context));
+    const reading=el('aside','diagram-reading');
+    reading.append(el('p','index',t('case.diagram')),el('p','',detail.diagram));
+    narrative.append(overview,reading);
+  }
   story.append(
     caseBlock(t('case.challenge'), el('p', '', text.challenge)),
     caseBlock(t('case.contribution'), listOf(text.contribution)),
     caseBlock(t('case.architecture'), el('p', '', text.architecture)),
     caseBlock(t('case.decisions'), listOf(text.decisions))
   );
+  if(detail){
+    const walkthrough=el('section','case-walkthrough');
+    walkthrough.append(el('p','index',t('case.workflow')));
+    detail.steps.forEach((step,i)=>{
+      const row=el('article','walkthrough-step');
+      const mark=el('span','walkthrough-number',String(i+1).padStart(2,'0'));
+      const body=el('div','walkthrough-body');body.append(el('h3','',step.title),el('p','',step.text));
+      row.append(mark,body);walkthrough.append(row);
+    });
+    const conclusion=el('section','case-perspective');
+    conclusion.append(el('p','index',t('case.value')),el('p','perspective-text',detail.value));
+    const boundary=el('aside','case-boundary');boundary.append(el('p','index',t('case.scope')),el('p','',detail.scope));
+    story.append(walkthrough,conclusion,boundary);
+  }
   story.append(el('p', 'case-note', t('case.note')));
   if (project.url) story.append(makeLink(t('case.reference'), project.url));
   const demoHost = el('div', 'case-demo-host');
@@ -201,7 +224,8 @@ function renderProjectPage() {
   closeInner.append(relatedSection, pager);
   close.append(closeInner);
   const spread=el('div','case-spread');spread.append(intro,figure);
-  article.append(spread, story, demoHost, close);
+  const shell=el('div','shell case-narrative-shell');shell.append(narrative);
+  article.append(spread, shell, story, demoHost, close);
   main.append(article);
   const named = profile.name && profile.name !== 'YOUR NAME' ? profile.name : '';
   document.title = named ? fill(t('case.metaTitle'), {title: text.title, name: named}) : fill(t('case.metaTitleAnon'), {title: text.title});
@@ -405,7 +429,7 @@ disciplineQuery.addEventListener('change', () => {
 function mountHeroPlate() {
   const hero = document.querySelector('.hero');
   const slot = hero && hero.querySelector('.hero-plate');
-  if (!slot || slot.id === 'studio-geometry') return;
+  if (!slot) return;
   const geometry = window.LIVING_GEOMETRY;
   if (geometry && typeof geometry.mount === 'function') {
     try {

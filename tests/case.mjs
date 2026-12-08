@@ -261,6 +261,7 @@ for (const project of copy.projects) {
     const related = document.querySelector('.case-related').querySelectorAll('a').map((link) => link.href);
     if (!related.length || related.some((link) => link.endsWith('#' + project.id))) fail(project.id + ' related');
     if (document.querySelector('.tags')) fail(project.id + ' badges');
+    if (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective')) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
     if (!project.tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
   }
