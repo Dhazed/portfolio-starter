@@ -155,6 +155,13 @@ function makeDocument(page) {
     });
     const grid = new El('div');
     grid.id = 'project-grid';
+    const expand = new El('button');
+    expand.id = 'archive-toggle';
+    expand.scrollIntoView = () => {};
+    const search = new El('input');
+    search.id = 'project-search';
+    const count = new El('span');
+    count.id = 'archive-count';
     const board = new El('div');
     board.id = 'discipline-board';
     const timeline = new El('div');
@@ -163,7 +170,7 @@ function makeDocument(page) {
     contact.id = 'contact-links';
     const empty = new El('p');
     empty.id = 'contact-empty';
-    main.append(hero, ...filters, grid, board, timeline, contact, empty);
+    main.append(hero, ...filters, search, count, grid, expand, board, timeline, contact, empty);
   }
   html.append(head, body);
   const document = {
@@ -296,16 +303,36 @@ if (text(hashed.document.querySelector('h1')) !== 'Gestione di clinica pediatric
 const home = boot('http://localhost/index.html', 'home');
 const links = home.document.querySelectorAll('a.project-button');
 const ids = copy.projects.map((project) => project.id);
-if (links.map((link) => link.href).join(' ') !== ids.map((id) => 'project.html#' + id).join(' ')) fail('home case links');
+const visibleRows = () => home.document.querySelectorAll('article.project').filter(row => !row.hidden);
+const expand = home.document.querySelector('#archive-toggle');
+const count = home.document.querySelector('#archive-count');
+if (visibleRows().length !== 6 || visibleRows().some(row => row.dataset.categories.includes('featured'))) fail('archive preview');
+if (text(count) !== '06 / ' + ids.length || expand.hidden) fail('archive count');
+click(expand);
+if (visibleRows().length !== ids.length || expand.getAttribute('aria-expanded') !== 'true') fail('full archive');
+click(expand);
+if (visibleRows().length !== 6 || expand.getAttribute('aria-expanded') !== 'false') fail('collapse archive');
+const search = home.document.querySelector('#project-search');
+function searchFor(query) {
+  search.value = query;
+  search.listeners.input[0]();
+}
+searchFor('MYCA');
+if (!visibleRows().some(row => row.dataset.id === 'myca') || !expand.hidden) fail('search outside preview');
+searchFor('zz-no-match');
+if (visibleRows().length || !expand.hidden) fail('no results');
+searchFor('');
+if (visibleRows().length !== 6 || expand.hidden) fail('clear search');
+if (links.map((link) => link.href).sort().join(' ') !== ids.map((id) => 'project.html#' + id).sort().join(' ')) fail('home case links');
 if (home.document.querySelector('dialog') || home.document.querySelector('.tags')) fail('home modal or badges');
 const enterprise = home.document.querySelector('[data-filter="enterprise"]');
 click(enterprise);
 const hidden = home.document.querySelectorAll('article.project').filter((card) => card.hidden).map((card) => card.dataset.id);
-if (hidden.join(' ') !== copy.projects.filter(p => !p.category.includes('enterprise')).map(p=>p.id).join(' ')) fail('enterprise filter ' + hidden.join(' '));
+if (!expand.hidden || hidden.sort().join(' ') !== copy.projects.filter(p => !p.category.includes('enterprise')).map(p=>p.id).sort().join(' ')) fail('enterprise filter ' + hidden.join(' '));
 if (!home.document.querySelector('#project-grid').classList.contains('is-filtered')) fail('filtered layout');
 click(home.document.querySelector('[data-set-lang="it"]'));
 const italianLink = home.document.querySelector('a.project-button');
-if (italianLink.href !== 'project.html?lang=it#' + copy.projects[0].id) fail('italian home link ' + italianLink.href);
+if (italianLink.href !== 'project.html?lang=it#' + home.document.querySelector('article.project').dataset.id) fail('italian home link ' + italianLink.href);
 const expertiseHref = home.document.querySelector('#discipline-board').querySelector('.text-link')?.href || '';
 if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
 if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).sort().join(' ') !== demoIds.slice().sort().join(' ')) fail('home demos are not empty');

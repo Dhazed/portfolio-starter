@@ -37,25 +37,42 @@ function refreshHomeLinks() {
   });
 }
 const grid = document.querySelector('#project-grid');
+const archiveToggle = document.querySelector('#archive-toggle');
+const archiveLimit = 6;
+let archiveExpanded = false;
+// Start with work that hasn't already appeared in the five selected studies.
+const archiveProjects = [
+  ...projects.filter(p => !p.category.includes('featured')),
+  ...projects.filter(p => p.category.includes('featured'))
+];
 const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
 function renderProjects() {
   const filter=document.querySelector('.filter.active')?.dataset.filter||'all';
   const query=(document.querySelector('#project-search')?.value||'').trim().toLowerCase();
-  grid.classList.toggle('is-filtered',filter!=='all');
+  const browsing = filter === 'all' && !query;
+  grid.classList.toggle('is-filtered', !browsing);
+  if (archiveToggle) {
+    archiveToggle.hidden = !browsing || projects.length <= archiveLimit;
+    archiveToggle.setAttribute('aria-expanded', String(archiveExpanded));
+    archiveToggle.textContent = archiveExpanded ? t('archive.collapse') : fill(t('archive.expand'), {total: projects.length});
+  }
   grid.replaceChildren();
   let visible=0;
-  projects.forEach((p,i)=>{
+  archiveProjects.forEach((p,i)=>{
     const text=p[lang],card=el('article','project archive-row');
     card.dataset.id=p.id;card.dataset.categories=p.category.join(' ');
     const searchText=[text.title,text.summary,text.role,text.label,...p.tags].join(' ').toLowerCase();
-    card.hidden=(filter!=='all'&&!p.category.includes(filter))||!searchText.includes(query);
+    card.hidden = browsing
+      ? !archiveExpanded && i >= archiveLimit
+      : (filter !== 'all' && !p.category.includes(filter)) || !searchText.includes(query);
     if(!card.hidden) visible++;
     const link=el('a','project-button',text.title);link.href=projectHref(p.id);link.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
     const body=el('div','archive-name');
     const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.summary));
     const role=el('div','archive-role');role.append(el('p','project-meta',text.role),el('p','archive-tech',p.tags.slice(0,4).join(' · ')));
-    const arrow=el('a','archive-arrow','↗');arrow.href=projectHref(p.id);arrow.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
+    const arrow = el('span', 'archive-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
     card.append(el('span','index',String(i+1).padStart(2,'0')),body,role,arrow);grid.append(card);
   });
   const count=document.querySelector('#archive-count');if(count)count.textContent=String(visible).padStart(2,'0')+' / '+projects.length;
@@ -254,10 +271,20 @@ function renderContact() {
     link.setAttribute('download', '');
     contact.append(link);
   }
-  document.querySelector('#contact-empty').hidden = contact.children.length > 0;
+  const first = contact.children[0];
+  if (first) first.className = 'button primary';
+  document.querySelector('#contact-empty').hidden = Boolean(first);
 }
 function renderName() {
-  const name = profile.name && profile.name !== 'YOUR NAME' ? profile.name : t('profile.placeholder');
+  const publicName = profile.name && profile.name !== 'YOUR NAME' ? profile.name : '';
+  const name = publicName || t('profile.placeholder');
+  const identity = document.querySelector('#hero-identity');
+  if (identity) {
+    const handle = profile.github?.match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)?.[1];
+    identity.hidden = !publicName && !handle;
+    identity.textContent = publicName;
+    if (!publicName && handle) identity.append(makeLink('@' + handle, profile.github));
+  }
   document.querySelectorAll('[data-name]').forEach(n => {n.textContent = name;});
 }
 function applyStatic() {
@@ -401,6 +428,12 @@ document.querySelectorAll('.filter').forEach(button=>button.addEventListener('cl
   renderProjects();
 }));
 document.querySelector('#project-search')?.addEventListener('input',renderProjects);
+archiveToggle?.addEventListener('click', () => {
+  archiveExpanded = !archiveExpanded;
+  renderProjects();
+  if (archiveExpanded) grid.querySelectorAll('.project-button')[archiveLimit]?.focus();
+  else archiveToggle.scrollIntoView({block: 'nearest'});
+});
 document.querySelectorAll('[data-set-lang]').forEach(button => button.addEventListener('click', () => setLanguage(button.getAttribute('data-set-lang'))));
 if (disciplineBoard) {
   disciplineBoard.addEventListener('click', event => {

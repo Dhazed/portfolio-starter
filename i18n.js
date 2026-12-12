@@ -1403,8 +1403,8 @@
     "fondamenta."
   ],
   "hero.description": [
-    "I build and integrate software systems, from Linux infrastructure and application architecture to mobile devices and industrial interfaces. Independent consulting, hands-on development and technical leadership since 2017.",
-    "Progetto e integro sistemi software: dall’infrastruttura Linux all’architettura applicativa, dai dispositivi mobili alle interfacce industriali. Consulenza indipendente, sviluppo e coordinamento tecnico dal 2017."
+    "Since 2017, I’ve built web and mobile applications, designed frontend architectures and led development teams. I also work on Linux servers and industrial interfaces.",
+    "Dal 2017 sviluppo applicazioni web e mobile, progetto architetture frontend e coordino team di sviluppo. Mi occupo anche di server Linux e interfacce industriali."
   ],
   "hero.meta.scope": [
     "Infrastructure / Applications / Devices",
@@ -1465,6 +1465,14 @@
   "archive.role": [
     "Role / contribution",
     "Ruolo / contributo"
+  ],
+  "archive.expand": [
+    "Show all {total} projects",
+    "Mostra tutti i {total} progetti"
+  ],
+  "archive.collapse": [
+    "Show fewer projects",
+    "Mostra meno progetti"
   ],
   "archive.none": [
     "No matching projects.",
