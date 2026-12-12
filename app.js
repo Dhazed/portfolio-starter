@@ -25,11 +25,10 @@ function pageHref(file, hash) {
   const query = params.toString();
   return file + (query ? '?' + query : '') + (hash || '');
 }
-function projectHref(id) {
-  const params = new URLSearchParams();
+function projectHref(id, hash = '') {
+  const params = new URLSearchParams({id});
   if (lang === 'it') params.set('lang', 'it');
-  const query = params.toString();
-  return 'project.html' + (query ? '?' + query : '') + '#' + id;
+  return 'project.html?' + params + hash;
 }
 function refreshHomeLinks() {
   document.querySelectorAll('[data-home]').forEach((anchor) => {
@@ -88,13 +87,19 @@ function renderFeatured(){
     const content=el('div','feature-copy');
     const lead=el('p','feature-label');lead.append(el('span','feature-no','0'+(i+1)));if(studies?.projectIcon)lead.append(studies.projectIcon(p.id));lead.append(el('span','index',text.label));
     const link=el('a','feature-link',t('project.view'));link.href=projectHref(p.id);
-    content.append(lead,el('h3','',text.title),el('p','feature-summary',text.summary),el('p','feature-challenge',text.challenge),el('p','feature-tech',p.tags.slice(0,6).join(' / ')),link);
+    content.append(lead,el('h3','',text.title),el('p','feature-summary',text.summary),el('p','feature-tech',p.tags.slice(0,6).join(' / ')));
+    const actions = el('div', 'feature-actions');
+    actions.append(link);
+    if (typeof window.PORTFOLIO_DEMOS?.[p.id] === 'function') {
+      actions.append(makeLink(t('case.preview'), projectHref(p.id, '#project-demo'), 'feature-link', false));
+    }
+    content.append(actions);
     card.append(figure,content);target.append(card);
   });
 }
 function refreshStudio(){
   document.querySelectorAll('[data-theme-icon]').forEach(node=>{if(studies?.icon)node.replaceChildren(studies.icon(node.getAttribute('data-theme-icon')));});
-  document.querySelectorAll('[data-project-link]').forEach(a=>{a.href='project.html?id='+encodeURIComponent(a.getAttribute('data-project-link'))+(lang==='it'?'&lang=it':'')+'#project-demo';});
+  document.querySelectorAll('[data-project-link]').forEach(a=>{a.href = projectHref(a.getAttribute('data-project-link'), '#project-demo');});
 
 }
 function caseBlock(label, body) {
@@ -143,6 +148,7 @@ function renderDemo(project, parent) {
   if (typeof mount !== 'function') return;
   const section = el('section', 'demo');
   section.id = 'project-demo';
+  section.tabIndex = -1;
   section.setAttribute('aria-label', t('case.demo'));
   const inner = el('div', 'shell');
   const stage = el('div', 'demo-stage');
@@ -154,6 +160,7 @@ function renderDemo(project, parent) {
 function renderProjectPage() {
   const main = document.querySelector('#main');
   const project = currentProject();
+  const expanded = main.querySelector('.case-technical')?.open;
   main.replaceChildren();
   const meta = document.querySelector('meta[name="description"]');
   if (!project) {
@@ -183,7 +190,11 @@ function renderProjectPage() {
   rule.setAttribute('aria-hidden', 'true');
   kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
   intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
-  if(typeof window.PORTFOLIO_DEMOS?.[project.id]==='function')intro.append(makeLink(t('case.try'),'#project-demo','case-demo-link',false));
+  if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
+    // Older links use the fragment for the project ID. Keep it when jumping to a demo.
+    const demoHref = new URLSearchParams(location.search).has('id') ? '#project-demo' : projectHref(project.id, '#project-demo');
+    intro.append(makeLink(t('case.try'), demoHref, 'case-demo-link', false));
+  }
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
   const frame = el('div', 'shell case-visual-frame');
   if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual,project.id));
@@ -201,7 +212,14 @@ function renderProjectPage() {
   }
   story.append(
     caseBlock(t('case.challenge'), el('p', '', text.challenge)),
-    caseBlock(t('case.contribution'), listOf(text.contribution)),
+    caseBlock(t('case.contribution'), listOf(text.contribution))
+  );
+  const technical = el('details', 'case-technical');
+  technical.open = Boolean(expanded);
+  const technicalBody = el('div', 'case-technical-body');
+  technical.append(el('summary', '', t('case.technical')), technicalBody);
+  story.append(technical);
+  technicalBody.append(
     caseBlock(t('case.architecture'), el('p', '', text.architecture)),
     caseBlock(t('case.decisions'), listOf(text.decisions))
   );
@@ -217,7 +235,8 @@ function renderProjectPage() {
     const conclusion=el('section','case-perspective');
     conclusion.append(el('p','index',t('case.value')),el('p','perspective-text',detail.value));
     const boundary=el('aside','case-boundary');boundary.append(el('p','index',t('case.scope')),el('p','',detail.scope));
-    story.append(walkthrough,conclusion,boundary);
+    technicalBody.append(walkthrough);
+    story.append(conclusion, boundary);
   }
   story.append(el('p', 'case-note', t('case.note')));
   if (project.url) story.append(makeLink(t('case.reference'), project.url));
@@ -244,7 +263,7 @@ function renderProjectPage() {
   close.append(closeInner);
   const spread=el('div','case-spread');spread.append(intro,figure);
   const shell=el('div','shell case-narrative-shell');shell.append(narrative);
-  article.append(spread, shell, story, demoHost, close);
+  article.append(spread, demoHost, shell, story, close);
   main.append(article);
   const named = profile.name && profile.name !== 'YOUR NAME' ? profile.name : '';
   document.title = named ? fill(t('case.metaTitle'), {title: text.title, name: named}) : fill(t('case.metaTitleAnon'), {title: text.title});
@@ -485,7 +504,7 @@ toggle.addEventListener('click', () => {const open = nav.classList.toggle('open'
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', e => {if (e.key === 'Escape' && nav.classList.contains('open')) {closeMenu(); toggle.focus();}});
 window.addEventListener('hashchange', () => {
-  if (isProject) applyAll();
+  if (isProject && !new URLSearchParams(location.search).has('id')) applyAll();
 });
 rememberLang();
 applyAll();

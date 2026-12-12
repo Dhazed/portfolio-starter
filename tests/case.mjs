@@ -146,13 +146,17 @@ function makeDocument(page) {
     hero.className = 'hero';
     const plate = new El('div');
     plate.className = 'hero-plate';
-    hero.append(plate);
+    const identity = new El('p');
+    identity.id = 'hero-identity';
+    hero.append(identity, plate);
     const filters = ['all', 'enterprise', 'mobile', 'personal'].map((name) => {
       const button = new El('button');
       button.className = name === 'all' ? 'filter active' : 'filter';
       button.setAttribute('data-filter', name);
       return button;
     });
+    const featured = new El('div');
+    featured.id = 'featured-work';
     const grid = new El('div');
     grid.id = 'project-grid';
     const expand = new El('button');
@@ -170,7 +174,7 @@ function makeDocument(page) {
     contact.id = 'contact-links';
     const empty = new El('p');
     empty.id = 'contact-empty';
-    main.append(hero, ...filters, search, count, grid, expand, board, timeline, contact, empty);
+    main.append(hero, featured, ...filters, search, count, grid, expand, board, timeline, contact, empty);
   }
   html.append(head, body);
   const document = {
@@ -244,7 +248,7 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    if (h2.join('|') !== (demoIds.includes(project.id) ? [...headings[lang].slice(0,4),copy.ui[lang]['case.demo'],...headings[lang].slice(4)] : headings[lang]).join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
+    if (h2.join('|') !== (demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : headings[lang]).join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
     const figure = document.querySelector('figure');
     if (!figure || !figure.querySelector('.study')) fail(project.id + ' visual');
@@ -261,12 +265,19 @@ for (const project of copy.projects) {
     const prev = copy.projects[(index - 1 + copy.projects.length) % copy.projects.length];
     const next = copy.projects[(index + 1) % copy.projects.length];
     const pager = document.querySelector('.case-pager').querySelectorAll('a');
-    const prefix = 'project.html' + (lang === 'it' ? '?lang=it' : '') + '#';
-    if (pager.length !== 2 || pager[0].href !== prefix + prev.id || pager[1].href !== prefix + next.id) {
+    const projectUrl = id => 'project.html?id=' + id + (lang === 'it' ? '&lang=it' : '');
+    const details = document.querySelector('details.case-technical');
+    if (!details || details.open || !details.querySelector('.case-walkthrough') || details.querySelectorAll('.case-block').length !== 2) fail(project.id + ' technical disclosure');
+    if (demoIds.includes(project.id)) {
+      if (!article.children[1].querySelector('#project-demo')) fail(project.id + ' demo position');
+      const jump = new URL(document.querySelector('.case-demo-link').href, href);
+      if (jump.searchParams.get('id') !== project.id || jump.hash !== '#project-demo') fail('demo anchor');
+    }
+    if (pager.length !== 2 || pager[0].href !== projectUrl(prev.id) || pager[1].href !== projectUrl(next.id)) {
       fail(project.id + ' pager ' + pager.map((link) => link.href).join(' '));
     }
     const related = document.querySelector('.case-related').querySelectorAll('a').map((link) => link.href);
-    if (!related.length || related.some((link) => link.endsWith('#' + project.id))) fail(project.id + ' related');
+    if (!related.length || related.some((link) => link === projectUrl(project.id))) fail(project.id + ' related');
     if (document.querySelector('.tags')) fail(project.id + ' badges');
     if (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective')) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
@@ -300,7 +311,27 @@ click(hashed.document.querySelector('[data-set-lang="it"]'));
 if (hashed.location.hash !== '#health' || hashed.location.search !== '?lang=it') fail('hash language ' + hashed.location.href);
 if (text(hashed.document.querySelector('h1')) !== 'Gestione di clinica pediatrica') fail('hash language render');
 
+const legacy = boot('http://localhost/project.html?lang=it#industry', 'project');
+const target = new URL(legacy.document.querySelector('.case-demo-link').href, legacy.location);
+if (target.searchParams.get('id') !== 'industry' || target.hash !== '#project-demo' || target.searchParams.get('lang') !== 'it') fail('legacy demo link');
+const deepLink = boot(target.href, 'project');
+if (!deepLink.document.querySelector('#project-demo')) fail('demo deep link');
+deepLink.document.querySelector('.case-technical').open = true;
+click(deepLink.document.querySelector('[data-set-lang="en"]'));
+if (!deepLink.document.querySelector('.case-technical').open) fail('technical disclosure reset');
+
 const home = boot('http://localhost/index.html', 'home');
+const alias = boot('http://localhost/index.html', 'home', sandbox => {
+  sandbox.PORTFOLIO_PROFILE = {name: 'YOUR NAME', github: 'https://github.com/example'};
+});
+if (text(alias.document.querySelector('#hero-identity')) !== '@example') fail('profile fallback');
+const named = boot('http://localhost/index.html', 'home', sandbox => {
+  sandbox.PORTFOLIO_PROFILE = {name: 'Example', email: 'test@example.com', github: 'https://github.com/example'};
+});
+if (text(named.document.querySelector('#hero-identity')) !== 'Example') fail('public name');
+if (named.document.querySelector('#contact-links').querySelector('.primary').href !== 'mailto:test@example.com') fail('primary contact');
+const previews = home.document.querySelector('#featured-work').querySelectorAll('a').filter(a => a.href.endsWith('#project-demo'));
+if (previews.map(a => a.href).sort().join(' ') !== demoIds.map(id => 'project.html?id=' + id + '#project-demo').sort().join(' ')) fail('featured demo links');
 const links = home.document.querySelectorAll('a.project-button');
 const ids = copy.projects.map((project) => project.id);
 const visibleRows = () => home.document.querySelectorAll('article.project').filter(row => !row.hidden);
@@ -323,7 +354,7 @@ searchFor('zz-no-match');
 if (visibleRows().length || !expand.hidden) fail('no results');
 searchFor('');
 if (visibleRows().length !== 6 || expand.hidden) fail('clear search');
-if (links.map((link) => link.href).sort().join(' ') !== ids.map((id) => 'project.html#' + id).sort().join(' ')) fail('home case links');
+if (links.map((link) => link.href).sort().join(' ') !== ids.map((id) => 'project.html?id=' + id).sort().join(' ')) fail('home case links');
 if (home.document.querySelector('dialog') || home.document.querySelector('.tags')) fail('home modal or badges');
 const enterprise = home.document.querySelector('[data-filter="enterprise"]');
 click(enterprise);
@@ -332,10 +363,10 @@ if (!expand.hidden || hidden.sort().join(' ') !== copy.projects.filter(p => !p.c
 if (!home.document.querySelector('#project-grid').classList.contains('is-filtered')) fail('filtered layout');
 click(home.document.querySelector('[data-set-lang="it"]'));
 const italianLink = home.document.querySelector('a.project-button');
-if (italianLink.href !== 'project.html?lang=it#' + home.document.querySelector('article.project').dataset.id) fail('italian home link ' + italianLink.href);
+if (italianLink.href !== 'project.html?id=' + home.document.querySelector('article.project').dataset.id + '&lang=it') fail('italian home link ' + italianLink.href);
 const expertiseHref = home.document.querySelector('#discipline-board').querySelector('.text-link')?.href || '';
-if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
+if (expertiseHref !== 'project.html?id=identity&lang=it') fail('expertise project link ' + expertiseHref);
 if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).sort().join(' ') !== demoIds.slice().sort().join(' ')) fail('home demos are not empty');
 
 if (failed) process.exit(1);
-console.log('case ok: updated projects, both languages, energy demo');
+console.log('case ok: archive, bilingual case studies, technical details and three demo links');

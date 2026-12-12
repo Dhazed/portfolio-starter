@@ -327,7 +327,7 @@
       en: {
         label: 'RETAIL / B2C & B2B',
         title: 'Carrefour mobile applications',
-        summary: 'Customer-facing shopping and loyalty applications alongside internal order tracking tools.',
+        summary: 'Customers could show their loyalty barcode offline. Store staff used a separate app to track orders.',
         role: 'Mobile Application Engineer · September 2021 – March 2022',
         challenge: 'Support shopping, loyalty and store operations across hybrid mobile applications and variable network conditions.',
         contribution: [
@@ -345,7 +345,7 @@
       it: {
         label: 'RETAIL / B2C E B2B',
         title: 'Applicazioni mobile Carrefour',
-        summary: 'Applicazioni di shopping e loyalty rivolte ai clienti, insieme a strumenti interni per il tracciamento degli ordini.',
+        summary: 'I clienti potevano mostrare il codice a barre della carta fedeltà anche senza rete. Il personale seguiva gli ordini da un’app interna.',
         role: 'Ingegnere applicazioni mobile · settembre 2021 – marzo 2022',
         challenge: 'Supportare shopping, loyalty e operazioni di punto vendita su applicazioni mobile ibride e con condizioni di rete variabili.',
         contribution: [
@@ -890,7 +890,7 @@
     "en": {
       "label": "ACADEMIC / EMBEDDED CONTROL",
       "title": "Adaptive energy control",
-      "summary": "An academic prototype for monitoring individual outlets and managing total power demand.",
+      "summary": "This university prototype measured power at each outlet and used priorities to decide which loads to disconnect when demand exceeded a limit.",
       "role": "University engineering project",
       "challenge": "Monitor consumption at outlet level and avoid exceeding a user-defined power threshold.",
       "contribution": [
@@ -908,7 +908,7 @@
     "it": {
       "label": "UNIVERSITÀ / CONTROLLO EMBEDDED",
       "title": "Controllo energetico adattivo",
-      "summary": "Prototipo universitario per monitorare le singole prese e gestire la potenza complessiva.",
+      "summary": "Il prototipo universitario misurava la potenza di ogni presa. Al superamento della soglia, le priorità impostate determinavano quali carichi scollegare.",
       "role": "Progetto universitario",
       "challenge": "Monitorare i consumi delle prese ed evitare il superamento della soglia impostata dall’utente.",
       "contribution": [
@@ -941,7 +941,7 @@
     "en": {
       "label": "ENTERPRISE / TRAVEL",
       "title": "OTO — Travel technology",
-      "summary": "Booking interfaces, travel partner portals and agency management software.",
+      "summary": "I built the Carnival Italy frontend, extended two travel portals and started an agency tool for managing vouchers and itineraries.",
       "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
       "challenge": "Support customer-facing and agency-facing travel products with different operational needs.",
       "contribution": [
@@ -958,7 +958,7 @@
     "it": {
       "label": "ENTERPRISE / TURISMO",
       "title": "OTO — Sistemi per il turismo",
-      "summary": "Interfacce di prenotazione, portali per partner e software gestionale per agenzie.",
+      "summary": "Ho sviluppato il frontend di Carnival Italia, esteso due portali turistici e avviato un gestionale per voucher e itinerari.",
       "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
       "challenge": "Supportare prodotti per clienti e agenzie con esigenze operative differenti.",
       "contribution": [
@@ -1366,8 +1366,6 @@
   original.industry.en.decisions=['Configurable layouts represent physical machinery as reusable visual components.','Machine state, alerts and reporting are integrated with the frontend; OPC UA connects the platform to physical machinery.','An editor separates configuration from operational monitoring.'];
   original.industry.it.decisions=['Layout configurabili rappresentano macchinari fisici come componenti visuali riutilizzabili.','Stato macchina, notifiche e report sono integrati nel frontend; OPC UA collega la piattaforma ai macchinari.','Un editor separa la configurazione dal monitoraggio operativo.'];
   original.retail.category=['featured','enterprise','mobile'];
-  original.retail.en.contribution.push('Worked on native permission handling and the integration of device capabilities with the hybrid application.');
-  original.retail.it.contribution.push('Ho lavorato sulla gestione dei permessi nativi e sull’integrazione delle funzionalità del dispositivo nell’app ibrida.');
   original.health.category=['freelance','mobile'];
   original.autocat.category=['independent'];
   original.ai.category=['personal'];
@@ -1587,8 +1585,8 @@
     "Problema e vincoli"
   ],
   "case.contribution": [
-    "Implementation & responsibility",
-    "Realizzazione e responsabilità"
+    "My contribution",
+    "Il mio contributo"
   ],
   "case.architecture": [
     "System architecture",
@@ -1615,8 +1613,8 @@
   workIndex.myca.it.summary='Una startup aveva bisogno di più di un sito: servizi web, posta, dati e applicazioni dovevano convivere in un ambiente Linux autogestito.';
   workIndex.industry.en.title='DVCI / Making machinery configurable';
   workIndex.industry.it.title='DVCI / Modellare le macchine';
-  workIndex.industry.en.summary='A visual editor for configuring industrial environments, mapping machine components to OPC UA nodes and monitoring live states.';
-  workIndex.industry.it.summary='Un editor visuale per configurare ambienti industriali, associare componenti a nodi OPC UA e monitorare gli stati in tempo reale.';
+  workIndex.industry.en.summary='Operators could drag machines into a production line, connect them to OPC UA nodes and monitor their status in real time.';
+  workIndex.industry.it.summary='Gli operatori potevano disporre i macchinari sulla linea con il drag and drop, associarli ai nodi OPC UA e seguirne lo stato in tempo reale.';
   workIndex.energy.en.title='Adaptive energy control';
   workIndex.energy.it.title='Controllo energetico adattivo';
   workIndex.health.en.label='FREELANCE / HEALTHCARE';
@@ -2379,6 +2377,14 @@
     "Reading the diagram",
     "Come leggere il diagramma"
   ],
+  "case.preview": [
+    "Try the demo ↗",
+    "Prova la demo ↗"
+  ],
+  "case.technical": [
+    "Architecture, decisions and implementation",
+    "Architettura, scelte e sviluppo"
+  ],
   "case.try": [
     "Explore the interactive model ↘",
     "Esplora il modello interattivo ↘"
@@ -2413,16 +2419,13 @@
   "en": {
     "label": "STARTUP / SYSTEM ENGINEERING",
     "title": "MYCA / An entire digital ecosystem",
-    "summary": "From a self-managed startup infrastructure to a personal OVHcloud VPS: web hosting, e-commerce, full-stack applications, mail and Linux service administration.",
+    "summary": "I ran web applications and email on Debian for MYCA. Later, I set up a separate OVHcloud server for websites, an online shop and full-stack applications.",
     "role": "CTO · Full-stack engineering · DevOps",
     "challenge": "Design and operate a multi-service Linux environment with control over costs, deployment, access and application configuration, without relying exclusively on managed hosting.",
     "contribution": [
-      "Configured Debian VPS environments independently, entirely through the command line.",
-      "Configured NGINX virtual hosts, domains, document roots, static hosting, Node.js reverse proxy and HTTPS redirects.",
-      "Deployed Angular and Strapi applications; integrated PHP-FPM, MariaDB, WordPress and WooCommerce in the VPS work.",
-      "Managed application processes with PM2 and systemd; configured SSH, Linux users and groups, administrative privileges, UFW and Fail2ban.",
-      "Configured Postfix, Dovecot and OpenDKIM, including Linux-user-associated mailboxes in the MYCA environment.",
-      "Managed shell deployments, application directories, service lifecycle and troubleshooting using logs and system tools; coordinated MYCA development and delivery."
+      "Configured Debian, Linux user accounts, SSH and firewall rules from the command line.",
+      "Deployed Angular and Strapi behind NGINX and managed processes with PM2 and systemd.",
+      "Set up mailboxes, mail delivery and DKIM signing for MYCA. I also coordinated development and releases."
     ],
     "architecture": "Self-managed Debian VPS hosting. NGINX serves static content and routes Node.js applications; PHP-FPM and MariaDB support WordPress/WooCommerce. PM2 and systemd manage application processes. Mail services use Postfix, Dovecot and OpenDKIM. MYCA also involved Angular SSR, custom Strapi APIs, MongoDB and Git hooks. OVHcloud is the hosting context for the personal VPS.",
     "decisions": [
@@ -2433,7 +2436,7 @@
       "Rebuilding the environment on a personal VPS demonstrates repeatable system administration rather than a one-off application deployment."
     ],
     "detail": {
-      "context": "MYCA was a startup and creative agency where I worked as CTO, project coordinator and hands-on engineer. I chose to build a self-managed Debian server environment instead of relying exclusively on managed hosting, both to contain startup costs and to gain direct control and practical knowledge of the complete system. I later reproduced this kind of infrastructure on my own OVHcloud VPS, configuring it entirely through the command line to host websites, an e-commerce installation and full-stack applications with different runtimes.",
+      "context": "As CTO of a small creative agency, I chose to run our own server to control hosting costs and decide how to deploy and maintain each service.",
       "steps": [
         {
           "title": "Linux foundation and access",
@@ -2464,24 +2467,21 @@
           "text": "I repeated the infrastructure work on my own OVHcloud Debian VPS, bringing together website hosting, e-commerce and JavaScript applications. This personal implementation is distinct from the MYCA client environment. It demonstrates the ability to configure and operate an entire server independently across different technology stacks."
         }
       ],
-      "value": "The engineering value is not simply deploying a website. It is integrating different execution environments, data stores, access controls, mail protocols and service lifecycles on a self-managed operating system. The central trade-off is control and flexibility versus responsibility for configuration, maintenance and troubleshooting. Reproducing the environment independently turns that experience into a reusable technical capability.",
+      "value": "Running the server gave me control over how each service was configured. It also made me responsible for maintenance and for diagnosing failures across the stack.",
       "scope": "This case combines the MYCA professional experience with the subsequent personal VPS implementation. The illustration shows a conceptual synthesis of documented services across both environments, not an exact production topology or a claim that every service ran together in MYCA. No domains, IP addresses, credentials or performance metrics are published.",
-      "diagram": "The web path splits after NGINX into static Angular delivery, Node.js/Strapi with its data layer, and PHP-FPM with WordPress/WooCommerce and MariaDB. The mail path is separate: Postfix, Dovecot and OpenDKIM. SSH, Linux identities, UFW, Fail2ban, TLS and systemd belong to the surrounding infrastructure and operations layer."
+      "diagram": "Follow web traffic through NGINX to Angular, Strapi or WordPress. Postfix, Dovecot and OpenDKIM handle email separately."
     }
   },
   "it": {
     "label": "STARTUP / INGEGNERIA DEI SISTEMI",
     "title": "MYCA / Un intero ecosistema digitale",
-    "summary": "Dall’infrastruttura autogestita di una startup alla mia VPS OVHcloud: hosting web, e-commerce, applicazioni full stack, posta e amministrazione Linux.",
+    "summary": "Per MYCA ho gestito applicazioni web e posta su Debian. In seguito ho configurato una VPS personale su OVHcloud per siti, e-commerce e applicazioni full stack.",
     "role": "CTO · Full stack · DevOps",
     "challenge": "Progettare e gestire un ambiente Linux multiservizio mantenendo controllo su costi, deployment, accessi e configurazione applicativa, senza dipendere esclusivamente da hosting gestiti.",
     "contribution": [
-      "Ho configurato autonomamente ambienti VPS Debian, interamente da riga di comando.",
-      "Ho configurato virtual host NGINX, domini, document root, hosting statico, reverse proxy Node.js e redirect HTTPS.",
-      "Ho pubblicato applicazioni Angular e Strapi; nel lavoro sulle VPS ho integrato PHP-FPM, MariaDB, WordPress e WooCommerce.",
-      "Ho gestito i processi con PM2 e systemd; configurato SSH, utenti e gruppi Linux, privilegi amministrativi, UFW e Fail2ban.",
-      "Ho configurato Postfix, Dovecot e OpenDKIM, con caselle associate agli utenti Linux nell’ambiente MYCA.",
-      "Ho gestito deploy da shell, directory applicative, servizi e troubleshooting tramite log e strumenti di sistema; ho coordinato sviluppo e delivery di MYCA."
+      "Ho configurato Debian, gli utenti Linux, SSH e il firewall da riga di comando.",
+      "Ho pubblicato Angular e Strapi dietro NGINX e gestito i processi con PM2 e systemd.",
+      "Per MYCA ho configurato caselle di posta, invio e firma DKIM. Ho anche coordinato sviluppo e rilasci."
     ],
     "architecture": "Hosting autogestito su VPS Debian. NGINX serve contenuti statici e instrada le applicazioni Node.js; PHP-FPM e MariaDB supportano WordPress/WooCommerce. PM2 e systemd gestiscono i processi applicativi. I servizi email utilizzano Postfix, Dovecot e OpenDKIM. MYCA comprendeva anche Angular SSR, API Strapi personalizzate, MongoDB e Git hooks. OVHcloud è il contesto di hosting della VPS personale.",
     "decisions": [
@@ -2492,7 +2492,7 @@
       "Riprodurre l’ambiente su una VPS personale dimostra una capacità di amministrazione replicabile, non un singolo deployment."
     ],
     "detail": {
-      "context": "MYCA era una startup e agenzia creativa in cui ho ricoperto il ruolo di CTO, coordinatore di progetto e sviluppatore operativo. Ho scelto di costruire un ambiente server Debian autogestito anziché affidarmi esclusivamente a hosting gestiti, sia per contenere i costi della startup sia per acquisire controllo e conoscenza pratica dell’intero sistema. Ho poi riprodotto questo tipo di infrastruttura sulla mia VPS OVHcloud, configurandola interamente da riga di comando per ospitare siti, un e-commerce e applicazioni full stack con runtime differenti.",
+      "context": "Come CTO dell’agenzia creativa MYCA ho scelto di gestire il server direttamente per tenere sotto controllo i costi e decidere come distribuire e mantenere ogni servizio.",
       "steps": [
         {
           "title": "Fondamenti Linux e accessi",
@@ -2523,9 +2523,9 @@
           "text": "Ho ripetuto il lavoro infrastrutturale sulla mia VPS Debian OVHcloud, riunendo hosting di siti, e-commerce e applicazioni JavaScript. L’implementazione personale è distinta dall’ambiente cliente MYCA. Dimostra la capacità di configurare e gestire autonomamente un intero server con stack tecnologici differenti."
         }
       ],
-      "value": "Il valore ingegneristico non consiste semplicemente nel pubblicare un sito, ma nell’integrare ambienti di esecuzione, persistenze, controlli di accesso, protocolli di posta e cicli di vita dei servizi su un sistema operativo autogestito. Il compromesso centrale è controllo e flessibilità in cambio di responsabilità su configurazione, manutenzione e troubleshooting. La replica indipendente rende l’esperienza una competenza tecnica riutilizzabile.",
+      "value": "Gestire il server mi ha permesso di configurare ogni servizio in autonomia. Mi sono assunto anche la manutenzione e la diagnosi dei guasti, dal server alle applicazioni.",
       "scope": "Il case study riunisce l’esperienza professionale MYCA e la successiva implementazione sulla VPS personale. L’illustrazione sintetizza concettualmente i servizi documentati nei due ambienti: non è una topologia di produzione esatta né implica che tutti i servizi fossero presenti contemporaneamente in MYCA. Non sono pubblicati domini, IP, credenziali o metriche prestazionali.",
-      "diagram": "Dopo NGINX il percorso web si divide fra frontend Angular statici, Node.js/Strapi con il relativo livello dati e PHP-FPM con WordPress/WooCommerce e MariaDB. Il percorso della posta è separato: Postfix, Dovecot e OpenDKIM. SSH, identità Linux, UFW, Fail2ban, TLS e systemd appartengono al livello infrastrutturale e operativo."
+      "diagram": "Segui le richieste web da NGINX ad Angular, Strapi o WordPress. Postfix, Dovecot e OpenDKIM gestiscono la posta su un percorso separato."
     }
   }
 });
