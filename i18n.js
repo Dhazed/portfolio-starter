@@ -8,19 +8,18 @@
       "nav.menu": "Menu",
       "nav.label": "Main navigation",
       "nav.work": "Projects",
-      "nav.expertise": "Practice",
+      "nav.expertise": "Expertise",
       "nav.experience": "Experience",
-      "nav.about": "Research",
-      "cta.contact": "Get in touch",
-      "cta.work": "Explore my work",
+      "nav.about": "Education",
+      "cta.work": "Explore projects",
       "lang.group": "Language",
-      "hero.eyebrow": "INDEPENDENT SOFTWARE ENGINEER & CONSULTANT",
-      "hero.line1": "Engineering",
-      "hero.line2": "software from",
-      "hero.line3": "the ground up.",
-      "hero.description": "Since 2017, I’ve built web and mobile applications, designed frontend architectures and led development teams. I also work on Linux servers and industrial interfaces.",
+      "hero.eyebrow": "Independent Engineer — Software, Systems & Applied Research",
+      "hero.line1": "From first",
+      "hero.line2": "principles to",
+      "hero.line3": "working systems.",
+      "hero.description": "I’m a computer and telecommunications engineer. Since 2017, my work has spanned web and mobile development, Linux servers and technical leadership. I’ve taught web architecture and published research on FPGAs.",
       "hero.meta.place": "Full Remote",
-      "hero.meta.scope": "Infrastructure / Applications / Devices",
+      "hero.meta.scope": "Engineering & consulting",
       "hero.figure": "FIG. 01  /  HARMONIC FIELD",
       "hero.figure.orbital": "FIG. 01  /  ORBITAL STRUCTURE",
       "hero.figure.flow": "FIG. 01  /  VECTOR FIELD",
@@ -53,28 +52,27 @@
       "hero.input.pointer": "Pointer",
       "hero.input.touch": "Touch",
       "hero.input.impulse": "Impulse",
-      "work.eyebrow": "01 / SELECTED ENGINEERING",
-      "work.line1": "The work.",
-      "work.line2": "From constraints to systems.",
-      "work.intro": "Five projects, five different engineering problems. Each case documents the context, technical contribution and decisions.",
+      "work.eyebrow": "01 / Selected work",
+      "work.line1": "Software",
+      "work.line2": "in practice.",
+      "work.intro": "From running an agency’s infrastructure to keeping a loyalty card available offline, these are decisions I made on real projects.",
       "filters.label": "Filter projects",
       "filters.all": "All projects",
       "filters.enterprise": "Enterprise",
       "filters.mobile": "Mobile",
       "filters.personal": "Research",
-      "expertise.eyebrow": "04 / ENGINEERING PRACTICE",
-      "expertise.line1": "What I work on.",
-      "expertise.line2": "Engineering disciplines.",
-      "expertise.intro": "System boundaries, application architecture, native integration, infrastructure and technical coordination.",
-      "experience.eyebrow": "05 / PROFESSIONAL RECORD",
+      "expertise.eyebrow": "05 / Expertise",
+      "expertise.line1": "Technical expertise.",
+      "expertise.intro": "Choose a field to see how I work and which projects put those skills to use.",
+      "experience.eyebrow": "06 / Professional experience",
       "experience.line1": "Experience",
       "experience.line2": "& consulting.",
-      "experience.intro": "Enterprise work, independent commissions and teaching since 2017.",
-      "about.eyebrow": "06 / RESEARCH & EDUCATION",
-      "about.line1": "Research &",
-      "about.line2": "education.",
-      "about.p1": "My background is in computer and telecommunications engineering, with published research on FPGA reconfiguration and practical work in embedded systems and software.",
-      "about.p2": "I have taught backend development and web architecture alongside my professional engineering and consulting work.",
+      "experience.intro": "I started in banking software, moved into travel and retail, then combined independent consulting with teaching.",
+      "about.eyebrow": "07 / Education",
+      "about.line1": "Education &",
+      "about.line2": "credentials.",
+      "about.p1": "I grew up tinkering with computers, but I nearly went into aeronautical engineering. I ended up studying computing and telecommunications almost by chance.",
+      "about.p2": "Years after working on hardware in the university lab, I found myself on the other side of the classroom, teaching web architecture and backend development.",
       "about.edu.index": "EDUCATION / 2013–2017",
       "about.edu.title": "BSc in Computer and Telecommunications Engineering",
       "about.edu.place": "Kore University of Enna, Italy",
@@ -82,15 +80,14 @@
       "about.cert.text": "Certification obtained in 2023.",
       "about.pub.index": "PUBLICATION / 2018",
       "about.pub.link": "Read the publication",
-      "contact.eyebrow": "07 / CONTACT",
+      "contact.eyebrow": "08 / Contact",
       "contact.line1": "Discuss a",
       "contact.line2": "technical project.",
       "contact.text": "For software engineering roles, development and technical consulting.",
-      "contact.empty": "Contact details will be added before publication.",
       "contact.email": "Email me ↗",
       "contact.linkedin": "LinkedIn ↗",
       "contact.cv": "Download CV ↓",
-      "footer.tagline": "Independent software engineering.",
+      "footer.tagline": "Software, systems & applied research",
       "footer.top": "Back to top",
       "case.back": "Selected work",
       "case.stack": "Stack",
@@ -104,32 +101,31 @@
       "case.pager": "More projects",
       "case.reference": "Project reference ↗",
       "case.note": "Original conceptual reconstruction. No proprietary screenshots, code or production data.",
-      "case.demo": "Interactive study",
+      "case.demo": "Interactive model",
       "case.missing": "This case study is not published.",
       "case.metaTitle": "{title} | {name}",
-      "case.metaTitleAnon": "{title} | Independent Software Engineer & Consultant",
-      "project.view": "View case study ↗",
-      "project.viewLabel": "View case study: {title}",
+      "case.metaTitleAnon": "{title} | Independent Engineer",
+      "project.view": "Read the case study ↗",
+      "project.viewLabel": "Read the case study for {title}",
       "project.code": "PROJECT / {n}",
       "project.conceptual": "Conceptual reconstruction",
-      "meta.title": "Independent Software Engineer & Consultant | Portfolio",
-      "meta.titleNamed": "{name} | Independent Software Engineer & Consultant",
-      "meta.description": "Independent software engineer and consultant: infrastructure, application architecture, web and mobile engineering.",
+      "meta.title": "Independent Engineer — Software, Systems & Applied Research",
+      "meta.titleNamed": "{name} | Independent Engineer — Software, Systems & Applied Research",
+      "meta.description": "I build web and mobile applications, operate Linux infrastructure and lead software teams. Explore enterprise projects, FPGA research and interactive models.",
       "profile.placeholder": "ENGINEERING / PORTFOLIO",
-      "filters.featured": "Featured",
       "filters.freelance": "Freelance & startup",
       "filters.independent": "Independent",
       "filters.academic": "Academic",
-      "method.label": "THE ENGINEERING PROCESS",
-      "method.1": "Understand",
-      "method.2": "Model",
-      "method.3": "Design",
-      "method.4": "Implement",
-      "method.5": "Validate",
-      "method.6": "Operate",
+      "method.label": "Engineering principles",
+      "method.1": "Understand the problem",
+      "method.2": "Don’t reinvent the wheel",
+      "method.3": "Build a model",
+      "method.4": "Test assumptions",
+      "method.5": "Cross disciplines",
+      "method.6": "Know the team",
       "nav.lab": "Lab",
-      "archive.label": "02 / PROJECT INDEX",
-      "archive.title": "Project index.",
+      "archive.label": "04 / All projects",
+      "archive.title": "Project archive.",
       "archive.intro": "Professional commissions, independent products, academic work and research. Filter by context or search by name and technology.",
       "archive.search": "Search projects or technologies",
       "archive.name": "Project / scope",
@@ -137,9 +133,9 @@
       "archive.expand": "Show all {total} projects",
       "archive.collapse": "Show fewer projects",
       "archive.none": "No matching projects.",
-      "lab.label": "03 / ENGINEERING LAB",
-      "lab.title": "Models that do something.",
-      "lab.intro": "Change a parameter, observe the output, understand the dependency. These are original, simplified demonstrations, not client applications.",
+      "lab.label": "03 / Engineering lab",
+      "lab.title": "Run the experiments.",
+      "lab.intro": "Change a power limit, build a production line or stop a service. I built these simplified simulations with sample data.",
       "lab.energy": "Energy control",
       "lab.energy.text": "Change the available power and load priorities. Observe which outlets are disconnected.",
       "lab.industry": "Industrial layout",
@@ -147,27 +143,42 @@
       "lab.infrastructure": "Service dependencies",
       "lab.infrastructure.text": "Interrupt a service and trace which requests fail in a simplified server environment.",
       "lab.open": "Open experiment ↗",
-      "method.1.text": "Requirements and constraints",
-      "method.2.text": "States and boundaries",
-      "method.3.text": "Architecture and trade-offs",
-      "method.4.text": "Code and integration",
-      "method.5.text": "Testing and behavior",
-      "method.6.text": "Deployment and evolution",
+      "method.1.text": "I start with the people who will use the system and the constraints they face.",
+      "method.2.text": "Unless it’s square. I check what already works before building my own solution.",
+      "method.3.text": "When precision matters, I use maths and simulations to predict how a system will behave.",
+      "method.4.text": "I compare my predictions with measurements. When they disagree, I want to know why.",
+      "method.5.text": "I like projects that make me learn a field I’ve never worked in.",
+      "method.6.text": "I learn what each person can do, then decide when to step in and when to delegate.",
       "hero.explain.harmonic": "The superposition of sinusoidal functions generates complex geometric shapes from simple mathematical rules.",
       "hero.explain.orbital": "Animated elliptical trajectories explore eccentricity, rotation and motion along parametric paths.",
       "hero.explain.flow": "A set of trajectories reveals the behavior of a numerically computed vector field.",
       "hero.explain.wave": "Interference fringes visualize phase differences associated with waves from multiple sources.",
       "hero.explain.chaos": "The Lorenz attractor shows how deterministic equations can produce complex trajectories sensitive to perturbations.",
-      "hero.explain.connection": "An exploration of mathematics through code, driven by curiosity about how mathematical models behave and how we can interact with them visually.",
-      "case.context": "Context & scope",
-      "case.workflow": "Engineering walkthrough",
+      "hero.explain.connection": "Sometimes I write code just to see an equation take shape. Pick a model and see how it responds.",
+      "case.context": "Context",
+      "case.workflow": "How it works",
       "case.value": "Engineering perspective",
-      "case.scope": "Documentation boundary",
+      "case.scope": "Scope",
       "case.diagram": "Reading the diagram",
       "case.preview": "Try the demo ↗",
       "case.technical": "Architecture, decisions and implementation",
       "case.try": "Explore the interactive model ↘",
-      "hero.explain.title": "Living Geometry — A computational playground"
+      "hero.explain.title": "Living Geometry",
+      "nav.research": "Research",
+      "nav.archive": "Archive",
+      "hero.motivation": "My favourite moment is watching a system do exactly what I predicted on paper.",
+      "cta.research": "Applied research",
+      "research.label": "02 / Applied research",
+      "research.title": "From model to measurement.",
+      "research.intro": "Two questions about energy. One led to a published study, the other to a tabletop model with working lights.",
+      "research.back": "Applied research",
+      "archive.back": "Project archive",
+      "case.rethink": "What I would do differently today",
+      "case.results": "Experimental results",
+      "research.fpga": "Compared with static hardware",
+      "research.energy": "From model to prototype",
+      "research.fpga.note": "For the configuration studied, the model predicts an energy saving after more than 0.663 ms of inactivity.",
+      "research.energy.note": "I adapted the C code generated by Simulink and ran it on the MultiF24 board."
     },
     "it": {
       "skip": "Vai al contenuto",
@@ -176,17 +187,16 @@
       "nav.work": "Progetti",
       "nav.expertise": "Competenze",
       "nav.experience": "Esperienza",
-      "nav.about": "Ricerca",
-      "cta.contact": "Contattami",
-      "cta.work": "Esplora i lavori",
+      "nav.about": "Formazione",
+      "cta.work": "Esplora i progetti",
       "lang.group": "Lingua",
-      "hero.eyebrow": "INGEGNERE SOFTWARE INDIPENDENTE E CONSULENTE",
-      "hero.line1": "Ingegneria",
-      "hero.line2": "software, dalle",
-      "hero.line3": "fondamenta.",
-      "hero.description": "Dal 2017 sviluppo applicazioni web e mobile, progetto architetture frontend e coordino team di sviluppo. Mi occupo anche di server Linux e interfacce industriali.",
+      "hero.eyebrow": "Ingegnere indipendente — Software, sistemi e ricerca applicata",
+      "hero.line1": "Dai principi",
+      "hero.line2": "fondamentali",
+      "hero.line3": "ai sistemi reali.",
+      "hero.description": "Sono un ingegnere informatico e delle telecomunicazioni. Dal 2017 lavoro tra applicazioni web e mobile, server Linux e coordinamento tecnico. Ho insegnato architetture web e pubblicato una ricerca sulle FPGA.",
       "hero.meta.place": "Full remote",
-      "hero.meta.scope": "Infrastrutture / Applicazioni / Dispositivi",
+      "hero.meta.scope": "Progettazione e consulenza",
       "hero.figure": "FIG. 01  /  CAMPO ARMONICO",
       "hero.figure.orbital": "FIG. 01  /  STRUTTURA ORBITALE",
       "hero.figure.flow": "FIG. 01  /  CAMPO VETTORIALE",
@@ -219,28 +229,27 @@
       "hero.input.pointer": "Puntatore",
       "hero.input.touch": "Tocco",
       "hero.input.impulse": "Impulso",
-      "work.eyebrow": "01 / INGEGNERIA APPLICATA",
-      "work.line1": "I progetti.",
-      "work.line2": "Dai vincoli ai sistemi.",
-      "work.intro": "Cinque progetti, cinque problemi ingegneristici diversi. Ogni caso racconta contesto, contributo tecnico e decisioni.",
+      "work.eyebrow": "01 / Progetti in evidenza",
+      "work.line1": "Software",
+      "work.line2": "sul campo.",
+      "work.intro": "Dal server di un’agenzia alla carta fedeltà da mostrare alla cassa senza rete. Cinque progetti e le decisioni che ho preso lavorandoci.",
       "filters.label": "Filtra i progetti",
       "filters.all": "Tutti i progetti",
       "filters.enterprise": "Enterprise",
       "filters.mobile": "Mobile",
       "filters.personal": "Ricerca",
-      "expertise.eyebrow": "04 / COMPETENZE",
-      "expertise.line1": "Gli ambiti",
-      "expertise.line2": "dell’ingegneria.",
-      "expertise.intro": "Confini di sistema, architetture applicative, integrazione nativa, infrastrutture e coordinamento tecnico.",
-      "experience.eyebrow": "05 / PERCORSO PROFESSIONALE",
+      "expertise.eyebrow": "05 / Competenze",
+      "expertise.line1": "Competenze tecniche.",
+      "expertise.intro": "Scegli un ambito per vedere come lavoro e in quali progetti ho usato queste competenze.",
+      "experience.eyebrow": "06 / Percorso professionale",
       "experience.line1": "Esperienza",
       "experience.line2": "e consulenza.",
-      "experience.intro": "Esperienze enterprise, commesse indipendenti e docenza dal 2017.",
-      "about.eyebrow": "06 / RICERCA E FORMAZIONE",
-      "about.line1": "Ricerca e",
-      "about.line2": "formazione.",
-      "about.p1": "La mia formazione è in ingegneria informatica e delle telecomunicazioni, con ricerca pubblicata sulla riconfigurazione FPGA ed esperienza pratica nei sistemi embedded e nel software.",
-      "about.p2": "Ho insegnato sviluppo backend e architetture web parallelamente all'attività di ingegneria e consulenza.",
+      "experience.intro": "Ho iniziato dal software bancario, poi ho lavorato nel turismo e nella grande distribuzione. Alla consulenza ho affiancato la docenza.",
+      "about.eyebrow": "07 / Formazione",
+      "about.line1": "Formazione e",
+      "about.line2": "certificazioni.",
+      "about.p1": "Da piccolo passavo ore al computer, ma volevo studiare ingegneria aeronautica. Sono arrivato all’informatica e alle telecomunicazioni quasi per caso.",
+      "about.p2": "Qualche anno dopo gli esperimenti in laboratorio mi sono ritrovato dall’altra parte della cattedra, a insegnare architetture web e sviluppo backend.",
       "about.edu.index": "FORMAZIONE / 2013–2017",
       "about.edu.title": "Laurea in Ingegneria Informatica e delle Telecomunicazioni",
       "about.edu.place": "Università Kore di Enna, Italia",
@@ -248,15 +257,14 @@
       "about.cert.text": "Certificazione ottenuta nel 2023.",
       "about.pub.index": "PUBBLICAZIONE / 2018",
       "about.pub.link": "Leggi la pubblicazione",
-      "contact.eyebrow": "07 / CONTATTI",
+      "contact.eyebrow": "08 / Contatti",
       "contact.line1": "Parliamo di un",
       "contact.line2": "progetto tecnico.",
       "contact.text": "Per ruoli di ingegneria software, sviluppo e consulenza tecnica.",
-      "contact.empty": "I recapiti saranno aggiunti prima della pubblicazione.",
       "contact.email": "Scrivimi ↗",
       "contact.linkedin": "LinkedIn ↗",
       "contact.cv": "Scarica il CV ↓",
-      "footer.tagline": "Ingegneria software indipendente.",
+      "footer.tagline": "Software, sistemi e ricerca applicata",
       "footer.top": "Torna su",
       "case.back": "Lavori selezionati",
       "case.stack": "Tecnologie",
@@ -270,31 +278,30 @@
       "case.pager": "Altri progetti",
       "case.reference": "Riferimento del progetto ↗",
       "case.note": "Ricostruzione concettuale originale. Nessuno screenshot, codice o dato di produzione proprietario.",
-      "case.demo": "Studio interattivo",
+      "case.demo": "Modello interattivo",
       "case.missing": "Questo case study non è pubblicato.",
       "case.metaTitle": "{title} | {name}",
-      "case.metaTitleAnon": "{title} | Ingegnere software indipendente e consulente",
-      "project.view": "Vedi il case study ↗",
-      "project.viewLabel": "Vedi il case study: {title}",
+      "case.metaTitleAnon": "{title} | Ingegnere indipendente",
+      "project.view": "Leggi il progetto ↗",
+      "project.viewLabel": "Leggi il progetto {title}",
       "project.code": "PROGETTO / {n}",
       "project.conceptual": "Ricostruzione concettuale",
-      "meta.title": "Ingegnere software indipendente e consulente | Portfolio",
-      "meta.titleNamed": "{name} | Ingegnere software indipendente e consulente",
-      "meta.description": "Ingegnere software indipendente e consulente: infrastrutture, architettura applicativa, web e mobile.",
+      "meta.title": "Ingegnere indipendente — Software, sistemi e ricerca applicata",
+      "meta.titleNamed": "{name} | Ingegnere indipendente — Software, sistemi e ricerca applicata",
+      "meta.description": "Sviluppo applicazioni web e mobile, gestisco server Linux e guido team di sviluppo. Progetti enterprise, ricerca sulle FPGA e modelli interattivi.",
       "profile.placeholder": "INGEGNERIA / PORTFOLIO",
-      "filters.featured": "In evidenza",
       "filters.freelance": "Freelance e startup",
       "filters.independent": "Indipendenti",
       "filters.academic": "Universitari",
-      "method.label": "IL PROCESSO INGEGNERISTICO",
-      "method.1": "Comprendere",
-      "method.2": "Modellare",
-      "method.3": "Progettare",
-      "method.4": "Realizzare",
-      "method.5": "Validare",
-      "method.6": "Rendere operativo",
+      "method.label": "I miei principi",
+      "method.1": "Capire il problema",
+      "method.2": "Non reinventare la ruota",
+      "method.3": "Costruire un modello",
+      "method.4": "Verificare le ipotesi",
+      "method.5": "Cambiare prospettiva",
+      "method.6": "Conoscere il team",
       "nav.lab": "Lab",
-      "archive.label": "02 / ARCHIVIO PROGETTI",
+      "archive.label": "04 / Tutti i progetti",
       "archive.title": "Archivio dei progetti.",
       "archive.intro": "Commesse professionali, prodotti indipendenti, progetti universitari e ricerca. Filtra per contesto o cerca per nome e tecnologia.",
       "archive.search": "Cerca progetti o tecnologie",
@@ -303,9 +310,9 @@
       "archive.expand": "Mostra tutti i {total} progetti",
       "archive.collapse": "Mostra meno progetti",
       "archive.none": "Nessun progetto corrispondente.",
-      "lab.label": "03 / LABORATORIO",
-      "lab.title": "Modelli che fanno qualcosa.",
-      "lab.intro": "Modifica un parametro, osserva il risultato, comprendi la dipendenza. Dimostrazioni originali e semplificate, non applicazioni dei clienti.",
+      "lab.label": "03 / Laboratorio",
+      "lab.title": "Prova i modelli.",
+      "lab.intro": "Cambia la potenza disponibile, componi una linea di produzione o arresta un servizio. Ho costruito queste simulazioni con dati di esempio.",
       "lab.energy": "Controllo energetico",
       "lab.energy.text": "Modifica la potenza disponibile e le priorità. Osserva quali prese vengono scollegate.",
       "lab.industry": "Layout industriale",
@@ -313,27 +320,42 @@
       "lab.infrastructure": "Dipendenze dei servizi",
       "lab.infrastructure.text": "Interrompi un servizio e osserva quali richieste falliscono in un ambiente server semplificato.",
       "lab.open": "Apri esperimento ↗",
-      "method.1.text": "Requisiti e vincoli",
-      "method.2.text": "Stati e confini",
-      "method.3.text": "Architettura e compromessi",
-      "method.4.text": "Codice e integrazione",
-      "method.5.text": "Test e comportamento",
-      "method.6.text": "Rilascio ed evoluzione",
+      "method.1.text": "Parto da chi userà il sistema e dai vincoli con cui deve fare i conti.",
+      "method.2.text": "A meno che non sia quadrata. Prima di costruire qualcosa, cerco chi ha già risolto il problema.",
+      "method.3.text": "Quando serve precisione, uso matematica e simulazioni per prevedere come si comporterà il sistema.",
+      "method.4.text": "Confronto le previsioni con le misure. Se i conti non tornano, voglio capire perché.",
+      "method.5.text": "Mi piacciono i progetti che mi costringono a studiare una disciplina nuova.",
+      "method.6.text": "Cerco di capire cosa sa fare ogni persona. Affianco quando serve, delego quando posso.",
       "hero.explain.harmonic": "La sovrapposizione di funzioni sinusoidali genera forme geometriche complesse a partire da semplici regole matematiche.",
       "hero.explain.orbital": "Traiettorie ellittiche animate esplorano eccentricità, rotazione e movimento lungo percorsi parametrici.",
       "hero.explain.flow": "Un insieme di traiettorie rende visibile il comportamento di un campo di direzioni calcolato numericamente.",
       "hero.explain.wave": "Le frange di interferenza visualizzano le differenze di fase associate alle onde provenienti da più sorgenti.",
       "hero.explain.chaos": "L’attrattore di Lorenz mostra come un sistema di equazioni deterministiche possa produrre traiettorie complesse e sensibili alle perturbazioni.",
-      "hero.explain.connection": "Un’esplorazione della matematica attraverso il codice, nata dalla curiosità di osservare e manipolare visivamente il comportamento dei modelli matematici.",
-      "case.context": "Contesto e perimetro",
-      "case.workflow": "Percorso di realizzazione",
-      "case.value": "Valore ingegneristico",
-      "case.scope": "Perimetro della documentazione",
+      "hero.explain.connection": "A volte scrivo codice per il gusto di vedere un’equazione prendere forma. Scegli un modello e osserva come reagisce.",
+      "case.context": "Contesto",
+      "case.workflow": "Come funziona",
+      "case.value": "Considerazioni tecniche",
+      "case.scope": "Perimetro",
       "case.diagram": "Come leggere il diagramma",
       "case.preview": "Prova la demo ↗",
       "case.technical": "Architettura, scelte e sviluppo",
       "case.try": "Esplora il modello interattivo ↘",
-      "hero.explain.title": "Living Geometry — Un laboratorio computazionale"
+      "hero.explain.title": "Living Geometry",
+      "nav.research": "Ricerca",
+      "nav.archive": "Archivio",
+      "hero.motivation": "Il momento che preferisco è vedere un sistema fare esattamente quello che avevo previsto sulla carta.",
+      "cta.research": "Ricerca applicata",
+      "research.label": "02 / Ricerca applicata",
+      "research.title": "Dal modello alla misura.",
+      "research.intro": "Due domande sull’energia. Una è diventata una pubblicazione scientifica, l’altra un plastico con le luci funzionanti.",
+      "research.back": "Ricerca applicata",
+      "archive.back": "Archivio dei progetti",
+      "case.rethink": "Cosa farei diversamente oggi",
+      "case.results": "Risultati sperimentali",
+      "research.fpga": "Confronto con l’hardware statico",
+      "research.energy": "Dal modello al prototipo",
+      "research.fpga.note": "Oltre 0,663 ms di inattività, il modello prevede un risparmio energetico nella configurazione studiata.",
+      "research.energy.note": "Ho adattato il codice C generato da Simulink e l’ho eseguito sulla scheda MultiF24."
     }
   };
 
@@ -369,25 +391,23 @@
       "visual": "infrastructure",
       "en": {
         "label": "STARTUP / SYSTEM ENGINEERING",
-        "title": "MYCA / An entire digital ecosystem",
-        "summary": "I ran web applications and email on Debian for MYCA. Later, I set up a separate OVHcloud server for websites, an online shop and full-stack applications.",
+        "title": "MYCA / Running an agency’s infrastructure",
+        "summary": "As CTO, I ran the agency’s applications and email on Debian. I later repeated the work on a separate OVHcloud VPS for websites, a shop and full-stack applications.",
         "role": "CTO · Full-stack engineering · DevOps",
-        "challenge": "Design and operate a multi-service Linux environment with control over costs, deployment, access and application configuration, without relying exclusively on managed hosting.",
+        "challenge": "Keep web and mail services running on a limited budget while retaining control over releases and maintenance.",
         "contribution": [
           "Configured Debian, Linux user accounts, SSH and firewall rules from the command line.",
           "Deployed Angular and Strapi behind NGINX and managed processes with PM2 and systemd.",
           "Set up mailboxes, mail delivery and DKIM signing for MYCA. I also coordinated development and releases."
         ],
-        "architecture": "Self-managed Debian VPS hosting. NGINX serves static content and routes Node.js applications; PHP-FPM and MariaDB support WordPress/WooCommerce. PM2 and systemd manage application processes. Mail services use Postfix, Dovecot and OpenDKIM. MYCA also involved Angular SSR, custom Strapi APIs, MongoDB and Git hooks. OVHcloud is the hosting context for the personal VPS. The personal VPS hosts AUTOCaT and its dedicated Strapi backend.",
+        "architecture": "At MYCA I used Angular SSR, custom Strapi APIs, MongoDB and Git hooks. On my own VPS, NGINX also serves PHP applications through PHP-FPM, with MariaDB for WordPress and WooCommerce. AUTOCaT and its dedicated Strapi backend run there too.",
         "decisions": [
-          "Self-managed hosting traded operational responsibility for cost control, direct configuration and the opportunity to learn the complete stack.",
-          "Separate virtual hosts, document roots and reverse-proxy routes allow different application runtimes to coexist.",
-          "PHP-FPM and Node.js require distinct execution models; persistent services and application processes have distinct lifecycle requirements.",
-          "TLS, operating-system identities, firewall rules and access protection are infrastructure concerns, not frontend features.",
-          "Rebuilding the environment on a personal VPS demonstrates repeatable system administration rather than a one-off application deployment."
+          "I chose to manage Debian myself so I could control costs and learn how all the services fit together.",
+          "I separated domain routing from application processes. NGINX handles incoming requests, while PM2 and systemd manage the Node.js processes.",
+          "I treated email delivery, mailbox access and domain signing as separate services so I could diagnose each one."
         ],
         "detail": {
-          "context": "As CTO of a small creative agency, I chose to run our own server to control hosting costs and decide how to deploy and maintain each service.",
+          "context": "I wanted to be able to trace a request from a domain name to the process serving it. I configured the server from the command line and took responsibility for both the application code and its operation after release.",
           "steps": [
             {
               "title": "Linux foundation and access",
@@ -418,32 +438,30 @@
               "text": "I repeated the infrastructure work on my own OVHcloud Debian VPS, bringing together website hosting, e-commerce and JavaScript applications. This personal implementation is distinct from the MYCA client environment. It demonstrates the ability to configure and operate an entire server independently across different technology stacks. A concrete example is AUTOCaT: the video segmentation application and its dedicated Strapi backend run on this personal VPS."
             }
           ],
-          "value": "Running the server gave me control over how each service was configured. It also made me responsible for maintenance and for diagnosing failures across the stack.",
-          "scope": "This case combines the MYCA professional experience with the subsequent personal VPS implementation. The illustration shows a conceptual synthesis of documented services across both environments, not an exact production topology or a claim that every service ran together in MYCA. No domains, IP addresses, credentials or performance metrics are published.",
+          "value": "Today I’d compare a VPS with managed services, including AWS. I’d count the time spent on updates, diagnostics and maintenance alongside the hosting bill, evaluating email and application hosting separately.",
+          "scope": "The diagram combines two distinct environments, MYCA’s server and my personal OVHcloud VPS.",
           "diagram": "Follow web traffic through NGINX to Angular, Strapi or WordPress. Postfix, Dovecot and OpenDKIM handle email separately."
         }
       },
       "it": {
         "label": "STARTUP / INGEGNERIA DEI SISTEMI",
-        "title": "MYCA / Un intero ecosistema digitale",
-        "summary": "Per MYCA ho gestito applicazioni web e posta su Debian. In seguito ho configurato una VPS personale su OVHcloud per siti, e-commerce e applicazioni full stack.",
+        "title": "MYCA / L’infrastruttura di un’agenzia",
+        "summary": "Come CTO ho gestito le applicazioni e la posta dell’agenzia su Debian. Ho poi ripetuto il lavoro su una VPS personale OVHcloud per siti, un e-commerce e applicazioni full stack.",
         "role": "CTO · Full stack · DevOps",
-        "challenge": "Progettare e gestire un ambiente Linux multiservizio mantenendo controllo su costi, deployment, accessi e configurazione applicativa, senza dipendere esclusivamente da hosting gestiti.",
+        "challenge": "Far convivere servizi web e posta con un budget limitato, mantenendo il controllo sui rilasci e sulla manutenzione.",
         "contribution": [
           "Ho configurato Debian, gli utenti Linux, SSH e il firewall da riga di comando.",
           "Ho pubblicato Angular e Strapi dietro NGINX e gestito i processi con PM2 e systemd.",
           "Per MYCA ho configurato caselle di posta, invio e firma DKIM. Ho anche coordinato sviluppo e rilasci."
         ],
-        "architecture": "Hosting autogestito su VPS Debian. NGINX serve contenuti statici e instrada le applicazioni Node.js; PHP-FPM e MariaDB supportano WordPress/WooCommerce. PM2 e systemd gestiscono i processi applicativi. I servizi email utilizzano Postfix, Dovecot e OpenDKIM. MYCA comprendeva anche Angular SSR, API Strapi personalizzate, MongoDB e Git hooks. OVHcloud è il contesto di hosting della VPS personale. La VPS personale ospita AUTOCaT e il suo backend Strapi dedicato.",
+        "architecture": "Per MYCA ho usato Angular SSR, API Strapi personalizzate, MongoDB e Git hook. Sulla mia VPS, NGINX serve anche applicazioni PHP tramite PHP-FPM e MariaDB per WordPress e WooCommerce. Qui girano anche AUTOCaT e il suo backend Strapi dedicato.",
         "decisions": [
-          "L’autogestione comportava responsabilità operative in cambio di controllo sui costi, configurabilità e apprendimento dell’intero stack.",
-          "Virtual host, document root e percorsi reverse proxy distinti consentono la convivenza di runtime differenti.",
-          "PHP-FPM e Node.js richiedono modelli di esecuzione distinti; servizi persistenti e processi applicativi hanno esigenze di gestione differenti.",
-          "TLS, identità del sistema operativo, firewall e protezione degli accessi riguardano l’infrastruttura, non il frontend.",
-          "Riprodurre l’ambiente su una VPS personale dimostra una capacità di amministrazione replicabile, non un singolo deployment."
+          "Ho scelto di gestire Debian in autonomia per controllare i costi e imparare come interagivano i servizi.",
+          "Ho separato la gestione dei domini dai processi applicativi. NGINX riceve le richieste, PM2 e systemd gestiscono i processi Node.js.",
+          "Ho tenuto distinti consegna della posta, accesso alle caselle e firma del dominio per poter diagnosticare i problemi di ciascun servizio."
         ],
         "detail": {
-          "context": "Come CTO dell’agenzia creativa MYCA ho scelto di gestire il server direttamente per tenere sotto controllo i costi e decidere come distribuire e mantenere ogni servizio.",
+          "context": "Dovevo poter seguire una richiesta dal dominio fino al processo che la serviva. Ho configurato il server da riga di comando e mi sono occupato sia del codice sia di quello che succedeva dopo il rilascio.",
           "steps": [
             {
               "title": "Fondamenti Linux e accessi",
@@ -474,8 +492,8 @@
               "text": "Ho ripetuto il lavoro infrastrutturale sulla mia VPS Debian OVHcloud, riunendo hosting di siti, e-commerce e applicazioni JavaScript. L’implementazione personale è distinta dall’ambiente cliente MYCA. Dimostra la capacità di configurare e gestire autonomamente un intero server con stack tecnologici differenti. Un esempio concreto è AUTOCaT: l’applicazione di segmentazione video e il suo backend Strapi dedicato girano su questa VPS personale."
             }
           ],
-          "value": "Gestire il server mi ha permesso di configurare ogni servizio in autonomia. Mi sono assunto anche la manutenzione e la diagnosi dei guasti, dal server alle applicazioni.",
-          "scope": "Il case study riunisce l’esperienza professionale MYCA e la successiva implementazione sulla VPS personale. L’illustrazione sintetizza concettualmente i servizi documentati nei due ambienti: non è una topologia di produzione esatta né implica che tutti i servizi fossero presenti contemporaneamente in MYCA. Non sono pubblicati domini, IP, credenziali o metriche prestazionali.",
+          "value": "Oggi confronterei il costo di una VPS con quello dei servizi gestiti, anche su AWS. Nel conto metterei le ore dedicate ad aggiornamenti, diagnosi e manutenzione, valutando separatamente la posta e le applicazioni.",
+          "scope": "Il diagramma riunisce due ambienti distinti, quello di MYCA e la mia VPS personale su OVHcloud.",
           "diagram": "Segui le richieste web da NGINX ad Angular, Strapi o WordPress. Postfix, Dovecot e OpenDKIM gestiscono la posta su un percorso separato."
         }
       }
@@ -497,7 +515,7 @@
       "en": {
         "label": "INDUSTRY 4.0 / REAL-TIME",
         "title": "DVCI / Making machinery configurable",
-        "summary": "Operators could drag machines into a production line, connect them to OPC UA nodes and monitor their status in real time.",
+        "summary": "I built a drag-and-drop editor that lets operators arrange machines on a virtual line, connect them to OPC UA nodes and monitor their status in real time.",
         "role": "Front-End Engineer · January – July 2021",
         "challenge": "Allow industrial users to construct their own machine layouts and monitor physical devices in real time.",
         "contribution": [
@@ -532,14 +550,14 @@
             }
           ],
           "value": "The core engineering problem was mapping a physical system to a configurable software model. A motor icon is not useful by itself: its configuration, binding, current state and permitted interactions determine whether the interface can represent the plant. This connects editable structures with live information.",
-          "scope": "The layout is an original reconstruction inspired by the documented interaction flows. The original drag-and-drop screen is unavailable; the nodes and states in the lab are simulated.",
+          "scope": "The diagram and demo use simulated machine states and nodes.",
           "diagram": "The component library supplies machine types. An editable line arranges them; an inspector associates components with nodes. A change in the simulated signal updates the visual state."
         }
       },
       "it": {
         "label": "INDUSTRY 4.0 / TEMPO REALE",
         "title": "DVCI / Modellare le macchine",
-        "summary": "Gli operatori potevano disporre i macchinari sulla linea con il drag and drop, associarli ai nodi OPC UA e seguirne lo stato in tempo reale.",
+        "summary": "Ho sviluppato un editor con cui gli operatori dispongono i macchinari sulla linea, li collegano ai nodi OPC UA e ne seguono lo stato in tempo reale.",
         "role": "Ingegnere front-end · gennaio – luglio 2021",
         "challenge": "Permettere a utenti industriali di costruire i propri layout macchina e di monitorare i dispositivi fisici in tempo reale.",
         "contribution": [
@@ -574,7 +592,7 @@
             }
           ],
           "value": "Il problema centrale era tradurre un sistema fisico in un modello software configurabile. L’icona di un motore non basta: configurazione, associazione, stato e interazioni consentite determinano se l’interfaccia rappresenta davvero l’impianto. Un caso di integrazione fra strutture modificabili e dati live.",
-          "scope": "Il layout è una ricostruzione originale ispirata ai flussi documentati. La schermata originale del drag-and-drop non è disponibile; nodi e stati del laboratorio sono simulati.",
+          "scope": "Lo schema e la demo usano nodi e stati macchina simulati.",
           "diagram": "La libreria fornisce i tipi di macchinari. La linea configurabile li dispone; l’inspector associa i componenti ai nodi. Una variazione del segnale simulato modifica lo stato visualizzato."
         }
       }
@@ -597,7 +615,7 @@
       "en": {
         "label": "RETAIL / B2C & B2B",
         "title": "Carrefour mobile applications",
-        "summary": "Customers could show their loyalty barcode offline. Store staff used a separate app to track orders.",
+        "summary": "I made the loyalty barcode available offline so customers could use it at checkout even without a signal. I also worked on the order tracking app for store staff.",
         "role": "Mobile Application Engineer · September 2021 – March 2022",
         "challenge": "Support shopping, loyalty and store operations across hybrid mobile applications and variable network conditions.",
         "contribution": [
@@ -632,14 +650,14 @@
             }
           ],
           "value": "Hybrid architecture provides a shared development layer, but native behavior still requires explicit handling and testing. Network changes, native permission state, hardware compatibility, WebView messages and store constraints all form part of the engineering problem.",
-          "scope": "Client recordings are not included. Plugin integration is described without claiming ownership of the original Cordova plugin code or a specific store approval outcome.",
+          "scope": "The diagrams show how I connected native features and web content in the hybrid apps.",
           "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
         }
       },
       "it": {
         "label": "RETAIL / B2C E B2B",
         "title": "Applicazioni mobile Carrefour",
-        "summary": "I clienti potevano mostrare il codice a barre della carta fedeltà anche senza rete. Il personale seguiva gli ordini da un’app interna.",
+        "summary": "Ho fatto in modo che alla cassa si potesse mostrare il codice a barre della carta fedeltà anche senza rete. Ho lavorato anche all’app interna con cui il personale segue gli ordini.",
         "role": "Ingegnere applicazioni mobile · settembre 2021 – marzo 2022",
         "challenge": "Supportare shopping, loyalty e operazioni di punto vendita su applicazioni mobile ibride e con condizioni di rete variabili.",
         "contribution": [
@@ -674,105 +692,75 @@
             }
           ],
           "value": "Un’architettura ibrida offre uno strato di sviluppo condiviso, ma richiede comunque gestione e test espliciti del comportamento nativo. Rete, permessi, compatibilità hardware, messaggi WebView e vincoli degli store fanno parte del problema ingegneristico.",
-          "scope": "Non vengono pubblicate registrazioni delle app cliente. Non attribuisco a me la paternità del codice originale dei plugin Cordova o esiti specifici di approvazione negli store.",
+          "scope": "I diagrammi illustrano il collegamento tra funzioni native e contenuti web nelle app ibride.",
           "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
         }
       }
     },
     {
-      "id": "energy",
+      "id": "leonardo",
       "category": [
         "featured",
-        "academic"
+        "enterprise",
+        "freelance"
       ],
       "tags": [
-        "Embedded systems",
-        "IoT",
-        "Load shedding"
+        "React",
+        "Python",
+        "Docker",
+        "Scrum"
       ],
-      "visual": "energy",
+      "visual": "network",
       "en": {
-        "label": "ACADEMIC / EMBEDDED CONTROL",
-        "title": "Adaptive energy control",
-        "summary": "This university prototype measured power at each outlet and used priorities to decide which loads to disconnect when demand exceeded a limit.",
-        "role": "University engineering project",
-        "challenge": "Monitor consumption at outlet level and avoid exceeding a user-defined power threshold.",
+        "label": "ENTERPRISE / CONSULTING",
+        "title": "Leonardo / Bit2Win",
+        "summary": "As technical lead and Scrum Master, I coordinated the team adapting the existing Bit2Win platform for Leonardo.",
+        "role": "Technical Lead · Scrum Master",
+        "challenge": "Adapt an existing platform to client-specific needs.",
         "contribution": [
-          "Monitored individual outlet consumption.",
-          "Designed load disconnection according to configurable priorities.",
-          "Explored reducing lighting intensity as an alternative."
+          "I coordinated technical work on the customisation and facilitated the team’s Scrum activities."
         ],
-        "architecture": "Connected outlet modules, per-outlet measurements and priority-based control.",
+        "architecture": "React frontend, Python backend and Docker infrastructure.",
         "decisions": [
-          "A configurable power limit defines the objective.",
-          "Priority determines which load may be disconnected first.",
-          "The interactive model uses synthetic values, not original measurements."
+          "Work within an existing platform and coordinate delivery."
         ],
         "detail": {
-          "context": "The academic energy-control project explored how connected modules could monitor individual outlets in a room or house and react when combined demand exceeded a user-defined limit. It joined measurement, communication and control logic in a cyber-physical prototype.",
+          "context": "Enterprise freelance commission for a client-specific customization of the Bit2Win platform for Leonardo.",
           "steps": [
             {
-              "title": "Measurement",
-              "text": "Each outlet was treated as a distinct source of consumption. Measuring separately makes it possible to identify the contribution of individual devices rather than only the total."
-            },
-            {
-              "title": "Define the objective",
-              "text": "The user could set the maximum total power. Comparing combined demand with the threshold determines whether the system needs to act."
-            },
-            {
-              "title": "Priority-based intervention",
-              "text": "Control could disconnect outlets according to a priority order or reduce lighting intensity. Not all loads have equal importance, and not every intervention needs a complete disconnection."
-            },
-            {
-              "title": "Observe the response",
-              "text": "The educational experiment below reconstructs load shedding. Adjust synthetic loads, assign priorities and reduce allowed power. The model calculates connected outlets and total demand; it does not model real relay timing, mains safety or the original circuitry."
+              "title": "Technical leadership",
+              "text": "My role combined technical coordination with Scrum facilitation within an existing platform context. The project stack included React, Python and Docker."
             }
           ],
-          "value": "The system needs an observation, an objective, a policy and a response; a dashboard alone would only expose the observation. This project translates a physical problem into software and embedded control logic.",
-          "scope": "Original component specifications and measurements are unavailable. The lab uses synthetic wattages and simplified rules, not original firmware or wiring instructions.",
-          "diagram": "The controller compares a power limit with demand. Orange marks indicate intervention, and each outlet reports modeled connected power."
+          "value": "Customization requires coordination between existing platform constraints and client requirements.",
+          "scope": "The specific configuration and business rules of the customization are not documented here.",
+          "diagram": "The illustration represents adapting a platform within an enterprise delivery process."
         }
       },
       "it": {
-        "label": "UNIVERSITÀ / CONTROLLO EMBEDDED",
-        "title": "Controllo energetico adattivo",
-        "summary": "Il prototipo universitario misurava la potenza di ogni presa. Al superamento della soglia, le priorità impostate determinavano quali carichi scollegare.",
-        "role": "Progetto universitario",
-        "challenge": "Monitorare i consumi delle prese ed evitare il superamento della soglia impostata dall’utente.",
+        "label": "ENTERPRISE / CONSULENZA",
+        "title": "Leonardo / Bit2Win",
+        "summary": "Come responsabile tecnico e Scrum Master ho coordinato il lavoro di personalizzazione della piattaforma Bit2Win per Leonardo.",
+        "role": "Tech Lead · Scrum Master",
+        "challenge": "Adattare una piattaforma esistente alle esigenze del cliente.",
         "contribution": [
-          "Monitoraggio dei consumi per singola presa.",
-          "Logica di distacco dei carichi secondo priorità configurabili.",
-          "Studio della riduzione dell’intensità luminosa come alternativa."
+          "Ho coordinato le attività tecniche per adattare la piattaforma e facilitato il lavoro del team con Scrum."
         ],
-        "architecture": "Moduli collegati alle prese, misure per singola utenza e controllo per priorità.",
+        "architecture": "Frontend React, backend Python e infrastruttura Docker.",
         "decisions": [
-          "Una soglia configurabile definisce l’obiettivo.",
-          "La priorità determina quale carico scollegare per primo.",
-          "Il modello interattivo usa valori sintetici, non misure originali."
+          "Operare su una piattaforma esistente e coordinare la delivery."
         ],
         "detail": {
-          "context": "Il progetto universitario studiava come moduli connessi potessero misurare il consumo delle singole prese di una stanza o abitazione e reagire quando la domanda complessiva superava una soglia impostata dall’utente. Riuniva misura, comunicazione e controllo in un prototipo cyber-fisico.",
+          "context": "Commessa enterprise freelance per una personalizzazione Bit2Win destinata a Leonardo.",
           "steps": [
             {
-              "title": "Misurazione",
-              "text": "Ogni presa era una sorgente di consumo distinta. Misurare separatamente i carichi permette di conoscere il contributo dei singoli dispositivi, anziché soltanto il totale."
-            },
-            {
-              "title": "Definire l’obiettivo",
-              "text": "L’utente poteva impostare la potenza massima. Il confronto tra domanda aggregata e soglia determinava quando intervenire."
-            },
-            {
-              "title": "Intervento per priorità",
-              "text": "Il controllo poteva scollegare le prese secondo un ordine di priorità oppure ridurre l’intensità luminosa. Non tutti i carichi hanno la stessa importanza e non tutti gli interventi richiedono un distacco completo."
-            },
-            {
-              "title": "Osservare la risposta",
-              "text": "L’esperimento ricostruisce il distacco dei carichi: modifica i consumi sintetici, assegna le priorità e riduci la potenza disponibile. Il modello calcola quali prese restano collegate e il totale risultante; non simula tempi dei relè, sicurezza della rete elettrica o circuito originale."
+              "title": "Leadership tecnica",
+              "text": "Il ruolo univa coordinamento tecnico e facilitazione Scrum nel contesto di una piattaforma esistente. Lo stack comprendeva React, Python e Docker."
             }
           ],
-          "value": "Servono un’osservazione, un obiettivo, una politica e una risposta; una dashboard mostrerebbe soltanto l’osservazione. Il progetto traduce un problema fisico in software e logica embedded.",
-          "scope": "Non sono disponibili specifiche originali dei componenti o misurazioni. Il laboratorio usa potenze sintetiche e regole semplificate, non il firmware originale né istruzioni di cablaggio.",
-          "diagram": "Il controller confronta il limite di potenza con la domanda. I segni arancioni indicano l’intervento e ogni presa mostra la potenza connessa nel modello."
+          "value": "Personalizzare una piattaforma enterprise richiede di coordinare vincoli esistenti e requisiti del cliente.",
+          "scope": "Configurazione e regole di business specifiche non sono documentate qui.",
+          "diagram": "La figura rappresenta l’adattamento di una piattaforma in una delivery enterprise."
         }
       }
     },
@@ -792,8 +780,8 @@
       "visual": "travel",
       "en": {
         "label": "ENTERPRISE / TRAVEL",
-        "title": "OTO — Travel technology",
-        "summary": "I built the Carnival Italy frontend, extended two travel portals and started an agency tool for managing vouchers and itineraries.",
+        "title": "OTO / Travel systems",
+        "summary": "I built the Carnival Italia frontend, extended CostaExtra and Welcome Travel Group portals and started an agency management system. I also led the team and reviewed code.",
         "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
         "challenge": "Support customer-facing and agency-facing travel products with different operational needs.",
         "contribution": [
@@ -831,14 +819,14 @@
             }
           ],
           "value": "This experience covers different points in the product lifecycle: public interfaces, ongoing development of existing B2B software and the early stages of an operational system. It also combined delivery with technical coordination and review.",
-          "scope": "The original agency CMS was in development during my contribution. Its current name, final features and present deployment are not asserted; the public Carnival site may differ from the version I contributed to.",
+          "scope": "The CMS was still in development when I worked on it. The public website has evolved since my assignment.",
           "diagram": "The diagram distinguishes public and partner interfaces from the agency workflow, then illustrates a trip assembled from vouchers, flights, transfers and stays."
         }
       },
       "it": {
         "label": "ENTERPRISE / TURISMO",
-        "title": "OTO — Sistemi per il turismo",
-        "summary": "Ho sviluppato il frontend di Carnival Italia, esteso due portali turistici e avviato un gestionale per voucher e itinerari.",
+        "title": "OTO / Sistemi per il turismo",
+        "summary": "Ho sviluppato il frontend di Carnival Italia, esteso i portali CostaExtra e Welcome Travel Group e avviato un gestionale per agenzie. Ho anche guidato il team e rivisto il codice.",
         "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
         "challenge": "Supportare prodotti per clienti e agenzie con esigenze operative differenti.",
         "contribution": [
@@ -876,11 +864,190 @@
             }
           ],
           "value": "L’esperienza riguarda momenti diversi del ciclo di vita: interfacce pubbliche, evoluzione di software B2B esistente e avvio di un sistema operativo per le agenzie. Univa sviluppo, coordinamento tecnico e revisione del codice.",
-          "scope": "Il gestionale era in sviluppo durante il mio contributo: non vengono attribuiti nome attuale, funzionalità finali o deployment corrente. Il sito Carnival pubblico può differire dalla versione a cui ho contribuito.",
+          "scope": "Ho seguito il gestionale nella sua fase iniziale. Il sito pubblico può differire dalla versione a cui ho lavorato.",
           "diagram": "Il diagramma distingue interfacce pubbliche e per i partner dal flusso gestionale, illustrando un viaggio composto da voucher, voli, trasferimenti e soggiorni."
         }
       },
       "url": "https://www.crocierecarnival.it/"
+    },
+    {
+      "id": "fpga",
+      "category": [
+        "research",
+        "personal",
+        "academic"
+      ],
+      "tags": [
+        "FPGA",
+        "ZedBoard",
+        "Zynq-7000",
+        "Partial reconfiguration",
+        "IoT"
+      ],
+      "visual": "hardware",
+      "en": {
+        "label": "Energies / 2018",
+        "title": "When does reconfiguring an FPGA save energy?",
+        "summary": "Replacing an idle video filter with an empty module saves power. Reconfiguring the chip costs energy too. I measured both effects to find out how long the filter had to stay idle.",
+        "role": "Experimental research · Co-author",
+        "challenge": "Estimate the break-even time for partial reconfiguration and distinguish that saving from the benefit of moving work from a processor to dedicated hardware.",
+        "contribution": [
+          "I implemented the video processing experiment on a ZedBoard and tested three filters in software and hardware.",
+          "I measured power consumption, analysed the results and used the measurements to estimate the minimum idle time."
+        ],
+        "architecture": "The Zynq-7000 combines an ARM processor and programmable logic. Only the image filter occupies the reconfigurable region. The surrounding video pipeline stays in place.",
+        "decisions": [
+          "I tested posterisation, Sobel edge detection and FAST corner detection on the same platform.",
+          "I compared software with hardware first, then compared static and reconfigurable hardware separately."
+        ],
+        "detail": {
+          "context": "When a filter stops processing frames, its circuitry still occupies part of the FPGA. What if we could temporarily replace just that region while leaving the rest of the design in place?",
+          "diagram": "The highlighted part of the chip can hold a video filter or an empty module. The grid illustrates the principle of partial reconfiguration.",
+          "steps": [
+            {
+              "title": "Compare the same operation",
+              "text": "I ran each filter on the processor and in programmable logic. For each implementation, I considered both processing time and power draw."
+            },
+            {
+              "title": "Measure the cost of switching",
+              "text": "I recorded the power used while the filter was active, idle and being replaced. The power traces report averages over 15 repetitions at each time point."
+            },
+            {
+              "title": "Find the break-even point",
+              "text": "I treated the idle interval as a variable. The energy saved during that interval must exceed the extra energy required to swap configurations."
+            }
+          ],
+          "value": "For posterisation, hardware filtering used 96.6% less energy than the software implementation in this experiment. In the separate comparison with static hardware, the model estimated a net gain for idle periods longer than 0.663 ms.",
+          "scope": "These results apply to the experimental setup described in our jointly published study in Energies, 11(4), 739 (2018). See Table 2 and Equation 13."
+        }
+      },
+      "it": {
+        "label": "Energies / 2018",
+        "title": "Quando conviene riconfigurare una FPGA?",
+        "summary": "Sostituire un filtro video inattivo con un modulo vuoto riduce la potenza assorbita. Anche la riconfigurazione consuma energia. Ho misurato i due effetti per capire quanto dovesse durare la pausa.",
+        "role": "Ricerca sperimentale · Coautore",
+        "challenge": "Calcolare quanto deve durare l’inattività perché la riconfigurazione convenga e distinguere questo vantaggio da quello di eseguire il filtro su hardware dedicato.",
+        "contribution": [
+          "Ho realizzato il sistema sperimentale su ZedBoard e provato tre filtri video sia in software sia in hardware.",
+          "Ho misurato la potenza assorbita, analizzato i dati e usato le misure per stimare il tempo minimo di inattività."
+        ],
+        "architecture": "Lo Zynq-7000 riunisce un processore ARM e una parte di logica programmabile. Solo il filtro occupa la regione riconfigurabile. Il resto della catena di elaborazione rimane al suo posto.",
+        "decisions": [
+          "Ho provato sulla stessa piattaforma la posterizzazione, il rilevamento dei contorni con Sobel e quello degli angoli con FAST.",
+          "Ho confrontato prima software e hardware, poi le due architetture hardware, statica e riconfigurabile."
+        ],
+        "detail": {
+          "context": "Quando il filtro smette di elaborare fotogrammi, il suo circuito occupa ancora parte della FPGA. Cosa succede se si sostituisce temporaneamente solo quella porzione lasciando intatto il resto del progetto?",
+          "diagram": "La regione evidenziata può ospitare il filtro o un modulo vuoto. La griglia illustra il principio della riconfigurazione parziale.",
+          "steps": [
+            {
+              "title": "Confrontare la stessa operazione",
+              "text": "Ho eseguito ciascun filtro sul processore e sulla logica programmabile. Per ciascuna implementazione ho considerato sia il tempo di elaborazione sia la potenza assorbita."
+            },
+            {
+              "title": "Misurare il costo del passaggio",
+              "text": "Ho misurato la potenza durante il filtraggio, le pause e la riconfigurazione. Ogni punto delle curve di potenza rappresenta la media di 15 ripetizioni."
+            },
+            {
+              "title": "Trovare il punto di pareggio",
+              "text": "Ho lasciato il tempo di inattività come variabile. Il risparmio di energia durante la pausa deve superare il costo energetico del cambio di configurazione."
+            }
+          ],
+          "value": "Nel test di posterizzazione il filtro hardware ha consumato il 96,6% di energia in meno della versione software. Nel confronto separato con l’hardware statico, il modello ha stimato un vantaggio per pause superiori a 0,663 ms.",
+          "scope": "I risultati valgono per la configurazione sperimentale dello studio che abbiamo pubblicato su Energies, 11(4), 739 (2018). Vedi tabella 2 ed equazione 13."
+        }
+      },
+      "url": "https://doi.org/10.3390/en11040739"
+    },
+    {
+      "id": "energy",
+      "category": [
+        "research",
+        "academic",
+        "personal"
+      ],
+      "tags": [
+        "MATLAB",
+        "Simulink",
+        "C",
+        "MultiF24",
+        "Embedded systems",
+        "Load shedding",
+        "IoT"
+      ],
+      "visual": "energy",
+      "en": {
+        "label": "University project / Embedded control",
+        "title": "Which appliance should switch off first?",
+        "summary": "I wrote the control software for a model home. When demand exceeded the power limit, LEDs on paper appliances showed which loads stayed on.",
+        "role": "Embedded software · University prototype",
+        "challenge": "Keep demand within a power limit while respecting the priorities assigned to the appliances.",
+        "contribution": [
+          "I built the control model in MATLAB and Simulink, then adapted the generated C code and deployed it on a MultiF24 board.",
+          "I made a physical model with paper appliances and LED lights to show the controller’s decisions."
+        ],
+        "architecture": "The MultiF24 board already had its base firmware. I wrote the application logic that evaluates demand and switches loads according to priority.",
+        "decisions": [
+          "I modelled the behaviour before adapting the generated code for the board.",
+          "I used LEDs so that the effect of a priority change was visible on the model."
+        ],
+        "detail": {
+          "context": "The interesting part was taking a rule from a simulation and watching it switch a light on the model. Two appliances could draw the same power but have very different priorities.",
+          "diagram": "The controller compares a power limit with demand. Orange marks indicate intervention, and each outlet reports modeled connected power.",
+          "steps": [
+            {
+              "title": "Model the load",
+              "text": "In Simulink I combined the demand of the connected appliances and compared it with the chosen power limit."
+            },
+            {
+              "title": "Run the controller",
+              "text": "I adapted the generated C code to the board and implemented the priority rules on top of the existing firmware."
+            },
+            {
+              "title": "Watch the lights",
+              "text": "I used paper models of appliances and lights. The LEDs let me compare the physical response with the behaviour I expected from the model."
+            }
+          ],
+          "value": "A power reading tells you how much the system draws. To decide what to switch off, the controller also needs to know which appliances matter most.",
+          "scope": "The browser demo recreates the decision rule with sample data. The original prototype ran on a physical board."
+        }
+      },
+      "it": {
+        "label": "Università / Sistemi embedded",
+        "title": "Quale elettrodomestico spegnere per primo?",
+        "summary": "Ho scritto il software di controllo di una casa in miniatura. Quando la richiesta superava il limite di potenza, i LED sugli elettrodomestici di carta mostravano quali restavano accesi.",
+        "role": "Sviluppo software embedded · Prototipo universitario",
+        "challenge": "Mantenere la potenza richiesta entro un limite rispettando le priorità assegnate agli elettrodomestici.",
+        "contribution": [
+          "Ho costruito il modello di controllo in MATLAB e Simulink, poi ho adattato il codice C generato e l’ho caricato sulla scheda MultiF24.",
+          "Ho realizzato un plastico con elettrodomestici di carta e luci a LED per rendere visibili le decisioni del sistema."
+        ],
+        "architecture": "La scheda MultiF24 disponeva già del firmware di base. Ho scritto il software applicativo che valuta la potenza richiesta e gestisce i carichi secondo le priorità.",
+        "decisions": [
+          "Ho modellato il comportamento prima di adattare il codice generato alla scheda.",
+          "Ho usato i LED per vedere sul plastico l’effetto di un cambio di priorità."
+        ],
+        "detail": {
+          "context": "La parte più interessante era passare da una regola in una simulazione a una luce che si spegneva sul plastico. A parità di potenza, due elettrodomestici potevano avere priorità molto diverse.",
+          "diagram": "Il controller confronta il limite di potenza con la domanda. I segni arancioni indicano l’intervento e ogni presa mostra la potenza connessa nel modello.",
+          "steps": [
+            {
+              "title": "Modellare i carichi",
+              "text": "In Simulink ho sommato le potenze richieste dagli apparecchi collegati e confrontato il totale con la soglia impostata."
+            },
+            {
+              "title": "Eseguire il controllo sulla scheda",
+              "text": "Ho adattato il codice C generato alla scheda e implementato la logica delle priorità sopra il firmware esistente."
+            },
+            {
+              "title": "Osservare le luci",
+              "text": "Ho riprodotto elettrodomestici e luci in carta. I LED mi permettevano di confrontare la risposta del plastico con quella che mi aspettavo dal modello."
+            }
+          ],
+          "value": "La misura della potenza dice quanto assorbe il sistema. Per scegliere cosa spegnere serve anche sapere quali apparecchi hanno la precedenza.",
+          "scope": "La demo nel browser riproduce la logica di controllo con dati di esempio. Il prototipo originale funzionava su una scheda fisica."
+        }
+      }
     },
     {
       "id": "identity",
@@ -896,7 +1063,7 @@
       "en": {
         "label": "ENTERPRISE / CONSULTING",
         "title": "Enterprise application engineering",
-        "summary": "Frontend development and reusable components across enterprise applications.",
+        "summary": "I built reusable frontend components for teams working across enterprise applications.",
         "role": "Independent Software Consultant · 2024–2026",
         "challenge": "Work within a multi-project enterprise development environment.",
         "contribution": [
@@ -923,7 +1090,7 @@
       "it": {
         "label": "ENTERPRISE / CONSULENZA",
         "title": "Ingegneria applicativa enterprise",
-        "summary": "Sviluppo frontend e componenti riutilizzabili in applicazioni enterprise.",
+        "summary": "Ho sviluppato componenti frontend che i team potevano riutilizzare in più applicazioni enterprise.",
         "role": "Consulente software indipendente · 2024–2026",
         "challenge": "Operare in un contesto enterprise multiprogetto.",
         "contribution": [
@@ -965,7 +1132,7 @@
       "en": {
         "label": "FREELANCE / HEALTHCARE",
         "title": "Pediatric clinic management",
-        "summary": "Neoped / Neostar: clinic administration and cross-platform communication for doctors and patients.",
+        "summary": "I led mobile development for Neoped / Neostar, where doctors and patients could exchange messages, schedule visits and manage prescriptions.",
         "role": "Mobile Application Engineer · September 2022 – June 2023",
         "challenge": "Support distinct clinical workflows, real-time communication and a white-label mobile experience.",
         "contribution": [
@@ -1000,14 +1167,14 @@
             }
           ],
           "value": "A health application combines several interaction models: asynchronous records, appointment scheduling, communication and access roles. The challenge is to make them coherent while preserving distinctions between user contexts and build configurations.",
-          "scope": "This was a client commission, not my own healthcare product. No patient information, clinical data or regulatory certification claims are included.",
+          "scope": "The diagram illustrates application roles and message flows using fictional examples.",
           "diagram": "The figure represents the clinic–patient relationship, with messaging, scheduling and prescription workflows connected by the application layer."
         }
       },
       "it": {
         "label": "FREELANCE / SANITÀ",
         "title": "Gestione di clinica pediatrica",
-        "summary": "Neoped / Neostar: amministrazione della clinica e comunicazione cross-platform per medici e pazienti.",
+        "summary": "Ho guidato lo sviluppo mobile di Neoped / Neostar, con messaggi, appuntamenti e prescrizioni per medici e pazienti.",
         "role": "Ingegnere applicazioni mobile · settembre 2022 – giugno 2023",
         "challenge": "Supportare flussi clinici distinti, comunicazione in tempo reale e un'esperienza mobile white-label.",
         "contribution": [
@@ -1042,74 +1209,8 @@
             }
           ],
           "value": "Un’app sanitaria riunisce modelli diversi: dati e documenti asincroni, appuntamenti, comunicazione e ruoli di accesso. La sfida è renderli coerenti mantenendo le distinzioni tra utenti e configurazioni di build.",
-          "scope": "Era una commessa cliente, non un mio prodotto sanitario. Non vengono pubblicati dati dei pazienti, schermate o dichiarazioni di certificazione normativa.",
+          "scope": "Lo schema illustra i ruoli e i flussi di comunicazione senza dati dei pazienti.",
           "diagram": "La figura rappresenta la relazione clinica–paziente, con messaggistica, appuntamenti e prescrizioni collegati attraverso il livello applicativo."
-        }
-      }
-    },
-    {
-      "id": "leonardo",
-      "category": [
-        "enterprise",
-        "freelance"
-      ],
-      "tags": [
-        "React",
-        "Python",
-        "Docker",
-        "Scrum"
-      ],
-      "visual": "network",
-      "en": {
-        "label": "ENTERPRISE / CONSULTING",
-        "title": "Leonardo / Bit2Win",
-        "summary": "Customization of an enterprise platform for Leonardo.",
-        "role": "Technical Lead · Scrum Master",
-        "challenge": "Adapt an existing platform to client-specific needs.",
-        "contribution": [
-          "Technical coordination and Scrum facilitation."
-        ],
-        "architecture": "React frontend, Python backend and Docker infrastructure.",
-        "decisions": [
-          "Work within an existing platform and coordinate delivery."
-        ],
-        "detail": {
-          "context": "Enterprise freelance commission for a client-specific customization of the Bit2Win platform for Leonardo.",
-          "steps": [
-            {
-              "title": "Technical leadership",
-              "text": "My role combined technical coordination with Scrum facilitation within an existing platform context. The project stack included React, Python and Docker."
-            }
-          ],
-          "value": "Customization requires coordination between existing platform constraints and client requirements.",
-          "scope": "The specific configuration and business rules of the customization are not documented here.",
-          "diagram": "The illustration represents adapting a platform within an enterprise delivery process."
-        }
-      },
-      "it": {
-        "label": "ENTERPRISE / CONSULENZA",
-        "title": "Leonardo / Bit2Win",
-        "summary": "Personalizzazione di una piattaforma enterprise per Leonardo.",
-        "role": "Tech Lead · Scrum Master",
-        "challenge": "Adattare una piattaforma esistente alle esigenze del cliente.",
-        "contribution": [
-          "Coordinamento tecnico e facilitazione Scrum."
-        ],
-        "architecture": "Frontend React, backend Python e infrastruttura Docker.",
-        "decisions": [
-          "Operare su una piattaforma esistente e coordinare la delivery."
-        ],
-        "detail": {
-          "context": "Commessa enterprise freelance per una personalizzazione Bit2Win destinata a Leonardo.",
-          "steps": [
-            {
-              "title": "Leadership tecnica",
-              "text": "Il ruolo univa coordinamento tecnico e facilitazione Scrum nel contesto di una piattaforma esistente. Lo stack comprendeva React, Python e Docker."
-            }
-          ],
-          "value": "Personalizzare una piattaforma enterprise richiede di coordinare vincoli esistenti e requisiti del cliente.",
-          "scope": "Configurazione e regole di business specifiche non sono documentate qui.",
-          "diagram": "La figura rappresenta l’adattamento di una piattaforma in una delivery enterprise."
         }
       }
     },
@@ -1128,7 +1229,7 @@
       "en": {
         "label": "ENTERPRISE / BANKING",
         "title": "Reply / banking software",
-        "summary": "Full-stack enterprise development in risk management.",
+        "summary": "I worked across the Java and Angular layers of a banking application for risk management.",
         "role": "Full Stack Developer · 2017–2018",
         "challenge": "Contribute to banking software in a structured enterprise context.",
         "contribution": [
@@ -1154,7 +1255,7 @@
       "it": {
         "label": "ENTERPRISE / BANCARIO",
         "title": "Reply / software bancario",
-        "summary": "Sviluppo enterprise full stack nell’area risk management.",
+        "summary": "Ho lavorato sul backend Java e sul frontend Angular di un’applicazione bancaria per la gestione del rischio.",
         "role": "Full Stack Developer · 2017–2018",
         "challenge": "Contribuire a software bancario in un contesto enterprise strutturato.",
         "contribution": [
@@ -1195,7 +1296,7 @@
       "en": {
         "label": "FREELANCE / DIGITAL HEALTH",
         "title": "Meedox",
-        "summary": "Mobile and frontend development in digital health.",
+        "summary": "I developed mobile and web interfaces for a healthcare project using Ionic and Capacitor.",
         "role": "Freelance developer",
         "challenge": "Contribute to software for the medical domain.",
         "contribution": [
@@ -1214,14 +1315,14 @@
             }
           ],
           "value": "The focus was application and state-management work in a medical product context.",
-          "scope": "The exact features I implemented are not yet documented in detail.",
+          "scope": "This overview covers the mobile and frontend technologies I worked with.",
           "diagram": "The visual represents digital health application layers, not a product screenshot."
         }
       },
       "it": {
         "label": "FREELANCE / SANITÀ DIGITALE",
         "title": "Meedox",
-        "summary": "Sviluppo mobile e frontend in ambito medicale.",
+        "summary": "Ho sviluppato interfacce mobile e web per un progetto in ambito sanitario usando Ionic e Capacitor.",
         "role": "Sviluppatore freelance",
         "challenge": "Contribuire a software in ambito medicale.",
         "contribution": [
@@ -1240,7 +1341,7 @@
             }
           ],
           "value": "Il focus era lo sviluppo applicativo e la gestione dello stato in un contesto medicale.",
-          "scope": "Le specifiche funzionalità implementate direttamente non sono ancora documentate nel dettaglio.",
+          "scope": "La scheda riguarda le tecnologie con cui ho lavorato sul frontend e sull’app mobile.",
           "diagram": "La figura rappresenta livelli applicativi in ambito sanitario, non una schermata del prodotto."
         }
       }
@@ -1262,7 +1363,7 @@
       "en": {
         "label": "FREELANCE / MEDIA",
         "title": "RTM streaming application",
-        "summary": "Cross-platform application for video streaming.",
+        "summary": "I coordinated the team and built web and mobile features for a video streaming service.",
         "role": "PM · Team Lead · Developer",
         "challenge": "Deliver a media application across web and mobile.",
         "contribution": [
@@ -1293,7 +1394,7 @@
       "it": {
         "label": "FREELANCE / MEDIA",
         "title": "Applicazione streaming RTM",
-        "summary": "Applicazione cross-platform per lo streaming video.",
+        "summary": "Ho coordinato il team e sviluppato funzionalità web e mobile per un servizio di streaming video.",
         "role": "PM · Team Lead · Developer",
         "challenge": "Realizzare un’applicazione media su web e mobile.",
         "contribution": [
@@ -1339,7 +1440,7 @@
       "en": {
         "label": "FREELANCE / DIGITAL HEALTH",
         "title": "Psicologia.io",
-        "summary": "Mobile application with payments and API integrations.",
+        "summary": "I led the team and worked on the mobile app, including API integrations and payment services.",
         "role": "PM · Team Lead · Mobile Developer",
         "challenge": "Integrate mobile workflows with external payment and content services.",
         "contribution": [
@@ -1370,7 +1471,7 @@
       "it": {
         "label": "FREELANCE / SANITÀ DIGITALE",
         "title": "Psicologia.io",
-        "summary": "Applicazione mobile con pagamenti e integrazioni API.",
+        "summary": "Ho coordinato il team e lavorato all’app mobile, integrando API e servizi di pagamento.",
         "role": "PM · Team Lead · Mobile Developer",
         "challenge": "Integrare flussi mobile con servizi esterni di pagamento e contenuti.",
         "contribution": [
@@ -1411,7 +1512,7 @@
       "en": {
         "label": "CONSULTING / HEALTH & FITNESS",
         "title": "C.A.M.I.",
-        "summary": "Digitization of fitness and health services.",
+        "summary": "I directed the technical work to bring the centre’s fitness and health services online.",
         "role": "Technical Director · 2020",
         "challenge": "Support digitization of an integrated motor activity center.",
         "contribution": [
@@ -1430,14 +1531,14 @@
             }
           ],
           "value": "The project connected the needs of a physical service organization with technical planning.",
-          "scope": "The precise feature set and technology stack have not been documented.",
+          "scope": "My role focused on technical direction for the centre’s digital services.",
           "diagram": "The figure is a conceptual view of digital service coordination."
         }
       },
       "it": {
         "label": "CONSULENZA / SALUTE E FITNESS",
         "title": "C.A.M.I.",
-        "summary": "Digitalizzazione dei servizi fitness e salute.",
+        "summary": "Ho seguito la direzione tecnica del progetto di digitalizzazione dei servizi di attività motoria e salute.",
         "role": "Direttore tecnico · 2020",
         "challenge": "Supportare la digitalizzazione di un centro di attività motoria integrata.",
         "contribution": [
@@ -1456,7 +1557,7 @@
             }
           ],
           "value": "Il progetto collegava esigenze di un servizio fisico e pianificazione tecnica.",
-          "scope": "Funzionalità specifiche e stack non sono documentati.",
+          "scope": "Mi sono occupato della direzione tecnica per i servizi digitali del centro.",
           "diagram": "La figura rappresenta concettualmente il coordinamento dei servizi digitali."
         }
       }
@@ -1476,7 +1577,7 @@
       "en": {
         "label": "INDEPENDENT / PROTOTYPE",
         "title": "MetalLens",
-        "summary": "Personal prototype for hardware diagnostics and system inventory.",
+        "summary": "I built a desktop prototype that reads hardware information from Linux and displays it in a React interface.",
         "role": "Independent project · Prototype",
         "challenge": "Explore hardware information independently of a conventional installed operating system.",
         "contribution": [
@@ -1512,7 +1613,7 @@
       "it": {
         "label": "INDIPENDENTE / PROTOTIPO",
         "title": "MetalLens",
-        "summary": "Prototipo personale per diagnostica e inventario hardware.",
+        "summary": "Ho creato un prototipo desktop che legge le informazioni sull’hardware da Linux e le presenta in un’interfaccia React.",
         "role": "Progetto indipendente · Prototipo",
         "challenge": "Esplorare le informazioni hardware indipendentemente da un sistema operativo convenzionale installato.",
         "contribution": [
@@ -1564,7 +1665,7 @@
       "en": {
         "label": "PERSONAL PROJECT / VIDEO",
         "title": "AUTOCaT",
-        "summary": "A web application for automatic video splitting based on scene-change detection.",
+        "summary": "I built a web app that detects scene changes with FFmpeg and uses them to split videos into clips.",
         "role": "Creator · January 2023",
         "challenge": "Automate the repetitive task of splitting a video into segments using scene-change detection.",
         "contribution": [
@@ -1595,14 +1696,14 @@
             }
           ],
           "value": "Video processing, backend orchestration and a usable interface are distinct engineering layers. AUTOCaT required integrating them into a single workflow.",
-          "scope": "No accuracy, speed or usage metrics are claimed. Hosting is described from my direct knowledge; public availability has not been independently checked.",
+          "scope": "The two backend stacks represent successive versions of the same application.",
           "diagram": "The frame strip represents sequential input; candidate transitions correspond to cut positions along the timeline."
         }
       },
       "it": {
         "label": "PROGETTO PERSONALE / VIDEO",
         "title": "AUTOCaT",
-        "summary": "Applicazione web per la suddivisione automatica dei video in base al rilevamento dei cambi scena.",
+        "summary": "Ho creato un’applicazione web che rileva i cambi di scena con FFmpeg e li usa per suddividere un video in clip.",
         "role": "Autore · gennaio 2023",
         "challenge": "Automatizzare il compito ripetitivo di dividere un video in segmenti usando il rilevamento dei cambi scena.",
         "contribution": [
@@ -1633,7 +1734,7 @@
             }
           ],
           "value": "Elaborazione media, orchestrazione backend e interfaccia sono livelli ingegneristici distinti. AUTOCaT richiedeva di integrarli in un unico flusso.",
-          "scope": "Non vengono dichiarate metriche di precisione, velocità o utilizzo. L’hosting è descritto sulla base della mia esperienza diretta; la disponibilità pubblica non è stata verificata indipendentemente.",
+          "scope": "Le due architetture backend corrispondono a versioni successive della stessa applicazione.",
           "diagram": "La sequenza di fotogrammi rappresenta l’input; i cambi di scena candidati corrispondono ai punti di taglio sulla timeline."
         }
       }
@@ -1653,7 +1754,7 @@
       "en": {
         "label": "ACADEMIC / OPERATING SYSTEMS",
         "title": "Concurrent chat server",
-        "summary": "Text chat client/server exercise in C.",
+        "summary": "I implemented a text chat in C to explore how threads share resources and synchronise concurrent connections.",
         "role": "University project",
         "challenge": "Explore concurrent network communication.",
         "contribution": [
@@ -1684,7 +1785,7 @@
       "it": {
         "label": "UNIVERSITÀ / SISTEMI OPERATIVI",
         "title": "Server chat concorrente",
-        "summary": "Esercizio di chat testuale client/server in C.",
+        "summary": "Ho realizzato una chat testuale in C per studiare la condivisione delle risorse e la sincronizzazione tra thread.",
         "role": "Progetto universitario",
         "challenge": "Esplorare la comunicazione di rete concorrente.",
         "contribution": [
@@ -1714,80 +1815,6 @@
       }
     },
     {
-      "id": "fpga",
-      "category": [
-        "personal",
-        "academic"
-      ],
-      "tags": [
-        "FPGA",
-        "Partial reconfiguration",
-        "IoT"
-      ],
-      "visual": "hardware",
-      "en": {
-        "label": "RESEARCH / PUBLICATION",
-        "title": "FPGA energy efficiency",
-        "summary": "Published research on energy efficiency of dynamic partial reconfiguration.",
-        "role": "Research · 2018",
-        "challenge": "Investigate when reconfigurable hardware can yield energy savings in complex IoT computing tasks.",
-        "contribution": [
-          "Contributed to the published study."
-        ],
-        "architecture": "Dynamic partial reconfiguration of field-programmable gate arrays.",
-        "decisions": [
-          "Evaluate energy efficiency under different operating conditions."
-        ],
-        "detail": {
-          "context": "Research published in Energies in 2018: Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays.",
-          "steps": [
-            {
-              "title": "Research question",
-              "text": "The study evaluated energy efficiency of dynamic partial reconfiguration in FPGA-based hardware acceleration for IoT contexts."
-            },
-            {
-              "title": "Scientific reference",
-              "text": "The paper is the authoritative source for methodology, measurements and conclusions. Read it via the DOI below."
-            }
-          ],
-          "value": "Partial reconfiguration makes hardware configuration a variable in system design. Energy efficiency depends on costs and benefits of reconfiguring hardware for a workload.",
-          "scope": "This page does not claim individual ownership of all research tasks or introduce additional numerical results.",
-          "diagram": "The figure illustrates fixed and reconfigurable logic regions, not the original experimental device."
-        }
-      },
-      "it": {
-        "label": "RICERCA / PUBBLICAZIONE",
-        "title": "Efficienza energetica FPGA",
-        "summary": "Ricerca pubblicata sull’efficienza energetica della riconfigurazione dinamica parziale.",
-        "role": "Ricerca · 2018",
-        "challenge": "Studiare quando l’hardware riconfigurabile possa ridurre i consumi in compiti IoT complessi.",
-        "contribution": [
-          "Contributo allo studio pubblicato."
-        ],
-        "architecture": "Riconfigurazione dinamica parziale delle FPGA.",
-        "decisions": [
-          "Valutare l’efficienza energetica in condizioni operative diverse."
-        ],
-        "detail": {
-          "context": "Ricerca pubblicata su Energies nel 2018: Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays.",
-          "steps": [
-            {
-              "title": "Domanda di ricerca",
-              "text": "Lo studio valutava l’efficienza energetica della riconfigurazione dinamica parziale nell’accelerazione hardware FPGA per contesti IoT."
-            },
-            {
-              "title": "Riferimento scientifico",
-              "text": "L’articolo è la fonte per metodologia, misure e conclusioni. È consultabile tramite il DOI riportato sotto."
-            }
-          ],
-          "value": "La riconfigurazione parziale rende la configurazione hardware una variabile della progettazione. L’efficienza energetica dipende dai costi e benefici della riconfigurazione rispetto al carico.",
-          "scope": "La pagina non attribuisce al singolo autore la totalità dei compiti di ricerca né introduce risultati numerici ulteriori.",
-          "diagram": "La figura illustra regioni logiche fisse e riconfigurabili, non il dispositivo sperimentale originale."
-        }
-      },
-      "url": "https://doi.org/10.3390/en11040739"
-    },
-    {
       "id": "ai",
       "category": [
         "personal"
@@ -1801,7 +1828,7 @@
       "en": {
         "label": "APPLIED AI / R&D",
         "title": "MastroGPT",
-        "summary": "An alpha experiment for LLM-assisted circuit generation and simulation using the existing Nuvolaris framework.",
+        "summary": "I tested and helped develop a Nuvolaris prototype that used a language model to generate and simulate circuits.",
         "role": "Tester-Developer · 2024 · Alpha experiment",
         "challenge": "Explore customized LLM outputs for circuit generation and simulation.",
         "contribution": [
@@ -1832,14 +1859,14 @@
             }
           ],
           "value": "A language-model response is not proof that a circuit is valid or behaves correctly. Generation and validation are separate engineering tasks.",
-          "scope": "The Nuvolaris starter and external circuit software are not presented as my original work. No accuracy or reliability benchmark is available.",
+          "scope": "My work focused on testing and customising the responses of the existing Nuvolaris prototype. Development stopped at the alpha stage.",
           "diagram": "The diagram separates customized input context, model-generated circuit-oriented output and simulation or validation."
         }
       },
       "it": {
         "label": "AI APPLICATA / R&S",
         "title": "MastroGPT",
-        "summary": "Esperimento alpha di generazione e simulazione di circuiti assistita da LLM, usando il framework Nuvolaris preesistente.",
+        "summary": "Ho testato e contribuito a sviluppare un prototipo di Nuvolaris per generare e simulare circuiti con un modello linguistico.",
         "role": "Tester-sviluppatore · 2024 · Esperimento alpha",
         "challenge": "Esplorare output LLM personalizzati per la generazione e la simulazione di circuiti.",
         "contribution": [
@@ -1870,7 +1897,7 @@
             }
           ],
           "value": "La risposta di un LLM non dimostra da sola la correttezza o il funzionamento del circuito. Generazione e validazione sono operazioni diverse.",
-          "scope": "Lo starter Nuvolaris e il software circuitale esterno non sono presentati come miei lavori originali. Non sono disponibili benchmark di precisione o affidabilità.",
+          "scope": "Ho lavorato sui test e sulla personalizzazione delle risposte del prototipo Nuvolaris. Lo sviluppo si è fermato alla versione alpha.",
           "diagram": "La figura separa il contesto di input personalizzato, l’output generato e la simulazione o validazione."
         }
       }
@@ -1883,13 +1910,13 @@
         "date": "2024 – 2026",
         "title": "Independent Software Consultant",
         "org": "Enterprise consulting",
-        "description": "Frontend application development and reusable component engineering."
+        "description": "I developed frontend applications and built reusable components for enterprise teams."
       },
       "it": {
         "date": "2024 – 2026",
         "title": "Consulente software indipendente",
         "org": "Consulenza enterprise",
-        "description": "Sviluppo applicativo frontend e componenti riutilizzabili."
+        "description": "Ho sviluppato applicazioni frontend e componenti riutilizzabili per team enterprise."
       }
     },
     {
@@ -1897,13 +1924,13 @@
         "date": "May 2024 – Aug 2024",
         "title": "Web Architecture & Backend Development Instructor",
         "org": "Steve Jobs Academy · Catania",
-        "description": "Taught JavaScript, Node.js, Express.js, APIs and middleware for server-side web development."
+        "description": "I taught web architecture and backend development with JavaScript, Node.js and Express, including APIs and middleware."
       },
       "it": {
         "date": "mag 2024 – ago 2024",
         "title": "Docente di architettura web e sviluppo backend",
         "org": "Steve Jobs Academy · Catania",
-        "description": "Ho insegnato JavaScript, Node.js, Express.js, API e middleware per lo sviluppo web lato server."
+        "description": "Ho insegnato architetture web e sviluppo backend con JavaScript, Node.js ed Express, dalle API ai middleware."
       }
     },
     {
@@ -1911,13 +1938,13 @@
         "date": "Sep 2022 – Jun 2023",
         "title": "Mobile Application Engineer",
         "org": "Neoped / Neostar project",
-        "description": "Led mobile development for a pediatric clinic management platform."
+        "description": "I led mobile development for a platform that helps a paediatric clinic manage its work."
       },
       "it": {
         "date": "set 2022 – giu 2023",
         "title": "Ingegnere applicazioni mobile",
         "org": "Progetto Neoped / Neostar",
-        "description": "Ho guidato lo sviluppo mobile di una piattaforma di gestione per clinica pediatrica."
+        "description": "Ho guidato lo sviluppo mobile di una piattaforma gestionale per una clinica pediatrica."
       }
     },
     {
@@ -1925,13 +1952,13 @@
         "date": "Sep 2021 – Mar 2022",
         "title": "Mobile Application Engineer",
         "org": "Carrefour applications project",
-        "description": "Developed and maintained official B2C and B2B mobile applications."
+        "description": "I worked on the customer and staff apps, including offline loyalty cards and order tracking."
       },
       "it": {
         "date": "set 2021 – mar 2022",
         "title": "Ingegnere applicazioni mobile",
         "org": "Progetto applicazioni Carrefour",
-        "description": "Ho sviluppato e mantenuto le applicazioni mobile ufficiali B2C e B2B."
+        "description": "Ho lavorato alle app per clienti e personale, dalla carta fedeltà offline al tracciamento degli ordini."
       }
     },
     {
@@ -1939,13 +1966,13 @@
         "date": "Feb 2021 – Present",
         "title": "Freelance IT Engineer",
         "org": "Selected consultancy projects",
-        "description": "Technical leadership and Scrum facilitation for Leonardo / Bit2Win; CTO and development responsibilities for MYCA; web and mobile projects for Meedox, RTM and Psicologia.io."
+        "description": "I coordinated technical work for Leonardo / Bit2Win, worked as CTO and developer for MYCA and built web and mobile applications for Meedox, RTM and Psicologia.io."
       },
       "it": {
         "date": "feb 2021 – in corso",
         "title": "Ingegnere informatico freelance",
         "org": "Progetti di consulenza selezionati",
-        "description": "Leadership tecnica e facilitazione Scrum per Leonardo / Bit2Win; responsabilità di CTO e sviluppo per MYCA; progetti web e mobile per Meedox, RTM e Psicologia.io."
+        "description": "Ho coordinato attività tecniche per Leonardo / Bit2Win e lavorato come CTO e sviluppatore per MYCA. Ho seguito progetti web e mobile per Meedox, RTM e Psicologia.io."
       }
     },
     {
@@ -1953,13 +1980,13 @@
         "date": "Jan 2021 – Jul 2021",
         "title": "Front-End Engineer",
         "org": "DVCI / Industry 4.0 project",
-        "description": "Industrial dashboards, modular components and real-time machine monitoring."
+        "description": "I built industrial dashboards and reusable components to monitor machines in real time."
       },
       "it": {
         "date": "gen 2021 – lug 2021",
         "title": "Ingegnere front-end",
         "org": "Progetto DVCI / Industry 4.0",
-        "description": "Dashboard industriali, componenti modulari e monitoraggio macchine in tempo reale."
+        "description": "Ho sviluppato dashboard industriali e componenti riutilizzabili per monitorare i macchinari in tempo reale."
       }
     },
     {
@@ -1967,13 +1994,13 @@
         "date": "Oct 2018 – Feb 2021",
         "title": "Senior Full Stack Web Developer",
         "org": "OTO Travel Technology · Catania",
-        "description": "Angular, PHP, databases, team leadership, project management, Scrum, DevOps and code review. Consultancy for Costa Crociere and Welcome Travel Group during overlapping periods."
+        "description": "I led a web development team, reviewed code and worked on travel products, including consulting assignments for Costa Crociere and Welcome Travel Group."
       },
       "it": {
         "date": "ott 2018 – feb 2021",
         "title": "Sviluppatore web full stack senior",
         "org": "OTO Travel Technology · Catania",
-        "description": "Angular, PHP, database, leadership di team, gestione di progetto, Scrum, DevOps e revisione del codice. Consulenza per Costa Crociere e Welcome Travel Group in periodi sovrapposti."
+        "description": "Ho guidato un team di sviluppo web, rivisto il codice e lavorato a prodotti per il turismo, anche in consulenza per Costa Crociere e Welcome Travel Group."
       }
     },
     {
@@ -1981,13 +2008,13 @@
         "date": "Oct 2017 – Oct 2018",
         "title": "Full Stack Developer",
         "org": "Reply S.p.A. · Milan",
-        "description": "Enterprise development for UniCredit Business Integrated Solution in the risk management area, using Java EE, Spring, Oracle and Angular."
+        "description": "I started in risk management software for UniCredit Business Integrated Solution, working with Java EE, Spring, Oracle and Angular."
       },
       "it": {
         "date": "ott 2017 – ott 2018",
         "title": "Sviluppatore full stack",
         "org": "Reply S.p.A. · Milano",
-        "description": "Sviluppo enterprise per UniCredit Business Integrated Solution nell'area risk management, con Java EE, Spring, Oracle e Angular."
+        "description": "Ho iniziato dal software per la gestione del rischio di UniCredit Business Integrated Solution, con Java EE, Spring, Oracle e Angular."
       }
     }
   ];
@@ -2008,7 +2035,7 @@
       ],
       "en": {
         "title": "Frontend Architecture",
-        "text": "Modular web applications, complex state, reusable UI systems and internationalized experiences.",
+        "text": "I design interfaces for complex workflows, from reusable components for enterprise applications to an editor for industrial production lines.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 02  /  PARAMETRIC GEOMETRY",
@@ -2023,7 +2050,7 @@
       },
       "it": {
         "title": "Architettura frontend",
-        "text": "Applicazioni web modulari, stato complesso, sistemi UI riutilizzabili ed esperienze internazionalizzate.",
+        "text": "Progetto interfacce per operazioni complesse, dai componenti riutilizzabili per applicazioni enterprise a un editor per linee industriali.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 02  /  GEOMETRIA PARAMETRICA",
@@ -2052,7 +2079,7 @@
       ],
       "en": {
         "title": "Mobile Engineering",
-        "text": "Hybrid apps, native integrations, offline workflows and real-time communication.",
+        "text": "For hybrid apps I decide what needs to work offline and where the web interface needs access to native device features.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 03  /  SIGNAL PROPAGATION",
@@ -2065,7 +2092,7 @@
       },
       "it": {
         "title": "Ingegneria mobile",
-        "text": "App ibride, integrazioni native, flussi offline e comunicazione in tempo reale.",
+        "text": "Nelle app ibride valuto cosa deve funzionare senza rete e dove l’interfaccia web deve accedere alle funzioni native del dispositivo.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 03  /  PROPAGAZIONE DEL SEGNALE",
@@ -2096,7 +2123,7 @@
       ],
       "en": {
         "title": "Systems & Infrastructure",
-        "text": "API integration, server-side development and collaboration across infrastructure and delivery pipelines.",
+        "text": "I follow a request from the browser through NGINX to the application, then use service logs to find where it failed.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 04  /  COMPUTATIONAL FIELD",
@@ -2112,7 +2139,7 @@
       },
       "it": {
         "title": "Sistemi e infrastruttura",
-        "text": "Integrazione di API, sviluppo lato server e collaborazione su infrastruttura e pipeline di rilascio.",
+        "text": "Seguo il percorso di una richiesta dal browser all’applicazione attraverso NGINX. Se qualcosa si interrompe, uso i log dei servizi per risalire al guasto.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 04  /  CAMPO COMPUTAZIONALE",
@@ -2146,7 +2173,7 @@
       ],
       "en": {
         "title": "Technical Leadership",
-        "text": "Technical coordination, Agile facilitation, code review, mentoring and hands-on delivery.",
+        "text": "I combine technical coordination and code review with hands-on development. How much guidance I give depends on the person and the task.",
         "meta": "Practice",
         "related": "Related work",
         "figure": "FIG. 05  /  RECURSIVE STRUCTURES",
@@ -2160,7 +2187,7 @@
       },
       "it": {
         "title": "Leadership tecnica",
-        "text": "Coordinamento tecnico, facilitazione Agile, revisione del codice, mentoring e consegna diretta.",
+        "text": "Affianco al coordinamento tecnico la revisione del codice e lo sviluppo. Decido quanto intervenire in base al compito e alla preparazione di chi lo affronta.",
         "meta": "Pratica",
         "related": "Lavori collegati",
         "figure": "FIG. 05  /  STRUTTURE RICORSIVE",
@@ -2179,41 +2206,39 @@
       "links": [
         {
           "type": "project",
-          "id": "energy"
+          "id": "fpga"
         },
         {
           "type": "project",
-          "id": "ai"
-        },
-        {
-          "type": "url",
-          "href": "https://doi.org/10.3390/en11040739",
-          "en": "FPGA energy study, 2018",
-          "it": "Studio energetico su FPGA, 2018"
+          "id": "energy"
         }
       ],
       "en": {
         "title": "Research & Engineering",
-        "text": "Published work on FPGA partial reconfiguration, plus testing and development for customized LLM outputs used in circuit generation and simulation.",
+        "text": "I use models to predict what should happen and experiments to check it, from video filters on FPGAs to power control on a microcontroller.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 06  /  RECURSIVE CLOCK",
         "technologies": [
           "FPGA",
-          "OpenAI LLM",
-          "Haystack"
+          "ZedBoard",
+          "MATLAB",
+          "Simulink",
+          "C"
         ]
       },
       "it": {
         "title": "Ricerca e ingegneria",
-        "text": "Un lavoro pubblicato sulla riconfigurazione parziale di FPGA, oltre a test e sviluppo di output LLM personalizzati per la generazione e la simulazione di circuiti.",
+        "text": "Uso i modelli per prevedere un comportamento e gli esperimenti per verificarlo, dai filtri video su FPGA al controllo dei consumi su microcontrollore.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 06  /  CLOCK RICORSIVO",
         "technologies": [
           "FPGA",
-          "OpenAI LLM",
-          "Haystack"
+          "ZedBoard",
+          "MATLAB",
+          "Simulink",
+          "C"
         ]
       }
     }

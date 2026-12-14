@@ -43,10 +43,15 @@ const grid = document.querySelector('#project-grid');
 const archiveToggle = document.querySelector('#archive-toggle');
 const archiveLimit = 6;
 let archiveExpanded = false;
-// Start with work that hasn't already appeared in the five selected studies.
+// Keep the first six archive rows distinct from both selections above them.
+function sectionFor(project) {
+  if (project.category.includes('featured')) return 'work';
+  if (project.category.includes('research')) return 'research';
+  return 'archive';
+}
 const archiveProjects = [
-  ...projects.filter(p => !p.category.includes('featured')),
-  ...projects.filter(p => p.category.includes('featured'))
+  ...projects.filter(p => sectionFor(p) === 'archive'),
+  ...projects.filter(p => sectionFor(p) !== 'archive')
 ];
 const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
@@ -83,23 +88,48 @@ function renderProjects() {
   const empty=document.querySelector('#archive-empty');if(empty)empty.hidden=visible!==0;
   const search=document.querySelector('#project-search');if(search)search.setAttribute('placeholder',t('archive.search'));
 }
-function renderFeatured(){
-  const target=document.querySelector('#featured-work');if(!target)return;
+function projectActions(project) {
+  const actions = el('div', 'feature-actions');
+  const link = makeLink(t('project.view'), projectHref(project.id), 'feature-link', false);
+  link.setAttribute('aria-label', fill(t('project.viewLabel'), {title: project[lang].title}));
+  actions.append(link);
+  if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
+    const demo = makeLink(t('case.preview'), projectHref(project.id, 'project-demo'), 'feature-link', false);
+    demo.setAttribute('aria-label', t('case.preview') + ' ' + project[lang].title);
+    actions.append(demo);
+  }
+  if (project.id === 'fpga' && project.url) {
+    actions.append(makeLink(t('about.pub.link') + ' ↗', project.url, 'feature-link'));
+  }
+  return actions;
+}
+
+function renderSelection(target, section) {
   target.replaceChildren();
-  projects.filter(p=>p.category.includes('featured')).forEach((p,i)=>{
-    const text=p[lang],card=el('article','feature-case feature-'+p.id),figure=el('figure','feature-visual'),caption=el('figcaption','index',t('project.conceptual'));
-    if(studies?.project)figure.append(studies.project(p.visual,p.id));figure.append(caption);
-    const content=el('div','feature-copy');
-    const lead=el('p','feature-label');lead.append(el('span','feature-no','0'+(i+1)));if(studies?.projectIcon)lead.append(studies.projectIcon(p.id));lead.append(el('span','index',text.label));
-    const link=el('a','feature-link',t('project.view'));link.href=projectHref(p.id);
-    content.append(lead,el('h3','',text.title),el('p','feature-summary',text.summary),techLine(p.tags.slice(0,6),'/','feature-tech'));
-    const actions = el('div', 'feature-actions');
-    actions.append(link);
-    if (typeof window.PORTFOLIO_DEMOS?.[p.id] === 'function') {
-      actions.append(makeLink(t('case.preview'), projectHref(p.id, '#project-demo'), 'feature-link', false));
+  const research = section === 'research';
+  projects.filter(p => sectionFor(p) === section).forEach((project, index) => {
+    const text = project[lang];
+    const card = el('article', (research ? 'research-case' : 'feature-case') + ' feature-' + project.id);
+    const figure = el('figure', 'feature-visual');
+    if (studies?.project) figure.append(studies.project(project.visual, project.id));
+    figure.append(el('figcaption', 'index', t('project.conceptual')));
+    const content = el('div', 'feature-copy');
+    const lead = el('p', 'feature-label');
+    if (!research) lead.append(el('span', 'feature-no', String(index + 1).padStart(2, '0')));
+    if (studies?.projectIcon) lead.append(studies.projectIcon(project.id));
+    lead.append(el('span', 'index', text.label));
+    content.append(lead, el('h3', '', text.title), el('p', 'feature-summary', text.summary));
+    if (research) {
+      const key = 'research.' + project.id;
+      const note = el('div', 'research-note');
+      note.append(el('p', 'index', t(key)), el('p', '', t(key + '.note')));
+      content.append(note);
+    } else {
+      content.append(techLine(project.tags.slice(0, 6), '/', 'feature-tech'));
     }
-    content.append(actions);
-    card.append(figure,content);target.append(card);
+    content.append(projectActions(project));
+    card.append(figure, content);
+    target.append(card);
   });
 }
 function refreshStudio(){
@@ -307,8 +337,9 @@ function renderProjectPage() {
   const back = el('a', 'case-back');
   const mark = el('span', 'case-back-mark', '←');
   mark.setAttribute('aria-hidden', 'true');
-  back.href = pageHref('index.html', '#work');
-  back.append(mark, document.createTextNode(t('case.back')));
+  const section = sectionFor(project);
+  back.href = pageHref('index.html', '#' + section);
+  back.append(mark, document.createTextNode(t(section === 'work' ? 'case.back' : section + '.back')));
   const kicker = el('p', 'eyebrow');
   const rule = el('span', 'rule');
   rule.setAttribute('aria-hidden', 'true');
@@ -357,13 +388,17 @@ function renderProjectPage() {
       row.append(mark,body);walkthrough.append(row);
     });
     const conclusion=el('section','case-perspective');
-    conclusion.append(el('p','index',t('case.value')),el('p','perspective-text',detail.value));
+    const perspective = project.id === 'myca' ? 'case.rethink' : project.id === 'fpga' ? 'case.results' : 'case.value';
+    conclusion.append(el('p','index',t(perspective)),el('p','perspective-text',detail.value));
     const boundary=el('aside','case-boundary');boundary.append(el('p','index',t('case.scope')),el('p','',detail.scope));
     technicalBody.append(walkthrough);
     story.append(conclusion, boundary);
   }
   story.append(el('p', 'case-note', t('case.note')));
-  if (project.url) story.append(makeLink(t('case.reference'), project.url));
+  if (project.url) {
+    const label = project.id === 'fpga' ? t('about.pub.link') + ' ↗' : t('case.reference');
+    story.append(makeLink(label, project.url));
+  }
   const demoHost = el('div', 'case-demo-host');
   renderDemo(project, demoHost);
   const close = el('div', 'case-close');
@@ -419,7 +454,7 @@ function renderContact() {
   }
   const first = contact.children[0];
   if (first) first.className = 'button primary';
-  document.querySelector('#contact-empty').hidden = Boolean(first);
+  document.querySelector('#contact').hidden = !first;
 }
 function renderName() {
   const publicName = profile.name && profile.name !== 'YOUR NAME' ? profile.name : '';
@@ -546,7 +581,8 @@ function applyAll() {
     return;
   }
   renderProjects();
-  renderFeatured();
+  renderSelection(document.querySelector('#featured-work'), 'work');
+  renderSelection(document.querySelector('#research-work'), 'research');
   refreshStudio();
   renderRoles();
   renderContact();

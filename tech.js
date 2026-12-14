@@ -4,6 +4,26 @@ window.PORTFOLIO_TECH = {
     'Revisione del codice': 'Code review'
   },
   entries: {
+    ZedBoard: {
+      en: 'The development board used to test video filters in software and programmable logic.',
+      it: 'La scheda usata per provare i filtri video in software e su logica programmabile.'
+    },
+    'Zynq-7000': {
+      en: 'A family of chips combining ARM processors and FPGA logic.',
+      it: 'Famiglia di chip che integra processori ARM e logica FPGA.'
+    },
+    MATLAB: {
+      en: 'A numerical computing environment used here to develop the control model.',
+      it: 'Ambiente di calcolo numerico usato per sviluppare il modello di controllo.'
+    },
+    Simulink: {
+      en: 'A block-based modelling environment used to simulate the controller and generate C code.',
+      it: 'Ambiente di modellazione a blocchi usato per simulare il controllo e generare codice C.'
+    },
+    MultiF24: {
+      en: 'The board that ran the control software in the physical prototype.',
+      it: 'Scheda su cui girava il software di controllo del prototipo fisico.'
+    },
     'Android / iOS': {
       en: 'The two mobile platforms these applications were built to run on.',
       it: 'Le due piattaforme mobili su cui queste applicazioni erano destinate a girare.'

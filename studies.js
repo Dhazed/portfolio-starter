@@ -830,7 +830,7 @@
     return s;
   }
   function energyAtlas(){
-    const s=atlas('energy','04 / EMBEDDED CONTROL','SYNTHETIC POWER VALUES');
+    const s=atlas('energy','EMBEDDED CONTROL','SYNTHETIC POWER VALUES');
     rect(s,248,62,384,112,'surface',2);
     symbol(s,'chip',268,86,44);
     textAt(s,328,92,'POWER CONTROLLER','eyebrow');
@@ -945,7 +945,7 @@
   function domainAtlas(id,base){
     const map={
       identity:['APPLICATION ENGINEERING','SHARED MODULES',['layers','code','monitor'],['Components','Integration','Applications']],
-      leonardo:['ENTERPRISE CUSTOMIZATION','TECHNICAL COORDINATION',['gear','users','code'],['Existing platform','Client requirements','Delivery']],
+      leonardo:['04 / ENTERPRISE CUSTOMIZATION','TECHNICAL COORDINATION',['gear','users','code'],['Existing platform','Client requirements','Delivery']],
       banking:['BANKING SOFTWARE','RISK MANAGEMENT',['bank','code','database'],['Application','Services','Oracle']],
       meedox:['DIGITAL HEALTH','MOBILE / FRONTEND',['heart','phone','layers'],['Medical context','Mobile UI','State']],
       psicologia:['MOBILE INTEGRATION','THIRD-PARTY SERVICES',['phone','card','file'],['Mobile app','Payments','Content API']],

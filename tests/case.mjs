@@ -175,6 +175,8 @@ function makeDocument(page) {
     });
     const featured = new El('div');
     featured.id = 'featured-work';
+    const research = new El('div');
+    research.id = 'research-work';
     const grid = new El('div');
     grid.id = 'project-grid';
     const expand = new El('button');
@@ -190,9 +192,10 @@ function makeDocument(page) {
     timeline.id = 'timeline';
     const contact = new El('div');
     contact.id = 'contact-links';
-    const empty = new El('p');
-    empty.id = 'contact-empty';
-    main.append(hero, featured, ...filters, search, count, grid, expand, board, timeline, contact, empty);
+    const panel = new El('section');
+    panel.id = 'contact';
+    panel.append(contact);
+    main.append(hero, featured, research, ...filters, search, count, grid, expand, board, timeline, panel);
   }
   html.append(head, body);
   const document = {
@@ -278,7 +281,8 @@ for (const project of copy.projects) {
     if (!document.title.startsWith(project[lang].title + ' |')) fail(project.id + ' metadata ' + document.title);
     if (document.querySelector('meta').getAttribute('content') !== project[lang].summary) fail(project.id + ' description');
     const back = document.querySelector('a.case-back');
-    const expectedBack = lang === 'it' ? 'index.html?lang=it#work' : 'index.html#work';
+    const origin = project.category.includes('featured') ? 'work' : project.category.includes('research') ? 'research' : 'archive';
+    const expectedBack = (lang === 'it' ? 'index.html?lang=it#' : 'index.html#') + origin;
     if (!back || back.href !== expectedBack) fail(project.id + ' back link ' + back?.href);
     const prev = copy.projects[(index - 1 + copy.projects.length) % copy.projects.length];
     const next = copy.projects[(index + 1) % copy.projects.length];
@@ -351,14 +355,35 @@ const named = boot('http://localhost/index.html', 'home', sandbox => {
 });
 if (text(named.document.querySelector('#hero-identity')) !== 'Example') fail('public name');
 if (named.document.querySelector('#contact-links').querySelector('.primary').href !== 'mailto:test@example.com') fail('primary contact');
-const previews = home.document.querySelector('#featured-work').querySelectorAll('a').filter(a => a.href.endsWith('/project-demo'));
+if (!home.document.querySelector('#contact').hidden || named.document.querySelector('#contact').hidden) fail('conditional contact panel');
+const homeSections = ['featured-work','research-work'].map(id => home.document.getElementById(id));
+const previews = homeSections.flatMap(section => section.querySelectorAll('a')).filter(a => a.href.endsWith('/project-demo'));
+for (const lang of ['en', 'it']) {
+  const page = boot('http://localhost/index.html?lang=' + lang, 'home');
+  for (const [section, ids] of [['featured-work', ['myca','industry','retail','leonardo','travel']], ['research-work', ['fpga','energy']]]) {
+    const cards = page.document.getElementById(section).querySelectorAll('article');
+    if (cards.length !== ids.length) fail(section + ' length');
+    ids.forEach((id, i) => {
+      const project = copy.projects.find(p => p.id === id);
+      if (text(cards[i].querySelector('h3')) !== project[lang].title) fail('selection ' + id);
+      if (cards[i].querySelector('a').href !== 'project.html' + (lang === 'it' ? '?lang=it' : '') + '#' + id) fail('case URL ' + id);
+    });
+  }
+  const researchLinks = page.document.getElementById('research-work').querySelectorAll('a');
+  if (!researchLinks.some(a => a.href === 'https://doi.org/10.3390/en11040739')) fail('paper link');
+  if (!researchLinks.some(a => a.href.endsWith('#energy/project-demo'))) fail('energy demo');
+  for (const [id, key] of [['myca', 'case.rethink'], ['fpga', 'case.results']]) {
+    const study = boot('http://localhost/project.html?lang=' + lang + '#' + id, 'project');
+    if (!text(study.document.querySelector('.case-perspective')).includes(copy.ui[lang][key])) fail('perspective ' + id);
+  }
+}
 if (previews.map(a => a.href).sort().join(' ') !== demoIds.map(id => 'project.html#' + id + '/project-demo').sort().join(' ')) fail('featured demo links');
 const links = home.document.querySelectorAll('a.project-button');
 const ids = copy.projects.map((project) => project.id);
 const visibleRows = () => home.document.querySelectorAll('article.project').filter(row => !row.hidden);
 const expand = home.document.querySelector('#archive-toggle');
 const count = home.document.querySelector('#archive-count');
-if (visibleRows().length !== 6 || visibleRows().some(row => row.dataset.categories.includes('featured'))) fail('archive preview');
+if (visibleRows().length !== 6 || visibleRows().some(row => /featured|research/.test(row.dataset.categories))) fail('archive preview');
 if (text(count) !== '06 / ' + ids.length || expand.hidden) fail('archive count');
 click(expand);
 if (visibleRows().length !== ids.length || expand.getAttribute('aria-expanded') !== 'true') fail('full archive');
@@ -369,6 +394,8 @@ function searchFor(query) {
   search.value = query;
   search.listeners.input[0]();
 }
+searchFor('simulink');
+if (visibleRows().length !== 1 || visibleRows()[0].dataset.id !== 'energy') fail('research search');
 searchFor('MYCA');
 if (!visibleRows().some(row => row.dataset.id === 'myca') || !expand.hidden) fail('search outside preview');
 searchFor('zz-no-match');
