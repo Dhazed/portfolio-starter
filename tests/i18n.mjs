@@ -31,14 +31,19 @@ for (const match of (app + '\n' + geometry).matchAll(/\bt\(\s*'([^']+)'/g)) used
 for (const key of used) if (!(key in ui.en)) fail('missing dictionary key ' + key);
 for(const mode of ['harmonic','orbital','flow','wave','chaos'])for(const lang of ['en','it'])if(!ui[lang]['hero.explain.'+mode])fail('missing model explanation '+mode+' '+lang);
 
-const fields = ['label', 'title', 'summary', 'role', 'challenge', 'architecture'];
+const fields = ['label', 'title', 'summary', 'role'];
 for (const project of projects) {
-  for (const field of fields) {
+  const specific = project.en.brief ? ['brief'] : ['challenge', 'architecture'];
+  for (const field of [...fields, ...specific]) {
     if (!project.en[field] || !project.it[field]) fail(project.id + ' ' + field);
   }
-  for (const lang of ['en','it']) {const d=project[lang].detail;if(!d?.context||!d.steps?.length||!d.value||!d.scope||!d.diagram)fail(project.id+' '+lang+' narrative');}
   if (project.en.contribution.length !== project.it.contribution.length) fail(project.id + ' contribution length');
   if (project.en.contribution.some(s => !s) || project.it.contribution.some(s => !s)) fail(project.id + ' empty contribution');
+  if (project.en.brief) {
+    if (project.en.detail || project.it.detail) fail(project.id + ' duplicated narrative');
+    continue;
+  }
+  for (const lang of ['en','it']) {const d=project[lang].detail;if(!d?.context||!d.steps?.length||!d.value||!d.scope||!d.diagram)fail(project.id+' '+lang+' narrative');}
   if (!project.en.decisions || project.en.decisions.length !== project.it.decisions.length) fail(project.id + ' decisions length');
   if (project.en.decisions.some(s => !s) || project.it.decisions.some(s => !s)) fail(project.id + ' empty decision');
 }

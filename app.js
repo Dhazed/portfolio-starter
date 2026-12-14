@@ -380,19 +380,20 @@ function renderProjectPage() {
     narrative.append(overview,reading);
   }
   story.append(
-    caseBlock(t('case.challenge'), el('p', '', text.challenge)),
+    text.brief ? caseBlock(t('case.context'), el('p', '', text.brief))
+               : caseBlock(t('case.challenge'), el('p', '', text.challenge)),
     caseBlock(t('case.contribution'), listOf(text.contribution))
   );
-  const technical = el('details', 'case-technical');
-  technical.open = Boolean(expanded);
-  const technicalBody = el('div', 'case-technical-body');
-  technical.append(el('summary', '', t('case.technical')), technicalBody);
-  story.append(technical);
-  technicalBody.append(
-    caseBlock(t('case.architecture'), el('p', '', text.architecture)),
-    caseBlock(t('case.decisions'), listOf(text.decisions))
-  );
-  if(detail){
+  if (detail) {
+    const technical = el('details', 'case-technical');
+    technical.open = Boolean(expanded);
+    const technicalBody = el('div', 'case-technical-body');
+    technical.append(el('summary', '', t('case.technical')), technicalBody);
+    story.append(technical);
+    technicalBody.append(
+      caseBlock(t('case.architecture'), el('p', '', text.architecture)),
+      caseBlock(t('case.decisions'), listOf(text.decisions))
+    );
     const walkthrough=el('section','case-walkthrough');
     walkthrough.append(el('p','index',t('case.workflow')));
     detail.steps.forEach((step,i)=>{
@@ -408,7 +409,7 @@ function renderProjectPage() {
     technicalBody.append(walkthrough);
     story.append(conclusion, boundary);
   }
-  story.append(el('p', 'case-note', t('case.note')));
+  if (detail) story.append(el('p', 'case-note', t('case.note')));
   if (project.url) {
     const label = project.id === 'fpga' ? t('about.pub.link') + ' ↗' : t('case.reference');
     story.append(makeLink(label, project.url));
@@ -436,7 +437,9 @@ function renderProjectPage() {
   close.append(closeInner);
   const spread=el('div','case-spread');spread.append(intro,figure);
   const shell=el('div','shell case-narrative-shell');shell.append(narrative);
-  article.append(spread, demoHost, shell, story, close);
+  article.append(spread, demoHost);
+  if (detail) article.append(shell);
+  article.append(story, close);
   main.append(article);
   const rawHash = decodeURIComponent(location.hash.replace(/^#/, ''));
   if ((rawHash === 'project-demo' || rawHash.endsWith('/project-demo')) && demoHost.querySelector('#project-demo')?.focus) {

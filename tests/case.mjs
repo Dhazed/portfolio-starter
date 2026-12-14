@@ -276,7 +276,11 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    if (h2.join('|') !== (demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : headings[lang]).join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
+    const brief = ['banking','leonardo','meedox','cami','psicologia','rtm'].includes(project.id);
+    const expectedHeadings = brief
+      ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
+      : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : headings[lang];
+    if (h2.join('|') !== expectedHeadings.join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
     const figure = document.querySelector('figure');
     if (!figure || !figure.querySelector('.study')) fail(project.id + ' visual');
@@ -296,7 +300,9 @@ for (const project of copy.projects) {
     const pager = document.querySelector('.case-pager').querySelectorAll('a');
     const projectUrl = id => 'project.html' + (lang === 'it' ? '?lang=it' : '') + '#' + id;
     const details = document.querySelector('details.case-technical');
-    if (!details || details.open || !details.querySelector('.case-walkthrough') || details.querySelectorAll('.case-block').length !== 2) fail(project.id + ' technical disclosure');
+    if (brief) {
+      if (details || document.querySelector('.case-narrative-shell') || !text(article).includes(project[lang].brief)) fail(project.id + ' brief');
+    } else if (!details || details.open || !details.querySelector('.case-walkthrough') || details.querySelectorAll('.case-block').length !== 2) fail(project.id + ' technical disclosure');
     if (demoIds.includes(project.id)) {
       if (!article.children[1].querySelector('#project-demo')) fail(project.id + ' demo position');
       const jump = new URL(document.querySelector('.case-demo-link').href, href);
@@ -308,7 +314,7 @@ for (const project of copy.projects) {
     const related = document.querySelector('.case-related').querySelectorAll('a').map((link) => link.href);
     if (!related.length || related.some((link) => link === projectUrl(project.id))) fail(project.id + ' related');
     if (document.querySelector('.tags')) fail(project.id + ' badges');
-    if (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective')) fail(project.id+' detailed narrative');
+    if (!brief && (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective'))) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
     if (!project.tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
     const stackTokens = document.querySelector('.case-stack').querySelectorAll('.tech-token');

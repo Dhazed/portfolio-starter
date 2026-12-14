@@ -18,7 +18,7 @@ The language switch remembers the choice in local storage when available. Projec
 
 ## Content and layout
 
-- `i18n.js` contains the UI text, 18 bilingual project records, professional history and disciplines. Edit the English and Italian text together. The HTML includes English fallback copy.
+- `i18n.js` contains the UI text, 18 bilingual project records, professional history and disciplines. Edit the English and Italian text together. The HTML includes English fallback copy. Use a short `brief` with contributions for concise assignments and a full `detail` narrative for longer studies.
 - `index.html` and `project.html` share navigation, profile settings and styles. Keep the menu destinations in sync. The default profile is intentionally anonymous. Leave the optional fields in `profile.js` empty to keep the contact section hidden. The publication link is public.
 - `app.js` renders the six professional cases, two applied research studies, searchable archive and dedicated case pages. The archive initially shows six projects that have not appeared in either selection. Search and filters cover the full collection.
 - Teaching is a single timeline entry linked from the hero. The optional `stores` field on a project supplies the same iOS and Android destinations to the mobile discipline and its case page.
