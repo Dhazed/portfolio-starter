@@ -944,28 +944,18 @@
   }
   function identityAtlas(){
     const s=atlas('identity','01 / INFOCERT','FRONTEND ENGINEERING');
-    textAt(s,34,81,'Innovation','metric');
-    textAt(s,846,81,'DEMOPORTAL','eyebrow','end');
-    // Separate examples, not mandatory steps of one onboarding process.
-    const demos=[['user','Registration'],['file','Onboarding'],['check','Digital signature']];
-    demos.forEach(([icon,label],i)=>{
-      const x=34+i*276;
-      rect(s,x,106,260,92,'screen',5);
-      symbol(s,icon,x+18,133,38,true);
-      textAt(s,x+69,157,label,'label');
-    });
-    stroke(s,'M34 238H846','quiet');
-    textAt(s,34,274,'Identity','metric');
-    textAt(s,846,274,'SIGN-IN / IDENTITY PROVIDER','eyebrow','end');
-    // Alternative paths. The browser only proceeds once the service responds.
-    mark(s,'monitor',122,374,'Browser','Sign in',false,37);
-    mark(s,'shield',758,374,'Result','Request status',false,37);
-    stroke(s,'M159 374H236V332H302M236 374V416H302M578 332H644V416H578M644 374H721m-10 -7 10 7 -10 7','signal');
-    for(const x of [236,644])dot(s,x,374,true);
-    for(const [y,icon,label] of [[332,'phone','QR / App approval'],[416,'mail','One-time passcode']]){
-      rect(s,302,y-30,276,60,'selected',5);
-      symbol(s,icon,323,y-15,30,true);
-      textAt(s,367,y+5,label,'label');
+    // Public responsibilities only. The lines show scope, not system topology.
+    for(const [x,icon,team,area] of [[54,'monitor','Innovation','Demo portal'],[460,'shield','Identity','Digital identity']]){
+      rect(s,x,84,366,112,'screen',5);
+      symbol(s,icon,x+30,113,54,true);
+      textAt(s,x+112,135,team,'metric');
+      textAt(s,x+112,162,area,'label');
+    }
+    stroke(s,'M237 196V233H643V196M440 233V284M160 319V284H720V319','quiet');
+    dot(s,440,233,true);
+    for(const [x,icon,label,sub] of [[160,'layers','Architecture','Components / upgrades'],[440,'search','Security','External audits'],[720,'gear','Releases','Shared libraries']]){
+      dot(s,x,284,true);
+      mark(s,icon,x,359,label,sub,x===440,40);
     }
     return s;
   }

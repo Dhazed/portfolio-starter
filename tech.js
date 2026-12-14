@@ -1,40 +1,28 @@
 'use strict';
 window.PORTFOLIO_TECH = {
   alias: {
+    'Architettura frontend': 'Frontend architecture',
+    'Sicurezza applicativa': 'Application security',
+    'Gestione dipendenze': 'Dependency management',
+    'Automazione rilasci': 'Release automation',
     'Revisione del codice': 'Code review'
   },
   entries: {
-    'OCR': {
-      en: 'Optical character recognition converts text in document images into machine-readable text.',
-      it: 'Il riconoscimento ottico dei caratteri estrae testo dalle immagini dei documenti.'
+    'Frontend architecture': {
+      en: 'Deciding how applications and shared components fit together and evolve.',
+      it: 'Come organizzare le applicazioni e i componenti condivisi per farli evolvere nel tempo.'
     },
-    'OIDC': {
-      en: 'OpenID Connect lets a client verify a user’s identity via an identity provider.',
-      it: 'OpenID Connect permette a un’app di verificare l’identità di un utente tramite un provider.'
+    'Application security': {
+      en: 'Investigating external audit findings and addressing them in the frontend.',
+      it: 'Analisi dei rilievi degli audit esterni e correzione dei problemi nel frontend.'
     },
-    'Reactive forms': {
-      en: 'Angular’s model for managing form values and validation rules in code.',
-      it: 'Il modello di Angular per gestire nel codice i valori e le regole di validazione dei moduli.'
+    'Dependency management': {
+      en: 'Keeping libraries compatible and replacing packages that are no longer maintained.',
+      it: 'Mantenere compatibili le librerie e sostituire i pacchetti che non ricevono più aggiornamenti.'
     },
-    'Bootstrap': {
-      en: 'A toolkit for responsive layouts and interface components.',
-      it: 'Un insieme di strumenti per layout responsive e componenti di interfaccia.'
-    },
-    'Jenkins': {
-      en: 'An automation server for tasks such as builds and releases.',
-      it: 'Un server per automatizzare attività come build e rilasci.'
-    },
-    'Kubernetes': {
-      en: 'A platform for deploying and managing containerised applications.',
-      it: 'Una piattaforma per distribuire e gestire applicazioni in container.'
-    },
-    'Helm': {
-      en: 'A package manager for applications deployed on Kubernetes.',
-      it: 'Un gestore di pacchetti per le applicazioni su Kubernetes.'
-    },
-    'Figma': {
-      en: 'A collaborative interface design and prototyping tool.',
-      it: 'Uno strumento collaborativo per progettare e prototipare interfacce.'
+    'Release automation': {
+      en: 'Publishing new versions of shared packages automatically with DevOps.',
+      it: 'Pubblicazione automatica delle nuove versioni delle librerie condivise insieme a DevOps.'
     },
     'bunny.net': {
       en: 'A content delivery service used here for streaming video.',
@@ -315,10 +303,6 @@ window.PORTFOLIO_TECH = {
     Vue: {
       en: 'A framework for interfaces made of components and reactive state.',
       it: 'Un framework per interfacce fatte di componenti e stato reattivo.'
-    },
-    Polling: {
-      en: 'The browser asks the service for updates at regular intervals while a request is pending.',
-      it: 'Il browser verifica a intervalli regolari se ci sono aggiornamenti per una richiesta in attesa.'
     },
     WebSocket: {
       en: 'A connection that stays open so both sides can push messages.',

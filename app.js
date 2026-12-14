@@ -71,8 +71,9 @@ function renderProjects() {
   archiveProjects.forEach((p,i)=>{
     const text=p[lang],card=el('article','project archive-row');
     card.dataset.id=p.id;card.dataset.categories=p.category.join(' ');
+    const tags = text.tags || p.tags;
     const teamWork = text.teams?.flatMap(team => [team.title, ...team.work]) || [];
-    const searchText = [text.title, text.summary, text.role, text.label, ...p.tags, ...teamWork, text.architecture].join(' ').toLowerCase();
+    const searchText = [text.title, text.summary, text.role, text.label, ...tags, ...teamWork, text.architecture, text.detail?.context].join(' ').toLowerCase();
     card.hidden = browsing
       ? !archiveExpanded && i >= archiveLimit
       : (filter !== 'all' && !p.category.includes(filter)) || !searchText.includes(query);
@@ -80,7 +81,7 @@ function renderProjects() {
     const link=el('a','project-button',text.title);link.href=projectHref(p.id);link.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
     const body=el('div','archive-name');
     const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.summary));
-    const role=el('div','archive-role');role.append(el('p','project-meta',text.role),techLine(p.tags.slice(0,4),'·','archive-tech'));
+    const role=el('div','archive-role');role.append(el('p','project-meta',text.role),techLine(tags.slice(0,4),'·','archive-tech'));
     const arrow = el('span', 'archive-arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     card.append(el('span','index',String(i+1).padStart(2,'0')),body,role,arrow);grid.append(card);
@@ -139,7 +140,7 @@ function renderSelection(target, section) {
       note.append(el('p', 'index', t(key)), el('p', '', t(key + '.note')));
       content.append(note);
     } else {
-      content.append(techLine(project.tags.slice(0, 6), '/', 'feature-tech'));
+      content.append(techLine((text.tags || project.tags).slice(0, 6), '/', 'feature-tech'));
     }
     content.append(projectActions(project));
     card.append(figure, content);
@@ -358,7 +359,7 @@ function renderProjectPage() {
   const rule = el('span', 'rule');
   rule.setAttribute('aria-hidden', 'true');
   kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
-  intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
+  intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t(text.teams ? 'case.areas' : 'case.stack')), stackLine(text.tags || project.tags));
   if (project.stores) intro.append(storeLinks(project));
   if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
     // Query ids can jump with #project-demo. Fragment ids must keep the slug or the redirect loses the case.
@@ -395,14 +396,14 @@ function renderProjectPage() {
     const technical = el('details', 'case-technical');
     technical.open = Boolean(expanded);
     const technicalBody = el('div', 'case-technical-body');
-    technical.append(el('summary', '', t('case.technical')), technicalBody);
+    technical.append(el('summary', '', t(text.teams ? 'case.maintenance' : 'case.technical')), technicalBody);
     story.append(technical);
     technicalBody.append(
       caseBlock(t('case.architecture'), el('p', '', text.architecture)),
       caseBlock(t('case.decisions'), listOf(text.decisions))
     );
     const walkthrough=el('section','case-walkthrough');
-    walkthrough.append(el('p','index',t('case.workflow')));
+    walkthrough.append(el('p','index',t(text.teams ? 'case.maintenanceSteps' : 'case.workflow')));
     detail.steps.forEach((step,i)=>{
       const row=el('article','walkthrough-step');
       const mark=el('span','walkthrough-number',String(i+1).padStart(2,'0'));

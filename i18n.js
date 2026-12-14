@@ -54,7 +54,7 @@
       "work.eyebrow": "01 / Selected work",
       "work.line1": "Software",
       "work.line2": "in practice.",
-      "work.intro": "A SPID sign-in across two devices, a loyalty card without a signal, a factory floor on a screen. Each project starts with a problem someone needed to solve.",
+      "work.intro": "How do you roll out a fix across multiple applications? What happens when a loyalty card needs to work without a signal? These projects started with practical questions.",
       "filters.label": "Filter projects",
       "filters.all": "All projects",
       "filters.enterprise": "Enterprise",
@@ -109,7 +109,7 @@
       "project.conceptual": "Conceptual reconstruction",
       "meta.title": "Independent Engineer — Software, Systems & Applied Research",
       "meta.titleNamed": "{name} | Independent Engineer — Software, Systems & Applied Research",
-      "meta.description": "DemoPortal and SPID at Infocert, mobile apps for Carrefour, backend teaching at Steve Jobs Academy and applied research on FPGAs.",
+      "meta.description": "Digital identity at Infocert, mobile apps for Carrefour, backend teaching at Steve Jobs Academy and applied research on FPGAs.",
       "profile.placeholder": "ENGINEERING / PORTFOLIO",
       "filters.freelance": "Freelance & startup",
       "filters.independent": "Independent",
@@ -188,7 +188,10 @@
       "about.events": "Conferences · Catania",
       "about.coderful": "I attended the frontend edition in June 2024 and the backend edition in January 2025, where I also submitted a talk proposal.",
       "case.openWork": "Explore this project",
-      "assignments": "Consulting assignments"
+      "assignments": "Consulting assignments",
+      "case.areas": "Responsibilities",
+      "case.maintenance": "Security, upgrades and releases",
+      "case.maintenanceSteps": "Engineering work"
     },
     "it": {
       "skip": "Vai al contenuto",
@@ -241,7 +244,7 @@
       "work.eyebrow": "01 / Progetti in evidenza",
       "work.line1": "Software",
       "work.line2": "sul campo.",
-      "work.intro": "Un accesso SPID che passa dal PC al telefono, una carta fedeltà senza rete, una linea di produzione da configurare a schermo. Ogni progetto nasce da un problema concreto.",
+      "work.intro": "Come si distribuisce una correzione a più applicazioni? Come si mostra la carta fedeltà se alla cassa manca la rete? Sono due dei problemi che ho affrontato.",
       "filters.label": "Filtra i progetti",
       "filters.all": "Tutti i progetti",
       "filters.enterprise": "Enterprise",
@@ -296,7 +299,7 @@
       "project.conceptual": "Ricostruzione concettuale",
       "meta.title": "Ingegnere indipendente — Software, sistemi e ricerca applicata",
       "meta.titleNamed": "{name} | Ingegnere indipendente — Software, sistemi e ricerca applicata",
-      "meta.description": "DemoPortal e SPID per Infocert, app mobile per Carrefour, docenza di sviluppo backend alla Steve Jobs Academy e ricerca applicata sulle FPGA.",
+      "meta.description": "Identità digitale per Infocert, app mobile per Carrefour, docenza di sviluppo backend alla Steve Jobs Academy e ricerca applicata sulle FPGA.",
       "profile.placeholder": "INGEGNERIA / PORTFOLIO",
       "filters.freelance": "Freelance e startup",
       "filters.independent": "Indipendenti",
@@ -375,7 +378,10 @@
       "about.events": "Conferenze · Catania",
       "about.coderful": "Ho partecipato alle edizioni frontend di giugno 2024 e backend di gennaio 2025. Per la seconda ho anche presentato una proposta di intervento.",
       "case.openWork": "Vai al progetto",
-      "assignments": "Incarichi di consulenza"
+      "assignments": "Incarichi di consulenza",
+      "case.areas": "Responsabilità",
+      "case.maintenance": "Sicurezza, aggiornamenti e rilasci",
+      "case.maintenanceSteps": "Interventi tecnici"
     }
   };
 
@@ -387,120 +393,111 @@
         "enterprise"
       ],
       "tags": [
-        "Angular",
-        "TypeScript",
-        "WebSocket",
-        "Polling",
-        "OIDC",
-        "OCR",
-        "Vue",
-        "Reactive forms",
-        "Tailwind CSS",
-        "Bootstrap",
-        "GitLab CI/CD",
-        "Jenkins",
-        "Kubernetes",
-        "Helm",
-        "Figma"
+        "Frontend architecture",
+        "Application security",
+        "Dependency management",
+        "Release automation"
       ],
       "visual": "identity",
       "en": {
         "label": "Innovation / Identity",
-        "title": "Infocert / DemoPortal and SPID",
-        "summary": "I was the sole frontend engineer for Innovation and Identity. I set the technical direction for the frontend across roughly 20 projects and wrote the code, working directly with the backend team.",
+        "title": "Infocert / Digital identity",
+        "summary": "As the sole frontend engineer for two teams and roughly 20 projects, I made the technical decisions and wrote the code. I also addressed external audit findings and worked with DevOps to automate releases.",
         "role": "Front-End Engineer · 2024 – 2026",
         "teams": [
           {
-            "title": "Innovation / DemoPortal",
+            "title": "Innovation / Demo portal",
             "work": [
-              "I rebuilt the frontend of DemoPortal, where people can try Infocert’s digital services, from registering a new customer to signing a document digitally.",
-              "For onboarding, I developed dashboards and a dynamic form builder. Fields and validation rules change with the user’s role and the current step.",
-              "I integrated camera capture, optical character recognition (OCR) and face matching into the interface."
+              "I rebuilt the frontend of the portal where customers can try Infocert services, from registration to digital signatures.",
+              "The form builder I developed lets people tailor fields and validation rules to the service they want to demonstrate."
             ]
           },
           {
-            "title": "Identity / SPID and IdP",
+            "title": "Identity / SPID and digital identity",
             "work": [
-              "I owned the web frontend for SPID, Italy’s public digital identity system, and Infocert’s identity provider (IdP). I restructured the frontend architecture of entire applications.",
-              "I implemented passwordless sign-in, in-app approval and verification with one-time passcodes (OTP) sent by email or SMS, depending on the service.",
-              "I implemented the Infocert rebrand on the frontend and built a white-label system for the IdP and related tools. Each customer could configure colours, logos, copy and tooltips."
+              "My remit included the web frontend for SPID, Italy’s public digital identity system, and other identity services, including passwordless sign-in.",
+              "During the rebrand I made colours, logos, copy and tooltips configurable so the same product could carry each customer’s visual identity."
             ]
           }
         ],
-        "architecture": "I upgraded Angular applications from different starting versions, with migrations spanning Angular 14 to Angular 21. I also worked on Vue projects and shared libraries. I collaborated with DevOps on builds and releases in an environment using GitLab CI/CD, Jenkins, Kubernetes and Helm.",
+        "architecture": "Some applications needed a new frontend architecture. Others needed targeted upgrades. I chose where to start in each project and coordinated the work with backend engineers.",
         "decisions": [
-          "I kept branding settings and translations separate from component logic. The interface supported at least ten languages.",
-          "I used Angular reactive forms to tie field visibility and validation to user and company permissions."
+          "When a dependency lost support, I weighed replacing the library against rewriting just the function the application needed.",
+          "For shared libraries, the DevOps team and I automated the publication of versioned packages."
         ],
         "detail": {
-          "context": "A user starts signing in on a computer and approves the request on a phone. How does the browser know when to continue? I worked with the backend team to define how the interface would handle that handoff.",
-          "diagram": "The top row shows three DemoPortal experiences. The lower diagram shows two paths through the frontend, one with in-app approval and one with a one-time passcode.",
+          "context": "An external audit can flag a problem in the code a browser receives. The hard part of my job was tracing that behaviour back to the component responsible and deciding where to fix it, even when it came from a library.",
+          "diagram": "The two product teams shared three areas of frontend work. I was responsible for architecture, application security and library releases across both teams.",
           "steps": [
             {
-              "title": "Passwordless sign-in and in-app approval",
-              "text": "For a QR-based SPID sign-in, the user scans the code on the computer with the My Infocert app and approves the request on the phone. I handled the handoff and the browser’s waiting state."
+              "title": "From finding to fix",
+              "text": "Examining the compiled code helped me distinguish application code from dependencies. That told me which component to fix and where to adjust browser security policies."
             },
             {
-              "title": "One-time passcodes",
-              "text": "For services that use an OTP, the interface indicates whether to check email or text messages. If a code expires, the user needs to know when to request another one. In two-factor flows, this check follows an initial authentication step."
+              "title": "Upgrading applications",
+              "text": "The projects started on different framework versions. I planned migrations around the libraries each application used and their compatibility."
             },
             {
-              "title": "Updating the browser",
-              "text": "Depending on the flow, I used WebSocket to receive events from the backend or polling to check the request status periodically. The result determines whether to continue, show a denial or prompt the user to try again."
+              "title": "Publishing shared libraries",
+              "text": "Working with DevOps, I moved shared code into a dedicated repository and automated the publication of new packages. Applications could then specify the version they needed."
             }
           ],
-          "value": "Scanning a code and approving a request are separate events. If the browser signals success after the scan, the user may put their phone away before confirming the request.",
-          "scope": "Beyond the two main products, I worked on B2B and B2C integration portals, shared libraries and interfaces for OpenID Connect, two-factor authentication and biometrics."
+          "value": "When several applications use the same library, fixing it is only part of the job. Each maintainer needs to know which release contains the change and have a way to adopt it.",
+          "scope": "I directed and implemented the frontend work. I collaborated directly with backend engineers on service integration and with DevOps on package distribution."
         }
       },
       "it": {
         "label": "Innovation / Identity",
-        "title": "Infocert / DemoPortal e SPID",
-        "summary": "Ero l’unico ingegnere frontend dei team Innovation e Identity. Per circa 20 progetti ho definito la direzione tecnica del frontend e scritto il codice, in collaborazione diretta con il team backend.",
+        "title": "Infocert / Identità digitale",
+        "summary": "Ero l’unico ingegnere frontend di due team. Su circa 20 progetti decidevo come far evolvere le applicazioni, scrivevo il codice e risolvevo i problemi segnalati dagli audit esterni. Con DevOps ho automatizzato il rilascio delle librerie.",
         "role": "Front-End Engineer · 2024 – 2026",
         "teams": [
           {
-            "title": "Innovation / DemoPortal",
+            "title": "Innovation / Portale demo",
             "work": [
-              "Ho rifatto il frontend del DemoPortal, dove si possono provare le esperienze digitali di Infocert, dalla registrazione di un nuovo cliente alla firma digitale.",
-              "Per l’onboarding ho sviluppato dashboard e un editor di moduli dinamici. Campi e controlli cambiano in base al ruolo dell’utente e alla fase della pratica.",
-              "Ho integrato l’acquisizione dei documenti da fotocamera, il riconoscimento del testo tramite OCR e il confronto dei volti."
+              "Ho ricostruito il frontend del portale in cui i clienti possono provare i servizi di Infocert, dalla registrazione alla firma digitale.",
+              "Con l’editor di moduli che ho sviluppato, chi configura una demo può adattare campi e regole di validazione al servizio da presentare."
             ]
           },
           {
-            "title": "Identity / SPID e IdP",
+            "title": "Identity / SPID e identità digitale",
             "work": [
-              "Ho gestito il frontend di SPID e dell’Identity Provider (IdP), il servizio che verifica l’identità di chi accede. Per alcuni progetti ho ridisegnato l’intera architettura frontend.",
-              "Ho implementato i flussi di accesso senza password (passwordless), l’autorizzazione via app e le verifiche con codici monouso (OTP) via email o SMS, a seconda del servizio.",
-              "Ho seguito il rebranding di Infocert e realizzato un sistema white label per personalizzare colori, logo, testi e tooltip dell’IdP e degli strumenti collegati."
+              "Per SPID e i servizi di identità digitale ero responsabile del frontend web, comprese le interfacce di accesso senza password.",
+              "Durante il rebranding ho reso configurabili colori, loghi, testi e suggerimenti. Lo stesso prodotto poteva così adottare l’identità visiva di clienti diversi."
             ]
           }
         ],
-        "architecture": "Ho aggiornato applicazioni con versioni di partenza diverse, con migrazioni da Angular 14 ad Angular 21. Ho lavorato anche con Vue e su librerie condivise. Per build e rilasci ho collaborato con DevOps in un ambiente con GitLab CI/CD, Jenkins, Kubernetes e Helm.",
+        "architecture": "Alcune applicazioni richiedevano una revisione dell’intera architettura frontend. Altre avevano bisogno di aggiornamenti mirati. Per ciascun progetto stabilivo con quali componenti iniziare e coordinavo gli interventi con il backend.",
         "decisions": [
-          "Ho separato le impostazioni del marchio e le traduzioni dalla logica dei componenti. L’interfaccia supportava almeno dieci lingue.",
-          "Con i form reattivi di Angular ho collegato la visibilità e la validazione dei campi ai permessi degli utenti e delle aziende."
+          "Per una dipendenza senza più manutenzione valutavo se sostituire la libreria o riscrivere la sola funzione necessaria.",
+          "Per le librerie condivise, il team DevOps e io abbiamo automatizzato la pubblicazione di pacchetti versionati."
         ],
         "detail": {
-          "context": "Un utente avvia l’accesso sul PC e lo autorizza dal telefono. Come fa la pagina aperta nel browser a sapere quando può proseguire? Con il team backend ho definito come gestire questo passaggio nell’interfaccia.",
-          "diagram": "In alto, tre esperienze che si possono provare nel DemoPortal. In basso, due percorsi di accesso gestiti dal frontend, con autorizzazione via app o verifica tramite codice monouso.",
+          "context": "Un audit esterno può segnalare un problema nel codice che arriva al browser. La parte più impegnativa del mio lavoro era risalire al componente responsabile e decidere dove intervenire, anche quando il codice proveniva da una libreria.",
+          "diagram": "Le due aree di prodotto condividevano tre responsabilità frontend. Per entrambe seguivo l’architettura, la sicurezza applicativa e il rilascio delle librerie.",
           "steps": [
             {
-              "title": "Accesso senza password e autorizzazione via app",
-              "text": "In un accesso SPID con QR, l’utente inquadra il codice sullo schermo del computer con l’app My Infocert e autorizza la richiesta sul telefono. Ho gestito il passaggio tra i dispositivi e l’attesa dell’esito nel browser."
+              "title": "Dal rilievo alla correzione",
+              "text": "L’analisi del codice compilato mi permetteva di distinguere il codice applicativo da quello delle dipendenze. Con questa informazione potevo correggere il componente interessato e adeguare le regole di sicurezza del browser."
             },
             {
-              "title": "Verifica con codice monouso",
-              "text": "Nei servizi che prevedono un OTP, la schermata indica se cercare il codice nella posta o negli SMS. Se il codice scade, l’utente deve capire quando può richiederne un altro. Nei flussi a due fattori questa verifica segue un primo passaggio di autenticazione."
+              "title": "Aggiornare le applicazioni",
+              "text": "I progetti partivano da versioni diverse del framework. Per pianificare le migrazioni tenevo conto delle librerie usate da ciascuna applicazione e della loro compatibilità."
             },
             {
-              "title": "Aggiornamento dello stato nel browser",
-              "text": "A seconda del flusso ho usato WebSocket per ricevere gli eventi dal backend oppure il polling per controllare periodicamente lo stato della richiesta. L’esito determina se proseguire, mostrare un rifiuto o invitare l’utente a riprovare."
+              "title": "Distribuire le librerie",
+              "text": "Insieme a DevOps ho organizzato il codice condiviso in un repository dedicato e configurato la pubblicazione automatica delle nuove versioni. Le applicazioni potevano così indicare quale versione usare."
             }
           ],
-          "value": "Una scansione e un’autorizzazione sono due eventi distinti. Se il browser segnala il completamento già alla scansione, chi sta accedendo può mettere via il telefono prima di aver confermato.",
-          "scope": "Oltre ai due prodotti principali, ho seguito portali di integrazione B2B e B2C, librerie condivise e interfacce per accessi con OpenID Connect, autenticazione a due fattori e biometria."
-        }
+          "value": "Se più applicazioni usano una libreria, correggerla è solo una parte del lavoro. Chi gestisce ogni applicazione deve anche sapere quale versione contiene la modifica e poterla adottare.",
+          "scope": "La direzione tecnica e l’implementazione del frontend erano affidate a me. Per l’integrazione dei servizi lavoravo direttamente con il backend, per la distribuzione dei pacchetti con DevOps."
+        },
+        "tags": [
+          "Architettura frontend",
+          "Sicurezza applicativa",
+          "Gestione dipendenze",
+          "Automazione rilasci"
+        ]
       }
     },
     {
@@ -1805,13 +1802,13 @@
         "date": "2024 – 2026",
         "title": "Front-End Engineer",
         "org": "Infocert · Innovation / Identity",
-        "description": "As the sole frontend engineer across roughly 20 projects, I advised both teams on what to change and implemented the changes myself. I rebuilt DemoPortal, owned the SPID and IdP interfaces and handled Angular migrations spanning versions 14 to 21."
+        "description": "I was the sole frontend engineer across roughly 20 projects. I set the direction for both teams and carried out the work, from revising application architecture to resolving security audit findings."
       },
       "it": {
         "date": "2024 – 2026",
         "title": "Front-End Engineer",
         "org": "Infocert · Innovation / Identity",
-        "description": "Unico sviluppatore frontend per circa 20 progetti, ho indicato ai due team quali interventi realizzare e li ho implementati in prima persona. Ho rifatto il DemoPortal, gestito le interfacce di SPID e dell’IdP e curato le migrazioni da Angular 14 ad Angular 21."
+        "description": "Ero l’unico referente frontend per circa 20 progetti. Indicavo ai due team quali interventi realizzare e li seguivo in prima persona, dalla revisione dell’architettura alla risoluzione dei rilievi di sicurezza."
       }
     },
     {
@@ -1952,7 +1949,7 @@
       ],
       "en": {
         "title": "Frontend Architecture",
-        "text": "At Infocert I made the branding, text and tooltips of the identity provider configurable. For DVCI I built tools that let operators recreate a production line on screen.",
+        "text": "An upgrade can affect several applications. Across migrations from Angular 14 to Angular 21, for example, shared library compatibility shaped the order of the work. I also work with browser Content Security Policy (CSP).",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 02  /  PARAMETRIC GEOMETRY",
@@ -1967,7 +1964,7 @@
       },
       "it": {
         "title": "Architettura frontend",
-        "text": "Per Infocert ho reso configurabili il marchio, i testi e i suggerimenti dell’Identity Provider. In DVCI ho dato agli operatori gli strumenti per ricostruire a schermo una linea di produzione.",
+        "text": "Un aggiornamento può coinvolgere molte applicazioni. Nelle migrazioni da Angular 14 ad Angular 21, per esempio, la compatibilità delle librerie condivise condizionava l’ordine degli interventi. Tra le mie competenze rientra anche la gestione delle Content Security Policy (CSP).",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 02  /  GEOMETRIA PARAMETRICA",

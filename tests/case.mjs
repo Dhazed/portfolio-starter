@@ -281,7 +281,7 @@ for (const project of copy.projects) {
       ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
       : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
     if (project.id === 'identity') {
-      const titles = lang === 'it' ? ['Innovation / DemoPortal', 'Identity / SPID e IdP'] : ['Innovation / DemoPortal', 'Identity / SPID and IdP'];
+      const titles = lang === 'it' ? ['Innovation / Portale demo', 'Identity / SPID e identità digitale'] : ['Innovation / Demo portal', 'Identity / SPID and digital identity'];
       expectedHeadings.splice(0, 2, ...titles);
     }
     if (h2.join('|') !== expectedHeadings.join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
@@ -320,9 +320,10 @@ for (const project of copy.projects) {
     if (document.querySelector('.tags')) fail(project.id + ' badges');
     if (!brief && (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective'))) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
-    if (!project.tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
+    const tags = project[lang].tags || project.tags;
+    if (!tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
     const stackTokens = document.querySelector('.case-stack').querySelectorAll('.tech-token');
-    if (stackTokens.length !== project.tags.length || stackTokens.some((token, i) => token.textContent !== project.tags[i] || !token.getAttribute('data-tip'))) fail(project.id + ' ' + lang + ' tech tips');
+    if (stackTokens.length !== tags.length || stackTokens.some((token, i) => token.textContent !== tags[i] || !token.getAttribute('data-tip'))) fail(project.id + ' ' + lang + ' tech tips');
   }
 }
 
@@ -433,7 +434,7 @@ const expertiseHref = home.document.querySelector('#discipline-board').querySele
 if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
 if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).sort().join(' ') !== demoIds.slice().sort().join(' ')) fail('home demos are not empty');
 
-const tipped = boot('http://localhost/project.html?id=identity', 'project');
+const tipped = boot('http://localhost/project.html?id=industry', 'project');
 const stack = tipped.document.querySelector('.case-stack');
 const token = stack.querySelector('.tech-token');
 if (token.textContent !== 'Angular' || !/component framework/i.test(token.getAttribute('data-tip'))) fail('tech tip copy');
@@ -443,10 +444,10 @@ if (!token.classList.contains('is-hot') || !tip || tip.hidden || !tip.classList.
 if (stack.getAttribute('aria-describedby') !== 'tech-tip') fail('tech line description');
 (stack.listeners.keydown || []).forEach((fn) => fn({key: 'ArrowRight', preventDefault() {}}));
 const second = stack.querySelectorAll('.tech-token')[1];
-if (second.textContent !== 'TypeScript' || !second.classList.contains('is-hot') || token.classList.contains('is-hot')) fail('tech arrow');
+if (second.textContent !== 'NgRx' || !second.classList.contains('is-hot') || token.classList.contains('is-hot')) fail('tech arrow');
 (stack.listeners.mouseout || []).forEach((fn) => fn({target: second, relatedTarget: null}));
 if (second.classList.contains('is-hot') || !tip.hidden) fail('tech hover end');
-const italianTip = boot('http://localhost/project.html?id=identity&lang=it', 'project');
+const italianTip = boot('http://localhost/project.html?id=industry&lang=it', 'project');
 const italianToken = italianTip.document.querySelector('.case-stack').querySelector('.tech-token');
 if (!/framework a componenti/i.test(italianToken.getAttribute('data-tip'))) fail('italian tech tip');
 const practice = boot('http://localhost/index.html?lang=it', 'home');
@@ -481,7 +482,7 @@ for (const lang of ['en', 'it']) {
   const timeline = document.getElementById('timeline');
   if (!['Infocert','UniCredit Services','Costa Crociere','Welcome Travel Group'].every(name => text(timeline).includes(name))) fail('assignments');
   const archiveSearch = document.getElementById('project-search');
-  for (const term of ['DemoPortal', 'SPID', 'IdP', 'passwordless', 'OTP', 'Angular 21', 'rebrand']) {
+  for (const term of ['SPID', 'audit', 'rebrand', 'DevOps', lang === 'it' ? 'sicurezza' : 'security']) {
     archiveSearch.value = term;
     archiveSearch.listeners.input[0]();
     const found = document.querySelectorAll('article.project').some(row => !row.hidden && row.dataset.id === 'identity');
@@ -492,10 +493,12 @@ for (const lang of ['en', 'it']) {
   const study = boot('http://localhost/project.html?lang=' + lang + '#identity', 'project');
   const story = text(study.document.querySelector('.case'));
   const sole = lang === 'it' ? 'unico ingegnere frontend' : 'sole frontend engineer';
-  for (const phrase of [sole, '2024 – 2026', '20', 'Innovation', 'Identity', 'SPID', 'IdP', 'rebrand', 'passwordless', 'OTP', 'SMS', 'email', 'WebSocket', 'polling', 'Angular', '14', '21']) {
+  for (const phrase of [sole, '2024 – 2026', '20', 'Innovation', 'Identity', 'SPID', 'rebrand', 'audit', 'DevOps']) {
     if (!story.includes(phrase)) fail('Infocert scope ' + phrase + ' ' + lang);
   }
-  if (!story.includes('QR / App approval') || !story.includes('One-time passcode')) fail('sign-in paths');
+  if (!story.includes('External audits') || !story.includes('Shared libraries')) fail('responsibility diagram');
+  if (identity[0].tags.join('|') !== 'Frontend architecture|Application security|Dependency management|Release automation') fail('Infocert responsibilities');
+  if (/Angular|WebSocket|GitLab|Kubernetes|OIDC|OTP|polling/i.test(JSON.stringify(identity[0]))) fail('Infocert implementation details');
   const job = copy.roles.find(r => r.project === 'identity')[lang];
   if (job.date !== '2024 – 2026' || !job.description.includes('20')) fail('Infocert timeline');
 }
