@@ -92,14 +92,32 @@ class El {
     }
   }
   getAttribute(key) {return Object.prototype.hasOwnProperty.call(this.attrs, key) ? this.attrs[key] : null;}
-  append(...nodes) {this.children.push(...nodes);}
-  prepend(...nodes) {this.children.unshift(...nodes);}
-  replaceChildren(...nodes) {this.children = nodes;}
+  removeAttribute(key) {delete this.attrs[key];}
+  append(...nodes) {
+    nodes.forEach((node) => {if (node && typeof node === 'object') node.parentElement = this;});
+    this.children.push(...nodes);
+  }
+  prepend(...nodes) {
+    nodes.forEach((node) => {if (node && typeof node === 'object') node.parentElement = this;});
+    this.children.unshift(...nodes);
+  }
+  replaceChildren(...nodes) {
+    this.children.forEach((node) => {if (node && typeof node === 'object') node.parentElement = null;});
+    this.children = [];
+    this.append(...nodes);
+  }
   addEventListener(type, fn) {(this.listeners[type] ||= []).push(fn);}
   removeEventListener() {}
   focus() {}
   contains(node) {return node === this || this.children.some((child) => child.contains?.(node));}
-  closest() {return null;}
+  closest(selector) {
+    let current = this;
+    while (current) {
+      if (matches(current, selector)) return current;
+      current = current.parentElement || null;
+    }
+    return null;
+  }
   querySelector(sel) {return this.querySelectorAll(sel)[0] || null;}
   querySelectorAll(sel) {
     const found = [];
@@ -219,7 +237,7 @@ function boot(href, page, beforeApp) {
     removeEventListener() {}
   };
   sandbox.window = sandbox;
-  for (const file of ['profile.js', 'i18n.js', 'studies.js', 'demos.js']) {
+  for (const file of ['profile.js', 'i18n.js', 'studies.js', 'demos.js', 'tech.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, {filename: file});
   }
   if (beforeApp) beforeApp(sandbox);
@@ -265,7 +283,7 @@ for (const project of copy.projects) {
     const prev = copy.projects[(index - 1 + copy.projects.length) % copy.projects.length];
     const next = copy.projects[(index + 1) % copy.projects.length];
     const pager = document.querySelector('.case-pager').querySelectorAll('a');
-    const projectUrl = id => 'project.html?id=' + id + (lang === 'it' ? '&lang=it' : '');
+    const projectUrl = id => 'project.html' + (lang === 'it' ? '?lang=it' : '') + '#' + id;
     const details = document.querySelector('details.case-technical');
     if (!details || details.open || !details.querySelector('.case-walkthrough') || details.querySelectorAll('.case-block').length !== 2) fail(project.id + ' technical disclosure');
     if (demoIds.includes(project.id)) {
@@ -282,6 +300,8 @@ for (const project of copy.projects) {
     if (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective')) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
     if (!project.tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
+    const stackTokens = document.querySelector('.case-stack').querySelectorAll('.tech-token');
+    if (stackTokens.length !== project.tags.length || stackTokens.some((token, i) => token.textContent !== project.tags[i] || !token.getAttribute('data-tip'))) fail(project.id + ' ' + lang + ' tech tips');
   }
 }
 
@@ -313,7 +333,7 @@ if (text(hashed.document.querySelector('h1')) !== 'Gestione di clinica pediatric
 
 const legacy = boot('http://localhost/project.html?lang=it#industry', 'project');
 const target = new URL(legacy.document.querySelector('.case-demo-link').href, legacy.location);
-if (target.searchParams.get('id') !== 'industry' || target.hash !== '#project-demo' || target.searchParams.get('lang') !== 'it') fail('legacy demo link');
+if (target.hash !== '#industry/project-demo' || target.searchParams.get('lang') !== 'it') fail('legacy demo link ' + target.href);
 const deepLink = boot(target.href, 'project');
 if (!deepLink.document.querySelector('#project-demo')) fail('demo deep link');
 deepLink.document.querySelector('.case-technical').open = true;
@@ -322,16 +342,17 @@ if (!deepLink.document.querySelector('.case-technical').open) fail('technical di
 
 const home = boot('http://localhost/index.html', 'home');
 const alias = boot('http://localhost/index.html', 'home', sandbox => {
-  sandbox.PORTFOLIO_PROFILE = {name: 'YOUR NAME', github: 'https://github.com/example'};
+  sandbox.PORTFOLIO_PROFILE = {name: 'YOUR NAME'};
 });
-if (text(alias.document.querySelector('#hero-identity')) !== '@example') fail('profile fallback');
+const aliasIdentity = alias.document.querySelector('#hero-identity');
+if (!aliasIdentity.hidden || text(aliasIdentity) !== '') fail('profile fallback');
 const named = boot('http://localhost/index.html', 'home', sandbox => {
-  sandbox.PORTFOLIO_PROFILE = {name: 'Example', email: 'test@example.com', github: 'https://github.com/example'};
+  sandbox.PORTFOLIO_PROFILE = {name: 'Example', email: 'test@example.com'};
 });
 if (text(named.document.querySelector('#hero-identity')) !== 'Example') fail('public name');
 if (named.document.querySelector('#contact-links').querySelector('.primary').href !== 'mailto:test@example.com') fail('primary contact');
-const previews = home.document.querySelector('#featured-work').querySelectorAll('a').filter(a => a.href.endsWith('#project-demo'));
-if (previews.map(a => a.href).sort().join(' ') !== demoIds.map(id => 'project.html?id=' + id + '#project-demo').sort().join(' ')) fail('featured demo links');
+const previews = home.document.querySelector('#featured-work').querySelectorAll('a').filter(a => a.href.endsWith('/project-demo'));
+if (previews.map(a => a.href).sort().join(' ') !== demoIds.map(id => 'project.html#' + id + '/project-demo').sort().join(' ')) fail('featured demo links');
 const links = home.document.querySelectorAll('a.project-button');
 const ids = copy.projects.map((project) => project.id);
 const visibleRows = () => home.document.querySelectorAll('article.project').filter(row => !row.hidden);
@@ -354,7 +375,7 @@ searchFor('zz-no-match');
 if (visibleRows().length || !expand.hidden) fail('no results');
 searchFor('');
 if (visibleRows().length !== 6 || expand.hidden) fail('clear search');
-if (links.map((link) => link.href).sort().join(' ') !== ids.map((id) => 'project.html?id=' + id).sort().join(' ')) fail('home case links');
+if (links.map((link) => link.href).sort().join(' ') !== ids.map((id) => 'project.html#' + id).sort().join(' ')) fail('home case links');
 if (home.document.querySelector('dialog') || home.document.querySelector('.tags')) fail('home modal or badges');
 const enterprise = home.document.querySelector('[data-filter="enterprise"]');
 click(enterprise);
@@ -363,10 +384,33 @@ if (!expand.hidden || hidden.sort().join(' ') !== copy.projects.filter(p => !p.c
 if (!home.document.querySelector('#project-grid').classList.contains('is-filtered')) fail('filtered layout');
 click(home.document.querySelector('[data-set-lang="it"]'));
 const italianLink = home.document.querySelector('a.project-button');
-if (italianLink.href !== 'project.html?id=' + home.document.querySelector('article.project').dataset.id + '&lang=it') fail('italian home link ' + italianLink.href);
+if (italianLink.href !== 'project.html?lang=it#' + home.document.querySelector('article.project').dataset.id) fail('italian home link ' + italianLink.href);
 const expertiseHref = home.document.querySelector('#discipline-board').querySelector('.text-link')?.href || '';
-if (expertiseHref !== 'project.html?id=identity&lang=it') fail('expertise project link ' + expertiseHref);
+if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
 if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).sort().join(' ') !== demoIds.slice().sort().join(' ')) fail('home demos are not empty');
+
+const tipped = boot('http://localhost/project.html?id=identity', 'project');
+const stack = tipped.document.querySelector('.case-stack');
+const token = stack.querySelector('.tech-token');
+if (token.textContent !== 'Angular' || !/component framework/i.test(token.getAttribute('data-tip'))) fail('tech tip copy');
+(stack.listeners.focus || []).forEach((fn) => fn({}));
+const tip = tipped.document.getElementById('tech-tip');
+if (!token.classList.contains('is-hot') || !tip || tip.hidden || !tip.classList.contains('is-open') || tip.textContent !== token.getAttribute('data-tip')) fail('tech focus tip');
+if (stack.getAttribute('aria-describedby') !== 'tech-tip') fail('tech line description');
+(stack.listeners.keydown || []).forEach((fn) => fn({key: 'ArrowRight', preventDefault() {}}));
+const second = stack.querySelectorAll('.tech-token')[1];
+if (second.textContent !== 'TypeScript' || !second.classList.contains('is-hot') || token.classList.contains('is-hot')) fail('tech arrow');
+(stack.listeners.mouseout || []).forEach((fn) => fn({target: second, relatedTarget: null}));
+if (second.classList.contains('is-hot') || !tip.hidden) fail('tech hover end');
+const italianTip = boot('http://localhost/project.html?id=identity&lang=it', 'project');
+const italianToken = italianTip.document.querySelector('.case-stack').querySelector('.tech-token');
+if (!/framework a componenti/i.test(italianToken.getAttribute('data-tip'))) fail('italian tech tip');
+const practice = boot('http://localhost/index.html?lang=it', 'home');
+const board = practice.document.querySelector('#discipline-board');
+const leadership = practice.document.getElementById('discipline-tab-leadership');
+(board.listeners.click || []).forEach((fn) => fn({target: leadership}));
+const review = practice.document.querySelectorAll('.tech-token').find((node) => node.textContent === 'Revisione del codice');
+if (!review || !/integrazione/i.test(review.getAttribute('data-tip'))) fail('italian code-review alias');
 
 if (failed) process.exit(1);
 console.log('case ok: archive, bilingual case studies, technical details and three demo links');

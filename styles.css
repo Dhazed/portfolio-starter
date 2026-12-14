@@ -708,6 +708,34 @@ p { color: var(--ink); }
 }
 .discipline-token { white-space: nowrap; }
 .discipline-sep { color: var(--graphite); padding: 0 0.42rem; }
+.tech-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 0.15rem;
+}
+.tech-token { white-space: nowrap; }
+.tech-token[data-tip] { cursor: help; }
+.tech-token.is-hot { color: var(--orange); }
+@media (hover: hover) {
+  .tech-token[data-tip]:hover { color: var(--orange); }
+}
+.tech-sep { color: var(--graphite); padding: 0 0.42rem; }
+.tech-tip {
+  position: fixed;
+  z-index: 60;
+  max-width: 16rem;
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 11px/1.45 var(--mono);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  visibility: hidden;
+}
+.tech-tip.is-open { visibility: visible; }
+.tech-tip[hidden] { display: none; }
 .discipline-related {
   margin-top: 1.45rem;
   padding-top: 1.1rem;

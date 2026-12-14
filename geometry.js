@@ -1009,12 +1009,6 @@
     const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
     const caption = nodes.querySelector('.hero-caption');
     const explanation = nodes.querySelector('[data-geometry-description]');
-    const formula = nodes.querySelector('[data-geometry-formula]');
-    const parameters = nodes.querySelector('[data-geometry-parameters]');
-    const perturbation = nodes.querySelector('[data-geometry-perturbation]');
-    const measured = nodes.querySelector('[data-geometry-measured]');
-    let lastMath = -Infinity;
-    let mathId = '';
     const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1312,25 +1306,7 @@
         env.previous = specForModel(model.id, prevKey);
         env.blend = 1;
       }
-      const now = performance.now();
-      const readMath = model === shownModel && formula && (mathId !== model.id || now - lastMath >= 125);
-      env.mathReadout = readMath ? {} : null;
       model.draw(ctx, env);
-      if (readMath && env.mathReadout.id) {
-        const m = env.mathReadout;
-        lastMath = now;
-        if (mathId !== m.id) formula.textContent = m.equations.join('\n');
-        mathId = m.id;
-        if (parameters) parameters.textContent = m.parameters.map(([key,value,unit]) =>
-          key + ' = ' + (typeof value === 'number' ? mathNumber(value) : value) + (unit ? ' ' + unit : '')
-        ).join('   ·   ');
-        if (perturbation) perturbation.textContent =
-          'A = ' + mathNumber(m.push) + ' px  ·  σᴅ = ' + mathNumber(m.sigma) + ' px\n' +
-          'p = (' + mathNumber(m.pointerX) + ', ' + mathNumber(m.pointerY) + ') px\n' +
-          'N = ' + m.rings + '  ·  R = ' + mathNumber(m.ringRadius) + ' px  ·  B = ' + mathNumber(m.ringAmplitude) + ' px';
-        if (measured) measured.textContent = 'max ‖Δq‖ = ' + mathNumber(m.peak) + ' px';
-      }
-      env.mathReadout = null;
     }
 
     function step(dt, nowMs) {

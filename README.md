@@ -12,7 +12,7 @@ Starter v1 — English, responsive, dependency-free HTML/CSS/JavaScript. Based o
    ```
 
    On Windows, use `py -m http.server 5173` if `python3` is unavailable. Open http://localhost:5173.
-3. Edit `profile.js` with your actual public name, email, LinkedIn, GitHub and CV path. Missing contact values are intentionally hidden. Do not invent URLs.
+3. Edit `profile.js` with your actual public name, email, LinkedIn and CV path. Missing contact values are intentionally hidden. Do not invent URLs.
 4. Review the case studies and experience timeline in `app.js`; copy, hero and other sections are in `index.html`; theme and layout are in `styles.css`.
 
 ## Before publishing
@@ -22,7 +22,7 @@ Starter v1 — English, responsive, dependency-free HTML/CSS/JavaScript. Based o
 - Add a sanitized CV PDF if desired (remove non-public information such as certification ID), and update `profile.js`.
 - Check the AUTOCaT and MastroGPT links, confirm English claims, verify current certification status and add only verified metrics/results. Project links come from the supplied CV and were not checked online.
 - Test navigation, filters, keyboard focus, mobile layouts and contact links. Set canonical URL, social preview and metadata after deciding the final domain.
-- Publish the static files to a static hosting provider (e.g. GitHub Pages, Netlify, Cloudflare Pages or Vercel); no backend is needed. A custom domain and analytics are optional.
+- Publish the static files to a static hosting provider (for example Netlify, Cloudflare Pages or Vercel); no backend is needed. A custom domain and analytics are optional.
 
 ## AI workflow
 

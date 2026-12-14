@@ -17,6 +17,7 @@
   <script src="studies.js" defer></script>
   <script src="demos.js" defer></script>
   <script src="geometry.js" defer></script>
+  <script src="tech.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -83,17 +84,6 @@
             </div>
           </div>
           <div class="model-explanation"><p class="model-description" data-i18n="hero.explain.title">Living Geometry — A computational playground</p><p data-i18n="hero.explain.connection">An exploration of mathematics through code, driven by curiosity about how mathematical models behave and how we can interact with them visually.</p><p class="model-description" data-geometry-description data-i18n="hero.explain.harmonic">The superposition of sinusoidal functions generates complex geometric shapes from simple mathematical rules.</p></div>
-          <div class="geometry-math">
-            <p class="geometry-math-label" data-i18n="hero.math.title">Model equations</p>
-            <div class="geometry-equation" data-geometry-formula>rᵢ/s = 0.25 + 0.027i + 0.12 sin(5θ + 0.16i + φ) + 0.07 cos(3θ − 0.12i − 0.6φ)</div>
-            <p class="geometry-math-label" data-i18n="hero.math.parameters">Live parameters</p>
-            <p class="geometry-parameters" data-geometry-parameters>—</p>
-            <p class="geometry-math-label" data-i18n="hero.math.disturbance">Pointer deformation + click waves</p>
-            <div class="geometry-deformation">Δqₘ = A exp(−‖q−p‖² / 2σᴅ²) û<br>Δq𝓌 = B exp(−(d−R)² / 2w²) û</div>
-            <p class="geometry-parameters" data-geometry-perturbation>—</p>
-            <p class="geometry-measured" data-geometry-measured>—</p>
-            <details class="geometry-math-note"><summary data-i18n="hero.math.help">Parameter guide</summary><p data-i18n="hero.math.note">The equations define the model; the numbers are actual rendering parameters. A is the pointer-push amplitude, σᴅ its spread, p the pointer relative to the center, N the number of active click waves, R the latest wave radius and B its amplitude. The maximum displacement is measured across rendered samples, after the displacement cap. Lengths are in canvas pixels, not physical measurements. Orbital values refer to the highlighted ellipse. For the flow equation, q, p and the vortex centers are normalized by the field scale, and J rotates a vector by 90°.</p></details>
-          </div>
         </figcaption>
       </figure>
     </section>
@@ -110,9 +100,9 @@
       <button id="archive-toggle" type="button" aria-controls="project-grid" aria-expanded="false" hidden></button>
     </div></section>
     <section class="laboratory" id="lab"><div class="shell"><header class="editorial-heading"><div><p class="eyebrow"><span data-i18n="lab.label">03 / ENGINEERING LAB</span></p><h2><span data-i18n="lab.title">Models that do something.</span></h2></div><p><span data-i18n="lab.intro">Change a parameter, observe the output, understand the dependency. These are original, simplified demonstrations, not client applications.</span></p></header><div class="lab-entries">
-      <article class="lab-entry"><div class="lab-icon" aria-hidden="true" data-theme-icon="bolt"></div><div><h3 data-i18n="lab.energy">Energy control</h3><p data-i18n="lab.energy.text">Change the available power and load priorities. Observe which outlets are disconnected.</p></div><a class="lab-link" data-project-link="energy" href="project.html?id=energy#project-demo" data-i18n="lab.open">Open experiment ↗</a></article>
-      <article class="lab-entry"><div class="lab-icon" aria-hidden="true" data-theme-icon="factory"></div><div><h3 data-i18n="lab.industry">Industrial layout</h3><p data-i18n="lab.industry.text">Compose a virtual line, bind machine components to simulated nodes and monitor their state.</p></div><a class="lab-link" data-project-link="industry" href="project.html?id=industry#project-demo" data-i18n="lab.open">Open experiment ↗</a></article>
-      <article class="lab-entry"><div class="lab-icon" aria-hidden="true" data-theme-icon="server"></div><div><h3 data-i18n="lab.infrastructure">Service dependencies</h3><p data-i18n="lab.infrastructure.text">Interrupt a service and trace which requests fail in a simplified server environment.</p></div><a class="lab-link" data-project-link="myca" href="project.html?id=myca#project-demo" data-i18n="lab.open">Open experiment ↗</a></article>
+      <article class="lab-entry"><div class="lab-icon" aria-hidden="true" data-theme-icon="bolt"></div><div><h3 data-i18n="lab.energy">Energy control</h3><p data-i18n="lab.energy.text">Change the available power and load priorities. Observe which outlets are disconnected.</p></div><a class="lab-link" data-project-link="energy" href="project.html#energy/project-demo" data-i18n="lab.open">Open experiment ↗</a></article>
+      <article class="lab-entry"><div class="lab-icon" aria-hidden="true" data-theme-icon="factory"></div><div><h3 data-i18n="lab.industry">Industrial layout</h3><p data-i18n="lab.industry.text">Compose a virtual line, bind machine components to simulated nodes and monitor their state.</p></div><a class="lab-link" data-project-link="industry" href="project.html#industry/project-demo" data-i18n="lab.open">Open experiment ↗</a></article>
+      <article class="lab-entry"><div class="lab-icon" aria-hidden="true" data-theme-icon="server"></div><div><h3 data-i18n="lab.infrastructure">Service dependencies</h3><p data-i18n="lab.infrastructure.text">Interrupt a service and trace which requests fail in a simplified server environment.</p></div><a class="lab-link" data-project-link="myca" href="project.html#myca/project-demo" data-i18n="lab.open">Open experiment ↗</a></article>
     </div></div></section>
     <section class="section shell practice" id="expertise"><header class="editorial-heading"><div><p class="eyebrow"><span data-i18n="expertise.eyebrow">04 / ENGINEERING PRACTICE</span></p><h2><span data-i18n="expertise.line1">What I work on.</span></h2></div><p><span data-i18n="expertise.intro">System boundaries, application architecture, native integration, infrastructure and technical coordination.</span></p></header><div id="discipline-board" class="discipline-board"></div></section>
     <section class="section shell" id="experience"><header class="editorial-heading"><div><p class="eyebrow"><span data-i18n="experience.eyebrow">05 / PROFESSIONAL RECORD</span></p><h2><span data-i18n="experience.line1">Experience</span><br><span data-i18n="experience.line2">& consulting.</span></h2></div><p><span data-i18n="experience.intro">Enterprise work, independent commissions and teaching since 2017.</span></p></header><div id="timeline" class="timeline"></div></section>

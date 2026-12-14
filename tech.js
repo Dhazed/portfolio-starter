@@ -1,0 +1,288 @@
+'use strict';
+window.PORTFOLIO_TECH = {
+  alias: {
+    'Revisione del codice': 'Code review'
+  },
+  entries: {
+    'Android / iOS': {
+      en: 'The two mobile platforms these applications were built to run on.',
+      it: 'Le due piattaforme mobili su cui queste applicazioni erano destinate a girare.'
+    },
+    Angular: {
+      en: 'A component framework for structured web applications.',
+      it: 'Un framework a componenti per applicazioni web strutturate.'
+    },
+    C: {
+      en: 'A low-level language for systems and concurrent programs.',
+      it: 'Un linguaggio a basso livello per sistemi e programmi concorrenti.'
+    },
+    Capacitor: {
+      en: 'A runtime that ships a web app as a native iOS or Android application.',
+      it: 'Un runtime che pubblica un’app web come applicazione nativa iOS o Android.'
+    },
+    'Code review': {
+      en: 'Reading a change before it is merged, to catch defects and share context.',
+      it: 'Leggere una modifica prima dell’integrazione, per trovare difetti e condividere il contesto.'
+    },
+    'Component engineering': {
+      en: 'Building an interface as independent pieces with clear boundaries.',
+      it: 'Costruire un’interfaccia come pezzi indipendenti, con confini chiari.'
+    },
+    Cordova: {
+      en: 'An earlier bridge that packaged web code inside a native app shell.',
+      it: 'Un ponte precedente che impacchettava codice web in un guscio di app nativa.'
+    },
+    'Custom data': {
+      en: 'Documents prepared for the model, instead of a general web search.',
+      it: 'Documenti preparati per il modello, al posto di una ricerca generica sul web.'
+    },
+    Debian: {
+      en: 'A stable Linux distribution commonly used for servers.',
+      it: 'Una distribuzione Linux stabile, usata di solito sui server.'
+    },
+    Docker: {
+      en: 'Packs an application and its dependencies into a portable container.',
+      it: 'Impacchetta un’applicazione e le sue dipendenze in un container portabile.'
+    },
+    Dovecot: {
+      en: 'A mail server that delivers stored messages to mail clients.',
+      it: 'Un server di posta che consegna i messaggi archiviati ai client.'
+    },
+    'Drupal API': {
+      en: 'The HTTP interface of a Drupal site, used as a content backend.',
+      it: 'L’interfaccia HTTP di un sito Drupal, usata come backend dei contenuti.'
+    },
+    'Embedded systems': {
+      en: 'Software that runs on dedicated hardware, close to sensors and actuators.',
+      it: 'Software che gira su hardware dedicato, vicino a sensori e attuatori.'
+    },
+    FFmpeg: {
+      en: 'A toolchain for reading, cutting and converting video and audio.',
+      it: 'Strumenti per leggere, tagliare e convertire video e audio.'
+    },
+    FPGA: {
+      en: 'A chip whose digital logic can be rewritten after manufacture.',
+      it: 'Un chip la cui logica digitale si può riscrivere dopo la produzione.'
+    },
+    'GitLab CI/CD': {
+      en: 'A pipeline that builds, tests and deploys code from a GitLab repository.',
+      it: 'Una pipeline che compila, verifica e pubblica il codice da un repository GitLab.'
+    },
+    Haystack: {
+      en: 'A framework that connects a language model to a document store.',
+      it: 'Un framework che collega un modello linguistico a un archivio di documenti.'
+    },
+    IoT: {
+      en: 'Devices that sense or act, and exchange data over a network.',
+      it: 'Dispositivi che rilevano o agiscono, e scambiano dati in rete.'
+    },
+    Ionic: {
+      en: 'A UI toolkit for mobile apps built with web technologies.',
+      it: 'Un toolkit di interfaccia per app mobili costruite con tecnologie web.'
+    },
+    'Java EE': {
+      en: 'The Java platform for server-side enterprise applications.',
+      it: 'La piattaforma Java per applicazioni enterprise lato server.'
+    },
+    Jira: {
+      en: 'A tracker for issues, tasks and sprint work.',
+      it: 'Uno strumento per segnalazioni, attività e lavoro di sprint.'
+    },
+    Laravel: {
+      en: 'A PHP framework for server applications and HTTP APIs.',
+      it: 'Un framework PHP per applicazioni server e API HTTP.'
+    },
+    Leaflet: {
+      en: 'A library for interactive maps in the browser.',
+      it: 'Una libreria per mappe interattive nel browser.'
+    },
+    Linux: {
+      en: 'The operating-system family used for servers and the desktop prototype.',
+      it: 'La famiglia di sistemi operativi usata per i server e per il prototipo desktop.'
+    },
+    'Load shedding': {
+      en: 'Disconnecting lower-priority loads when available power runs short.',
+      it: 'Distaccare i carichi meno prioritari quando la potenza disponibile non basta.'
+    },
+    MariaDB: {
+      en: 'A relational database, compatible with MySQL.',
+      it: 'Un database relazionale, compatibile con MySQL.'
+    },
+    Mentoring: {
+      en: 'Guiding other engineers through design, implementation and review.',
+      it: 'Accompagnare altri ingegneri in progettazione, implementazione e revisione.'
+    },
+    MongoDB: {
+      en: 'A document database that stores records as JSON-like objects.',
+      it: 'Un database a documenti che memorizza i record come oggetti simili a JSON.'
+    },
+    MySQL: {
+      en: 'A relational database for structured application data.',
+      it: 'Un database relazionale per dati applicativi strutturati.'
+    },
+    NGINX: {
+      en: 'A web server and reverse proxy placed in front of an application.',
+      it: 'Un web server e reverse proxy messo davanti a un’applicazione.'
+    },
+    Nebular: {
+      en: 'An Angular component library for application layout and controls.',
+      it: 'Una libreria di componenti Angular per layout e controlli dell’applicazione.'
+    },
+    NestJS: {
+      en: 'A Node.js framework for structured server APIs.',
+      it: 'Un framework Node.js per API server strutturate.'
+    },
+    NgRx: {
+      en: 'A state container for Angular: one store, updated by actions.',
+      it: 'Un contenitore di stato per Angular: uno store, aggiornato da azioni.'
+    },
+    'Node.js': {
+      en: 'A JavaScript runtime for servers and tooling.',
+      it: 'Un runtime JavaScript per server e strumenti.'
+    },
+    'OPC UA': {
+      en: 'An industrial protocol for reading and writing machine data.',
+      it: 'Un protocollo industriale per leggere e scrivere dati di macchinari.'
+    },
+    'OpenAI LLM': {
+      en: 'A large language-model API for generating or transforming text.',
+      it: 'Un’API di modello linguistico per generare o trasformare testo.'
+    },
+    Oracle: {
+      en: 'An enterprise relational database.',
+      it: 'Un database relazionale enterprise.'
+    },
+    PHP: {
+      en: 'A server-side language for web middleware and older applications.',
+      it: 'Un linguaggio lato server per middleware web e applicazioni meno recenti.'
+    },
+    PM2: {
+      en: 'A process manager that keeps Node.js services running.',
+      it: 'Un process manager che tiene in esecuzione i servizi Node.js.'
+    },
+    'Partial reconfiguration': {
+      en: 'Updating one region of an FPGA while the rest keeps running.',
+      it: 'Aggiornare una regione di un FPGA mentre il resto continua a funzionare.'
+    },
+    Postfix: {
+      en: 'A mail server that sends and receives messages.',
+      it: 'Un server di posta che invia e riceve messaggi.'
+    },
+    Python: {
+      en: 'A general-purpose language, used here for services and data processing.',
+      it: 'Un linguaggio generalista, usato qui per servizi ed elaborazione dati.'
+    },
+    REST: {
+      en: 'An HTTP API style: resources addressed by URL, verbs for actions.',
+      it: 'Uno stile di API HTTP: risorse indirizzate da URL, verbi per le azioni.'
+    },
+    React: {
+      en: 'A library for interfaces built from components and state.',
+      it: 'Una libreria per interfacce costruite da componenti e stato.'
+    },
+    Rust: {
+      en: 'A systems language that checks memory safety at compile time.',
+      it: 'Un linguaggio di sistema che verifica la sicurezza della memoria in compilazione.'
+    },
+    SAFe: {
+      en: 'A framework for coordinating Scrum across several teams.',
+      it: 'Un framework per coordinare Scrum tra più team.'
+    },
+    Salesforce: {
+      en: 'A CRM platform whose records these mobile apps consumed.',
+      it: 'Una piattaforma CRM i cui dati alimentavano queste app mobili.'
+    },
+    Scrum: {
+      en: 'A way of planning work in short iterations, from a shared backlog.',
+      it: 'Un modo di pianificare il lavoro in iterazioni brevi, da un backlog condiviso.'
+    },
+    Semaphores: {
+      en: 'A counter that limits how many threads enter a critical section.',
+      it: 'Un contatore che limita quanti thread entrano in una sezione critica.'
+    },
+    'Service digitization': {
+      en: 'Turning an in-person or paper service into software workflows.',
+      it: 'Trasformare un servizio in presenza o su carta in flussi software.'
+    },
+    Sockets: {
+      en: 'Network endpoints a program uses to send and receive bytes.',
+      it: 'Estremi di rete con cui un programma invia e riceve byte.'
+    },
+    Spring: {
+      en: 'A Java framework for wiring services and data access.',
+      it: 'Un framework Java per collegare servizi e accesso ai dati.'
+    },
+    Strapi: {
+      en: 'A headless CMS: editors manage content, apps read it through an API.',
+      it: 'Un CMS headless: i redattori gestiscono i contenuti, le app li leggono via API.'
+    },
+    'Tailwind CSS': {
+      en: 'Utility classes for layout and styling, applied in the markup.',
+      it: 'Classi di utilità per layout e stile, applicate nel markup.'
+    },
+    Tauri: {
+      en: 'A shell that runs a web interface as a small desktop application.',
+      it: 'Un guscio che esegue un’interfaccia web come applicazione desktop leggera.'
+    },
+    Threads: {
+      en: 'Parallel paths of execution inside a single process.',
+      it: 'Percorsi di esecuzione paralleli dentro un solo processo.'
+    },
+    TypeScript: {
+      en: 'JavaScript with declared types, checked before the code runs.',
+      it: 'JavaScript con tipi dichiarati, verificati prima dell’esecuzione.'
+    },
+    Vue: {
+      en: 'A framework for interfaces made of components and reactive state.',
+      it: 'Un framework per interfacce fatte di componenti e stato reattivo.'
+    },
+    WebSocket: {
+      en: 'A connection that stays open so both sides can push messages.',
+      it: 'Una connessione che resta aperta, così entrambe le parti possono inviare messaggi.'
+    },
+    'api.video': {
+      en: 'A hosted video API for upload, playback and processing.',
+      it: 'Un’API video ospitata per caricamento, riproduzione ed elaborazione.'
+    },
+    Fail2ban: {
+      en: 'Reads logs and blocks addresses after repeated failed logins.',
+      it: 'Legge i log e blocca gli indirizzi dopo accessi falliti ripetuti.'
+    },
+    OpenDKIM: {
+      en: 'Signs outgoing mail so recipients can check the sending domain.',
+      it: 'Firma la posta in uscita, così il destinatario può verificare il dominio.'
+    },
+    OVHcloud: {
+      en: 'The hosting provider used for the personal virtual server.',
+      it: 'Il provider di hosting usato per il server virtuale personale.'
+    },
+    'PHP-FPM': {
+      en: 'A process manager that runs PHP on behalf of the web server.',
+      it: 'Un process manager che esegue PHP per conto del web server.'
+    },
+    SSH: {
+      en: 'An encrypted remote login to a server command line.',
+      it: 'Un accesso remoto cifrato alla riga di comando di un server.'
+    },
+    systemd: {
+      en: 'The Linux manager that starts services at boot and supervises them.',
+      it: 'Il gestore Linux che avvia i servizi all’accensione e li sorveglia.'
+    },
+    TLS: {
+      en: 'Encryption for traffic in transit. HTTPS is TLS on the web.',
+      it: 'Cifratura del traffico in transito. HTTPS è TLS sul web.'
+    },
+    UFW: {
+      en: 'A firewall interface for opening and closing network ports.',
+      it: 'Un’interfaccia al firewall per aprire e chiudere le porte di rete.'
+    },
+    WooCommerce: {
+      en: 'A WordPress shop: catalog, cart and orders on top of the site.',
+      it: 'Un negozio WordPress: catalogo, carrello e ordini sopra al sito.'
+    },
+    WordPress: {
+      en: 'A PHP system for publishing a site and editing its content.',
+      it: 'Un sistema PHP per pubblicare un sito e modificarne i contenuti.'
+    }
+  }
+};

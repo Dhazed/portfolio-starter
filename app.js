@@ -26,9 +26,13 @@ function pageHref(file, hash) {
   return file + (query ? '?' + query : '') + (hash || '');
 }
 function projectHref(id, hash = '') {
-  const params = new URLSearchParams({id});
+  const params = new URLSearchParams();
   if (lang === 'it') params.set('lang', 'it');
-  return 'project.html?' + params + hash;
+  const query = params.toString();
+  const extra = String(hash || '').replace(/^#/, '');
+  // The id stays in the fragment. `serve` redirects project.html and drops the query string.
+  const fragment = extra ? encodeURIComponent(id) + '/' + extra : encodeURIComponent(id);
+  return 'project.html' + (query ? '?' + query : '') + '#' + fragment;
 }
 function refreshHomeLinks() {
   document.querySelectorAll('[data-home]').forEach((anchor) => {
@@ -47,6 +51,7 @@ const archiveProjects = [
 const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
 function renderProjects() {
+  hideTechTip();
   const filter=document.querySelector('.filter.active')?.dataset.filter||'all';
   const query=(document.querySelector('#project-search')?.value||'').trim().toLowerCase();
   const browsing = filter === 'all' && !query;
@@ -69,7 +74,7 @@ function renderProjects() {
     const link=el('a','project-button',text.title);link.href=projectHref(p.id);link.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
     const body=el('div','archive-name');
     const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.summary));
-    const role=el('div','archive-role');role.append(el('p','project-meta',text.role),el('p','archive-tech',p.tags.slice(0,4).join(' · ')));
+    const role=el('div','archive-role');role.append(el('p','project-meta',text.role),techLine(p.tags.slice(0,4),'·','archive-tech'));
     const arrow = el('span', 'archive-arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     card.append(el('span','index',String(i+1).padStart(2,'0')),body,role,arrow);grid.append(card);
@@ -87,7 +92,7 @@ function renderFeatured(){
     const content=el('div','feature-copy');
     const lead=el('p','feature-label');lead.append(el('span','feature-no','0'+(i+1)));if(studies?.projectIcon)lead.append(studies.projectIcon(p.id));lead.append(el('span','index',text.label));
     const link=el('a','feature-link',t('project.view'));link.href=projectHref(p.id);
-    content.append(lead,el('h3','',text.title),el('p','feature-summary',text.summary),el('p','feature-tech',p.tags.slice(0,6).join(' / ')));
+    content.append(lead,el('h3','',text.title),el('p','feature-summary',text.summary),techLine(p.tags.slice(0,6),'/','feature-tech'));
     const actions = el('div', 'feature-actions');
     actions.append(link);
     if (typeof window.PORTFOLIO_DEMOS?.[p.id] === 'function') {
@@ -112,22 +117,141 @@ function listOf(items) {
   items.forEach((item) => list.append(el('li', '', item)));
   return list;
 }
-function stackLine(tags) {
-  const stack = el('p', 'case-stack');
+function techCopy(name) {
+  const book = window.PORTFOLIO_TECH;
+  if (!book) return '';
+  const key = book.alias[name] || name;
+  const entry = book.entries[key];
+  return entry ? (entry[lang] || entry.en || '') : '';
+}
+let techTipNode = null;
+let techTipOwner = null;
+let techTipScrollY = 0;
+function techTipEl() {
+  if (techTipNode) return techTipNode;
+  techTipNode = el('p', 'tech-tip');
+  techTipNode.id = 'tech-tip';
+  techTipNode.setAttribute('role', 'tooltip');
+  techTipNode.hidden = true;
+  document.body.append(techTipNode);
+  return techTipNode;
+}
+function tokenFrom(node, line) {
+  let current = node;
+  while (current && current !== line) {
+    if (current.classList && current.classList.contains('tech-token')) return current;
+    current = current.parentElement || null;
+  }
+  return null;
+}
+function placeTechTip(token) {
+  const tip = techTipEl();
+  tip.textContent = token.getAttribute('data-tip') || '';
+  tip.hidden = false;
+  tip.classList.remove('is-open');
+  if (typeof token.getBoundingClientRect !== 'function' || typeof window.innerWidth !== 'number') {
+    tip.classList.add('is-open');
+    return;
+  }
+  const width = Math.min(256, window.innerWidth - 16);
+  tip.style.maxWidth = width + 'px';
+  const rect = token.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+  let left = rect.left;
+  left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+  const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 0;
+  let top = rect.bottom + 8;
+  if (top + tipRect.height > window.innerHeight - 8) top = Math.max(bar + 8, rect.top - tipRect.height - 8);
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+  tip.classList.add('is-open');
+}
+function showTechTip(token) {
+  if (!token || !token.getAttribute('data-tip')) return;
+  if (techTipOwner && techTipOwner !== token) {
+    techTipOwner.classList.remove('is-hot');
+    techTipOwner.removeAttribute('aria-describedby');
+  }
+  token.classList.add('is-hot');
+  token.setAttribute('aria-describedby', 'tech-tip');
+  const line = token.parentElement;
+  if (line && line.classList.contains('tech-line')) line.setAttribute('aria-describedby', 'tech-tip');
+  techTipOwner = token;
+  techTipScrollY = window.scrollY || 0;
+  placeTechTip(token);
+}
+function hideTechTip() {
+  if (techTipOwner) {
+    techTipOwner.classList.remove('is-hot');
+    techTipOwner.removeAttribute('aria-describedby');
+    const line = techTipOwner.parentElement;
+    if (line && line.classList.contains('tech-line')) line.removeAttribute('aria-describedby');
+  }
+  techTipOwner = null;
+  if (techTipNode) {
+    techTipNode.hidden = true;
+    techTipNode.classList.remove('is-open');
+  }
+}
+function techToken(name) {
+  const token = el('span', 'tech-token', name);
+  const copy = techCopy(name);
+  if (copy) token.setAttribute('data-tip', copy);
+  return token;
+}
+function techLine(tags, separator, extraClass) {
+  const line = el('p', 'tech-line');
+  if (extraClass) line.classList.add(extraClass);
   tags.forEach((name, index) => {
-    if (index) {
-      stack.append(document.createTextNode(' '));
-      stack.append(el('span', 'discipline-sep', '·'));
-      stack.append(document.createTextNode(' '));
-    }
-    stack.append(el('span', 'discipline-token', name));
+    if (index) line.append(el('span', 'tech-sep', separator));
+    line.append(techToken(name));
   });
-  return stack;
+  if (tags.some((name) => techCopy(name))) line.setAttribute('tabindex', '0');
+  line.addEventListener('mouseover', (event) => {
+    const token = tokenFrom(event.target, line);
+    if (token) showTechTip(token);
+  });
+  line.addEventListener('mouseout', (event) => {
+    const token = tokenFrom(event.target, line);
+    if (!token) return;
+    const next = event.relatedTarget ? tokenFrom(event.relatedTarget, line) : null;
+    if (next) return;
+    hideTechTip();
+  });
+  line.addEventListener('focus', () => {
+    const first = [...line.querySelectorAll('.tech-token')].find((token) => token.getAttribute('data-tip'));
+    if (first) showTechTip(first);
+  });
+  line.addEventListener('blur', () => hideTechTip());
+  line.addEventListener('keydown', (event) => {
+    const tokens = [...line.querySelectorAll('.tech-token')].filter((token) => token.getAttribute('data-tip'));
+    if (!tokens.length) return;
+    const index = Math.max(0, tokens.indexOf(techTipOwner));
+    let next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tokens[(index + 1) % tokens.length];
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tokens[(index - 1 + tokens.length) % tokens.length];
+    else if (event.key === 'Escape') {hideTechTip(); return;}
+    else return;
+    event.preventDefault();
+    showTechTip(next);
+  });
+  line.addEventListener('pointerup', (event) => {
+    if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+    const token = tokenFrom(event.target, line);
+    if (!token) return;
+    if (techTipOwner === token) hideTechTip();
+    else showTechTip(token);
+  });
+  return line;
+}
+function stackLine(tags) {
+  return techLine(tags, '·', 'case-stack');
 }
 function currentProject() {
   const fromQuery = new URLSearchParams(location.search).get('id');
-  const fromHash = decodeURIComponent(location.hash.replace(/^#/, ''));
-  const id = fromQuery || fromHash;
+  const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
+  const hashId = raw.split('/')[0];
+  const id = fromQuery || (hashId && hashId !== 'project-demo' ? hashId : '');
   return projects.find((project) => project.id === id) || null;
 }
 function relatedProjects(project) {
@@ -191,8 +315,8 @@ function renderProjectPage() {
   kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
   intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
   if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
-    // Older links use the fragment for the project ID. Keep it when jumping to a demo.
-    const demoHref = new URLSearchParams(location.search).has('id') ? '#project-demo' : projectHref(project.id, '#project-demo');
+    // Query ids can jump with #project-demo. Fragment ids must keep the slug or the redirect loses the case.
+    const demoHref = new URLSearchParams(location.search).has('id') ? '#project-demo' : projectHref(project.id, 'project-demo');
     intro.append(makeLink(t('case.try'), demoHref, 'case-demo-link', false));
   }
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
@@ -265,6 +389,10 @@ function renderProjectPage() {
   const shell=el('div','shell case-narrative-shell');shell.append(narrative);
   article.append(spread, demoHost, shell, story, close);
   main.append(article);
+  const rawHash = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if ((rawHash === 'project-demo' || rawHash.endsWith('/project-demo')) && demoHost.querySelector('#project-demo')?.focus) {
+    demoHost.querySelector('#project-demo').focus();
+  }
   const named = profile.name && profile.name !== 'YOUR NAME' ? profile.name : '';
   document.title = named ? fill(t('case.metaTitle'), {title: text.title, name: named}) : fill(t('case.metaTitleAnon'), {title: text.title});
   if (meta) meta.setAttribute('content', text.summary);
@@ -284,7 +412,6 @@ function renderContact() {
   contact.replaceChildren();
   if (profile.email) contact.append(makeLink(t('contact.email'), `mailto:${profile.email}`, 'button primary', false));
   if (profile.linkedin) contact.append(makeLink(t('contact.linkedin'), profile.linkedin, 'button secondary', true));
-  if (profile.github) contact.append(makeLink(t('contact.github'), profile.github, 'button secondary', true));
   if (profile.cv) {
     const link = makeLink(t('contact.cv'), profile.cv, 'button secondary', false);
     link.setAttribute('download', '');
@@ -299,10 +426,8 @@ function renderName() {
   const name = publicName || t('profile.placeholder');
   const identity = document.querySelector('#hero-identity');
   if (identity) {
-    const handle = profile.github?.match(/^https:\/\/github\.com\/([\w-]+)\/?$/i)?.[1];
-    identity.hidden = !publicName && !handle;
+    identity.hidden = !publicName;
     identity.textContent = publicName;
-    if (!publicName && handle) identity.append(makeLink('@' + handle, profile.github));
   }
   document.querySelectorAll('[data-name]').forEach(n => {n.textContent = name;});
 }
@@ -321,6 +446,7 @@ let activeDiscipline = 'frontend';
 const disciplineBoard = document.querySelector('#discipline-board');
 const disciplineQuery = window.matchMedia('(max-width: 860px)');
 function fillStage(stage) {
+  hideTechTip();
   const discipline = disciplines.find(item => item.id === activeDiscipline);
   const text = discipline[lang];
   const button = document.getElementById('discipline-tab-' + discipline.id);
@@ -329,13 +455,7 @@ function fillStage(stage) {
   stage.classList.remove('is-entering');
   stage.replaceChildren(el('p', 'discipline-copy', text.text));
   stage.append(el('p', 'discipline-kicker', text.meta));
-  const tech = el('p', 'discipline-tech');
-  text.technologies.forEach((name, index) => {
-    if (index) {
-      tech.append(el('span', 'discipline-sep', '·'));
-    }
-    tech.append(el('span', 'discipline-token', name));
-  });
+  const tech = techLine(text.technologies, '·', 'discipline-tech');
   const related = el('div', 'discipline-related');
   related.append(el('p', 'discipline-kicker', text.related));
   const list = el('ul', 'discipline-links');
@@ -417,6 +537,7 @@ function selectDiscipline(id, shouldFocus) {
   if (shouldFocus) document.getElementById('discipline-tab-' + id)?.focus();
 }
 function applyAll() {
+  hideTechTip();
   applyStatic();
   renderName();
   refreshHomeLinks();
@@ -502,7 +623,20 @@ const nav = document.querySelector('#nav-links');
 const closeMenu = () => {nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');};
 toggle.addEventListener('click', () => {const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open));});
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => {if (e.key === 'Escape' && nav.classList.contains('open')) {closeMenu(); toggle.focus();}});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (nav.classList.contains('open')) {closeMenu(); toggle.focus(); return;}
+  if (techTipOwner) hideTechTip();
+});
+window.addEventListener('scroll', () => {
+  if (!techTipOwner) return;
+  if (Math.abs((window.scrollY || 0) - techTipScrollY) < 24) {
+    placeTechTip(techTipOwner);
+    return;
+  }
+  hideTechTip();
+}, true);
+window.addEventListener('resize', () => {if (techTipOwner) placeTechTip(techTipOwner);});
 window.addEventListener('hashchange', () => {
   if (isProject && !new URLSearchParams(location.search).has('id')) applyAll();
 });

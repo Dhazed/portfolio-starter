@@ -615,10 +615,18 @@
   }
 
   // Hand-drawn thematic glyphs. Each plate explains a specific engineering domain.
-  const glyphPaths={"server":"M4 3h16v7H4zM4 14h16v7H4zM7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6","database":"M4 6c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3ZM4 6v12c0 2 3.6 3 8 3s8-1 8-3V6M4 12c0 2 3.6 3 8 3s8-1 8-3","mail":"M3 5h18v14H3zM3 6l9 7 9-7M3 19l6-6M21 19l-6-6","terminal":"M3 4h18v16H3zM6 8l4 4-4 4M13 16h5","monitor":"M2 3h20v14H2zM12 17v4M7 21h10M6 7h12M6 11h7","globe":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c-3 3-4 6-4 10s1 7 4 10M12 2c3 3 4 6 4 10s-1 7-4 10","shield":"M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6","user":"M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21v-3c0-3 4-5 8-5s8 2 8 5v3","users":"M8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM1 21v-2c0-4 3-6 7-6s7 2 7 6v2M16 3a4 4 0 0 1 0 8M18 14c3 1 5 3 5 7","motor":"M3 7h13a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4H3zM1 8v8M6 7v10M9 7v10M12 7v10M20 12h3M5 17v3h12v-3M8 4h6v3","sensor":"M12 12a2 2 0 1 0 0 .01ZM8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M12 14v8","valve":"M2 7l20 10V7L2 17zM12 12V3M7 3h10M2 12H0M22 12h2","gauge":"M3 19a9 9 0 1 1 18 0H3ZM12 13l4-5M6 15h1M17 15h1M12 4v2","factory":"M2 22V10l7-4v7l7-4v4l6-3v12zM3 10V2h4v5M6 17h3M12 17h3M18 17h2","chip":"M6 6h12v12H6zM9 9h6v6H9zM8 2v4M12 2v4M16 2v4M8 18v4M12 18v4M16 18v4M2 8h4M2 12h4M2 16h4M18 8h4M18 12h4M18 16h4","phone":"M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM9 5h6M10 19h4","camera":"M2 7h5l2-3h6l2 3h5v13H2zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z","pin":"M12 22c-2-3-8-9-8-13a8 8 0 0 1 16 0c0 4-6 10-8 13ZM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z","barcode":"M3 5v14M6 5v14M8 5v14M12 5v14M15 5v14M17 5v14M21 5v14","lock":"M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4M12 14v3","plug":"M7 2v6M17 2v6M5 8h14v3a7 7 0 0 1-14 0ZM12 18v4","bolt":"M13 2L4 14h7l-1 8 10-12h-7z","bulb":"M9 19h6M9 22h6M8 16a7 7 0 1 1 8 0l-1 1v2H9v-2z","heater":"M3 4h18v16H3zM7 7v10M12 7v10M17 7v10M5 20v2M19 20v2","appliance":"M4 2h16v20H4zM7 5h3M14 5h3M12 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z","plane":"M22 3l-2-1-7 7-9-4-2 2 7 6-4 4-3-1-1 2 5 4 2-1-1-3 4-4 6 7 2-2-4-9 7-7z","bus":"M4 3h16v15H4zM4 7h16M8 3v4M16 3v4M7 14h2M15 14h2M6 18v3M18 18v3","ticket":"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zM14 5v3M14 11v2M14 16v3","ship":"M3 12l9-3 9 3-3 6H6zM7 10V4h10v6M10 4V2h4v2M2 21c3-2 5-2 8 0s5 2 8 0 4-2 4-2","bed":"M2 5v16M22 11v10M2 16h20M5 10h6v6H5zM11 12h8a3 3 0 0 1 3 3v1M5 10V8h4v2","map":"M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17","bag":"M4 7h16l2 14H2zM8 7V5a4 4 0 0 1 8 0v2","card":"M2 5h20v14H2zM2 10h20M6 15h4","calendar":"M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M7 14h2M12 14h2M17 14h1M7 18h2M12 18h2","chat":"M3 4h18v13H11l-5 4v-4H3zM7 9h10M7 13h7","file":"M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8","medical":"M9 2h6v7h7v6h-7v7H9v-7H2V9h7z","heart":"M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13z","activity":"M2 12h5l3-7 4 14 3-7h5","network":"M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM4 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM20 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 9v3M4 15v-3h16v3","code":"M8 5l-6 7 6 7M16 5l6 7-6 7M14 3l-4 18","gear":"M9 2h6l1 4 3 1 3 5-3 3-1 4-4 3-4-2-4 1-3-4 1-4-1-4 3-4 3 1zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z","film":"M2 3h20v18H2zM7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M10 9l5 3-5 3z","play":"M5 3l16 9-16 9z","scissors":"M7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM7 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM9 9l13 11M9 15L22 4","circuit":"M2 5h5v5h5V5h10M2 19h5v-5h5v5h10M12 5v14M16 5l1 2 2-4 1 2M2 5v14M22 5v14","usb":"M8 2h8v6H8zM7 8h10v12H7zM10 4h1M14 4h1M10 16h4","chart":"M3 3v18h18M6 17l5-6 4 3 6-9M17 5h4v4","clipboard":"M7 5H3v17h18V5h-4M7 2h10v6H7zM7 12h10M7 16h7","bank":"M2 8l10-6 10 6zM4 10h16M5 10v9M10 10v9M14 10v9M19 10v9M2 19h20v3H2z","check":"M3 12l6 6L21 5","layers":"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5","target":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z","search":"M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM15 15l7 7","wrench":"M15 3a6 6 0 0 0-6 8L2 18l4 4 7-7a6 6 0 0 0 8-8l-4 4-4-4z","book":"M2 4c4-2 8-1 10 2 2-3 6-4 10-2v16c-4-2-8-1-10 2-2-3-6-4-10-2zM12 6v16"};
+  const glyphPaths={"server":"M4 3h16v7H4zM4 14h16v7H4zM7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6","database":"M4 6c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3ZM4 6v12c0 2 3.6 3 8 3s8-1 8-3V6M4 12c0 2 3.6 3 8 3s8-1 8-3","mail":"M3 5h18v14H3zM3 6l9 7 9-7M3 19l6-6M21 19l-6-6","terminal":"M3 4h18v16H3zM6 8l4 4-4 4M13 16h5","monitor":"M2 3h20v14H2zM12 17v4M7 21h10M6 7h12M6 11h7","globe":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c-3 3-4 6-4 10s1 7 4 10M12 2c3 3 4 6 4 10s-1 7-4 10","shield":"M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6","user":"M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21v-3c0-3 4-5 8-5s8 2 8 5v3","users":"M8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM1 21v-2c0-4 3-6 7-6s7 2 7 6v2M16 3a4 4 0 0 1 0 8M18 14c3 1 5 3 5 7","motor":"M4.5 9h10a3 3 0 0 1 0 6h-10zM7.2 9v6M10.2 9v6M14.5 12h5","sensor":"M12 10.7a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 1 1 0-2.6M8.3 8.3a5.2 5.2 0 0 0 0 7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6","valve":"M4 9.2 12 12 4 14.8M20 9.2 12 12 20 14.8M12 3.2V6.4","gauge":"M3 19a9 9 0 1 1 18 0H3ZM12 13l4-5M6 15h1M17 15h1M12 4v2","factory":"M3.5 20V11.2l5-2.8v2.8l5-2.8v2.8l5.5-3.1V20zM6.4 20v-3.1h2.5V20M13.2 20v-3.1h2.5V20","chip":"M6 6h12v12H6zM9 9h6v6H9zM8 2v4M12 2v4M16 2v4M8 18v4M12 18v4M16 18v4M2 8h4M2 12h4M2 16h4M18 8h4M18 12h4M18 16h4","phone":"M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM9 5h6M10 19h4","camera":"M2 7h5l2-3h6l2 3h5v13H2zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z","pin":"M12 22c-2-3-8-9-8-13a8 8 0 0 1 16 0c0 4-6 10-8 13ZM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z","barcode":"M3 5v14M6 5v14M8 5v14M12 5v14M15 5v14M17 5v14M21 5v14","lock":"M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4M12 14v3","plug":"M7 2v6M17 2v6M5 8h14v3a7 7 0 0 1-14 0ZM12 18v4","bolt":"M13.4 2.8 6.4 12.2h5l-1.2 8.8 8.6-11.4h-5.2z","bulb":"M9 19h6M9 22h6M8 16a7 7 0 1 1 8 0l-1 1v2H9v-2z","heater":"M3 4h18v16H3zM7 7v10M12 7v10M17 7v10M5 20v2M19 20v2","appliance":"M4 2h16v20H4zM7 5h3M14 5h3M12 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z","plane":"M3.2 12.2h6.4L12.6 6.4h1.7L12.4 12.2h5.2l1.5-2h1.5l-.8 2 .8 2h-1.5l-1.5-2h-5.2l1.9 5.8h-1.7l-3-5.8H3.2z","bus":"M4 3h16v15H4zM4 7h16M8 3v4M16 3v4M7 14h2M15 14h2M6 18v3M18 18v3","ticket":"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zM14 5v3M14 11v2M14 16v3","ship":"M4.5 13.6 12 10.2 19.5 13.6 17 18.2H7zM8.6 13.4V8.2h6.8v5.2M10.4 8.2V6h3.2v2.2M3.2 21.2c2.4-1.6 3.8-1.6 6.2 0s3.8 1.6 6.2 0 3.6-1.6 5.2-1.6","bed":"M2 5v16M22 11v10M2 16h20M5 10h6v6H5zM11 12h8a3 3 0 0 1 3 3v1M5 10V8h4v2","map":"M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17","bag":"M4 7h16l2 14H2zM8 7V5a4 4 0 0 1 8 0v2","card":"M2 5h20v14H2zM2 10h20M6 15h4","calendar":"M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M7 14h2M12 14h2M17 14h1M7 18h2M12 18h2","chat":"M3 4h18v13H11l-5 4v-4H3zM7 9h10M7 13h7","file":"M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8","medical":"M9 2h6v7h7v6h-7v7H9v-7H2V9h7z","heart":"M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13z","activity":"M2 12h5l3-7 4 14 3-7h5","network":"M12 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 1 1 0-4.6M4.6 15.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 1 1 0-4.6M19.4 15.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 1 1 0-4.6M12 7.8v2.6M6.8 16.2 12 10.4l5.2 5.8","code":"M8 5l-6 7 6 7M16 5l6 7-6 7M14 3l-4 18","gear":"M12 8.3a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 1 1 0-7.4M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6","film":"M2 3h20v18H2zM7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5M10 9l5 3-5 3z","play":"M5 3l16 9-16 9z","scissors":"M7.2 4.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 1 1 0-4.4M7.2 14.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 1 1 0-4.4M9.2 8.2 20.2 18.6M9.2 15.8 20.2 5.4","circuit":"M3.5 7h4.8v4.2h4.8V7H20.5M3.5 17h4.8v-4.2h4.8V17H20.5M10.7 7v10M3.5 7v10M20.5 7v10","usb":"M8 2h8v6H8zM7 8h10v12H7zM10 4h1M14 4h1M10 16h4","chart":"M3 3v18h18M6 17l5-6 4 3 6-9M17 5h4v4","clipboard":"M7 5H3v17h18V5h-4M7 2h10v6H7zM7 12h10M7 16h7","bank":"M2 8l10-6 10 6zM4 10h16M5 10v9M10 10v9M14 10v9M19 10v9M2 19h20v3H2z","check":"M3 12l6 6L21 5","layers":"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5","target":"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z","search":"M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM15 15l7 7","wrench":"M15 3a6 6 0 0 0-6 8L2 18l4 4 7-7a6 6 0 0 0 8-8l-4 4-4-4z","book":"M2 4c4-2 8-1 10 2 2-3 6-4 10-2v16c-4-2-8-1-10 2-2-3-6-4-10-2zM12 6v16"};
   function glyph(name,x,y,size,accent=false){
-    const g=svgEl('g',{transform:'translate('+x+' '+y+') scale('+size/24+')',class:'domain-glyph'+(accent?' domain-accent':'')});
-    g.append(svgEl('path',{d:glyphPaths[name]||glyphPaths.layers,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':'1.45'}));
+    const g=svgEl('g',{transform:'translate('+x+' '+y+')',class:'domain-glyph'+(accent?' domain-accent':'')});
+    const drawn=svgEl('g',{transform:'scale('+(size/24)+')'});
+    drawn.append(svgEl('path',{
+      d:glyphPaths[name]||glyphPaths.layers,
+      fill:'none',
+      'stroke-linecap':'round',
+      'stroke-linejoin':'round',
+      'vector-effect':'non-scaling-stroke'
+    }));
+    g.append(drawn);
     return g;
   }
   function icon(name){
@@ -631,14 +639,16 @@
     const el=svgEl('text',{x,y,class:'atlas-'+cls,'text-anchor':anchor});el.textContent=t;s.append(el);
   }
   function stroke(s,d,cls='ink'){s.append(path(d,cls));}
-  function rect(s,x,y,w,h,kind='surface',r=6){s.append(svgEl('rect',{x,y,width:w,height:h,rx:r,class:'atlas-'+kind}));}
+  function rect(s,x,y,w,h,kind='surface',r=2){s.append(svgEl('rect',{x,y,width:w,height:h,rx:r,class:'atlas-'+kind}));}
   function disc(s,x,y,r=41,accent=false){s.append(svgEl('circle',{cx:x,cy:y,r,class:accent?'atlas-disc-accent':'atlas-disc'}));}
   function dot(s,x,y,accent=false){s.append(svgEl('circle',{cx:x,cy:y,r:4,class:accent?'atlas-dot-accent':'atlas-dot'}));}
   function symbol(s,name,x,y,size=54,accent=false){s.append(glyph(name,x,y,size,accent));}
-  function mark(s,name,x,y,label,sub='',accent=false,r=38){
-    disc(s,x,y,r,accent);symbol(s,name,x-r*.63,y-r*.63,r*1.26,accent);
-    textAt(s,x,y+r+20,label,'label','middle');
-    if(sub)textAt(s,x,y+r+38,sub,'small','middle');
+  function mark(s,name,x,y,label,sub='',accent=false,r=36){
+    disc(s,x,y,r,accent);
+    const size=Math.round(r*0.88);
+    symbol(s,name,x-size/2,y-size/2,size,accent);
+    textAt(s,x,y+r+22,label,'label','middle');
+    if(sub)textAt(s,x,y+r+40,sub,'small','middle');
   }
   function atlas(id,title,subtitle){
     const s=plateSvg(id,880,500);
@@ -656,49 +666,126 @@
   }
   function infrastructureAtlas(){
     const s=atlas('infrastructure','01 / SELF-MANAGED INFRASTRUCTURE','MYCA + PERSONAL VPS');
-    // Conceptual synthesis of two environments, not a production network map.
-    rect(s,25,61,830,391,'boundary',10);
-    textAt(s,43,82,'DEBIAN / VPS','eyebrow');
-    symbol(s,'globe',51,113,45);textAt(s,74,175,'HTTPS','small','middle');
-    symbol(s,'shield',144,111,48,true);textAt(s,168,175,'NGINX','label','middle');
-    stroke(s,'M98 135H144M192 135H231V120H265M231 135V211H265M231 211V302H265M550 211H629M550 302H629','signal');
+    rect(s,32,56,816,376,'boundary',2);
+    textAt(s,48,78,'DEBIAN / VPS','eyebrow');
     const rows=[
-      {y:85,icon:'monitor',name:'STATIC FRONTENDS',sub:'Angular / document root'},
+      {y:96,icon:'monitor',name:'STATIC FRONTENDS',sub:'Angular / document root'},
       {y:176,icon:'code',name:'NODE.JS / STRAPI',sub:'AUTOCaT / PM2 / systemd'},
-      {y:267,icon:'gear',name:'PHP-FPM',sub:'WordPress / WooCommerce'}
+      {y:256,icon:'gear',name:'PHP-FPM',sub:'WordPress / WooCommerce'}
     ];
-    rows.forEach(v=>{rect(s,265,v.y,285,70,'surface',7);symbol(s,v.icon,279,v.y+15,40,true);textAt(s,331,v.y+29,v.name,'label');textAt(s,331,v.y+51,v.sub,'small');});
-    symbol(s,'database',629,185,54);textAt(s,699,208,'MongoDB','label');textAt(s,699,228,'MYCA data','small');
-    symbol(s,'database',629,276,54);textAt(s,699,299,'MariaDB','label');textAt(s,699,319,'PHP data','small');
-    stroke(s,'M42 351H838','quiet');
-    symbol(s,'mail',49,369,36);textAt(s,94,384,'MAIL','eyebrow');textAt(s,94,402,'SMTP / IMAP','small');
-    symbol(s,'mail',225,367,32,true);textAt(s,267,387,'Postfix','label');
-    symbol(s,'user',420,367,32);textAt(s,462,387,'Dovecot','label');
-    symbol(s,'shield',621,367,32);textAt(s,663,387,'OpenDKIM','label');
-    stroke(s,'M178 390H221M194 390V414H414V390M357 390V359H615V390','ink');
-    textAt(s,43,433,'SSH · Linux users · UFW · Fail2ban · TLS · systemd','small');
-    textAt(s,34,479,'CONCEPTUAL SYNTHESIS / TWO ENVIRONMENTS','eyebrow');
-    textAt(s,846,479,'WEB · DATA · MAIL','eyebrow','end');
+    const boxX=272;
+    const boxW=300;
+    const boxH=64;
+    rows.forEach((row)=>{
+      rect(s,boxX,row.y,boxW,boxH,'surface',2);
+      symbol(s,row.icon,boxX+14,row.y+12,40,true);
+      textAt(s,boxX+66,row.y+26,row.name,'label');
+      textAt(s,boxX+66,row.y+46,row.sub,'small');
+    });
+    const mid=208;
+    symbol(s,'globe',46,mid-18,36);
+    textAt(s,64,mid+36,'HTTPS','small','middle');
+    symbol(s,'shield',112,mid-20,40,true);
+    textAt(s,132,mid+36,'NGINX','label','middle');
+    const spine=236;
+    const centers=rows.map((row)=>row.y+boxH/2);
+    let route=`M152 ${mid}H${spine}V${centers[0]}`;
+    centers.forEach((cy)=>{route+=`M${spine} ${cy}H${boxX}`;});
+    route+=`M${spine} ${centers[0]}V${centers[2]}`;
+    const stores=[
+      {y:176,name:'MongoDB',sub:'MYCA data'},
+      {y:256,name:'MariaDB',sub:'PHP data'}
+    ];
+    stores.forEach((store)=>{
+      const cy=store.y+boxH/2;
+      symbol(s,'database',boxX+boxW+36,cy-18,36);
+      textAt(s,boxX+boxW+82,cy-2,store.name,'label');
+      textAt(s,boxX+boxW+82,cy+18,store.sub,'small');
+      route+=`M${boxX+boxW} ${cy}H${boxX+boxW+36}`;
+    });
+    stroke(s,route,'signal');
+    const rail=396;
+    const mail=[[48,'mail','MAIL','SMTP / IMAP',false],[268,'mail','POSTFIX','',true],[488,'user','DOVECOT','',false],[700,'shield','OPENDKIM','',false]];
+    let bus='';
+    mail.forEach(([x,icon,name,sub,accent])=>{
+      symbol(s,icon,x,rail-34,26,accent);
+      textAt(s,x+34,sub?rail-22:rail-16,name,sub?'eyebrow':'label');
+      if(sub)textAt(s,x+34,rail-6,sub,'small');
+      bus+=`M${x+13} ${rail-8}V${rail}`;
+    });
+    stroke(s,bus+`M61 ${rail}H713`,'ink');
+    textAt(s,48,424,'SSH · Linux users · UFW · Fail2ban · TLS · systemd','small');
+    textAt(s,32,478,'CONCEPTUAL SYNTHESIS / TWO ENVIRONMENTS','eyebrow');
+    textAt(s,848,478,'WEB · DATA · MAIL','eyebrow','end');
     return s;
+  }
+  function cutLine(x0,y0,x1,y1,blocks){
+    const horiz=Math.abs(y0-y1)<0.01;
+    const hits=blocks.filter((block)=>{
+      if(horiz) return y0>block.y+1 && y0<block.y+block.h-1 && Math.max(x0,x1)>block.x && Math.min(x0,x1)<block.x+block.w;
+      return x0>block.x+1 && x0<block.x+block.w-1 && Math.max(y0,y1)>block.y && Math.min(y0,y1)<block.y+block.h;
+    }).sort((a,b)=>horiz?a.x-b.x:a.y-b.y);
+    let d='';
+    let cursor=horiz?Math.min(x0,x1):Math.min(y0,y1);
+    const end=horiz?Math.max(x0,x1):Math.max(y0,y1);
+    const fixed=horiz?y0:x0;
+    hits.forEach((block)=>{
+      const cut0=horiz?Math.max(cursor,block.x):Math.max(cursor,block.y);
+      const cut1=horiz?Math.min(end,block.x+block.w):Math.min(end,block.y+block.h);
+      if(cut0>cursor+0.8) d+=horiz?`M${n(cursor)} ${n(fixed)}H${n(cut0)}`:`M${n(fixed)} ${n(cursor)}V${n(cut0)}`;
+      cursor=Math.max(cursor,cut1);
+    });
+    if(end>cursor+0.8) d+=horiz?`M${n(cursor)} ${n(fixed)}H${n(end)}`:`M${n(fixed)} ${n(cursor)}V${n(end)}`;
+    return d;
   }
   function industrialAtlas(){
     const s=atlas('industry','02 / INDUSTRIAL SYSTEM','VIRTUAL PRODUCTION LINE');
-    // Three machine silhouettes and conveyor, not a reconstruction of a proprietary screen.
-    const icons=[['motor',192,'MOTOR / M01'],['sensor',440,'SENSOR / S01'],['valve',689,'VALVE / V01']];
-    rect(s,34,66,812,261,'surface',8);
-    textAt(s,53,91,'CONFIGURABLE ENVIRONMENT','eyebrow');textAt(s,828,91,'EDIT / MONITOR','eyebrow','end');
-    for(let i=0;i<24;i++){let x=54+i*33;stroke(s,'M'+x+' 114V308','quiet');}
-    for(let i=0;i<6;i++)stroke(s,'M54 '+(131+i*33)+'H826','quiet');
-    stroke(s,'M90 251H790M90 274H790','ink');
-    for(let i=0;i<18;i++)s.append(svgEl('circle',{cx:102+i*40,cy:263,r:9,class:'atlas-roller'}));
-    icons.forEach(([name,x,label],i)=>{rect(s,x-74,135,148,105,i===1?'selected':'machine',6);symbol(s,name,x-43,150,86,i===1);textAt(s,x,226,label,'label','middle');stroke(s,'M'+x+' 240V251','ink');});
-    stroke(s,'M192 135V117H689V135M440 117V135M440 240V311H717V351','signal');
-    dot(s,440,117,true);dot(s,717,311,true);
-    rect(s,34,345,340,105,'surface',8);symbol(s,'gauge',48,366,52,true);textAt(s,116,371,'TELEMETRY','eyebrow');
-    stroke(s,'M116 423l20-13 18 7 24-31 16 20 19-9 24 10 24-24 23 10 17-11 38 6','ink');textAt(s,116,442,'Simulated signal / state','small');
-    rect(s,390,345,456,105,'surface',8);symbol(s,'sensor',405,369,52,true);
-    textAt(s,474,373,'OPC UA / NODE BINDING','eyebrow');textAt(s,474,400,'ns=2;s=Machine.S1','label');textAt(s,474,425,'State: RUN · Component: Sensor','small');
-    textAt(s,34,479,'MACHINE REPRESENTATION / LIVE STATE','eyebrow');textAt(s,846,479,'ILLUSTRATIVE VALUES','eyebrow','end');
+    rect(s,32,56,816,386,'boundary',2);
+    textAt(s,48,80,'CONFIGURABLE ENVIRONMENT','eyebrow');
+    textAt(s,832,80,'EDIT / MONITOR','eyebrow','end');
+    const cards=[
+      {x:64,icon:'motor',label:'MOTOR / M01',accent:false},
+      {x:366,icon:'sensor',label:'SENSOR / S01',accent:true},
+      {x:668,icon:'valve',label:'VALVE / V01',accent:false}
+    ];
+    const cardY=112;
+    const cardW=148;
+    const cardH=112;
+    const blocks=cards.map((card)=>({x:card.x,y:cardY,w:cardW,h:cardH}));
+    let grid='';
+    for(let i=0;i<=14;i++){
+      const x=48+(i*784)/14;
+      grid+=cutLine(x,96,x,248,blocks);
+    }
+    for(let i=0;i<=4;i++){
+      const y=96+(i*152)/4;
+      grid+=cutLine(48,y,832,y,blocks);
+    }
+    stroke(s,grid,'quiet');
+    const centers=cards.map((card)=>card.x+cardW/2);
+    cards.forEach((card,index)=>{
+      rect(s,card.x,cardY,cardW,cardH,card.accent?'selected':'machine',2);
+      symbol(s,card.icon,card.x+54,cardY+14,40,card.accent);
+      textAt(s,centers[index],cardY+88,card.label,'label','middle');
+      if(!card.accent) stroke(s,`M${centers[index]} ${cardY+cardH}V262`,'ink');
+    });
+    stroke(s,'M56 262H824M56 280H824','ink');
+    for(let i=0;i<16;i++) s.append(svgEl('circle',{cx:80+i*46,cy:271,r:6,class:'atlas-roller'}));
+    stroke(s,`M${centers[0]} ${cardY}V96H${centers[2]}V${cardY}M${centers[1]} 96V${cardY}`,'ink');
+    stroke(s,`M${centers[1]} ${cardY+cardH}V280M${centers[1]} 280V308H${centers[1]+150}V336`,'signal');
+    dot(s,centers[1],96,true);
+    rect(s,48,324,372,100,'surface',2);
+    symbol(s,'gauge',64,344,36,true);
+    textAt(s,112,358,'TELEMETRY','eyebrow');
+    stroke(s,'M112 386l16-8 14 5 20-18 16 12 18-6 18 6 16-12 14 4','ink');
+    textAt(s,112,408,'Simulated signal / state','small');
+    rect(s,440,324,392,100,'surface',2);
+    symbol(s,'sensor',456,346,32,true);
+    textAt(s,500,358,'OPC UA / NODE BINDING','eyebrow');
+    textAt(s,500,384,'ns=2;s=Machine.S1','label');
+    textAt(s,500,406,'State: RUN · Component: Sensor','small');
+    textAt(s,32,478,'MACHINE REPRESENTATION / LIVE STATE','eyebrow');
+    textAt(s,848,478,'ILLUSTRATIVE VALUES','eyebrow','end');
     return s;
   }
   function phoneBody(s,x,y,w,h,accent=false){
@@ -707,48 +794,96 @@
   }
   function mobileAtlas(){
     const s=atlas('mobile','03 / MOBILE ENGINEERING','NATIVE / WEB BOUNDARY');
-    phoneBody(s,65,75,218,360,true);
-    textAt(s,87,119,'HYBRID APPLICATION','eyebrow');
-    symbol(s,'bag',92,133,40);textAt(s,145,157,'Shopping','label');
-    rect(s,86,188,176,94,'surface');symbol(s,'barcode',127,192,94,true);textAt(s,174,271,'LOYALTY / OFFLINE','eyebrow','middle');
-    symbol(s,'pin',93,304,35,true);textAt(s,137,324,'Location','label');
-    symbol(s,'camera',93,349,35);textAt(s,137,369,'Camera','label');
-    disc(s,438,252,65,true);symbol(s,'network',399,213,78,true);
-    textAt(s,438,335,'CORDOVA','label','middle');textAt(s,438,354,'Native messaging bridge','small','middle');
-    phoneBody(s,606,75,208,169);textAt(s,626,119,'ANDROID','eyebrow');symbol(s,'lock',627,140,44,true);textAt(s,684,157,'Permissions','label');textAt(s,626,197,'Native settings / GPS','small');
-    phoneBody(s,606,265,208,169);textAt(s,626,309,'iOS','eyebrow');symbol(s,'shield',627,330,44,true);textAt(s,684,347,'Permissions','label');textAt(s,626,388,'OS / store constraints','small');
-    stroke(s,'M283 252H373M503 252H557V160H606M557 252V350H606','signal');
-    stroke(s,'M283 116H330V388H283M557 160V350','ink');
-    dot(s,557,252,true);
-    textAt(s,34,479,'SHARED UI / ANGULAR · IONIC','eyebrow');textAt(s,846,479,'PLATFORM CAPABILITIES','eyebrow','end');return s;
+    phoneBody(s,40,68,214,368,true);
+    textAt(s,58,104,'HYBRID APPLICATION','eyebrow');
+    symbol(s,'bag',58,118,28);
+    textAt(s,96,138,'Shopping','label');
+    rect(s,58,164,178,72,'screen',3);
+    let bars='';
+    [0,7,12,20,26,36,42,50,58,68,74,84,92,102,110,120,130,138].forEach((gap,index)=>{
+      bars+=`M${74+gap} ${index%4===0?176:182}V${index%3===0?222:216}`;
+    });
+    stroke(s,bars,'ink');
+    textAt(s,147,252,'LOYALTY / OFFLINE','eyebrow','middle');
+    symbol(s,'pin',58,276,26,true);
+    textAt(s,94,294,'Location','label');
+    symbol(s,'camera',58,322,26);
+    textAt(s,94,340,'Camera','label');
+    disc(s,424,248,54,true);
+    symbol(s,'network',398,222,52,true);
+    textAt(s,424,322,'CORDOVA','label','middle');
+    textAt(s,424,342,'Native messaging bridge','small','middle');
+    phoneBody(s,612,68,228,152);
+    textAt(s,630,98,'ANDROID','eyebrow');
+    symbol(s,'lock',630,112,30,true);
+    textAt(s,670,132,'Permissions','label');
+    textAt(s,630,164,'Native settings / GPS','small');
+    phoneBody(s,612,252,228,152);
+    textAt(s,630,282,'iOS','eyebrow');
+    symbol(s,'shield',630,296,30,true);
+    textAt(s,670,316,'Permissions','label');
+    textAt(s,630,348,'OS / store constraints','small');
+    stroke(s,'M254 252H370M478 252H548V144H612M548 252V328H612','signal');
+    dot(s,548,252,true);
+    textAt(s,32,470,'SHARED UI / ANGULAR · IONIC','eyebrow');
+    textAt(s,848,470,'PLATFORM CAPABILITIES','eyebrow','end');
+    return s;
   }
   function energyAtlas(){
     const s=atlas('energy','04 / EMBEDDED CONTROL','SYNTHETIC POWER VALUES');
-    rect(s,285,70,310,148,'surface',14);symbol(s,'chip',300,87,56);
-    textAt(s,371,100,'POWER CONTROLLER','eyebrow');textAt(s,371,137,'3000 W','metric');textAt(s,371,159,'Configured limit','small');
-    stroke(s,'M318 190H562','quiet');
-    textAt(s,310,204,'1850 W connected','label');symbol(s,'bolt',540,174,29,true);
-    const loads=[['heater',120,'HEATER','0 W',true],['appliance',333,'APPLIANCE','1200 W',false],['monitor',546,'COMPUTER','450 W',false],['bulb',759,'LIGHTING','200 W',false]];
-    stroke(s,'M440 218V265H120M440 265H759','ink');
-    loads.forEach(([name,x,label,watts,off],i)=>{
-      const y=338;disc(s,x,y,51,!off);symbol(s,name,x-33,y-33,66,!off);
-      stroke(s,'M'+x+' 265V'+(off?278:287),'ink');
-      if(off){stroke(s,'M'+(x-12)+' 278l24 9','quiet');}
-      symbol(s,'plug',x+31,y+20,24,false);textAt(s,x,410,label,'eyebrow','middle');textAt(s,x,439,watts,'metric','middle');textAt(s,x,459,off?'DISCONNECTED':'CONNECTED','small','middle');
+    rect(s,248,62,384,112,'surface',2);
+    symbol(s,'chip',268,86,44);
+    textAt(s,328,92,'POWER CONTROLLER','eyebrow');
+    textAt(s,328,128,'3000 W','metric');
+    textAt(s,328,152,'Configured limit','small');
+    symbol(s,'bolt',572,112,26,true);
+    const loads=[
+      {x:120,icon:'heater',name:'HEATER',watts:'0 W',off:true},
+      {x:333,icon:'appliance',name:'APPLIANCE',watts:'1200 W',off:false},
+      {x:546,icon:'monitor',name:'COMPUTER',watts:'450 W',off:false},
+      {x:760,icon:'bulb',name:'LIGHTING',watts:'200 W',off:false}
+    ];
+    const bus=214;
+    const cy=312;
+    const radius=42;
+    stroke(s,`M440 174V${bus}M120 ${bus}H760`,'ink');
+    let live='';
+    loads.forEach((load)=>{
+      s.append(svgEl('circle',{cx:load.x,cy,r:radius,class:load.off?'quiet':'ink'}));
+      symbol(s,load.icon,load.x-16,cy-20,32,false);
+      if(load.off) stroke(s,`M${load.x} ${bus}V${bus+18}M${load.x-12} ${bus+30}l24 16`,'quiet');
+      else live+=`M${load.x} ${bus}V${cy-radius}`;
+      textAt(s,load.x,cy+radius+24,load.name,'eyebrow','middle');
+      textAt(s,load.x,cy+radius+50,load.watts,'metric','middle');
+      textAt(s,load.x,cy+radius+72,load.off?'DISCONNECTED':'CONNECTED','small','middle');
     });
-    stroke(s,'M120 265V277M333 265V287M546 265V287M759 265V287','signal');
+    stroke(s,live,'signal');
     return s;
   }
   function travelAtlas(){
     const s=atlas('travel','05 / TRAVEL TECHNOLOGY','CUSTOMER / PARTNER / AGENCY');
-    mark(s,'ship',145,126,'CARNIVAL','Public website',true,39);mark(s,'globe',440,126,'COSTAEXTRA','Partner portal',false,39);mark(s,'users',735,126,'WELCOME TRAVEL','Agency network',false,39);
-    stroke(s,'M145 201V229H735V201M440 201V245','ink');
-    rect(s,65,247,750,174,'surface',10);symbol(s,'map',82,263,51,true);textAt(s,146,280,'AGENCY CMS','eyebrow');textAt(s,146,303,'COMPOSED ITINERARY','label');
-    stroke(s,'M155 350H725','quiet');
-    const itinerary=[['ticket',177,'VOUCHER'],['plane',353,'FLIGHT'],['bus',529,'TRANSFER'],['bed',705,'STAY']];
-    itinerary.forEach(([type,x,label],i)=>{disc(s,x,350,34,i===0);symbol(s,type,x-21,329,42,i===0);textAt(s,x,402,label,'eyebrow','middle');});
-    stroke(s,'M145 229H440V247M211 350H319M387 350H495M563 350H671','signal');
-    textAt(s,34,479,'TRAVEL SERVICES / OPERATING WORKFLOW','eyebrow');textAt(s,846,479,'CONCEPTUAL ITINERARY','eyebrow','end');
+    const sources=[
+      ['ship',150,'CARNIVAL','Public website',true],
+      ['globe',440,'COSTAEXTRA','Partner portal',false],
+      ['users',730,'WELCOME TRAVEL','Agency network',false]
+    ];
+    sources.forEach(([icon,x,name,sub,accent])=>mark(s,icon,x,108,name,sub,accent,32));
+    const bus=214;
+    stroke(s,sources.map((item)=>`M${item[1]} 204V${bus}`).join('')+`M150 ${bus}H730`,'ink');
+    rect(s,48,236,784,196,'surface',2);
+    symbol(s,'map',68,252,32,true);
+    textAt(s,112,268,'AGENCY CMS','eyebrow');
+    textAt(s,112,292,'COMPOSED ITINERARY','label');
+    const stops=[['ticket',176,'VOUCHER',true],['plane',352,'FLIGHT',false],['bus',528,'TRANSFER',false],['bed',704,'STAY',false]];
+    stroke(s,'M96 356H784','quiet');
+    stops.forEach(([icon,x,name,accent])=>{
+      disc(s,x,356,26,accent);
+      symbol(s,icon,x-14,342,28,accent);
+      textAt(s,x,404,name,'eyebrow','middle');
+    });
+    stroke(s,`M150 ${bus}V252M202 356H326`,'signal');
+    textAt(s,32,478,'TRAVEL SERVICES / OPERATING WORKFLOW','eyebrow');
+    textAt(s,848,478,'CONCEPTUAL ITINERARY','eyebrow','end');
     return s;
   }
   function healthAtlas(){
@@ -759,7 +894,7 @@
     const flows=[['chat','Messages'],['calendar','Appointments'],['file','Files'],['clipboard','Prescriptions']];
     flows.forEach(([name,label],i)=>{const y=139+i*57;symbol(s,name,367,y,37,i===0);textAt(s,415,y+24,label,'label');});
     stroke(s,'M176 126H346M534 126H704','signal');
-    stroke(s,'M130 202V272H346M534 272H750V202','ink');dot(s,346,272);dot(s,534,272);
+    stroke(s,'M130 236V304H346M534 304H750V236','ink');dot(s,346,304);dot(s,534,304);
     textAt(s,34,477,'ANGULAR · IONIC · CAPACITOR','eyebrow');textAt(s,846,477,'WEBSOCKET / REAL-TIME','eyebrow','end');
     return s;
   }
@@ -767,19 +902,18 @@
     const s=atlas(id,streaming?'MEDIA / STREAMING':'VIDEO / SCENE DETECTION',streaming?'WEB AND MOBILE':'ILLUSTRATIVE FRAME SEQUENCE');
     if(streaming){
       mark(s,'camera',132,210,'MEDIA SOURCE','Input',false,55);mark(s,'play',440,210,'VIDEO SERVICES','api.video / bunny.net',true,55);mark(s,'phone',748,210,'CLIENT','Web / mobile',false,55);
-      stroke(s,'M187 210H385M495 210H693','signal');stroke(s,'M132 300V350H748V300','ink');textAt(s,440,395,'APPLICATION / LARAVEL · VUE','label','middle');
+      stroke(s,'M187 210H385M495 210H693','signal');stroke(s,'M132 336V378H748V336','ink');textAt(s,440,418,'APPLICATION / LARAVEL · VUE','label','middle');
     }else{
       
       for(let i=0;i<6;i++){const x=37+i*137;rect(s,x,85,120,125,'surface');symbol(s,'film',x+8,94,22,false);
-        const yy=132+(i%3)*8;
-        if(i<2)stroke(s,'M'+(x+10)+' 190l26-42 26 26 22-35 26 51','ink');
-        else if(i<4){for(let j=0;j<3;j++)rect(s,x+10+j*35,yy-j*5,25,190-yy+j*5,'machine',0);}
-        else {for(let j=0;j<3;j++)stroke(s,'M'+(x+12)+' '+(145+j*16)+'q24 -24 48 0t48 0','ink');}
+        if(i<2)stroke(s,'M'+(x+18)+' 168l20-22 18 16 16-20 20 26','ink');
+        else if(i<4){for(let j=0;j<3;j++)rect(s,x+16+j*32,150,22,44,'slot',1);}
+        else {for(let j=0;j<3;j++)stroke(s,'M'+(x+16)+' '+(150+j*16)+'q22 -12 44 0t44 0','ink');}
         textAt(s,x+60,231,'F'+String(i+1).padStart(2,'0'),'eyebrow','middle');
       }
       stroke(s,'M37 273H841M37 368H841','quiet');
       stroke(s,'M37 350l90-4 90 5 75-62 60 63 60-7 60 4 94-65 57 62 70 4 90-7','ink');
-      stroke(s,'M298 75V369M572 75V369','signal');symbol(s,'scissors',281,387,34,true);symbol(s,'scissors',555,387,34,true);
+      stroke(s,'M298 72V372M572 72V372','signal');symbol(s,'scissors',284,392,26,true);symbol(s,'scissors',558,392,26,true);
       textAt(s,298,444,'CUT 01','label','middle');textAt(s,572,444,'CUT 02','label','middle');
     }
     return s;
@@ -787,10 +921,10 @@
   function aiAtlas(){
     const s=atlas('ai','LLM / CIRCUIT EXPERIMENT','ALPHA / CONCEPTUAL FLOW');
     mark(s,'file',120,155,'CONTEXT','Custom data',false,45);mark(s,'chat',120,346,'PROMPT','User input',false,45);
-    disc(s,417,245,75,true);symbol(s,'network',372,200,90,true);textAt(s,417,344,'LLM / HAYSTACK','label','middle');
-    rect(s,624,94,220,282,'surface',9);textAt(s,641,120,'CIRCUIT OUTPUT','eyebrow');symbol(s,'circuit',649,149,170,true);
-    stroke(s,'M644 336H824','quiet');symbol(s,'gauge',642,337,32);textAt(s,682,359,'Simulation / validation','small');
-    stroke(s,'M165 155H240V245H342M165 346H240V245M492 245H624','signal');stroke(s,'M240 155V346','ink');
+    disc(s,417,230,62,true);symbol(s,'network',389,202,56,true);textAt(s,417,316,'LLM / HAYSTACK','label','middle');
+    rect(s,624,94,220,282,'surface',2);textAt(s,648,122,'CIRCUIT OUTPUT','eyebrow');symbol(s,'circuit',678,156,108,true);
+    stroke(s,'M648 318H820','quiet');symbol(s,'gauge',648,332,28);textAt(s,686,352,'Simulation / validation','small');
+    stroke(s,'M165 155H240M165 346H240M240 230H355M479 230H624','signal');stroke(s,'M240 155V346','ink');
     textAt(s,34,479,'GENERATION ≠ VERIFICATION','eyebrow');return s;
   }
   function hardwareAtlas(id,fpga=false){
@@ -804,7 +938,7 @@
     }else{
       mark(s,'chip',130,145,'HARDWARE','CPU / devices',false,48);mark(s,'terminal',130,344,'LINUX','/proc · /sys',false,48);
       mark(s,'gear',440,245,'RUST / TAURI','Read-only inventory',true,62);
-      rect(s,650,94,193,298,'surface',8);symbol(s,'monitor',680,111,135);textAt(s,746,271,'REACT UI','label','middle');symbol(s,'usb',716,298,60,true);textAt(s,746,375,'USB / future goal','small','middle');
+      rect(s,650,94,193,298,'surface',2);symbol(s,'monitor',702,132,88);textAt(s,746,252,'REACT UI','label','middle');symbol(s,'usb',722,278,44,true);textAt(s,746,348,'USB / future goal','small','middle');
       stroke(s,'M178 145H253V245H378M178 344H253V245M502 245H650','signal');stroke(s,'M253 145V344','ink');
     }return s;
   }
@@ -820,11 +954,12 @@
     };
     const [title,sub,icons,labels]=map[id]||['SYSTEM ENGINEERING','CONCEPTUAL RELATIONSHIPS',['code','gear','layers'],['Input','Service','Output']];
     const s=atlas(base,title,sub);
-    const xs=[145,440,735];
-    icons.forEach((type,i)=>mark(s,type,xs[i],229,labels[i],'',i===1,67));
-    stroke(s,'M212 229H373M507 229H668','signal');
-    stroke(s,'M145 327V370H735V327','ink');dot(s,440,370,true);
-    textAt(s,440,414,sub,'eyebrow','middle');
+    const xs=[150,440,730];
+    icons.forEach((type,i)=>mark(s,type,xs[i],198,labels[i],'',i===1,46));
+    stroke(s,'M196 198H394M486 198H684','signal');
+    stroke(s,'M150 286V332H730V286','ink');
+    dot(s,440,332,true);
+    textAt(s,440,372,sub,'eyebrow','middle');
     return s;
   }
   const projectPlates = {

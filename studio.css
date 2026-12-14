@@ -22,7 +22,6 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .instrument-controls{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.2rem}
 .instrument-slider{display:grid;grid-template-columns:1fr auto;gap:.2rem .3rem;font:400 11px var(--mono);align-items:center}
 .instrument-slider output{color:var(--orange)} .instrument-slider input{width:100%;grid-column:1/-1;accent-color:var(--orange);margin:0}
-.instrument-equation{font:400 10px/1.5 var(--mono);overflow-wrap:anywhere;border-top:1px solid var(--grid);padding-top:.7rem;margin-top:.7rem}
 .instrument-note{font-size:12px;line-height:1.5;color:var(--ink-quiet);margin-top:.45rem}
 .instrument-reset{align-self:start;margin-top:.7rem;background:transparent}
 .method-strip{background:var(--well);border-block:1px solid var(--grid);padding:1.7rem 0 2rem}
@@ -204,18 +203,18 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .case-intro .eyebrow .theme-icon{width:28px;height:28px;color:var(--orange)}
 .method-icon{color:var(--ink);display:block;margin:.2rem 0 .35rem}.method-icon .theme-icon{width:31px;height:31px}
 .lab-icon{color:var(--paper)}.lab-icon .theme-icon{width:67px;height:67px}
-.study .atlas-eyebrow{font:500 13px var(--mono);letter-spacing:.04em;fill:currentColor;opacity:.76}
-.study .atlas-label{font:500 19px var(--display);letter-spacing:-.02em;fill:currentColor}
-.study .atlas-small{font:400 13px var(--mono);letter-spacing:0;fill:currentColor;opacity:.8}
-.study .atlas-metric{font:500 30px var(--mono);letter-spacing:-.055em;fill:currentColor}
+.study .atlas-eyebrow{font:500 12px var(--mono);letter-spacing:.06em;fill:currentColor;opacity:.82}
+.study .atlas-label{font:500 15px var(--mono);letter-spacing:.015em;fill:currentColor}
+.study .atlas-small{font:400 12px var(--mono);letter-spacing:.01em;fill:currentColor;opacity:.78}
+.study .atlas-metric{font:500 22px var(--mono);letter-spacing:-.04em;fill:currentColor}
 .atlas-surface,.atlas-screen{fill:currentColor;fill-opacity:.035;stroke:currentColor;stroke-width:1;stroke-opacity:.55}
 .atlas-boundary{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:6 6;opacity:.65}
 .atlas-selected{fill:var(--orange);fill-opacity:.08;stroke:var(--orange);stroke-width:1.75}
 .atlas-machine,.atlas-phone,.atlas-face{fill:currentColor;fill-opacity:.07;stroke:currentColor;stroke-width:1.2}
 .atlas-side{fill:currentColor;fill-opacity:.13;stroke:currentColor;stroke-width:1}
 .atlas-slot,.atlas-roller{fill:currentColor;fill-opacity:.04;stroke:currentColor;stroke-opacity:.5;stroke-width:1}
-.atlas-disc{fill:currentColor;fill-opacity:.035;stroke:currentColor;stroke-opacity:.28;stroke-width:1.25}
-.atlas-disc-accent{fill:var(--orange);fill-opacity:.10;stroke:var(--orange);stroke-width:1.5}
+.atlas-disc{fill:currentColor;fill-opacity:.03;stroke:currentColor;stroke-opacity:.72;stroke-width:1.25}
+.atlas-disc-accent{fill:var(--orange);fill-opacity:.08;stroke:var(--orange);stroke-width:1.5}
 .atlas-dot{fill:currentColor}.atlas-dot-accent{fill:var(--orange)}
 .feature-visual{padding:1.1rem;background:var(--well)}
 .feature-case .feature-visual .study{max-height:380px}
@@ -259,12 +258,18 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .service-rack{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.service-rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Mathematical instrument readout — sampled from the actual render. */
-.geometry-math{margin-top:.85rem;padding:1rem 0 0;border-top:1px solid var(--grid);display:grid;gap:.45rem;min-width:0}
-.geometry-math-label{font:500 10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-quiet);margin-top:.35rem}
-.geometry-equation,.geometry-deformation{font:400 clamp(11px,1.1vw,13px)/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums}
-.geometry-equation{min-height:6.8em;padding:.6rem .7rem;border-left:2px solid var(--orange);background:var(--well)}
-.geometry-parameters{font:500 11px/1.7 var(--mono);font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--orange);min-height:1.7em}
-.geometry-measured{font:500 11px/1.5 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);border-top:1px solid var(--grid);padding-top:.5rem}
-.geometry-math-note{font-size:.77rem;line-height:1.55;color:var(--ink-quiet)}.geometry-math-note summary{cursor:pointer;min-height:28px;display:list-item;padding:.35rem 0}
-.geometry-math-note p{margin:.35rem 0 .6rem}
+/* Project plates: one pen, mono captions, icons that match the drawing. */
+.study-project{shape-rendering:geometricPrecision}
+.study-project :is(.ink,.quiet,.signal,.atlas-surface,.atlas-screen,.atlas-boundary,.atlas-selected,.atlas-machine,.atlas-phone,.atlas-face,.atlas-side,.atlas-slot,.atlas-roller,.atlas-disc,.atlas-disc-accent){vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.feature-visual .study-project .ink,.case-visual .study-project .ink{stroke-width:1.25px}
+.feature-visual .study-project .signal,.case-visual .study-project .signal{stroke-width:1.7px}
+.feature-visual .study-project .quiet,.case-visual .study-project .quiet{stroke-width:1px}
+.domain-glyph path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.35px;vector-effect:non-scaling-stroke}
+.study-industry .atlas-machine,.study-industry .atlas-selected{fill:var(--well);fill-opacity:1}
+.feature-case:first-child .study-industry .atlas-machine,.feature-case:first-child .study-industry .atlas-selected,.case-visual.on-dark .study-industry .atlas-machine,.case-visual.on-dark .study-industry .atlas-selected{fill:var(--ink)}
+.lab-icon{width:64px;height:64px;max-width:none;display:grid;place-items:center;border:1px solid #494943;color:var(--paper)}
+.lab-icon .theme-icon{width:32px;height:32px}
+.archive-category .theme-icon{width:16px;height:16px}
+.feature-visual{padding:1rem 1.05rem .8rem}
+.case-spread .case-visual{padding:clamp(1rem,2vw,1.55rem)}
+.feature-visual figcaption,.case-visual figcaption{letter-spacing:.06em}
