@@ -373,3 +373,36 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
   .hero-meta .meta-rule { display:none; }
   .hero-meta { flex-direction:column; align-items:flex-start; gap:.2rem; }
 }
+
+/* The final case spans both columns to give the server diagram room. */
+@media (min-width:761px) {
+  .feature-myca { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); }
+  .feature-myca .feature-visual { border-bottom:0; border-right:1px solid var(--grid); }
+  .feature-myca .feature-visual .study { max-height:500px; }
+}
+.teaching-link { text-decoration:underline; text-decoration-color:var(--orange); text-underline-offset:.35em; padding-block:.5rem; }
+.teaching-link:hover { color:#a53617; }
+.role.teaching {
+  scroll-margin-top:6rem;
+  padding:clamp(1.2rem,3vw,2.4rem);
+  background:var(--well);
+  border-left:3px solid var(--orange);
+}
+.role.teaching h3 { font-size:clamp(1.5rem,3vw,2.5rem); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; margin:.6rem 0; }
+.role.teaching .org { font-size:1rem; font-weight:500; margin-bottom:1rem; }
+.role.teaching .index { font:500 .77rem/1.5 var(--mono); color:#943311; text-transform:uppercase; }
+.role.teaching h4 { margin:1.2rem 0 .25rem; }
+.role p { max-width:76ch; }
+.role ul { margin:.6rem 0 0; padding:0; list-style:none; font:.78rem/1.85 var(--mono); }
+.role .text-link { font-size:.8rem; }
+.background-details { margin-top:2rem; }
+.credentials p + p { margin-top:.5rem; }
+.store-links { display:flex; flex-wrap:wrap; gap:.45rem; margin:.6rem 0 1rem; }
+.case-intro .store-links { margin:1.35rem 0 0; }
+.store-link {
+  display:inline-flex; align-items:center; gap:.55rem;
+  min-height:44px; padding:.55rem .75rem; border:1px solid var(--ink);
+  color:var(--ink); font:500 .78rem/1.4 var(--mono);
+}
+.store-arrow { font-size:1rem; }
+.store-link:hover, .store-link:focus-visible { color:var(--paper); background:var(--ink); }

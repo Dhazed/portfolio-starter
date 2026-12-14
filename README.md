@@ -8,6 +8,8 @@ From the repository root, run `python3 -m http.server 5173` (or `py -m http.serv
 
 - [English home](http://localhost:5173/index.html?lang=en)
 - [Italian research section](http://localhost:5173/index.html?lang=it#research)
+- [Infocert](http://localhost:5173/project.html?lang=it#identity)
+- [Teaching](http://localhost:5173/index.html?lang=it#teaching)
 - [MYCA](http://localhost:5173/project.html#myca)
 - [FPGA experiment](http://localhost:5173/project.html?lang=it#fpga)
 - [Embedded control demo](http://localhost:5173/project.html?lang=it#energy/project-demo)
@@ -18,7 +20,8 @@ The language switch remembers the choice in local storage when available. Projec
 
 - `i18n.js` contains the UI text, 18 bilingual project records, professional history and disciplines. Edit the English and Italian text together. The HTML includes English fallback copy.
 - `index.html` and `project.html` share navigation, profile settings and styles. Keep the menu destinations in sync. The default profile is intentionally anonymous. Leave the optional fields in `profile.js` empty to keep the contact section hidden. The publication link is public.
-- `app.js` renders the five professional cases, two applied research studies, searchable archive and dedicated case pages. The archive initially shows six projects that have not appeared in either selection. Search and filters cover the full collection.
+- `app.js` renders the six professional cases, two applied research studies, searchable archive and dedicated case pages. The archive initially shows six projects that have not appeared in either selection. Search and filters cover the full collection.
+- Teaching is a single timeline entry linked from the hero. The optional `stores` field on a project supplies the same iOS and Android destinations to the mobile discipline and its case page.
 - `styles.css` and `studio.css` define the responsive layout. Technology hints live in `tech.js`. They support hover, touch and keyboard navigation with arrow keys and Escape.
 - `geometry.js` powers Living Geometry. `studies.js` supplies original conceptual diagrams. `demos.js` uses sample data for the energy, industrial layout and server dependency models. Keep client material private.
 

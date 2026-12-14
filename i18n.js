@@ -17,9 +17,8 @@
       "hero.line1": "From first",
       "hero.line2": "principles to",
       "hero.line3": "working systems.",
-      "hero.description": "I’m a computer and telecommunications engineer. Since 2017, my work has spanned web and mobile development, Linux servers and technical leadership. I’ve taught web architecture and published research on FPGAs.",
+      "hero.description": "I’m a computer and telecommunications engineer. Since 2017, I’ve developed web and mobile applications, managed Linux servers and led teams. I’ve also taught backend development and published research on FPGAs.",
       "hero.meta.place": "Full Remote",
-      "hero.meta.scope": "Engineering & consulting",
       "hero.figure": "FIG. 01  /  HARMONIC FIELD",
       "hero.figure.orbital": "FIG. 01  /  ORBITAL STRUCTURE",
       "hero.figure.flow": "FIG. 01  /  VECTOR FIELD",
@@ -55,7 +54,7 @@
       "work.eyebrow": "01 / Selected work",
       "work.line1": "Software",
       "work.line2": "in practice.",
-      "work.intro": "From running an agency’s infrastructure to keeping a loyalty card available offline, these are decisions I made on real projects.",
+      "work.intro": "Onboarding across two devices, a loyalty card without a signal, a factory floor on a screen. Each project starts with a problem someone needed to solve.",
       "filters.label": "Filter projects",
       "filters.all": "All projects",
       "filters.enterprise": "Enterprise",
@@ -63,21 +62,20 @@
       "filters.personal": "Research",
       "expertise.eyebrow": "05 / Expertise",
       "expertise.line1": "Technical expertise.",
-      "expertise.intro": "Choose a field to see how I work and which projects put those skills to use.",
+      "expertise.intro": "Select a field for examples of my work, the tools I used and links to the projects.",
       "experience.eyebrow": "06 / Professional experience",
       "experience.line1": "Experience",
-      "experience.line2": "& consulting.",
-      "experience.intro": "I started in banking software, moved into travel and retail, then combined independent consulting with teaching.",
+      "experience.line2": "& teaching.",
+      "experience.intro": "I started in banking, worked on travel and retail products and went on to lead frontend development for a digital identity platform.",
       "about.eyebrow": "07 / Education",
       "about.line1": "Education &",
       "about.line2": "credentials.",
       "about.p1": "I grew up tinkering with computers, but I nearly went into aeronautical engineering. I ended up studying computing and telecommunications almost by chance.",
-      "about.p2": "Years after working on hardware in the university lab, I found myself on the other side of the classroom, teaching web architecture and backend development.",
-      "about.edu.index": "EDUCATION / 2013–2017",
+      "about.edu.index": "EDUCATION / 2013–2017 · L-08",
       "about.edu.title": "BSc in Computer and Telecommunications Engineering",
       "about.edu.place": "Kore University of Enna, Italy",
       "about.cert.index": "CERTIFICATION / 2023",
-      "about.cert.text": "Certification obtained in 2023.",
+      "about.cert.text": "Agile team facilitation, iteration planning and retrospectives.",
       "about.pub.index": "PUBLICATION / 2018",
       "about.pub.link": "Read the publication",
       "contact.eyebrow": "08 / Contact",
@@ -111,7 +109,7 @@
       "project.conceptual": "Conceptual reconstruction",
       "meta.title": "Independent Engineer — Software, Systems & Applied Research",
       "meta.titleNamed": "{name} | Independent Engineer — Software, Systems & Applied Research",
-      "meta.description": "I build web and mobile applications, operate Linux infrastructure and lead software teams. Explore enterprise projects, FPGA research and interactive models.",
+      "meta.description": "Digital onboarding for Infocert, mobile apps for Carrefour, backend teaching at Steve Jobs Academy and applied research on FPGAs.",
       "profile.placeholder": "ENGINEERING / PORTFOLIO",
       "filters.freelance": "Freelance & startup",
       "filters.independent": "Independent",
@@ -126,7 +124,7 @@
       "nav.lab": "Lab",
       "archive.label": "04 / All projects",
       "archive.title": "Project archive.",
-      "archive.intro": "Professional commissions, independent products, academic work and research. Filter by context or search by name and technology.",
+      "archive.intro": "Search by client, technology or topic across all 18 projects.",
       "archive.search": "Search projects or technologies",
       "archive.name": "Project / scope",
       "archive.role": "Role / contribution",
@@ -158,7 +156,7 @@
       "case.context": "Context",
       "case.workflow": "How it works",
       "case.value": "Engineering perspective",
-      "case.scope": "Scope",
+      "case.scope": "Project scope",
       "case.diagram": "Reading the diagram",
       "case.preview": "Try the demo ↗",
       "case.technical": "Architecture, decisions and implementation",
@@ -178,7 +176,19 @@
       "research.fpga": "Compared with static hardware",
       "research.energy": "From model to prototype",
       "research.fpga.note": "For the configuration studied, the model predicts an energy saving after more than 0.663 ms of inactivity.",
-      "research.energy.note": "I adapted the C code generated by Simulink and ran it on the MultiF24 board."
+      "research.energy.note": "I adapted the C code generated by Simulink and ran it on the MultiF24 board.",
+      "hero.teaching": "Teaching at Steve Jobs Academy",
+      "teaching.label": "Backend instructor",
+      "teaching.course": "Group projects",
+      "project.stores": "App stores",
+      "about.languages": "Languages · self-assessment",
+      "about.native": "Italian · native language",
+      "about.other": "English C2 · French A2 in reading, listening and writing, A1 in speaking.",
+      "about.diploma": "Socio-pedagogical high school diploma · 2013",
+      "about.events": "Conferences · Catania",
+      "about.coderful": "I attended the frontend edition in June 2024 and the backend edition in January 2025, where I also submitted a talk proposal.",
+      "case.openWork": "Explore this project",
+      "assignments": "Consulting assignments"
     },
     "it": {
       "skip": "Vai al contenuto",
@@ -194,9 +204,8 @@
       "hero.line1": "Dai principi",
       "hero.line2": "fondamentali",
       "hero.line3": "ai sistemi reali.",
-      "hero.description": "Sono un ingegnere informatico e delle telecomunicazioni. Dal 2017 lavoro tra applicazioni web e mobile, server Linux e coordinamento tecnico. Ho insegnato architetture web e pubblicato una ricerca sulle FPGA.",
+      "hero.description": "Sono un ingegnere informatico e delle telecomunicazioni. Dal 2017 sviluppo applicazioni web e mobile, gestisco server Linux e coordino team. Ho anche insegnato sviluppo backend e pubblicato una ricerca sulle FPGA.",
       "hero.meta.place": "Full remote",
-      "hero.meta.scope": "Progettazione e consulenza",
       "hero.figure": "FIG. 01  /  CAMPO ARMONICO",
       "hero.figure.orbital": "FIG. 01  /  STRUTTURA ORBITALE",
       "hero.figure.flow": "FIG. 01  /  CAMPO VETTORIALE",
@@ -232,7 +241,7 @@
       "work.eyebrow": "01 / Progetti in evidenza",
       "work.line1": "Software",
       "work.line2": "sul campo.",
-      "work.intro": "Dal server di un’agenzia alla carta fedeltà da mostrare alla cassa senza rete. Cinque progetti e le decisioni che ho preso lavorandoci.",
+      "work.intro": "Una registrazione che passa dal PC al telefono, una carta fedeltà senza rete, una linea di produzione da configurare a schermo. Ogni progetto nasce da un problema concreto.",
       "filters.label": "Filtra i progetti",
       "filters.all": "Tutti i progetti",
       "filters.enterprise": "Enterprise",
@@ -240,21 +249,20 @@
       "filters.personal": "Ricerca",
       "expertise.eyebrow": "05 / Competenze",
       "expertise.line1": "Competenze tecniche.",
-      "expertise.intro": "Scegli un ambito per vedere come lavoro e in quali progetti ho usato queste competenze.",
+      "expertise.intro": "Scegli un ambito per vedere i progetti, gli strumenti che ho usato e le app pubblicate.",
       "experience.eyebrow": "06 / Percorso professionale",
       "experience.line1": "Esperienza",
-      "experience.line2": "e consulenza.",
-      "experience.intro": "Ho iniziato dal software bancario, poi ho lavorato nel turismo e nella grande distribuzione. Alla consulenza ho affiancato la docenza.",
+      "experience.line2": "e docenza.",
+      "experience.intro": "Ho iniziato nel settore bancario, poi ho lavorato nel turismo e nella grande distribuzione fino a guidare lo sviluppo frontend di una piattaforma di identità digitale.",
       "about.eyebrow": "07 / Formazione",
       "about.line1": "Formazione e",
       "about.line2": "certificazioni.",
       "about.p1": "Da piccolo passavo ore al computer, ma volevo studiare ingegneria aeronautica. Sono arrivato all’informatica e alle telecomunicazioni quasi per caso.",
-      "about.p2": "Qualche anno dopo gli esperimenti in laboratorio mi sono ritrovato dall’altra parte della cattedra, a insegnare architetture web e sviluppo backend.",
-      "about.edu.index": "FORMAZIONE / 2013–2017",
+      "about.edu.index": "FORMAZIONE / 2013–2017 · L-08",
       "about.edu.title": "Laurea in Ingegneria Informatica e delle Telecomunicazioni",
       "about.edu.place": "Università Kore di Enna, Italia",
       "about.cert.index": "CERTIFICAZIONE / 2023",
-      "about.cert.text": "Certificazione ottenuta nel 2023.",
+      "about.cert.text": "Facilitazione dei team Agile, pianificazione delle iterazioni e retrospettive.",
       "about.pub.index": "PUBBLICAZIONE / 2018",
       "about.pub.link": "Leggi la pubblicazione",
       "contact.eyebrow": "08 / Contatti",
@@ -288,7 +296,7 @@
       "project.conceptual": "Ricostruzione concettuale",
       "meta.title": "Ingegnere indipendente — Software, sistemi e ricerca applicata",
       "meta.titleNamed": "{name} | Ingegnere indipendente — Software, sistemi e ricerca applicata",
-      "meta.description": "Sviluppo applicazioni web e mobile, gestisco server Linux e guido team di sviluppo. Progetti enterprise, ricerca sulle FPGA e modelli interattivi.",
+      "meta.description": "Onboarding digitale per Infocert, app mobile per Carrefour, docenza di sviluppo backend alla Steve Jobs Academy e ricerca applicata sulle FPGA.",
       "profile.placeholder": "INGEGNERIA / PORTFOLIO",
       "filters.freelance": "Freelance e startup",
       "filters.independent": "Indipendenti",
@@ -303,7 +311,7 @@
       "nav.lab": "Lab",
       "archive.label": "04 / Tutti i progetti",
       "archive.title": "Archivio dei progetti.",
-      "archive.intro": "Commesse professionali, prodotti indipendenti, progetti universitari e ricerca. Filtra per contesto o cerca per nome e tecnologia.",
+      "archive.intro": "Cerca per cliente, tecnologia o argomento tra tutti i 18 progetti.",
       "archive.search": "Cerca progetti o tecnologie",
       "archive.name": "Progetto / ambito",
       "archive.role": "Ruolo / contributo",
@@ -335,7 +343,7 @@
       "case.context": "Contesto",
       "case.workflow": "Come funziona",
       "case.value": "Considerazioni tecniche",
-      "case.scope": "Perimetro",
+      "case.scope": "Ambito del progetto",
       "case.diagram": "Come leggere il diagramma",
       "case.preview": "Prova la demo ↗",
       "case.technical": "Architettura, scelte e sviluppo",
@@ -355,146 +363,119 @@
       "research.fpga": "Confronto con l’hardware statico",
       "research.energy": "Dal modello al prototipo",
       "research.fpga.note": "Oltre 0,663 ms di inattività, il modello prevede un risparmio energetico nella configurazione studiata.",
-      "research.energy.note": "Ho adattato il codice C generato da Simulink e l’ho eseguito sulla scheda MultiF24."
+      "research.energy.note": "Ho adattato il codice C generato da Simulink e l’ho eseguito sulla scheda MultiF24.",
+      "hero.teaching": "Docenza alla Steve Jobs Academy",
+      "teaching.label": "Docente di sviluppo backend",
+      "teaching.course": "Progetti di gruppo",
+      "project.stores": "App negli store",
+      "about.languages": "Lingue · autovalutazione",
+      "about.native": "Italiano · madrelingua",
+      "about.other": "Inglese C2 · Francese A2 in lettura, ascolto e scrittura, A1 nel parlato.",
+      "about.diploma": "Diploma socio-pedagogico · 2013",
+      "about.events": "Conferenze · Catania",
+      "about.coderful": "Ho partecipato alle edizioni frontend di giugno 2024 e backend di gennaio 2025. Per la seconda ho anche presentato una proposta di intervento.",
+      "case.openWork": "Vai al progetto",
+      "assignments": "Incarichi di consulenza"
     }
   };
 
   const projects = [
     {
-      "id": "myca",
+      "id": "identity",
       "category": [
         "featured",
-        "freelance"
+        "enterprise"
       ],
       "tags": [
-        "Debian",
-        "NGINX",
-        "PHP-FPM",
-        "MariaDB",
-        "WordPress",
-        "WooCommerce",
         "Angular",
-        "Node.js",
-        "Strapi",
-        "MongoDB",
-        "PM2",
-        "systemd",
-        "OVHcloud",
-        "TLS",
-        "SSH",
-        "UFW",
-        "Fail2ban",
-        "Postfix",
-        "Dovecot",
-        "OpenDKIM"
+        "TypeScript",
+        "Vue",
+        "OCR",
+        "OIDC",
+        "Reactive forms",
+        "Tailwind CSS",
+        "Bootstrap",
+        "GitLab CI/CD",
+        "Jenkins",
+        "Kubernetes",
+        "Helm",
+        "Figma"
       ],
-      "visual": "infrastructure",
+      "visual": "identity",
       "en": {
-        "label": "STARTUP / SYSTEM ENGINEERING",
-        "title": "MYCA / Running an agency’s infrastructure",
-        "summary": "As CTO, I ran the agency’s applications and email on Debian. I later repeated the work on a separate OVHcloud VPS for websites, a shop and full-stack applications.",
-        "role": "CTO · Full-stack engineering · DevOps",
-        "challenge": "Keep web and mail services running on a limited budget while retaining control over releases and maintenance.",
+        "label": "B2B / Digital identity",
+        "title": "Infocert / Digital onboarding",
+        "summary": "I led frontend development for a modular application that lets a user start on a computer, capture a document on a phone and return to the same process on the computer.",
+        "role": "Front-End Engineer · September 2024 – June 2026",
+        "challenge": "Keep a single onboarding process consistent across devices, languages and customer brands. Form fields, validation rules and permissions could differ for each role.",
         "contribution": [
-          "Configured Debian, Linux user accounts, SSH and firewall rules from the command line.",
-          "Deployed Angular and Strapi behind NGINX and managed processes with PM2 and systemd.",
-          "Set up mailboxes, mail delivery and DKIM signing for MYCA. I also coordinated development and releases."
+          "I built dashboards and a dynamic form builder with Angular reactive forms, conditional fields and role-based validation.",
+          "I integrated QR scanning, webcam capture, document recognition (OCR), face matching and digital signatures into the user interface.",
+          "I worked on sign-in flows using OpenID Connect, one-time codes, two-factor authentication and biometrics.",
+          "I worked on the Infocert rebrand across the frontend. I collaborated with design, backend and DevOps teams on shared components and customer-specific UI kit themes."
         ],
-        "architecture": "At MYCA I used Angular SSR, custom Strapi APIs, MongoDB and Git hooks. On my own VPS, NGINX also serves PHP applications through PHP-FPM, with MariaDB for WordPress and WooCommerce. AUTOCaT and its dedicated Strapi backend run there too.",
+        "architecture": "The modular B2B application used Angular, reactive forms and live state updates. Across the wider portfolio I worked with Angular 16, 17, 18 and 20 and Vue. The delivery environment included GitLab CI/CD, Jenkins, Kubernetes and Helm.",
         "decisions": [
-          "I chose to manage Debian myself so I could control costs and learn how all the services fit together.",
-          "I separated domain routing from application processes. NGINX handles incoming requests, while PM2 and systemd manage the Node.js processes.",
-          "I treated email delivery, mailbox access and domain signing as separate services so I could diagnose each one."
+          "I separated customer-specific themes, labels and translations from the behaviour of the components.",
+          "I linked field visibility and validation to the current step and the user’s role."
         ],
         "detail": {
-          "context": "I wanted to be able to trace a request from a domain name to the process serving it. I configured the server from the command line and took responsibility for both the application code and its operation after release.",
+          "context": "An operator might start on a desktop while the person providing a document has a better camera on their phone. The interface had to make the handoff clear and show when it was time to continue on the desktop.",
+          "diagram": "Follow the same session from desktop to phone and back. The lower line represents the shared form state and interface settings.",
           "steps": [
             {
-              "title": "Linux foundation and access",
-              "text": "I configured Debian from the shell, managing SSH access, Linux users and groups, administrative privileges and application directory structure. UFW provided firewall management and Fail2ban protected access against repeated failed attempts. These were system administration tasks, distinct from application development."
+              "title": "Start with the right form",
+              "text": "I built configurable form fields and dashboards for individual users and companies. The role and the current step determined which controls were available."
             },
             {
-              "title": "Virtual hosts, routing and HTTPS",
-              "text": "I configured NGINX virtual hosts for domains and document roots. Static frontends were served directly, while reverse-proxy rules forwarded requests to Node.js services. TLS certificates and HTTP-to-HTTPS redirects formed the encrypted web entry point. The separation of routing from execution allowed different applications to coexist on one host."
+              "title": "Continue on a phone",
+              "text": "I integrated QR-based handoff and camera capture. The desktop interface checked the status of the mobile step by polling and updated the form when the result arrived."
             },
             {
-              "title": "PHP and e-commerce runtime",
-              "text": "In the broader VPS work, I integrated NGINX with PHP-FPM and MariaDB to run WordPress and WooCommerce. Unlike a static site, a PHP application needs an execution service and a database. This required managing the relationships between the web server, PHP runtime and persistent data rather than treating WordPress as a preconfigured hosting product."
-            },
-            {
-              "title": "JavaScript applications and process lifecycle",
-              "text": "I deployed Angular frontends and Node.js/Strapi backends. PM2 managed application processes, with systemd used for startup. In MYCA, the application stack also included Angular SSR, custom Strapi API functionality and MongoDB, with custom UI/UX work. The server had to accommodate multiple application types rather than a single runtime."
-            },
-            {
-              "title": "Mail infrastructure and domain identity",
-              "text": "I configured Postfix, Dovecot and OpenDKIM. Postfix handles SMTP delivery, Dovecot exposes mailbox access and OpenDKIM supports signing messages for domain authentication. In the MYCA environment, mailboxes were associated with Linux users. Receiving mail, reading mail and authenticating outgoing messages are related but separate responsibilities."
-            },
-            {
-              "title": "Deployment and troubleshooting",
-              "text": "I performed deployments directly from the shell, organized application directories, managed service lifecycles and diagnosed issues through logs and system tools. Git hooks were part of the MYCA delivery setup. The operational work did not end when the frontend was published: the infrastructure and applications needed to remain manageable together."
-            },
-            {
-              "title": "Reproduction on an independent VPS",
-              "text": "I repeated the infrastructure work on my own OVHcloud Debian VPS, bringing together website hosting, e-commerce and JavaScript applications. This personal implementation is distinct from the MYCA client environment. It demonstrates the ability to configure and operate an entire server independently across different technology stacks. A concrete example is AUTOCaT: the video segmentation application and its dedicated Strapi backend run on this personal VPS."
+              "title": "Handle rebranding and customer themes",
+              "text": "I worked on internationalisation for more than ten languages, with customer-specific colours, logos, labels and UI kit themes."
             }
           ],
-          "value": "Today I’d compare a VPS with managed services, including AWS. I’d count the time spent on updates, diagnostics and maintenance alongside the hosting bill, evaluating email and application hosting separately.",
-          "scope": "The diagram combines two distinct environments, MYCA’s server and my personal OVHcloud VPS.",
-          "diagram": "Follow web traffic through NGINX to Angular, Strapi or WordPress. Postfix, Dovecot and OpenDKIM handle email separately."
+          "value": "A cross-device form needs to tell the user three things at every step. What is complete, what is still pending and which device to use next.",
+          "scope": "I led the frontend of the onboarding application. Separately, I contributed to development and maintenance across more than 20 frontend projects, including B2B and B2C portals and internal libraries."
         }
       },
       "it": {
-        "label": "STARTUP / INGEGNERIA DEI SISTEMI",
-        "title": "MYCA / L’infrastruttura di un’agenzia",
-        "summary": "Come CTO ho gestito le applicazioni e la posta dell’agenzia su Debian. Ho poi ripetuto il lavoro su una VPS personale OVHcloud per siti, un e-commerce e applicazioni full stack.",
-        "role": "CTO · Full stack · DevOps",
-        "challenge": "Far convivere servizi web e posta con un budget limitato, mantenendo il controllo sui rilasci e sulla manutenzione.",
+        "label": "B2B / Identità digitale",
+        "title": "Infocert / Onboarding digitale",
+        "summary": "Ho guidato lo sviluppo frontend di un’applicazione modulare che permette di iniziare una pratica sul PC, acquisire un documento dal telefono e riprendere la stessa pratica sul PC.",
+        "role": "Front-End Engineer · settembre 2024 – giugno 2026",
+        "challenge": "Mantenere coerente la pratica tra dispositivi, lingue e marchi diversi. Campi, regole di validazione e permessi cambiavano in base al ruolo.",
         "contribution": [
-          "Ho configurato Debian, gli utenti Linux, SSH e il firewall da riga di comando.",
-          "Ho pubblicato Angular e Strapi dietro NGINX e gestito i processi con PM2 e systemd.",
-          "Per MYCA ho configurato caselle di posta, invio e firma DKIM. Ho anche coordinato sviluppo e rilasci."
+          "Ho sviluppato dashboard e un editor di moduli dinamici con i form reattivi di Angular, campi condizionali e validazioni per ruolo.",
+          "Ho integrato nell’interfaccia la scansione di codici QR, l’acquisizione da webcam, il riconoscimento dei documenti tramite OCR, il confronto dei volti e la firma digitale.",
+          "Ho lavorato sui flussi di accesso con OpenID Connect, codici monouso, autenticazione a due fattori e biometria.",
+          "Ho seguito il rebranding di Infocert sul frontend. Ho lavorato con design, backend e DevOps sui componenti condivisi e sulla personalizzazione del kit di interfaccia per cliente."
         ],
-        "architecture": "Per MYCA ho usato Angular SSR, API Strapi personalizzate, MongoDB e Git hook. Sulla mia VPS, NGINX serve anche applicazioni PHP tramite PHP-FPM e MariaDB per WordPress e WooCommerce. Qui girano anche AUTOCaT e il suo backend Strapi dedicato.",
+        "architecture": "L’applicazione B2B usava Angular, form reattivi e aggiornamenti di stato in tempo reale. Sull’insieme dei progetti ho lavorato con Angular 16, 17, 18 e 20 e con Vue. L’ambiente di rilascio comprendeva GitLab CI/CD, Jenkins, Kubernetes e Helm.",
         "decisions": [
-          "Ho scelto di gestire Debian in autonomia per controllare i costi e imparare come interagivano i servizi.",
-          "Ho separato la gestione dei domini dai processi applicativi. NGINX riceve le richieste, PM2 e systemd gestiscono i processi Node.js.",
-          "Ho tenuto distinti consegna della posta, accesso alle caselle e firma del dominio per poter diagnosticare i problemi di ciascun servizio."
+          "Ho separato temi grafici, testi e traduzioni dal comportamento dei componenti.",
+          "Ho collegato visibilità e validazione dei campi alla fase della pratica e al ruolo dell’utente."
         ],
         "detail": {
-          "context": "Dovevo poter seguire una richiesta dal dominio fino al processo che la serviva. Ho configurato il server da riga di comando e mi sono occupato sia del codice sia di quello che succedeva dopo il rilascio.",
+          "context": "Una pratica può iniziare alla scrivania, mentre la fotocamera più comoda per acquisire un documento è quella del telefono. L’interfaccia deve rendere chiaro il passaggio e indicare quando si può tornare al computer.",
+          "diagram": "Segui la pratica dal PC al telefono e di nuovo al PC. La linea inferiore rappresenta lo stato condiviso e le impostazioni dell’interfaccia.",
           "steps": [
             {
-              "title": "Fondamenti Linux e accessi",
-              "text": "Ho configurato Debian da shell, gestendo accessi SSH, utenti e gruppi Linux, privilegi amministrativi e organizzazione delle directory applicative. UFW gestiva il firewall e Fail2ban proteggeva gli accessi dai tentativi falliti ripetuti. Si tratta di attività di amministrazione del sistema, distinte dallo sviluppo applicativo."
+              "title": "Mostrare i campi pertinenti",
+              "text": "Ho realizzato moduli configurabili e dashboard per utenti e aziende. I controlli disponibili dipendevano dal ruolo e dalla fase della pratica."
             },
             {
-              "title": "Virtual host, instradamento e HTTPS",
-              "text": "Ho configurato i virtual host NGINX associando domini e document root. I frontend statici venivano serviti direttamente, mentre le regole di reverse proxy inoltravano le richieste ai servizi Node.js. Certificati TLS e reindirizzamenti HTTP verso HTTPS costituivano il punto di accesso web cifrato. Separare instradamento ed esecuzione consentiva la convivenza di applicazioni diverse sullo stesso host."
+              "title": "Continuare sul telefono",
+              "text": "Ho integrato il passaggio tramite codice QR e l’acquisizione da fotocamera. Il frontend desktop controllava periodicamente lo stato della fase mobile e aggiornava il modulo all’arrivo del risultato."
             },
             {
-              "title": "Runtime PHP ed e-commerce",
-              "text": "Nel più ampio lavoro sulle VPS ho integrato NGINX con PHP-FPM e MariaDB per eseguire WordPress e WooCommerce. A differenza di un sito statico, un’applicazione PHP richiede un servizio di esecuzione e un database. Ho quindi gestito le relazioni fra web server, runtime PHP e persistenza, senza affidarmi a un hosting WordPress preconfigurato."
-            },
-            {
-              "title": "Applicazioni JavaScript e ciclo di vita dei processi",
-              "text": "Ho pubblicato frontend Angular e backend Node.js/Strapi. PM2 gestiva i processi applicativi, con avvio mediante systemd. In MYCA lo stack comprendeva anche Angular SSR, API Strapi personalizzate e MongoDB, oltre alla UI/UX custom. Il server doveva accogliere tipologie applicative differenti, non un solo runtime."
-            },
-            {
-              "title": "Infrastruttura email e identità del dominio",
-              "text": "Ho configurato Postfix, Dovecot e OpenDKIM. Postfix gestisce la consegna SMTP, Dovecot l’accesso alle caselle e OpenDKIM supporta la firma dei messaggi per l’autenticazione del dominio. Nell’ambiente MYCA le caselle erano associate agli utenti Linux. Ricevere, leggere e autenticare la posta in uscita sono responsabilità correlate ma distinte."
-            },
-            {
-              "title": "Deployment e troubleshooting",
-              "text": "Ho effettuato deploy direttamente da shell, organizzato le directory applicative, gestito il ciclo di vita dei servizi e diagnosticato problemi tramite log e strumenti di sistema. I Git hooks facevano parte del setup di delivery MYCA. Il lavoro operativo non terminava con la pubblicazione del frontend: infrastruttura e applicazioni dovevano restare gestibili insieme."
-            },
-            {
-              "title": "Replica su una VPS indipendente",
-              "text": "Ho ripetuto il lavoro infrastrutturale sulla mia VPS Debian OVHcloud, riunendo hosting di siti, e-commerce e applicazioni JavaScript. L’implementazione personale è distinta dall’ambiente cliente MYCA. Dimostra la capacità di configurare e gestire autonomamente un intero server con stack tecnologici differenti. Un esempio concreto è AUTOCaT: l’applicazione di segmentazione video e il suo backend Strapi dedicato girano su questa VPS personale."
+              "title": "Gestire il rebranding e le varianti per cliente",
+              "text": "Ho lavorato all’internazionalizzazione in oltre dieci lingue e alla personalizzazione di colori, loghi, testi e temi del kit di interfaccia."
             }
           ],
-          "value": "Oggi confronterei il costo di una VPS con quello dei servizi gestiti, anche su AWS. Nel conto metterei le ore dedicate ad aggiornamenti, diagnosi e manutenzione, valutando separatamente la posta e le applicazioni.",
-          "scope": "Il diagramma riunisce due ambienti distinti, quello di MYCA e la mia VPS personale su OVHcloud.",
-          "diagram": "Segui le richieste web da NGINX ad Angular, Strapi o WordPress. Postfix, Dovecot e OpenDKIM gestiscono la posta su un percorso separato."
+          "value": "In ogni fase l’utente deve capire cosa è stato completato, cosa è ancora in attesa e su quale dispositivo proseguire.",
+          "scope": "Ho guidato il frontend dell’applicazione di onboarding. Nel complesso ho contribuito allo sviluppo e alla manutenzione di oltre 20 progetti frontend, tra cui portali B2B e B2C e librerie interne."
         }
       }
     },
@@ -509,7 +490,8 @@
         "NgRx",
         "OPC UA",
         "Nebular",
-        "Leaflet"
+        "Leaflet",
+        "Tailwind CSS"
       ],
       "visual": "industry",
       "en": {
@@ -1050,68 +1032,140 @@
       }
     },
     {
-      "id": "identity",
+      "id": "myca",
       "category": [
-        "enterprise"
+        "featured",
+        "freelance"
       ],
       "tags": [
+        "Debian",
+        "NGINX",
+        "PHP-FPM",
+        "MariaDB",
+        "WordPress",
+        "WooCommerce",
         "Angular",
-        "TypeScript",
-        "Component engineering"
+        "Node.js",
+        "Strapi",
+        "MongoDB",
+        "PM2",
+        "systemd",
+        "OVHcloud",
+        "TLS",
+        "SSH",
+        "UFW",
+        "Fail2ban",
+        "Postfix",
+        "Dovecot",
+        "OpenDKIM"
       ],
-      "visual": "identity",
+      "visual": "infrastructure",
       "en": {
-        "label": "ENTERPRISE / CONSULTING",
-        "title": "Enterprise application engineering",
-        "summary": "I built reusable frontend components for teams working across enterprise applications.",
-        "role": "Independent Software Consultant · 2024–2026",
-        "challenge": "Work within a multi-project enterprise development environment.",
+        "label": "STARTUP / SYSTEM ENGINEERING",
+        "title": "MYCA / Running an agency’s infrastructure",
+        "summary": "As CTO, I ran the agency’s applications and email on Debian. I later repeated the work on a separate OVHcloud VPS for websites, a shop and full-stack applications.",
+        "role": "CTO · Project Manager · Team Lead · Full stack · DevOps",
+        "challenge": "Keep web and mail services running on a limited budget while retaining control over releases and maintenance.",
         "contribution": [
-          "Frontend application development.",
-          "Reusable component engineering and collaboration with technical teams."
+          "Configured Debian, Linux user accounts, SSH and firewall rules from the command line.",
+          "Deployed Angular and Strapi behind NGINX and managed processes with PM2 and systemd.",
+          "Set up mailboxes, mail delivery and DKIM signing for MYCA. I also coordinated development and releases."
         ],
-        "architecture": "General frontend engineering and application integration.",
+        "architecture": "At MYCA I used Angular SSR, custom Strapi APIs, MongoDB and Git hooks. On my own VPS, NGINX also serves PHP applications through PHP-FPM, with MariaDB for WordPress and WooCommerce. AUTOCaT and its dedicated Strapi backend run there too.",
         "decisions": [
-          "Client and product-specific details are withheld."
+          "I chose to manage Debian myself so I could control costs and learn how all the services fit together.",
+          "I separated domain routing from application processes. NGINX handles incoming requests, while PM2 and systemd manage the Node.js processes.",
+          "I treated email delivery, mailbox access and domain signing as separate services so I could diagnose each one."
         ],
         "detail": {
-          "context": "Professional enterprise consulting from September 2024 to June 2026, involving frontend development across several applications.",
+          "context": "I wanted to be able to trace a request from a domain name to the process serving it. I configured the server from the command line and took responsibility for both the application code and its operation after release.",
           "steps": [
             {
-              "title": "Application engineering",
-              "text": "I worked with reusable components, application architecture and collaboration with technical teams."
+              "title": "Linux foundation and access",
+              "text": "I configured Debian from the shell, managing SSH access, Linux users and groups, administrative privileges and application directory structure. UFW provided firewall management and Fail2ban protected access against repeated failed attempts. These were system administration tasks, distinct from application development."
+            },
+            {
+              "title": "Virtual hosts, routing and HTTPS",
+              "text": "I configured NGINX virtual hosts for domains and document roots. Static frontends were served directly, while reverse-proxy rules forwarded requests to Node.js services. TLS certificates and HTTP-to-HTTPS redirects formed the encrypted web entry point. The separation of routing from execution allowed different applications to coexist on one host."
+            },
+            {
+              "title": "PHP and e-commerce runtime",
+              "text": "In the broader VPS work, I integrated NGINX with PHP-FPM and MariaDB to run WordPress and WooCommerce. Unlike a static site, a PHP application needs an execution service and a database. This required managing the relationships between the web server, PHP runtime and persistent data rather than treating WordPress as a preconfigured hosting product."
+            },
+            {
+              "title": "JavaScript applications and process lifecycle",
+              "text": "I deployed Angular frontends and Node.js/Strapi backends. PM2 managed application processes, with systemd used for startup. In MYCA, the application stack also included Angular SSR, custom Strapi API functionality and MongoDB, with custom UI/UX work. The server had to accommodate multiple application types rather than a single runtime."
+            },
+            {
+              "title": "Mail infrastructure and domain identity",
+              "text": "I configured Postfix, Dovecot and OpenDKIM. Postfix handles SMTP delivery, Dovecot exposes mailbox access and OpenDKIM supports signing messages for domain authentication. In the MYCA environment, mailboxes were associated with Linux users. Receiving mail, reading mail and authenticating outgoing messages are related but separate responsibilities."
+            },
+            {
+              "title": "Deployment and troubleshooting",
+              "text": "I performed deployments directly from the shell, organized application directories, managed service lifecycles and diagnosed issues through logs and system tools. Git hooks were part of the MYCA delivery setup. The operational work did not end when the frontend was published: the infrastructure and applications needed to remain manageable together."
+            },
+            {
+              "title": "Reproduction on an independent VPS",
+              "text": "I repeated the infrastructure work on my own OVHcloud Debian VPS, bringing together website hosting, e-commerce and JavaScript applications. This personal implementation is distinct from the MYCA client environment. It demonstrates the ability to configure and operate an entire server independently across different technology stacks. A concrete example is AUTOCaT: the video segmentation application and its dedicated Strapi backend run on this personal VPS."
             }
           ],
-          "value": "Maintaining consistency across multiple applications is an important architectural and delivery concern.",
-          "scope": "Client, product names and implementation details remain confidential.",
-          "diagram": "The visual is an abstract representation of shared application modules."
+          "value": "Today I’d compare a VPS with managed services, including AWS. I’d count the time spent on updates, diagnostics and maintenance alongside the hosting bill, evaluating email and application hosting separately.",
+          "scope": "The diagram combines two distinct environments, MYCA’s server and my personal OVHcloud VPS.",
+          "diagram": "Follow web traffic through NGINX to Angular, Strapi or WordPress. Postfix, Dovecot and OpenDKIM handle email separately."
         }
       },
       "it": {
-        "label": "ENTERPRISE / CONSULENZA",
-        "title": "Ingegneria applicativa enterprise",
-        "summary": "Ho sviluppato componenti frontend che i team potevano riutilizzare in più applicazioni enterprise.",
-        "role": "Consulente software indipendente · 2024–2026",
-        "challenge": "Operare in un contesto enterprise multiprogetto.",
+        "label": "STARTUP / INGEGNERIA DEI SISTEMI",
+        "title": "MYCA / L’infrastruttura di un’agenzia",
+        "summary": "Come CTO ho gestito le applicazioni e la posta dell’agenzia su Debian. Ho poi ripetuto il lavoro su una VPS personale OVHcloud per siti, un e-commerce e applicazioni full stack.",
+        "role": "CTO · Project Manager · Team Lead · Full stack · DevOps",
+        "challenge": "Far convivere servizi web e posta con un budget limitato, mantenendo il controllo sui rilasci e sulla manutenzione.",
         "contribution": [
-          "Sviluppo applicativo frontend.",
-          "Componenti riutilizzabili e collaborazione con team tecnici."
+          "Ho configurato Debian, gli utenti Linux, SSH e il firewall da riga di comando.",
+          "Ho pubblicato Angular e Strapi dietro NGINX e gestito i processi con PM2 e systemd.",
+          "Per MYCA ho configurato caselle di posta, invio e firma DKIM. Ho anche coordinato sviluppo e rilasci."
         ],
-        "architecture": "Ingegneria frontend e integrazione applicativa a livello generale.",
+        "architecture": "Per MYCA ho usato Angular SSR, API Strapi personalizzate, MongoDB e Git hook. Sulla mia VPS, NGINX serve anche applicazioni PHP tramite PHP-FPM e MariaDB per WordPress e WooCommerce. Qui girano anche AUTOCaT e il suo backend Strapi dedicato.",
         "decisions": [
-          "I dettagli specifici del cliente e dei prodotti non sono divulgati."
+          "Ho scelto di gestire Debian in autonomia per controllare i costi e imparare come interagivano i servizi.",
+          "Ho separato la gestione dei domini dai processi applicativi. NGINX riceve le richieste, PM2 e systemd gestiscono i processi Node.js.",
+          "Ho tenuto distinti consegna della posta, accesso alle caselle e firma del dominio per poter diagnosticare i problemi di ciascun servizio."
         ],
         "detail": {
-          "context": "Consulenza enterprise da settembre 2024 a giugno 2026, con sviluppo frontend su più applicazioni.",
+          "context": "Dovevo poter seguire una richiesta dal dominio fino al processo che la serviva. Ho configurato il server da riga di comando e mi sono occupato sia del codice sia di quello che succedeva dopo il rilascio.",
           "steps": [
             {
-              "title": "Ingegneria applicativa",
-              "text": "Ho lavorato su componenti riutilizzabili, architettura applicativa e collaborazione con team tecnici."
+              "title": "Fondamenti Linux e accessi",
+              "text": "Ho configurato Debian da shell, gestendo accessi SSH, utenti e gruppi Linux, privilegi amministrativi e organizzazione delle directory applicative. UFW gestiva il firewall e Fail2ban proteggeva gli accessi dai tentativi falliti ripetuti. Si tratta di attività di amministrazione del sistema, distinte dallo sviluppo applicativo."
+            },
+            {
+              "title": "Virtual host, instradamento e HTTPS",
+              "text": "Ho configurato i virtual host NGINX associando domini e document root. I frontend statici venivano serviti direttamente, mentre le regole di reverse proxy inoltravano le richieste ai servizi Node.js. Certificati TLS e reindirizzamenti HTTP verso HTTPS costituivano il punto di accesso web cifrato. Separare instradamento ed esecuzione consentiva la convivenza di applicazioni diverse sullo stesso host."
+            },
+            {
+              "title": "Runtime PHP ed e-commerce",
+              "text": "Nel più ampio lavoro sulle VPS ho integrato NGINX con PHP-FPM e MariaDB per eseguire WordPress e WooCommerce. A differenza di un sito statico, un’applicazione PHP richiede un servizio di esecuzione e un database. Ho quindi gestito le relazioni fra web server, runtime PHP e persistenza, senza affidarmi a un hosting WordPress preconfigurato."
+            },
+            {
+              "title": "Applicazioni JavaScript e ciclo di vita dei processi",
+              "text": "Ho pubblicato frontend Angular e backend Node.js/Strapi. PM2 gestiva i processi applicativi, con avvio mediante systemd. In MYCA lo stack comprendeva anche Angular SSR, API Strapi personalizzate e MongoDB, oltre alla UI/UX custom. Il server doveva accogliere tipologie applicative differenti, non un solo runtime."
+            },
+            {
+              "title": "Infrastruttura email e identità del dominio",
+              "text": "Ho configurato Postfix, Dovecot e OpenDKIM. Postfix gestisce la consegna SMTP, Dovecot l’accesso alle caselle e OpenDKIM supporta la firma dei messaggi per l’autenticazione del dominio. Nell’ambiente MYCA le caselle erano associate agli utenti Linux. Ricevere, leggere e autenticare la posta in uscita sono responsabilità correlate ma distinte."
+            },
+            {
+              "title": "Deployment e troubleshooting",
+              "text": "Ho effettuato deploy direttamente da shell, organizzato le directory applicative, gestito il ciclo di vita dei servizi e diagnosticato problemi tramite log e strumenti di sistema. I Git hooks facevano parte del setup di delivery MYCA. Il lavoro operativo non terminava con la pubblicazione del frontend: infrastruttura e applicazioni dovevano restare gestibili insieme."
+            },
+            {
+              "title": "Replica su una VPS indipendente",
+              "text": "Ho ripetuto il lavoro infrastrutturale sulla mia VPS Debian OVHcloud, riunendo hosting di siti, e-commerce e applicazioni JavaScript. L’implementazione personale è distinta dall’ambiente cliente MYCA. Dimostra la capacità di configurare e gestire autonomamente un intero server con stack tecnologici differenti. Un esempio concreto è AUTOCaT: l’applicazione di segmentazione video e il suo backend Strapi dedicato girano su questa VPS personale."
             }
           ],
-          "value": "Mantenere coerenza tra più applicazioni è una questione di architettura e delivery.",
-          "scope": "Nomi del cliente, prodotti e dettagli implementativi restano riservati.",
-          "diagram": "La figura rappresenta in modo astratto moduli applicativi condivisi."
+          "value": "Oggi confronterei il costo di una VPS con quello dei servizi gestiti, anche su AWS. Nel conto metterei le ore dedicate ad aggiornamenti, diagnosi e manutenzione, valutando separatamente la posta e le applicazioni.",
+          "scope": "Il diagramma riunisce due ambienti distinti, quello di MYCA e la mia VPS personale su OVHcloud.",
+          "diagram": "Segui le richieste web da NGINX ad Angular, Strapi o WordPress. Postfix, Dovecot e OpenDKIM gestiscono la posta su un percorso separato."
         }
       }
     },
@@ -1126,13 +1180,17 @@
         "Ionic",
         "Capacitor",
         "NgRx",
-        "WebSocket"
+        "WebSocket",
+        "NestJS",
+        "MySQL",
+        "MongoDB",
+        "Tailwind CSS"
       ],
       "visual": "health",
       "en": {
         "label": "FREELANCE / HEALTHCARE",
-        "title": "Pediatric clinic management",
-        "summary": "I led mobile development for Neoped / Neostar, where doctors and patients could exchange messages, schedule visits and manage prescriptions.",
+        "title": "Neoped / Neostar · Paediatric care",
+        "summary": "I led development of Neostar for doctors and patients and contributed to the web dashboard for the clinic, Neoped.",
         "role": "Mobile Application Engineer · September 2022 – June 2023",
         "challenge": "Support distinct clinical workflows, real-time communication and a white-label mobile experience.",
         "contribution": [
@@ -1140,7 +1198,7 @@
           "Developed chat, appointment scheduling, prescription workflows and notifications.",
           "Customized Ionic components using Shadow DOM techniques and implemented role-based views and multi-build theming."
         ],
-        "architecture": "Angular, Ionic, Capacitor, NgRx, Tailwind CSS and a WebSocket API; integrated with NestJS microservices.",
+        "architecture": "Angular, Ionic, Capacitor, NgRx and Tailwind CSS. All API traffic used WebSocket. The backend used NestJS microservices, Redis, MySQL and MongoDB.",
         "decisions": [
           "Clinical workflows are separated with role-based views and multi-build white-label theming.",
           "Chat, appointments, prescriptions and notifications use a WebSocket API for real-time communication.",
@@ -1173,8 +1231,8 @@
       },
       "it": {
         "label": "FREELANCE / SANITÀ",
-        "title": "Gestione di clinica pediatrica",
-        "summary": "Ho guidato lo sviluppo mobile di Neoped / Neostar, con messaggi, appuntamenti e prescrizioni per medici e pazienti.",
+        "title": "Neoped / Neostar · Pediatria",
+        "summary": "Ho guidato lo sviluppo di Neostar per medici e pazienti e contribuito alla dashboard web della clinica, Neoped.",
         "role": "Ingegnere applicazioni mobile · settembre 2022 – giugno 2023",
         "challenge": "Supportare flussi clinici distinti, comunicazione in tempo reale e un'esperienza mobile white-label.",
         "contribution": [
@@ -1182,7 +1240,7 @@
           "Ho sviluppato chat, pianificazione degli appuntamenti, flussi di prescrizione e notifiche.",
           "Ho personalizzato componenti Ionic con tecniche Shadow DOM e implementato viste per ruolo e theming multi-build."
         ],
-        "architecture": "Angular, Ionic, Capacitor, NgRx, Tailwind CSS e un'API WebSocket; integrazione con microservizi NestJS.",
+        "architecture": "Angular, Ionic, Capacitor, NgRx e Tailwind CSS. Tutte le chiamate API passavano da WebSocket. Il backend usava microservizi NestJS, Redis, MySQL e MongoDB.",
         "decisions": [
           "I flussi clinici sono separati con viste per ruolo e theming white-label multi-build.",
           "Chat, appuntamenti, prescrizioni e notifiche usano un’API WebSocket per la comunicazione in tempo reale.",
@@ -1228,14 +1286,14 @@
       "visual": "network",
       "en": {
         "label": "ENTERPRISE / BANKING",
-        "title": "Reply / banking software",
+        "title": "Reply / UniCredit risk management",
         "summary": "I worked across the Java and Angular layers of a banking application for risk management.",
         "role": "Full Stack Developer · 2017–2018",
-        "challenge": "Contribute to banking software in a structured enterprise context.",
+        "challenge": "Work across a Java application server and an Angular interface within UniCredit’s existing framework.",
         "contribution": [
-          "Full-stack application development."
+          "I worked on Java EE and Spring services and developed Angular 2 interfaces."
         ],
-        "architecture": "Java EE, Spring, Spring Boot, Oracle, WebSphere and Angular.",
+        "architecture": "Java EE, Spring Boot, XFrame and XFrame2, Oracle Database, WebSphere and Angular 2.",
         "decisions": [
           "Work within enterprise application and deployment constraints."
         ],
@@ -1254,14 +1312,14 @@
       },
       "it": {
         "label": "ENTERPRISE / BANCARIO",
-        "title": "Reply / software bancario",
+        "title": "Reply / Gestione del rischio per UniCredit",
         "summary": "Ho lavorato sul backend Java e sul frontend Angular di un’applicazione bancaria per la gestione del rischio.",
         "role": "Full Stack Developer · 2017–2018",
-        "challenge": "Contribuire a software bancario in un contesto enterprise strutturato.",
+        "challenge": "Lavorare sul server applicativo Java e sull’interfaccia Angular nel contesto dei framework già adottati da UniCredit.",
         "contribution": [
-          "Sviluppo applicativo full stack."
+          "Ho lavorato sui servizi Java EE e Spring e sviluppato interfacce in Angular 2."
         ],
-        "architecture": "Java EE, Spring, Spring Boot, Oracle, WebSphere e Angular.",
+        "architecture": "Java EE, Spring Boot, XFrame e XFrame2, Oracle Database, WebSphere e Angular 2.",
         "decisions": [
           "Operare entro i vincoli applicativi e di distribuzione enterprise."
         ],
@@ -1290,14 +1348,15 @@
         "Capacitor",
         "Angular",
         "React",
-        "NgRx"
+        "NgRx",
+        "Tailwind CSS"
       ],
       "visual": "health",
       "en": {
         "label": "FREELANCE / DIGITAL HEALTH",
         "title": "Meedox",
         "summary": "I developed mobile and web interfaces for a healthcare project using Ionic and Capacitor.",
-        "role": "Freelance developer",
+        "role": "Mobile & Frontend Developer",
         "challenge": "Contribute to software for the medical domain.",
         "contribution": [
           "Mobile and frontend development."
@@ -1323,7 +1382,7 @@
         "label": "FREELANCE / SANITÀ DIGITALE",
         "title": "Meedox",
         "summary": "Ho sviluppato interfacce mobile e web per un progetto in ambito sanitario usando Ionic e Capacitor.",
-        "role": "Sviluppatore freelance",
+        "role": "Sviluppatore mobile e frontend",
         "challenge": "Contribuire a software in ambito medicale.",
         "contribution": [
           "Sviluppo mobile e frontend."
@@ -1356,26 +1415,29 @@
         "Vue",
         "Ionic",
         "Capacitor",
+        "api.video",
+        "bunny.net",
+        "Vite",
         "Laravel",
-        "api.video"
+        "MySQL"
       ],
       "visual": "video",
       "en": {
         "label": "FREELANCE / MEDIA",
-        "title": "RTM streaming application",
-        "summary": "I coordinated the team and built web and mobile features for a video streaming service.",
-        "role": "PM · Team Lead · Developer",
-        "challenge": "Deliver a media application across web and mobile.",
+        "title": "RTM Play",
+        "summary": "I led the team and worked on the web and mobile applications for watching Radio Trasmissioni Modica live and on demand.",
+        "role": "Project Manager · Team Lead · Web & Mobile Developer",
+        "challenge": "Make live broadcasts and previously aired programmes accessible from the same interface on the web and on phones.",
         "contribution": [
-          "Project management and team coordination.",
-          "Web and mobile application development."
+          "I managed the project and coordinated the team.",
+          "I worked on the Vue and Ionic client and integrated external video services."
         ],
-        "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL and external video services.",
+        "architecture": "Vue, Vite, Ionic 6, Capacitor, Laravel 9, MySQL, api.video SDK, bunny.net.",
         "decisions": [
           "Integrate external video services."
         ],
         "detail": {
-          "context": "RTM (Radio Trasmissioni Modica) was a freelance video-streaming commission for a media organization.",
+          "context": "Live viewers want to tune in to the current broadcast. For a replay they need to choose a programme and start the corresponding video.",
           "steps": [
             {
               "title": "Cross-platform application",
@@ -1387,26 +1449,26 @@
             }
           ],
           "value": "The project brought together media services, cross-platform delivery and project coordination.",
-          "scope": "Specific streaming protocols, audience figures and production performance are not documented.",
+          "scope": "I worked on the web and mobile product. Video delivery used api.video and bunny.net.",
           "diagram": "The visual illustrates media delivery and the client application boundary."
         }
       },
       "it": {
         "label": "FREELANCE / MEDIA",
-        "title": "Applicazione streaming RTM",
-        "summary": "Ho coordinato il team e sviluppato funzionalità web e mobile per un servizio di streaming video.",
-        "role": "PM · Team Lead · Developer",
-        "challenge": "Realizzare un’applicazione media su web e mobile.",
+        "title": "RTM Play",
+        "summary": "Ho coordinato il team e sviluppato le applicazioni web e mobile per seguire le dirette di Radio Trasmissioni Modica e rivedere i programmi.",
+        "role": "Project Manager · Team Lead · Sviluppatore web e mobile",
+        "challenge": "Riunire in una sola interfaccia la diretta e i programmi già trasmessi, sul web e sul telefono.",
         "contribution": [
-          "Gestione progetto e coordinamento del team.",
-          "Sviluppo applicativo web e mobile."
+          "Ho gestito il progetto e coordinato il team.",
+          "Ho lavorato sul client Vue e Ionic e sull’integrazione dei servizi video."
         ],
-        "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL e servizi video esterni.",
+        "architecture": "Vue, Vite, Ionic 6, Capacitor, Laravel 9, MySQL, api.video SDK, bunny.net.",
         "decisions": [
           "Integrare servizi video esterni."
         ],
         "detail": {
-          "context": "RTM (Radio Trasmissioni Modica) era una commessa freelance di video streaming per una realtà media.",
+          "context": "In diretta lo spettatore vuole vedere subito cosa sta andando in onda. Per una replica deve poter scegliere una trasmissione e avviare il video corrispondente.",
           "steps": [
             {
               "title": "Applicazione cross-platform",
@@ -1418,9 +1480,13 @@
             }
           ],
           "value": "Il progetto univa servizi media, delivery cross-platform e coordinamento.",
-          "scope": "Protocolli specifici, dati di pubblico e prestazioni in produzione non sono documentati.",
+          "scope": "Ho seguito il progetto web e mobile. La distribuzione video utilizzava api.video e bunny.net.",
           "diagram": "La figura illustra il flusso media e il confine dell’app client."
         }
+      },
+      "stores": {
+        "ios": "https://apps.apple.com/it/app/rtm-play/id6479198606",
+        "android": "https://play.google.com/store/apps/details?id=com.brandificio.rtmplay"
       }
     },
     {
@@ -1433,26 +1499,30 @@
         "Vue",
         "Ionic",
         "Capacitor",
+        "Drupal API",
+        "Apple Pay",
+        "Google Pay",
+        "Vite",
         "Laravel",
-        "Drupal API"
+        "MySQL"
       ],
       "visual": "mobile",
       "en": {
-        "label": "FREELANCE / DIGITAL HEALTH",
+        "label": "FREELANCE / PROFESSIONAL EDUCATION",
         "title": "Psicologia.io",
-        "summary": "I led the team and worked on the mobile app, including API integrations and payment services.",
-        "role": "PM · Team Lead · Mobile Developer",
-        "challenge": "Integrate mobile workflows with external payment and content services.",
+        "summary": "I coordinated the team and developed the mobile app for psychologists to access professional training, including seminars and recorded lessons.",
+        "role": "Project Manager · Team Lead · Mobile Developer",
+        "challenge": "Connect a course catalogue managed in Drupal to the payment options available on each phone.",
         "contribution": [
-          "Project management and team coordination.",
-          "Mobile development and API integration."
+          "I coordinated project work and developed the mobile interface with Vue and Ionic.",
+          "I integrated the Drupal API, Apple Pay and Google Pay."
         ],
         "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL, Drupal API, Apple Pay and Google Pay.",
         "decisions": [
-          "Integrate external services with the mobile experience."
+          "Use the existing content API and integrate the payment service for each platform."
         ],
         "detail": {
-          "context": "Psicologia.io was a third-party mobile application commission within my independent consulting work.",
+          "context": "The portal hosts educational material for psychologists. The course catalogue is shared across the two app versions, while payment services differ between iOS and Android.",
           "steps": [
             {
               "title": "Mobile platform",
@@ -1464,26 +1534,26 @@
             }
           ],
           "value": "A mobile application must integrate platform-dependent payment capabilities with external content and backend services.",
-          "scope": "Specific payment flows and clinical features are not disclosed.",
+          "scope": "My responsibilities covered project management, team leadership and mobile development.",
           "diagram": "The visual separates the application, payment provider and external service layers."
         }
       },
       "it": {
-        "label": "FREELANCE / SANITÀ DIGITALE",
+        "label": "FREELANCE / FORMAZIONE PROFESSIONALE",
         "title": "Psicologia.io",
-        "summary": "Ho coordinato il team e lavorato all’app mobile, integrando API e servizi di pagamento.",
-        "role": "PM · Team Lead · Mobile Developer",
-        "challenge": "Integrare flussi mobile con servizi esterni di pagamento e contenuti.",
+        "summary": "Ho coordinato il team e sviluppato l’app per la formazione professionale degli psicologi, con seminari e lezioni registrate.",
+        "role": "Project Manager · Team Lead · Sviluppatore mobile",
+        "challenge": "Collegare il catalogo dei corsi gestito in Drupal alle opzioni di pagamento disponibili sul telefono.",
         "contribution": [
-          "Gestione progetto e coordinamento del team.",
-          "Sviluppo mobile e integrazione API."
+          "Ho coordinato il lavoro del team e sviluppato l’interfaccia mobile con Vue e Ionic.",
+          "Ho integrato le API di Drupal, Apple Pay e Google Pay."
         ],
         "architecture": "Vue, Vite, Ionic, Capacitor, Laravel, MySQL, Drupal API, Apple Pay e Google Pay.",
         "decisions": [
-          "Integrare i servizi esterni nell’esperienza mobile."
+          "Riutilizzare le API dei contenuti e integrare il servizio di pagamento di ciascuna piattaforma."
         ],
         "detail": {
-          "context": "Psicologia.io era una commessa mobile per terzi nell’ambito della consulenza indipendente.",
+          "context": "Il portale ospita materiale didattico per psicologi. Il catalogo è comune alle due versioni dell’app, mentre i servizi di pagamento cambiano tra iOS e Android.",
           "steps": [
             {
               "title": "Piattaforma mobile",
@@ -1495,9 +1565,13 @@
             }
           ],
           "value": "Un’app mobile deve integrare capacità di pagamento dipendenti dalla piattaforma con servizi backend e contenuti esterni.",
-          "scope": "Non vengono riportati flussi specifici di pagamento o funzionalità cliniche.",
+          "scope": "Ho seguito la gestione del progetto, il coordinamento tecnico e lo sviluppo mobile.",
           "diagram": "La figura distingue app, servizi di pagamento e servizi esterni."
         }
+      },
+      "stores": {
+        "ios": "https://apps.apple.com/app/id6502703546",
+        "android": "https://play.google.com/store/apps/details?id=io.psicologia.app"
       }
     },
     {
@@ -1513,7 +1587,7 @@
         "label": "CONSULTING / HEALTH & FITNESS",
         "title": "C.A.M.I.",
         "summary": "I directed the technical work to bring the centre’s fitness and health services online.",
-        "role": "Technical Director · 2020",
+        "role": "Technical Director · April – December 2020",
         "challenge": "Support digitization of an integrated motor activity center.",
         "contribution": [
           "Technical direction for service digitization."
@@ -1539,7 +1613,7 @@
         "label": "CONSULENZA / SALUTE E FITNESS",
         "title": "C.A.M.I.",
         "summary": "Ho seguito la direzione tecnica del progetto di digitalizzazione dei servizi di attività motoria e salute.",
-        "role": "Direttore tecnico · 2020",
+        "role": "Direttore tecnico · aprile – dicembre 2020",
         "challenge": "Supportare la digitalizzazione di un centro di attività motoria integrata.",
         "contribution": [
           "Direzione tecnica della digitalizzazione dei servizi."
@@ -1829,7 +1903,7 @@
         "label": "APPLIED AI / R&D",
         "title": "MastroGPT",
         "summary": "I tested and helped develop a Nuvolaris prototype that used a language model to generate and simulate circuits.",
-        "role": "Tester-Developer · 2024 · Alpha experiment",
+        "role": "Tester and developer · Feb – Apr 2024 · Alpha",
         "challenge": "Explore customized LLM outputs for circuit generation and simulation.",
         "contribution": [
           "Participated as tester-developer in the Nuvolaris MastroGPT project.",
@@ -1867,7 +1941,7 @@
         "label": "AI APPLICATA / R&S",
         "title": "MastroGPT",
         "summary": "Ho testato e contribuito a sviluppare un prototipo di Nuvolaris per generare e simulare circuiti con un modello linguistico.",
-        "role": "Tester-sviluppatore · 2024 · Esperimento alpha",
+        "role": "Tester e sviluppatore · feb – apr 2024 · Alpha",
         "challenge": "Esplorare output LLM personalizzati per la generazione e la simulazione di circuiti.",
         "contribution": [
           "Ho partecipato come tester-sviluppatore al progetto Nuvolaris MastroGPT.",
@@ -1906,73 +1980,79 @@
 
   const roles = [
     {
+      "project": "identity",
       "en": {
-        "date": "2024 – 2026",
-        "title": "Independent Software Consultant",
-        "org": "Enterprise consulting",
-        "description": "I developed frontend applications and built reusable components for enterprise teams."
+        "date": "Sep 2024 – Jun 2026",
+        "title": "Front-End Engineer",
+        "org": "Infocert",
+        "description": "I led the frontend of a B2B onboarding application and contributed to more than 20 frontend projects across digital identity, authentication, integration portals and shared libraries."
       },
       "it": {
-        "date": "2024 – 2026",
-        "title": "Consulente software indipendente",
-        "org": "Consulenza enterprise",
-        "description": "Ho sviluppato applicazioni frontend e componenti riutilizzabili per team enterprise."
+        "date": "set 2024 – giu 2026",
+        "title": "Front-End Engineer",
+        "org": "Infocert",
+        "description": "Ho guidato il frontend di un’applicazione B2B per l’onboarding e contribuito a oltre 20 progetti frontend tra identità digitale, autenticazione, portali di integrazione e librerie condivise."
       }
     },
     {
       "en": {
         "date": "May 2024 – Aug 2024",
-        "title": "Web Architecture & Backend Development Instructor",
-        "org": "Steve Jobs Academy · Catania",
-        "description": "I taught web architecture and backend development with JavaScript, Node.js and Express, including APIs and middleware."
+        "title": "Web Architecture & Backend Development",
+        "org": "ITS Steve Jobs Academy · Catania & Palermo",
+        "description": "I taught two classes, one in Catania and one in Palermo. We followed an HTTP request through an Express server, from the route that receives it through middleware to the response sent back to the client.",
+        "workshop": "Each group built a Node.js backend with a REST API. Their endpoints covered the four CRUD operations, letting a client create, read, update and delete records."
       },
       "it": {
         "date": "mag 2024 – ago 2024",
-        "title": "Docente di architettura web e sviluppo backend",
-        "org": "Steve Jobs Academy · Catania",
-        "description": "Ho insegnato architetture web e sviluppo backend con JavaScript, Node.js ed Express, dalle API ai middleware."
-      }
+        "title": "Architetture web e sviluppo backend",
+        "org": "ITS Steve Jobs Academy · Catania e Palermo",
+        "description": "Ho insegnato a due classi, una a Catania e una a Palermo. Abbiamo seguito il percorso di una richiesta HTTP in Express, dalla rotta che la riceve ai middleware, fino alla risposta che torna al client.",
+        "workshop": "Ogni gruppo ha realizzato un backend in Node.js con un’API REST. Attraverso gli endpoint, un client poteva eseguire le quattro operazioni CRUD, cioè creare, leggere, modificare ed eliminare dati."
+      },
+      "teaching": true
     },
     {
       "en": {
         "date": "Sep 2022 – Jun 2023",
         "title": "Mobile Application Engineer",
-        "org": "Neoped / Neostar project",
-        "description": "I led mobile development for a platform that helps a paediatric clinic manage its work."
+        "org": "Neoped / Neostar",
+        "description": "I led development of Neostar, the mobile app for doctors and patients, and contributed to the frontend architecture of the Neoped web platform."
       },
       "it": {
         "date": "set 2022 – giu 2023",
         "title": "Ingegnere applicazioni mobile",
-        "org": "Progetto Neoped / Neostar",
-        "description": "Ho guidato lo sviluppo mobile di una piattaforma gestionale per una clinica pediatrica."
-      }
+        "org": "Neoped / Neostar",
+        "description": "Ho guidato lo sviluppo di Neostar, l’app per medici e pazienti, e contribuito all’architettura frontend della piattaforma web Neoped."
+      },
+      "project": "health"
     },
     {
       "en": {
         "date": "Sep 2021 – Mar 2022",
         "title": "Mobile Application Engineer",
-        "org": "Carrefour applications project",
-        "description": "I worked on the customer and staff apps, including offline loyalty cards and order tracking."
+        "org": "Carrefour · B2C & B2B",
+        "description": "As the team’s sole mobile developer, I maintained the customer app and the internal apps used on store handhelds."
       },
       "it": {
         "date": "set 2021 – mar 2022",
         "title": "Ingegnere applicazioni mobile",
-        "org": "Progetto applicazioni Carrefour",
-        "description": "Ho lavorato alle app per clienti e personale, dalla carta fedeltà offline al tracciamento degli ordini."
-      }
+        "org": "Carrefour · B2C e B2B",
+        "description": "Come unico sviluppatore mobile del team ho seguito l’app per i clienti e quelle interne per i palmari dei punti vendita."
+      },
+      "project": "retail"
     },
     {
       "en": {
         "date": "Feb 2021 – Present",
         "title": "Freelance IT Engineer",
-        "org": "Selected consultancy projects",
-        "description": "I coordinated technical work for Leonardo / Bit2Win, worked as CTO and developer for MYCA and built web and mobile applications for Meedox, RTM and Psicologia.io."
+        "org": "Independent consulting",
+        "description": "I managed mobile projects for RTM Play and Psicologia.io. Other assignments include technical leadership for Leonardo / Bit2Win and responsibility for MYCA’s applications and servers."
       },
       "it": {
         "date": "feb 2021 – in corso",
         "title": "Ingegnere informatico freelance",
-        "org": "Progetti di consulenza selezionati",
-        "description": "Ho coordinato attività tecniche per Leonardo / Bit2Win e lavorato come CTO e sviluppatore per MYCA. Ho seguito progetti web e mobile per Meedox, RTM e Psicologia.io."
+        "org": "Consulenza indipendente",
+        "description": "Ho coordinato i progetti mobile RTM Play e Psicologia.io. Tra gli altri incarichi, la guida tecnica per Leonardo / Bit2Win e la gestione delle applicazioni e dei server di MYCA."
       }
     },
     {
@@ -1987,35 +2067,52 @@
         "title": "Ingegnere front-end",
         "org": "Progetto DVCI / Industry 4.0",
         "description": "Ho sviluppato dashboard industriali e componenti riutilizzabili per monitorare i macchinari in tempo reale."
-      }
+      },
+      "project": "industry"
     },
     {
       "en": {
         "date": "Oct 2018 – Feb 2021",
         "title": "Senior Full Stack Web Developer",
         "org": "OTO Travel Technology · Catania",
-        "description": "I led a web development team, reviewed code and worked on travel products, including consulting assignments for Costa Crociere and Welcome Travel Group."
+        "description": "I worked across Angular, PHP and databases, reviewed code and coordinated the team as project manager and Scrum Master.",
+        "assignments": [
+          "Costa Crociere · Catania · Oct 2018 – Oct 2019",
+          "Welcome Travel Group · Milan · Oct 2019 – Jan 2020"
+        ]
       },
       "it": {
         "date": "ott 2018 – feb 2021",
         "title": "Sviluppatore web full stack senior",
         "org": "OTO Travel Technology · Catania",
-        "description": "Ho guidato un team di sviluppo web, rivisto il codice e lavorato a prodotti per il turismo, anche in consulenza per Costa Crociere e Welcome Travel Group."
-      }
+        "description": "Ho lavorato su Angular, PHP e database, curato la revisione del codice e coordinato il team come project manager e Scrum Master.",
+        "assignments": [
+          "Costa Crociere · Catania · ott 2018 – ott 2019",
+          "Welcome Travel Group · Milano · ott 2019 – gen 2020"
+        ]
+      },
+      "project": "travel"
     },
     {
       "en": {
         "date": "Oct 2017 – Oct 2018",
         "title": "Full Stack Developer",
         "org": "Reply S.p.A. · Milan",
-        "description": "I started in risk management software for UniCredit Business Integrated Solution, working with Java EE, Spring, Oracle and Angular."
+        "description": "I developed risk management software for UniCredit Business Integrated Solution using Java EE, Spring, Oracle and Angular 2.",
+        "assignments": [
+          "UniCredit Services · Milan · Oct 2017 – Oct 2018"
+        ]
       },
       "it": {
         "date": "ott 2017 – ott 2018",
         "title": "Sviluppatore full stack",
         "org": "Reply S.p.A. · Milano",
-        "description": "Ho iniziato dal software per la gestione del rischio di UniCredit Business Integrated Solution, con Java EE, Spring, Oracle e Angular."
-      }
+        "description": "Ho sviluppato software per la gestione del rischio per UniCredit Business Integrated Solution con Java EE, Spring, Oracle e Angular 2.",
+        "assignments": [
+          "UniCredit Services · Milano · ott 2017 – ott 2018"
+        ]
+      },
+      "project": "banking"
     }
   ];
 
@@ -2035,7 +2132,7 @@
       ],
       "en": {
         "title": "Frontend Architecture",
-        "text": "I design interfaces for complex workflows, from reusable components for enterprise applications to an editor for industrial production lines.",
+        "text": "I design interfaces that people can configure themselves, from forms for digital onboarding at Infocert to industrial dashboards in DVCI.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 02  /  PARAMETRIC GEOMETRY",
@@ -2050,7 +2147,7 @@
       },
       "it": {
         "title": "Architettura frontend",
-        "text": "Progetto interfacce per operazioni complesse, dai componenti riutilizzabili per applicazioni enterprise a un editor per linee industriali.",
+        "text": "Progetto interfacce che chi le usa può configurare in autonomia, dai moduli per l’identità digitale di Infocert alle dashboard industriali di DVCI.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 02  /  GEOMETRIA PARAMETRICA",
@@ -2070,16 +2167,28 @@
       "links": [
         {
           "type": "project",
+          "id": "psicologia"
+        },
+        {
+          "type": "project",
+          "id": "rtm"
+        },
+        {
+          "type": "project",
           "id": "retail"
         },
         {
           "type": "project",
           "id": "health"
+        },
+        {
+          "type": "project",
+          "id": "meedox"
         }
       ],
       "en": {
         "title": "Mobile Engineering",
-        "text": "For hybrid apps I decide what needs to work offline and where the web interface needs access to native device features.",
+        "text": "I’ve worked on course payments, live video, offline loyalty cards and messages between doctors and patients. Each app needed a different mix of web interfaces and native device features.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 03  /  SIGNAL PROPAGATION",
@@ -2087,12 +2196,14 @@
           "Ionic",
           "Capacitor",
           "Cordova",
-          "Android / iOS"
+          "Android / iOS",
+          "Vue",
+          "Angular"
         ]
       },
       "it": {
         "title": "Ingegneria mobile",
-        "text": "Nelle app ibride valuto cosa deve funzionare senza rete e dove l’interfaccia web deve accedere alle funzioni native del dispositivo.",
+        "text": "Ho lavorato sui pagamenti per i corsi, sulle dirette video, sulla carta fedeltà offline e sui messaggi tra medici e pazienti. Per ogni app ho scelto quali funzioni affidare al dispositivo e quali gestire nell’interfaccia web.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 03  /  PROPAGAZIONE DEL SEGNALE",
@@ -2100,7 +2211,9 @@
           "Ionic",
           "Capacitor",
           "Cordova",
-          "Android / iOS"
+          "Android / iOS",
+          "Vue",
+          "Angular"
         ]
       }
     },
@@ -2122,7 +2235,7 @@
         }
       ],
       "en": {
-        "title": "Systems & Infrastructure",
+        "title": "Backend & infrastructure",
         "text": "I follow a request from the browser through NGINX to the application, then use service logs to find where it failed.",
         "meta": "Technologies",
         "related": "Related work",
@@ -2138,7 +2251,7 @@
         ]
       },
       "it": {
-        "title": "Sistemi e infrastruttura",
+        "title": "Backend e infrastruttura",
         "text": "Seguo il percorso di una richiesta dal browser all’applicazione attraverso NGINX. Se qualcosa si interrompe, uso i log dei servizi per risalire al guasto.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
@@ -2215,7 +2328,7 @@
       ],
       "en": {
         "title": "Research & Engineering",
-        "text": "I use models to predict what should happen and experiments to check it, from video filters on FPGAs to power control on a microcontroller.",
+        "text": "I use models to predict behaviour and experiments to test it. My training included analogue and digital circuits, signal analysis and network simulation with OMNeT++.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 06  /  RECURSIVE CLOCK",
@@ -2224,12 +2337,15 @@
           "ZedBoard",
           "MATLAB",
           "Simulink",
-          "C"
+          "C",
+          "Vivado",
+          "VHDL",
+          "Verilog"
         ]
       },
       "it": {
         "title": "Ricerca e ingegneria",
-        "text": "Uso i modelli per prevedere un comportamento e gli esperimenti per verificarlo, dai filtri video su FPGA al controllo dei consumi su microcontrollore.",
+        "text": "Uso i modelli per prevedere un comportamento e gli esperimenti per verificarlo. Nella mia formazione ho studiato circuiti analogici e digitali, analisi dei segnali e simulazione di reti con OMNeT++.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 06  /  CLOCK RICORSIVO",
@@ -2238,7 +2354,10 @@
           "ZedBoard",
           "MATLAB",
           "Simulink",
-          "C"
+          "C",
+          "Vivado",
+          "VHDL",
+          "Verilog"
         ]
       }
     }

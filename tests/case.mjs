@@ -94,8 +94,15 @@ class El {
   getAttribute(key) {return Object.prototype.hasOwnProperty.call(this.attrs, key) ? this.attrs[key] : null;}
   removeAttribute(key) {delete this.attrs[key];}
   append(...nodes) {
-    nodes.forEach((node) => {if (node && typeof node === 'object') node.parentElement = this;});
-    this.children.push(...nodes);
+    // append() moves an existing node when the discipline panel changes position.
+    for (const node of nodes) {
+      if (node && typeof node === 'object') {
+        const previous = node.parentElement;
+        if (previous) previous.children = previous.children.filter(child => child !== node);
+        node.parentElement = this;
+      }
+      this.children.push(node);
+    }
   }
   prepend(...nodes) {
     nodes.forEach((node) => {if (node && typeof node === 'object') node.parentElement = this;});
@@ -330,10 +337,10 @@ const mounted = boot('http://localhost/project.html?id=identity', 'project', (sa
 if (!mounted.document.querySelector('#project-demo')) fail('demo slot did not mount a registered study');
 
 const hashed = boot('http://localhost/project.html#health', 'project');
-if (text(hashed.document.querySelector('h1')) !== 'Pediatric clinic management') fail('hash url');
+if (text(hashed.document.querySelector('h1')) !== 'Neoped / Neostar · Paediatric care') fail('hash url');
 click(hashed.document.querySelector('[data-set-lang="it"]'));
 if (hashed.location.hash !== '#health' || hashed.location.search !== '?lang=it') fail('hash language ' + hashed.location.href);
-if (text(hashed.document.querySelector('h1')) !== 'Gestione di clinica pediatrica') fail('hash language render');
+if (text(hashed.document.querySelector('h1')) !== 'Neoped / Neostar · Pediatria') fail('hash language render');
 
 const legacy = boot('http://localhost/project.html?lang=it#industry', 'project');
 const target = new URL(legacy.document.querySelector('.case-demo-link').href, legacy.location);
@@ -360,7 +367,7 @@ const homeSections = ['featured-work','research-work'].map(id => home.document.g
 const previews = homeSections.flatMap(section => section.querySelectorAll('a')).filter(a => a.href.endsWith('/project-demo'));
 for (const lang of ['en', 'it']) {
   const page = boot('http://localhost/index.html?lang=' + lang, 'home');
-  for (const [section, ids] of [['featured-work', ['myca','industry','retail','leonardo','travel']], ['research-work', ['fpga','energy']]]) {
+  for (const [section, ids] of [['featured-work', ['identity','industry','retail','leonardo','travel','myca']], ['research-work', ['fpga','energy']]]) {
     const cards = page.document.getElementById(section).querySelectorAll('article');
     if (cards.length !== ids.length) fail(section + ' length');
     ids.forEach((id, i) => {
@@ -439,5 +446,32 @@ const leadership = practice.document.getElementById('discipline-tab-leadership')
 const review = practice.document.querySelectorAll('.tech-token').find((node) => node.textContent === 'Revisione del codice');
 if (!review || !/integrazione/i.test(review.getAttribute('data-tip'))) fail('italian code-review alias');
 
+const stores = {
+  psicologia: ['https://apps.apple.com/app/id6502703546', 'https://play.google.com/store/apps/details?id=io.psicologia.app'],
+  rtm: ['https://apps.apple.com/it/app/rtm-play/id6479198606', 'https://play.google.com/store/apps/details?id=com.brandificio.rtmplay']
+};
+function checkStores(root, expected) {
+  const links = root.querySelectorAll('a.store-link');
+  if (links.length !== expected.length || links.some(a => !expected.includes(a.href) || a.target !== '_blank' || !a.rel.includes('noopener'))) fail('store destinations');
+  if (new Set(links.map(a => a.href)).size !== expected.length) fail('duplicate store link');
+}
+for (const lang of ['en', 'it']) {
+  const {document} = boot('http://localhost/index.html?lang=' + lang, 'home');
+  const board = document.getElementById('discipline-board');
+  const target = document.getElementById('discipline-tab-mobile');
+  board.listeners.click.forEach(fn => fn({target}));
+  checkStores(board, Object.values(stores).flat());
+  if (board.querySelectorAll('a.text-link').length !== 5) fail('mobile case links');
+  for (const [id, urls] of Object.entries(stores)) {
+    const page = boot('http://localhost/project.html?lang=' + lang + '#' + id, 'project');
+    checkStores(page.document.querySelector('.case-intro'), urls);
+  }
+  const teaching = document.querySelectorAll('#teaching');
+  if (teaching.length !== 1 || !['Catania','Palermo','REST','CRUD','Node.js'].every(word => text(teaching[0]).includes(word))) fail('teaching entry');
+  const timeline = document.getElementById('timeline');
+  if (!['Infocert','UniCredit Services','Costa Crociere','Welcome Travel Group'].every(name => text(timeline).includes(name))) fail('assignments');
+  const identity = copy.projects.filter(p => p[lang].title.includes('Infocert'));
+  if (identity.length !== 1 || identity[0].id !== 'identity' || !identity[0][lang].contribution.join(' ').includes('rebrand')) fail('Infocert case');
+}
 if (failed) process.exit(1);
 console.log('case ok: archive, bilingual case studies, technical details and three demo links');

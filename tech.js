@@ -4,6 +4,66 @@ window.PORTFOLIO_TECH = {
     'Revisione del codice': 'Code review'
   },
   entries: {
+    'OCR': {
+      en: 'Optical character recognition converts text in document images into machine-readable text.',
+      it: 'Il riconoscimento ottico dei caratteri estrae testo dalle immagini dei documenti.'
+    },
+    'OIDC': {
+      en: 'OpenID Connect lets a client verify a user’s identity via an identity provider.',
+      it: 'OpenID Connect permette a un’app di verificare l’identità di un utente tramite un provider.'
+    },
+    'Reactive forms': {
+      en: 'Angular’s model for managing form values and validation rules in code.',
+      it: 'Il modello di Angular per gestire nel codice i valori e le regole di validazione dei moduli.'
+    },
+    'Bootstrap': {
+      en: 'A toolkit for responsive layouts and interface components.',
+      it: 'Un insieme di strumenti per layout responsive e componenti di interfaccia.'
+    },
+    'Jenkins': {
+      en: 'An automation server for tasks such as builds and releases.',
+      it: 'Un server per automatizzare attività come build e rilasci.'
+    },
+    'Kubernetes': {
+      en: 'A platform for deploying and managing containerised applications.',
+      it: 'Una piattaforma per distribuire e gestire applicazioni in container.'
+    },
+    'Helm': {
+      en: 'A package manager for applications deployed on Kubernetes.',
+      it: 'Un gestore di pacchetti per le applicazioni su Kubernetes.'
+    },
+    'Figma': {
+      en: 'A collaborative interface design and prototyping tool.',
+      it: 'Uno strumento collaborativo per progettare e prototipare interfacce.'
+    },
+    'bunny.net': {
+      en: 'A content delivery service used here for streaming video.',
+      it: 'Un servizio di distribuzione dei contenuti usato per lo streaming video.'
+    },
+    'Vite': {
+      en: 'A development server and build tool for web applications.',
+      it: 'Un server di sviluppo e uno strumento di build per le applicazioni web.'
+    },
+    'Apple Pay': {
+      en: 'Apple’s payment service for apps, websites and physical stores.',
+      it: 'Il servizio di pagamento di Apple per app, siti e negozi.'
+    },
+    'Google Pay': {
+      en: 'Google’s payment service for applications and websites.',
+      it: 'Il servizio di pagamento di Google per applicazioni e siti web.'
+    },
+    'Vivado': {
+      en: 'A suite for designing and implementing digital circuits on FPGAs.',
+      it: 'Una suite per progettare e implementare circuiti digitali su FPGA.'
+    },
+    'VHDL': {
+      en: 'A language for describing and simulating digital hardware.',
+      it: 'Un linguaggio per descrivere e simulare circuiti digitali.'
+    },
+    'Verilog': {
+      en: 'A hardware description language used to model digital logic.',
+      it: 'Un linguaggio di descrizione hardware per modellare la logica digitale.'
+    },
     ZedBoard: {
       en: 'The development board used to test video filters in software and programmable logic.',
       it: 'La scheda usata per provare i filtri video in software e su logica programmabile.'

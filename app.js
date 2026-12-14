@@ -88,6 +88,19 @@ function renderProjects() {
   const empty=document.querySelector('#archive-empty');if(empty)empty.hidden=visible!==0;
   const search=document.querySelector('#project-search');if(search)search.setAttribute('placeholder',t('archive.search'));
 }
+function storeLinks(project) {
+  const group = el('div', 'store-links');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', t('project.stores') + ' · ' + project[lang].title);
+  for (const [platform, label] of [['ios', 'App Store · iOS'], ['android', 'Google Play · Android']]) {
+    const link = makeLink(label, project.stores[platform], 'store-link');
+    link.setAttribute('aria-label', label + ' · ' + project[lang].title);
+    link.append(el('span', 'store-arrow', '↗'));
+    group.append(link);
+  }
+  return group;
+}
+
 function projectActions(project) {
   const actions = el('div', 'feature-actions');
   const link = makeLink(t('project.view'), projectHref(project.id), 'feature-link', false);
@@ -345,6 +358,7 @@ function renderProjectPage() {
   rule.setAttribute('aria-hidden', 'true');
   kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
   intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t('case.stack')), stackLine(project.tags));
+  if (project.stores) intro.append(storeLinks(project));
   if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
     // Query ids can jump with #project-demo. Fragment ids must keep the slug or the redirect loses the case.
     const demoHref = new URLSearchParams(location.search).has('id') ? '#project-demo' : projectHref(project.id, 'project-demo');
@@ -438,7 +452,26 @@ function renderRoles() {
     const text = role[lang];
     const row = el('article', 'role');
     const details = el('div');
+    if (role.teaching) {
+      row.id = 'teaching';
+      row.classList.add('teaching');
+      details.append(el('p', 'index teaching-label', t('teaching.label')));
+    }
     details.append(el('h3', '', text.title), el('p', 'org', text.org), el('p', '', text.description));
+    if (text.workshop) {
+      details.append(el('h4', 'index', t('teaching.course')), el('p', '', text.workshop));
+    }
+    if (text.assignments) {
+      const assignments = listOf(text.assignments);
+      assignments.setAttribute('aria-label', t('assignments'));
+      details.append(assignments);
+    }
+    if (role.project) {
+      const project = projects.find(p => p.id === role.project);
+      const link = makeLink(t('case.openWork') + ' ↗', projectHref(role.project), 'text-link', false);
+      link.setAttribute('aria-label', t('case.openWork') + ' · ' + project[lang].title);
+      details.append(link);
+    }
     row.append(el('time', '', text.date), details);
     timeline.append(row);
   });
@@ -503,6 +536,7 @@ function fillStage(stage) {
       open.href = projectHref(project.id);
       open.setAttribute('aria-label', fill(t('project.viewLabel'), {title: project[lang].title}));
       item.append(open);
+      if (project.stores) item.append(storeLinks(project));
     } else item.append(makeLink(link[lang], link.href));
     list.append(item);
   });

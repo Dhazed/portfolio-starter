@@ -665,7 +665,7 @@
     stroke(s,'M'+(x+6)+' '+(y+h)+'v8M'+(x+w-6)+' '+(y+h)+'v8','ink');
   }
   function infrastructureAtlas(){
-    const s=atlas('infrastructure','01 / SELF-MANAGED INFRASTRUCTURE','MYCA + PERSONAL VPS');
+    const s=atlas('infrastructure','06 / SELF-MANAGED INFRASTRUCTURE','MYCA + PERSONAL VPS');
     rect(s,32,56,816,376,'boundary',2);
     textAt(s,48,78,'DEBIAN / VPS','eyebrow');
     const rows=[
@@ -942,9 +942,35 @@
       stroke(s,'M178 145H253V245H378M178 344H253V245M502 245H650','signal');stroke(s,'M253 145V344','ink');
     }return s;
   }
+  function onboardingAtlas(){
+    const s=atlas('identity','01 / DIGITAL ONBOARDING','DESKTOP / MOBILE / DESKTOP');
+    // One session, three interaction points. Illustrative flow only.
+    for(const x of [154,726]){
+      rect(s,x-106,108,212,137,'screen',6);
+      stroke(s,'M'+(x-106)+' 222h212M'+x+' 245v16m-38 0h76');
+      for(const y of [146,165,184])stroke(s,'M'+(x+2)+' '+y+'h76','quiet');
+    }
+    symbol(s,'file',78,140,46);
+    symbol(s,'card',646,140,46,true);
+    rect(s,382,76,116,197,'selected',14);
+    stroke(s,'M418 91h44M418 258h44','signal');
+    symbol(s,'camera',410,139,60,true);
+    stroke(s,'M260 166H382m-10 -7l10 7 -10 7M498 166H620m-10 -7l10 7 -10 7','signal');
+    textAt(s,321,147,'QR','eyebrow','middle');
+    textAt(s,559,147,'STATUS','eyebrow','middle');
+    const stages=[[154,'Start','Dynamic form'],[440,'Capture','Camera / OCR'],[726,'Resume','Review / signature']];
+    stages.forEach(([x,title,sub])=>{
+      textAt(s,x,307,title,'label','middle');
+      textAt(s,x,330,sub,'small','middle');
+      stroke(s,'M'+x+' 350v44','quiet');
+      dot(s,x,394,true);
+    });
+    stroke(s,'M154 394H726','signal');
+    textAt(s,440,434,'SHARED FORM STATE   /   ROLES   /   LANGUAGE   /   THEME','eyebrow','middle');
+    return s;
+  }
   function domainAtlas(id,base){
     const map={
-      identity:['APPLICATION ENGINEERING','SHARED MODULES',['layers','code','monitor'],['Components','Integration','Applications']],
       leonardo:['04 / ENTERPRISE CUSTOMIZATION','TECHNICAL COORDINATION',['gear','users','code'],['Existing platform','Client requirements','Delivery']],
       banking:['BANKING SOFTWARE','RISK MANAGEMENT',['bank','code','database'],['Application','Services','Oracle']],
       meedox:['DIGITAL HEALTH','MOBILE / FRONTEND',['heart','phone','layers'],['Medical context','Mobile UI','State']],
@@ -978,7 +1004,8 @@
   function project(id,projectId) {
     if(projectId==='metallens'||projectId==='fpga')return hardwareAtlas(id,projectId==='fpga');
     if(projectId==='rtm')return videoAtlas(id,true);
-    if(['identity','leonardo','banking','meedox','psicologia','cami','concurrent'].includes(projectId))return domainAtlas(projectId,id);
+    if(projectId==='identity')return onboardingAtlas();
+    if(['leonardo','banking','meedox','psicologia','cami','concurrent'].includes(projectId))return domainAtlas(projectId,id);
     const draw=projectPlates[id]||identityPlate;
     return draw();
   }
