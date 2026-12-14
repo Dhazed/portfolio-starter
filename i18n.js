@@ -654,7 +654,8 @@
           "value": "The decisive question at checkout was simple. If the phone loses signal right now, what still works? That is why the loyalty barcode had to be available on the device.",
           "scope": "The diagrams show how I connected native features and web content in the hybrid apps.",
           "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
-        }
+        },
+        "storeNote": "These links open the current Carrefour Italia customer app. My work in 2021–2022 also covered internal apps for store staff."
       },
       "it": {
         "label": "RETAIL / B2C E B2B",
@@ -695,7 +696,12 @@
           "value": "La domanda utile alla cassa era molto concreta. Se il telefono perde la rete proprio adesso, quali funzioni restano disponibili? Da lì è nata la scelta di tenere il codice a barre sul dispositivo.",
           "scope": "I diagrammi illustrano il collegamento tra funzioni native e contenuti web nelle app ibride.",
           "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
-        }
+        },
+        "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro risale al 2021–2022 e comprendeva anche le app interne per i punti vendita."
+      },
+      "stores": {
+        "ios": "https://apps.apple.com/it/app/carrefour-italia/id1496016087",
+        "android": "https://play.google.com/store/apps/details?id=it.carrefour.mycarrefour&hl=it"
       }
     },
     {
@@ -1179,7 +1185,7 @@
       "en": {
         "label": "FREELANCE / HEALTHCARE",
         "title": "Neoped / Neostar · Paediatric care",
-        "summary": "Doctors and patients use Neostar for messages, appointments and prescriptions. The clinic manages the service through Neoped on the web.",
+        "summary": "In 2022–2023 Neostar was the app doctors and patients used for messages, appointments and prescriptions. Neoped was the clinic’s web dashboard.",
         "role": "Mobile Application Engineer · September 2022 – June 2023",
         "challenge": "Support distinct clinical workflows, real-time communication and a white-label mobile experience.",
         "contribution": [
@@ -1221,7 +1227,7 @@
       "it": {
         "label": "FREELANCE / SANITÀ",
         "title": "Neoped / Neostar · Pediatria",
-        "summary": "Neostar permette a medici e pazienti di scambiarsi messaggi, fissare appuntamenti e gestire prescrizioni. La clinica usa Neoped per amministrare il servizio dal web.",
+        "summary": "Tra il 2022 e il 2023 Neostar era l’app per medici e pazienti, con messaggi, appuntamenti e prescrizioni. Neoped era il gestionale web della clinica.",
         "role": "Ingegnere applicazioni mobile · settembre 2022 – giugno 2023",
         "challenge": "Supportare flussi clinici distinti, comunicazione in tempo reale e un'esperienza mobile white-label.",
         "contribution": [
@@ -1303,6 +1309,7 @@
       "tags": [
         "Ionic",
         "Capacitor",
+        "Push notifications",
         "Angular",
         "React",
         "NgRx",
@@ -1311,23 +1318,30 @@
       "visual": "health",
       "en": {
         "label": "FREELANCE / DIGITAL HEALTH",
-        "title": "Meedox",
-        "summary": "My role on Meedox, a healthcare project, covered both web and mobile interfaces.",
+        "title": "Meedox / Medication reminders",
+        "summary": "How many tablets are left in the medicine cabinet? When is the next dose due? I built the Meedox screens for checking supplies and following a treatment schedule on a phone.",
         "role": "Mobile & Frontend Developer",
         "contribution": [
-          "I used NgRx and Redux for state management and Tailwind CSS to style components."
+          "I built the medicine cabinet and treatment screens in Ionic and used Capacitor to connect reminders to the phone’s native push notifications.",
+          "My web and mobile frontend work used Angular and React, with NgRx and Redux for state management and Tailwind CSS for styling."
         ],
-        "brief": "The project combined Angular and React interfaces with a mobile application built using Ionic and Capacitor."
+        "brief": "Caregivers can switch to a family member’s profile, find a document in their history and review the day’s treatment schedule. The medicine cabinet shows supplies on hand. The calendar lists medicines and scheduled times.",
+        "storeNote": "Google Play shows the current app. This case describes my work on an earlier version."
       },
       "it": {
         "label": "FREELANCE / SANITÀ DIGITALE",
-        "title": "Meedox",
-        "summary": "Meedox è un progetto sanitario per cui ho sviluppato interfacce web e mobile.",
+        "title": "Meedox / Farmaci e promemoria",
+        "summary": "Quante compresse restano nell’armadietto? Quando è prevista la prossima dose? Per Meedox ho sviluppato le schermate che permettono di controllare le scorte e seguire le terapie dal telefono.",
         "role": "Sviluppatore mobile e frontend",
         "contribution": [
-          "Per la gestione dello stato ho usato NgRx e Redux, per lo stile dei componenti Tailwind CSS."
+          "Le schermate dell’armadietto e delle terapie erano realizzate in Ionic. Con Capacitor ho collegato i promemoria alle notifiche push del telefono.",
+          "Sul frontend web e mobile lavoravo con Angular e React. Per lo stato delle interfacce usavo NgRx e Redux, per lo stile Tailwind CSS."
         ],
-        "brief": "Il progetto comprendeva interfacce in Angular e React e un’app mobile realizzata con Ionic e Capacitor."
+        "brief": "Chi si prende cura di un familiare può consultare il suo profilo, ritrovare un documento nello storico e controllare le terapie del giorno. L’armadietto mostra le scorte disponibili. Il calendario riunisce i farmaci e gli orari delle assunzioni.",
+        "storeNote": "Google Play mostra l’app attuale. Il mio contributo riguarda una versione precedente."
+      },
+      "stores": {
+        "android": "https://play.google.com/store/apps/details?id=com.meedox.caregivers&hl=it"
       }
     },
     {
@@ -1395,7 +1409,7 @@
       "en": {
         "label": "FREELANCE / PROFESSIONAL EDUCATION",
         "title": "Psicologia.io",
-        "summary": "Psychologists use Psicologia.io to attend seminars and replay recorded lessons on their phones. I led the mobile team.",
+        "summary": "I led the mobile team for Psicologia.io. The app let psychologists attend seminars and replay recorded lessons on their phones.",
         "role": "Project Manager · Team Lead · Mobile Developer",
         "contribution": [
           "I managed the project and developed the client with Vue, Vite, Ionic 6 and Capacitor.",
@@ -1406,17 +1420,13 @@
       "it": {
         "label": "FREELANCE / FORMAZIONE PROFESSIONALE",
         "title": "Psicologia.io",
-        "summary": "Con Psicologia.io gli psicologi possono seguire seminari e rivedere lezioni registrate dal telefono. Guidavo il team che sviluppava l’app.",
+        "summary": "Per Psicologia.io guidavo il team mobile. L’app permetteva agli psicologi di seguire seminari e rivedere lezioni registrate dal telefono.",
         "role": "Project Manager · Team Lead · Sviluppatore mobile",
         "contribution": [
           "Alla gestione del progetto affiancavo lo sviluppo del client con Vue, Vite, Ionic 6 e Capacitor.",
           "Per i contenuti ho integrato le API di Drupal, per i pagamenti Apple Pay e Google Pay. Il backend usava Laravel 9 e MySQL."
         ],
         "brief": "L’app doveva riunire i contenuti di Drupal e due servizi di pagamento diversi, uno per ciascuna piattaforma mobile."
-      },
-      "stores": {
-        "ios": "https://apps.apple.com/app/id6502703546",
-        "android": "https://play.google.com/store/apps/details?id=io.psicologia.app"
       }
     },
     {
@@ -1966,7 +1976,11 @@
       "links": [
         {
           "type": "project",
-          "id": "psicologia"
+          "id": "retail"
+        },
+        {
+          "type": "project",
+          "id": "meedox"
         },
         {
           "type": "project",
@@ -1974,20 +1988,16 @@
         },
         {
           "type": "project",
-          "id": "retail"
-        },
-        {
-          "type": "project",
           "id": "health"
         },
         {
           "type": "project",
-          "id": "meedox"
+          "id": "psicologia"
         }
       ],
       "en": {
         "title": "Mobile Engineering",
-        "text": "A loyalty card needs to work at the checkout without a signal. A payment needs access to services on the phone. Constraints like these guide my choice of which features belong in native code.",
+        "text": "At Carrefour, the loyalty card had to work without a signal. In Meedox, reminders had to reach caregivers beyond the app screen. Both projects involved connecting web interfaces to native phone features.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 03  /  SIGNAL PROPAGATION",
@@ -2002,7 +2012,7 @@
       },
       "it": {
         "title": "Ingegneria mobile",
-        "text": "Alla cassa, la carta fedeltà deve funzionare anche senza rete. Per un pagamento, invece, l’app deve dialogare con i servizi del telefono. È da vincoli come questi che decido cosa affidare alla parte nativa.",
+        "text": "Alla cassa di Carrefour la carta fedeltà doveva funzionare anche senza rete. In Meedox i promemoria dovevano raggiungere chi segue la terapia anche fuori dall’app. In entrambi i casi ho integrato l’interfaccia web con le funzioni native del telefono.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 03  /  PROPAGAZIONE DEL SEGNALE",

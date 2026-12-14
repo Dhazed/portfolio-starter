@@ -399,6 +399,8 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .credentials p + p { margin-top:.5rem; }
 .store-links { display:flex; flex-wrap:wrap; gap:.45rem; margin:.6rem 0 1rem; }
 .case-intro .store-links { margin:1.35rem 0 0; }
+.feature-copy .store-links { margin:1.15rem 0 0; }
+.case-intro .store-note { max-width:54ch; margin-top:.75rem; color:var(--ink-quiet); font-size:.85rem; line-height:1.5; }
 .store-link {
   display:inline-flex; align-items:center; gap:.55rem;
   min-height:44px; padding:.55rem .75rem; border:1px solid var(--ink);

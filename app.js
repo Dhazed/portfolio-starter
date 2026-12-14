@@ -95,7 +95,9 @@ function storeLinks(project) {
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', t('project.stores') + ' · ' + project[lang].title);
   for (const [platform, label] of [['ios', 'App Store · iOS'], ['android', 'Google Play · Android']]) {
-    const link = makeLink(label, project.stores[platform], 'store-link');
+    const url = project.stores[platform];
+    if (!url) continue;
+    const link = makeLink(label, url, 'store-link');
     link.setAttribute('aria-label', label + ' · ' + project[lang].title);
     link.append(el('span', 'store-arrow', '↗'));
     group.append(link);
@@ -143,6 +145,7 @@ function renderSelection(target, section) {
       content.append(techLine((text.tags || project.tags).slice(0, 6), '/', 'feature-tech'));
     }
     content.append(projectActions(project));
+    if (project.stores) content.append(storeLinks(project));
     card.append(figure, content);
     target.append(card);
   });
@@ -360,7 +363,10 @@ function renderProjectPage() {
   rule.setAttribute('aria-hidden', 'true');
   kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
   intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t(text.teams ? 'case.areas' : 'case.stack')), stackLine(text.tags || project.tags));
-  if (project.stores) intro.append(storeLinks(project));
+  if (project.stores) {
+    intro.append(storeLinks(project));
+    if (text.storeNote) intro.append(el('p', 'store-note', text.storeNote));
+  }
   if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
     // Query ids can jump with #project-demo. Fragment ids must keep the slug or the redirect loses the case.
     const demoHref = new URLSearchParams(location.search).has('id') ? '#project-demo' : projectHref(project.id, 'project-demo');

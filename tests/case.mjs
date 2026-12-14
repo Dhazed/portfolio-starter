@@ -458,7 +458,8 @@ const review = practice.document.querySelectorAll('.tech-token').find((node) => 
 if (!review || !/integrazione/i.test(review.getAttribute('data-tip'))) fail('italian code-review alias');
 
 const stores = {
-  psicologia: ['https://apps.apple.com/app/id6502703546', 'https://play.google.com/store/apps/details?id=io.psicologia.app'],
+  retail: ['https://apps.apple.com/it/app/carrefour-italia/id1496016087', 'https://play.google.com/store/apps/details?id=it.carrefour.mycarrefour&hl=it'],
+  meedox: ['https://play.google.com/store/apps/details?id=com.meedox.caregivers&hl=it'],
   rtm: ['https://apps.apple.com/it/app/rtm-play/id6479198606', 'https://play.google.com/store/apps/details?id=com.brandificio.rtmplay']
 };
 function checkStores(root, expected) {
@@ -472,10 +473,19 @@ for (const lang of ['en', 'it']) {
   const target = document.getElementById('discipline-tab-mobile');
   board.listeners.click.forEach(fn => fn({target}));
   checkStores(board, Object.values(stores).flat());
+  checkStores(document.querySelector('.feature-retail'), stores.retail);
   if (board.querySelectorAll('a.text-link').length !== 5) fail('mobile case links');
-  for (const [id, urls] of Object.entries(stores)) {
+  for (const [id, urls] of Object.entries({...stores, psicologia: [], health: []})) {
     const page = boot('http://localhost/project.html?lang=' + lang + '#' + id, 'project');
-    checkStores(page.document.querySelector('.case-intro'), urls);
+    const intro = page.document.querySelector('.case-intro');
+    checkStores(intro, urls);
+    if (['retail','meedox'].includes(id) && !intro.querySelector('.store-note')) fail('missing version note ' + id);
+    if (id === 'meedox') {
+      const body = text(page.document.querySelector('article.case')).toLowerCase();
+      for (const term of ['ionic','capacitor','push',lang === 'it' ? 'armadietto' : 'medicine cabinet']) {
+        if (!body.includes(term)) fail('Meedox feature ' + term);
+      }
+    }
   }
   const teaching = document.querySelectorAll('#teaching');
   if (teaching.length !== 1 || !['Catania','Palermo','REST','CRUD','Node.js'].every(word => text(teaching[0]).includes(word))) fail('teaching entry');

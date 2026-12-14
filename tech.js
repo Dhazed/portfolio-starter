@@ -8,6 +8,10 @@ window.PORTFOLIO_TECH = {
     'Revisione del codice': 'Code review'
   },
   entries: {
+    'Push notifications': {
+      en: 'Phone notifications that let a reminder appear outside the app.',
+      it: 'Notifiche del telefono che rendono visibile un promemoria anche fuori dall’app.'
+    },
     'Frontend architecture': {
       en: 'Deciding how applications and shared components fit together and evolve.',
       it: 'Come organizzare le applicazioni e i componenti condivisi per farli evolvere nel tempo.'

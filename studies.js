@@ -959,11 +959,39 @@
     }
     return s;
   }
+  function medicationAtlas(){
+    const s=atlas('health','MEEDOX / MEDICATION','MOBILE INTERFACE');
+    // Functional sketch with illustrative stock levels, no patient records.
+    const panels=[[38,'Medicine cabinet'],[326,'Daily schedule'],[614,'Push reminder']];
+    for(const [x,title] of panels)textAt(s,x+114,421,title,'label','middle');
+    rect(s,38,109,228,254,'screen',8);
+    for(const [i,length] of [102,57,79].entries()){
+      const y=157+i*77;
+      rect(s,59,y-18,38,36,'surface',4);
+      stroke(s,'M69 '+y+'h18m-9 -9v18','ink');
+      stroke(s,'M120 '+(y-5)+'h120','quiet');
+      rect(s,120,y+6,length,6,'selected',2);
+    }
+    rect(s,326,109,228,254,'screen',8);
+    symbol(s,'calendar',419,125,42,true);
+    stroke(s,'M348 183H532M363 208V320','quiet');
+    for(const y of [213,264,315]){
+      dot(s,363,y,y===264);
+      stroke(s,'M382 '+y+'H520',y===264?'signal':'quiet');
+    }
+    stroke(s,'M554 264H650m-10 -7 10 7 -10 7','signal');
+    rect(s,650,91,156,288,'screen',18);
+    stroke(s,'M706 107H750M706 362H750','ink');
+    symbol(s,'heart',706,144,44);
+    rect(s,663,227,130,74,'selected',8);
+    symbol(s,'medical',673,247,34,true);
+    stroke(s,'M717 256H779M717 272H756','ink');
+    return s;
+  }
   function domainAtlas(id,base){
     const map={
       leonardo:['04 / ENTERPRISE CUSTOMIZATION','TECHNICAL COORDINATION',['gear','users','code'],['Existing platform','Client requirements','Delivery']],
       banking:['BANKING SOFTWARE','RISK MANAGEMENT',['bank','code','database'],['Application','Services','Oracle']],
-      meedox:['DIGITAL HEALTH','MOBILE / FRONTEND',['heart','phone','layers'],['Medical context','Mobile UI','State']],
       psicologia:['MOBILE INTEGRATION','THIRD-PARTY SERVICES',['phone','card','file'],['Mobile app','Payments','Content API']],
       cami:['HEALTH AND FITNESS','SERVICE DIGITIZATION',['activity','users','clipboard'],['Physical service','Coordination','Digital workflow']],
       concurrent:['CONCURRENT CHAT','C / SOCKETS / THREADS',['monitor','server','network'],['Clients','Socket server','Synchronization']]
@@ -995,7 +1023,8 @@
     if(projectId==='metallens'||projectId==='fpga')return hardwareAtlas(id,projectId==='fpga');
     if(projectId==='rtm')return videoAtlas(id,true);
     if(projectId==='identity')return identityAtlas();
-    if(['leonardo','banking','meedox','psicologia','cami','concurrent'].includes(projectId))return domainAtlas(projectId,id);
+    if(projectId==='meedox')return medicationAtlas();
+    if(['leonardo','banking','psicologia','cami','concurrent'].includes(projectId))return domainAtlas(projectId,id);
     const draw=projectPlates[id]||identityPlate;
     return draw();
   }
