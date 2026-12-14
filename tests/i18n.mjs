@@ -82,9 +82,6 @@ if (!app.includes('studies.project') || !app.includes('is-filtered') || app.incl
 if (!html.includes('id="featured-work"') || !html.includes('id="project-grid"') || !html.includes('id="project-search"')) fail('featured and archive markup');
 if (html.includes('case-dialog') || html.includes('<dialog')) fail('case study dialog should be gone');
 
-if (failed) process.exit(1);
-console.log(`i18n ok: ${enKeys.length} strings, ${projects.length} projects, ${roles.length} roles, ${disciplines.length} disciplines`);
-
 // Both pages must keep a usable, anonymous navigation before JavaScript runs.
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const casePage = fs.readFileSync(path.join(root, 'project.html'), 'utf8');
@@ -108,3 +105,6 @@ for (const lang of ['en', 'it']) {
     }
   }
 }
+
+if (failed) process.exit(1);
+console.log(`i18n ok: ${enKeys.length} strings, ${projects.length} projects, ${roles.length} roles, ${disciplines.length} disciplines`);
