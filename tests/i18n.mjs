@@ -33,12 +33,21 @@ for(const mode of ['harmonic','orbital','flow','wave','chaos'])for(const lang of
 
 const fields = ['label', 'title', 'summary', 'role'];
 for (const project of projects) {
-  const specific = project.en.brief ? ['brief'] : ['challenge', 'architecture'];
+  const specific = project.en.brief ? ['brief'] : project.en.teams ? ['architecture'] : ['challenge', 'architecture'];
   for (const field of [...fields, ...specific]) {
     if (!project.en[field] || !project.it[field]) fail(project.id + ' ' + field);
   }
-  if (project.en.contribution.length !== project.it.contribution.length) fail(project.id + ' contribution length');
-  if (project.en.contribution.some(s => !s) || project.it.contribution.some(s => !s)) fail(project.id + ' empty contribution');
+  if (project.en.teams || project.it.teams) {
+    for (const lang of ['en','it']) {
+      const teams = project[lang].teams;
+      if (teams?.length !== 2 || teams.some(team => !team.title || !team.work?.length || team.work.some(line => !line))) {
+        fail(project.id + ' missing team contributions in ' + lang);
+      }
+    }
+  } else {
+    if (project.en.contribution.length !== project.it.contribution.length) fail(project.id + ' contribution length');
+    if (project.en.contribution.some(s => !s) || project.it.contribution.some(s => !s)) fail(project.id + ' empty contribution');
+  }
   if (project.en.brief) {
     if (project.en.detail || project.it.detail) fail(project.id + ' duplicated narrative');
     continue;

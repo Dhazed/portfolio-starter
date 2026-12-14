@@ -316,6 +316,10 @@ window.PORTFOLIO_TECH = {
       en: 'A framework for interfaces made of components and reactive state.',
       it: 'Un framework per interfacce fatte di componenti e stato reattivo.'
     },
+    Polling: {
+      en: 'The browser asks the service for updates at regular intervals while a request is pending.',
+      it: 'Il browser verifica a intervalli regolari se ci sono aggiornamenti per una richiesta in attesa.'
+    },
     WebSocket: {
       en: 'A connection that stays open so both sides can push messages.',
       it: 'Una connessione che resta aperta, così entrambe le parti possono inviare messaggi.'

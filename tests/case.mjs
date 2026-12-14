@@ -279,7 +279,11 @@ for (const project of copy.projects) {
     const brief = ['banking','leonardo','meedox','cami','psicologia','rtm'].includes(project.id);
     const expectedHeadings = brief
       ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
-      : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : headings[lang];
+      : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
+    if (project.id === 'identity') {
+      const titles = lang === 'it' ? ['Innovation / DemoPortal', 'Identity / SPID e IdP'] : ['Innovation / DemoPortal', 'Identity / SPID and IdP'];
+      expectedHeadings.splice(0, 2, ...titles);
+    }
     if (h2.join('|') !== expectedHeadings.join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
     const figure = document.querySelector('figure');
@@ -476,8 +480,24 @@ for (const lang of ['en', 'it']) {
   if (teaching.length !== 1 || !['Catania','Palermo','REST','CRUD','Node.js'].every(word => text(teaching[0]).includes(word))) fail('teaching entry');
   const timeline = document.getElementById('timeline');
   if (!['Infocert','UniCredit Services','Costa Crociere','Welcome Travel Group'].every(name => text(timeline).includes(name))) fail('assignments');
+  const archiveSearch = document.getElementById('project-search');
+  for (const term of ['DemoPortal', 'SPID', 'IdP', 'passwordless', 'OTP', 'Angular 21', 'rebrand']) {
+    archiveSearch.value = term;
+    archiveSearch.listeners.input[0]();
+    const found = document.querySelectorAll('article.project').some(row => !row.hidden && row.dataset.id === 'identity');
+    if (!found) fail('Infocert search ' + lang + ' ' + term);
+  }
   const identity = copy.projects.filter(p => p[lang].title.includes('Infocert'));
-  if (identity.length !== 1 || identity[0].id !== 'identity' || !identity[0][lang].contribution.join(' ').includes('rebrand')) fail('Infocert case');
+  if (identity.length !== 1 || identity[0].id !== 'identity') fail('Infocert case');
+  const study = boot('http://localhost/project.html?lang=' + lang + '#identity', 'project');
+  const story = text(study.document.querySelector('.case'));
+  const sole = lang === 'it' ? 'unico ingegnere frontend' : 'sole frontend engineer';
+  for (const phrase of [sole, '2024 – 2026', '20', 'Innovation', 'Identity', 'SPID', 'IdP', 'rebrand', 'passwordless', 'OTP', 'SMS', 'email', 'WebSocket', 'polling', 'Angular', '14', '21']) {
+    if (!story.includes(phrase)) fail('Infocert scope ' + phrase + ' ' + lang);
+  }
+  if (!story.includes('QR / App approval') || !story.includes('One-time passcode')) fail('sign-in paths');
+  const job = copy.roles.find(r => r.project === 'identity')[lang];
+  if (job.date !== '2024 – 2026' || !job.description.includes('20')) fail('Infocert timeline');
 }
 if (failed) process.exit(1);
 console.log('case ok: archive, bilingual case studies, technical details and three demo links');

@@ -71,7 +71,8 @@ function renderProjects() {
   archiveProjects.forEach((p,i)=>{
     const text=p[lang],card=el('article','project archive-row');
     card.dataset.id=p.id;card.dataset.categories=p.category.join(' ');
-    const searchText=[text.title,text.summary,text.role,text.label,...p.tags].join(' ').toLowerCase();
+    const teamWork = text.teams?.flatMap(team => [team.title, ...team.work]) || [];
+    const searchText = [text.title, text.summary, text.role, text.label, ...p.tags, ...teamWork, text.architecture].join(' ').toLowerCase();
     card.hidden = browsing
       ? !archiveExpanded && i >= archiveLimit
       : (filter !== 'all' && !p.category.includes(filter)) || !searchText.includes(query);
@@ -379,11 +380,17 @@ function renderProjectPage() {
     reading.append(el('p','index',t('case.diagram')),el('p','',detail.diagram));
     narrative.append(overview,reading);
   }
-  story.append(
-    text.brief ? caseBlock(t('case.context'), el('p', '', text.brief))
-               : caseBlock(t('case.challenge'), el('p', '', text.challenge)),
-    caseBlock(t('case.contribution'), listOf(text.contribution))
-  );
+  if (text.teams) {
+    for (const team of text.teams) {
+      story.append(caseBlock(team.title, listOf(team.work)));
+    }
+  } else {
+    story.append(
+      text.brief ? caseBlock(t('case.context'), el('p', '', text.brief))
+                 : caseBlock(t('case.challenge'), el('p', '', text.challenge)),
+      caseBlock(t('case.contribution'), listOf(text.contribution))
+    );
+  }
   if (detail) {
     const technical = el('details', 'case-technical');
     technical.open = Boolean(expanded);
