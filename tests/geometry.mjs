@@ -202,5 +202,62 @@ for (const id of ['harmonic','orbital','flow','wave','chaos']) {
   if(JSON.stringify(idle.parameters)===JSON.stringify(animated.parameters))fail(id+' stale animated parameters');
   if(hot.parameters.some(p=>typeof p[1]==='number'&&!Number.isFinite(p[1])))fail(id+' nonfinite parameter');
 }
+
+// Exercise the mounted figure, including model changes while motion is reduced.
+vm.runInNewContext(fs.readFileSync(path.join(root, 'i18n.js'), 'utf8'), sandbox);
+const win = sandbox.window;
+const {ui} = win.PORTFOLIO_COPY;
+function element(attrs = {}) {
+  return {
+    listeners: {}, classList: {toggle(){}, remove(){}},
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    removeEventListener(type) { delete this.listeners[type]; },
+    getAttribute(key) { return attrs[key]; },
+    setAttribute(key, value) { attrs[key] = String(value); }
+  };
+}
+const reduced = {...element(), matches: true};
+const coarse = {...element(), matches: false};
+const document = {...element(), documentElement: {lang: 'it'}};
+Object.assign(win, element(), {document, innerHeight: 800, matchMedia: q => q.includes('reduced-motion') ? reduced : coarse});
+Object.assign(sandbox, {document, navigator: {}, performance: {now: () => 10},
+  getComputedStyle: () => ({getPropertyValue: () => ''}), requestAnimationFrame: () => 1, cancelAnimationFrame(){}});
+const rect = () => ({width: 400, height: 400, left: 0, top: 0});
+const choices = Object.keys(api.models).map(id => element({'data-geometry-choice': id}));
+const description = element(), caption = element(), hint = element();
+const context = {save(){}, restore(){}, setLineDash(){}, beginPath(){}, moveTo(){}, lineTo(){},
+  arc(){}, stroke(){}, fill(){}, setTransform(){}, clearRect(){}};
+const nodes = {'.hero-caption': caption, '.hero-hint': hint, '[data-geometry-description]': description};
+const plate = {...element({'data-geometry-model':'harmonic'}), getBoundingClientRect: rect,
+  querySelector: key => nodes[key], querySelectorAll: key => key === '[data-geometry-choice]' ? choices : []};
+nodes['canvas.living-canvas'] = {parentNode: plate, getContext: () => context, getBoundingClientRect: rect};
+const session = api.mount(plate);
+if (!hint.hidden || !session.getState().reduced) fail('reduced motion ignored');
+for (const button of choices) {
+  const id = button.getAttribute('data-geometry-choice');
+  button.listeners.click();
+  if (plate.getAttribute('data-geometry-model') !== id || button.getAttribute('aria-pressed') !== 'true'
+      || choices.filter(b => b.getAttribute('aria-pressed') === 'true').length !== 1) fail('model selection ' + id);
+  for (const lang of ['en', 'it']) {
+    document.documentElement.lang = lang;
+    api.syncLabels();
+    const key = id === 'harmonic' ? 'hero.figure' : 'hero.figure.' + id;
+    if (description.textContent !== ui[lang]['hero.explain.' + id] || caption.textContent !== ui[lang][key]) fail('caption ' + lang + ' ' + id);
+  }
+}
+reduced.matches = false;
+reduced.listeners.change();
+if (hint.hidden || hint.textContent !== ui.it['hero.hint']) fail('pointer hint');
+coarse.matches = true;
+coarse.listeners.change();
+if (hint.hidden || hint.textContent !== ui.it['hero.hintTouch']) fail('touch hint');
+const tap = {pointerType:'touch', button:0, clientX:120, clientY:180};
+plate.listeners.pointerdown(tap);
+plate.listeners.pointerup(tap);
+if (session.getState().state !== 'perturbed') fail('touch impulse');
+session.reset();
+if (session.getState().state !== 'running') fail('interaction reset');
+session.destroy();
+
 if (failed) process.exit(1);
 console.log('geometry ok: ' + seen.size + ' daily fields, blend and damping stable');

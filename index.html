@@ -56,35 +56,24 @@
         <div class="hero-plate" data-geometry-model="harmonic">
           <canvas class="living-canvas" aria-hidden="true"></canvas>
         </div>
-        <p class="visually-hidden" data-geo="live" aria-live="polite"></p>
         <figcaption class="living-explanation">
-          <div class="hero-telemetry" aria-hidden="true">
-            <p class="telemetry-row">
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.system">System</span> <span class="telemetry-value" data-geo="system">001</span></span>
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.seed">Seed</span> <span class="telemetry-value" data-geo="seed">------</span></span>
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.phase">Phase</span> <span class="telemetry-value" data-geo="phase">0.00</span></span>
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.energy">Energy</span> <span class="telemetry-value" data-geo="energy">0.00</span></span>
-              <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
-            </p>
-            <p class="telemetry-row">
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Reduced motion</span></span>
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.input">Input</span> <span class="telemetry-value" data-geo="input">Idle</span></span>
-            </p>
-          </div>
-          <div class="hero-models" role="group" data-i18n-aria="hero.model.label" aria-label="Geometry">
+          <div class="hero-models" role="group" data-i18n-aria="hero.model.label" aria-label="Choose a mathematical model">
             <button type="button" class="model-choice" data-geometry-choice="harmonic" aria-pressed="true" data-i18n="hero.model.harmonic">Harmonic</button>
             <button type="button" class="model-choice" data-geometry-choice="orbital" aria-pressed="false" data-i18n="hero.model.orbital">Orbital</button>
             <button type="button" class="model-choice" data-geometry-choice="flow" aria-pressed="false" data-i18n="hero.model.flow">Flow</button>
             <button type="button" class="model-choice" data-geometry-choice="wave" aria-pressed="false" data-i18n="hero.model.wave">Wave</button>
             <button type="button" class="model-choice" data-geometry-choice="chaos" aria-pressed="false" data-i18n="hero.model.chaos">Chaos</button>
           </div>
-          <div class="hero-footnote">
-            <span class="hero-caption" data-i18n="hero.figure">FIG. 01  /  HARMONIC FIELD</span>
-            <div class="hero-controls">
-              <p class="hero-hint" data-i18n="hero.hint" hidden>Move the mouse · Click to perturb</p>
-            </div>
+          <div class="hero-footnote" aria-live="polite" aria-atomic="true">
+            <span class="hero-caption" data-i18n="hero.figure">FIG. 01 / SUM OF HARMONICS</span>
+            <p class="model-description" data-geometry-description data-i18n="hero.explain.harmonic">Two oscillations combine to vary the radius of each curve. One completes five cycles per turn, the other three.</p>
           </div>
-          <div class="model-explanation"><p class="model-description" data-i18n="hero.explain.title">Living Geometry</p><p data-i18n="hero.explain.connection">Sometimes I write code just to see an equation take shape. Pick a model and see how it responds.</p><p class="model-description" data-geometry-description data-i18n="hero.explain.harmonic">The superposition of sinusoidal functions generates complex geometric shapes from simple mathematical rules.</p></div>
+          <p class="hero-hint" data-i18n="hero.hint" hidden>Move the pointer to bend the lines · Click to send a ripple</p>
+          <div class="model-explanation">
+            <h2 data-i18n="hero.explain.title">Why these figures?</h2>
+            <p data-i18n="hero.explain.connection">I like making my calculations visible. Here, code turns equations into curves. At university, my model predicted which appliance would switch off first during an overload. To check the prediction, I just had to watch the LEDs in the model house I’d built.</p>
+            <a class="text-link" data-project-link="energy" href="project.html#energy/project-demo"><span data-i18n="hero.explain.demo">Change priorities in the simulation</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </figcaption>
       </figure>
     </section>
