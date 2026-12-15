@@ -133,7 +133,7 @@
       "hero.explain.flow": "Imagine a tiny arrow at every point. Each line follows the direction of those arrows, one step at a time.",
       "hero.explain.wave": "The orange line is equidistant from both sources. Along each neighbouring curve, the difference between the two distances stays constant.",
       "hero.explain.chaos": "The orange trace follows the Lorenz equations. A tiny change at the start can lead to a very different path later on.",
-      "hero.explain.connection": "I like making my calculations visible. Here, code turns equations into curves. At university, my model predicted which appliance would switch off first during an overload. To check the prediction, I just had to watch the LEDs in the model house I’d built.",
+      "hero.explain.connection": "I’m fascinated by how a handful of equations can produce such different shapes. Switch models and watch the code redraw the curves in real time.",
       "case.context": "Context",
       "case.workflow": "How it works",
       "case.value": "Engineering perspective",
@@ -142,7 +142,7 @@
       "case.preview": "Try the demo ↗",
       "case.technical": "Architecture, decisions and implementation",
       "case.try": "Explore the interactive model ↘",
-      "hero.explain.title": "Why these figures?",
+      "hero.explain.title": "Five interactive mathematical models",
       "nav.research": "Research",
       "nav.archive": "Archive",
       "hero.motivation": "My favourite moment is watching a system do exactly what I predicted on paper.",
@@ -172,8 +172,7 @@
       "assignments": "Consulting assignments",
       "case.areas": "Responsibilities",
       "case.maintenance": "Security, upgrades and releases",
-      "case.maintenanceSteps": "Engineering work",
-      "hero.explain.demo": "Change priorities in the simulation"
+      "case.maintenanceSteps": "Engineering work"
     },
     "it": {
       "skip": "Vai al contenuto",
@@ -305,7 +304,7 @@
       "hero.explain.flow": "Immagina una piccola freccia in ogni punto. Ogni linea segue, passo dopo passo, la direzione indicata dalle frecce.",
       "hero.explain.wave": "La linea arancione è equidistante dalle due sorgenti. Su ogni curva vicina, la differenza tra le distanze resta costante.",
       "hero.explain.chaos": "La traccia arancione segue le equazioni di Lorenz. Una piccola variazione all’inizio può cambiare molto il percorso successivo.",
-      "hero.explain.connection": "Mi piace rendere visibile ciò che calcolo. Qui il codice trasforma le equazioni in curve. All’università il mio modello prevedeva quale elettrodomestico si sarebbe spento per primo in caso di sovraccarico. Per verificarlo bastava guardare i LED sul plastico che avevo costruito.",
+      "hero.explain.connection": "Mi affascina vedere come poche equazioni possano generare forme così diverse. Cambia modello e osserva come il codice ridisegna le curve in tempo reale.",
       "case.context": "Contesto",
       "case.workflow": "Come funziona",
       "case.value": "Considerazioni tecniche",
@@ -314,7 +313,7 @@
       "case.preview": "Prova la demo ↗",
       "case.technical": "Architettura, scelte e sviluppo",
       "case.try": "Esplora il modello interattivo ↘",
-      "hero.explain.title": "Perché queste figure?",
+      "hero.explain.title": "Cinque modelli matematici interattivi",
       "nav.research": "Ricerca",
       "nav.archive": "Archivio",
       "hero.motivation": "Il momento che preferisco è vedere un sistema fare esattamente quello che avevo previsto sulla carta.",
@@ -344,8 +343,7 @@
       "assignments": "Incarichi di consulenza",
       "case.areas": "Responsabilità",
       "case.maintenance": "Sicurezza, aggiornamenti e rilasci",
-      "case.maintenanceSteps": "Interventi tecnici",
-      "hero.explain.demo": "Cambia le priorità nella simulazione"
+      "case.maintenanceSteps": "Interventi tecnici"
     }
   };
 

@@ -168,9 +168,8 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .hero .model-choice{font:500 11px/1.3 var(--mono);min-height:36px;padding:.4rem .65rem;border:1px solid var(--grid)}
 .hero .model-choice[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 .model-description,.model-explanation p{font-size:.94rem;line-height:1.55;text-wrap:pretty}
-.model-explanation{border-top:1px solid var(--grid);padding-top:.85rem;margin-top:.85rem}
+.model-explanation{margin-bottom:.85rem}
 .model-explanation h2{font:500 1.18rem/1.25 var(--display);letter-spacing:-.025em;margin-bottom:.35rem}
-.model-explanation .text-link{padding-block:.25rem;margin-top:.25rem}
 .case-narrative-shell{padding-block:2.6rem 0}
 .case-narrative{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(2rem,5vw,5rem);border-bottom:1px solid var(--grid);padding-bottom:2.4rem}
 .case-narrative .index,.case-walkthrough>.index,.case-perspective>.index,.case-boundary>.index{display:block;color:#a53617;font-size:12px;margin-bottom:1rem}
