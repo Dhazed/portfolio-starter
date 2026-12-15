@@ -3,13 +3,13 @@
    --ink-quiet carries small text so it stays readable on paper. */
 :root {
   color-scheme: light;
-  --paper: #EFEEE8;
+  --paper: #EEE7D4;
   --ink: #171717;
   --orange: #CE4C29;
   --graphite: #85847E;
   --grid: #CCCAC2;
   --ink-quiet: #3A3A38;
-  --well: #E4E2DA;
+  --well: #EEE7D4;
   --display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   --sans: Inter, "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;

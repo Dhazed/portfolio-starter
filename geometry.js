@@ -744,16 +744,13 @@
       const f1y = field.cy - ay * field.unit * spec.gap + shift * py;
       const f2x = field.cx + ax * field.unit * spec.gap - shift * px;
       const f2y = field.cy + ay * field.unit * spec.gap - shift * py;
-      const f3x = field.cx + px * field.unit * spec.gap * 0.82 + ax * field.unit * 0.06;
-      const f3y = field.cy + py * field.unit * spec.gap * 0.82 + ay * field.unit * 0.06;
       const lambda = field.unit * spec.waveK * 0.2 * (1 + 0.035 * Math.sin(frame.motion * spec.rateB + spec.phase0));
       drawAxes(ctx, frame);
       ctx.save();
       ctx.strokeStyle = frame.theme.graphite;
       ctx.lineWidth = 0.5;
       ctx.setLineDash([2, 4.5]);
-      [f1x, f2x, f3x].forEach((sx, index) => {
-        const sy = index === 0 ? f1y : (index === 1 ? f2y : f3y);
+      [[f1x, f1y], [f2x, f2y]].forEach(([sx, sy]) => {
         for (let ring = 1; ring <= 2; ring += 1) {
           ctx.beginPath();
           ctx.arc(sx, sy, lambda * ring * 0.95, 0, Math.PI * 2);
@@ -765,16 +762,12 @@
         '|‖q−f₁‖ − ‖q−f₂‖| = |m| λ',
         'a = |m|λ/2 ; b = √(c²−a²)',
         'x = ±a cosh u ; y = b sinh u'
-      ], [['λ₁₂', lambda, 'px'], ['λ₂₃', lambda * 0.92, 'px'], ['c₁₂', Math.hypot(f2x-f1x,f2y-f1y)/2, 'px'], ['α', axis, 'rad']]);
+      ], [['λ', lambda, 'px'], ['c', Math.hypot(f2x - f1x, f2y - f1y) / 2, 'px'], ['α', axis, 'rad']]);
       const half = (spec.curveCount - 1) / 2;
       for (let order = -half; order <= half; order += 1) {
         drawFringe(ctx, frame, f1x, f1y, f2x, f2y, order, lambda, order === 0);
       }
-      for (let order = -2; order <= 2; order += 1) {
-        if (order === 0) continue;
-        drawFringe(ctx, frame, f2x, f2y, f3x, f3y, order, lambda * 0.92, false);
-      }
-      const foci = [[f1x, f1y], [f2x, f2y], [f3x, f3y]];
+      const foci = [[f1x, f1y], [f2x, f2y]];
       let hot = -1;
       if (frame.energy > 0.15 && frame.pointerActive) {
         let best = Infinity;
@@ -945,9 +938,6 @@
     dict = {
       hint: t('hero.hint'),
       hintTouch: t('hero.hintTouch'),
-      activateLabel: t('hero.activateLabel'),
-      pauseLabel: t('hero.pauseLabel'),
-      resetLabel: t('hero.resetLabel'),
       running: t('hero.state.running'),
       perturbed: t('hero.state.perturbed'),
       recovering: t('hero.state.recovering'),
@@ -1003,10 +993,6 @@
     const inputNode = nodes.querySelector('[data-geo="input"]');
     const liveNode = nodes.querySelector('[data-geo="live"]');
     const hintNode = nodes.querySelector('.hero-hint');
-    const pauseBtn = nodes.querySelector('[data-geometry-action="pause"]');
-    const resetBtn = nodes.querySelector('[data-geometry-action="reset"]');
-    const playIcon = pauseBtn ? pauseBtn.querySelector('.icon-play') : null;
-    const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
     const caption = nodes.querySelector('.hero-caption');
     const explanation = nodes.querySelector('[data-geometry-description]');
     const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
@@ -1014,7 +1000,7 @@
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
     let systemReduced = reducedMedia.matches;
-    let userChoice = null;
+    let userChoice = 'run';
     let dead = false;
     let onScreen = true;
     let pageVisible = !document.hidden;
@@ -1457,7 +1443,6 @@
       presence = 0;
       pointer.inside = false;
       impulses.clear();
-      lastMath = -Infinity;
       render();
       publish(performance.now(), true);
     }
@@ -1470,19 +1455,6 @@
         hintNode.hidden = !on;
         if (on) hintNode.textContent = coarseMedia.matches ? words.hintTouch : words.hint;
       }
-      if (pauseBtn) {
-        pauseBtn.setAttribute('aria-pressed', String(on));
-        pauseBtn.setAttribute('aria-label', on ? words.pauseLabel : words.activateLabel);
-        if (playIcon) {
-          if (on) playIcon.setAttribute('hidden', '');
-          else playIcon.removeAttribute('hidden');
-        }
-        if (pauseIcon) {
-          if (on) pauseIcon.removeAttribute('hidden');
-          else pauseIcon.setAttribute('hidden', '');
-        }
-      }
-      if (resetBtn) resetBtn.setAttribute('aria-label', words.resetLabel);
       const figureKey = shownModel.id === 'orbital' ? words.figureOrbital
         : shownModel.id === 'flow' ? words.figureFlow
           : shownModel.id === 'wave' ? words.figureWave
@@ -1589,8 +1561,6 @@
       });
     }
     if (coarseMedia.addEventListener) listen(coarseMedia, 'change', syncLabels);
-    if (pauseBtn) listen(pauseBtn, 'click', () => setPaused(engaged()));
-    if (resetBtn) listen(resetBtn, 'click', resetInteraction);
     if (choiceButtons && choiceButtons.length) {
       for (let i = 0; i < choiceButtons.length; i += 1) {
         const button = choiceButtons[i];
@@ -1612,7 +1582,6 @@
         start();
       }
       plate.setAttribute('data-geometry-model', next.id);
-      lastMath = -Infinity;
       syncLabels();
       render();
     }
