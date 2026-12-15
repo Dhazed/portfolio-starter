@@ -1,5 +1,5 @@
 /* Editorial engineering notebook — paper, ink, signal. */
-:root{--paper:#eee7d4;--ink:#171717;--orange:#ce4c29;--grid:#c9c7bd;--well:#eee7d4;--header:68px}
+:root{--paper:#eee7d4;--ink:#171717;--orange:#ce4c29;--grid:#c9c7bd;--well:#e3dbc5;--header:68px}
 html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{width:min(1360px,calc(100% - 112px));margin-inline:auto}
 .header{border-bottom:1px solid var(--grid)} .brand{font-family:var(--mono);letter-spacing:-.02em;font-size:12px}
 #nav-links{gap:1.7rem} .header .nav-contact{border-bottom:1px solid var(--orange)}
