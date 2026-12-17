@@ -17,7 +17,7 @@ if (indexHtml.includes('<dialog') || indexHtml.includes('case-dialog')) fail('ho
 if (!projectHtml.includes('data-page="project"') || !projectHtml.includes('demos.js')) fail('project page shell');
 if (!appSource.includes('function projectHref') || !appSource.includes('function renderProjectPage') || !appSource.includes('function renderDemo')) fail('case page renderer');
 if (/showModal|openCase|case-dialog/.test(appSource)) fail('modal case studies are still wired');
-if (!demoSource.includes('PORTFOLIO_DEMOS={energy,myca,industry}')) fail('expected interactive studies');
+if (!demoSource.includes('PORTFOLIO_DEMOS')) fail('expected interactive studies');
 if (/dialog|\.tags\b|\.no-scroll/.test(cssSource)) fail('dialog or badge styles remain');
 
 function matches(node, sel) {
@@ -261,7 +261,7 @@ function click(node) {
 
 const copy = boot('http://localhost/project.html?id=identity', 'project').sandbox.PORTFOLIO_COPY;
 const headings = Object.fromEntries(['en','it'].map(lang=>[lang,['case.challenge','case.contribution','case.architecture','case.decisions','case.related'].map(k=>copy.ui[lang][k])]));
-const demoIds=['energy','myca','industry'];
+const demoIds=['energy','myca','industry','retail','identity','fpga'];
 
 for (const project of copy.projects) {
   for (const lang of ['en', 'it']) {
@@ -282,7 +282,7 @@ for (const project of copy.projects) {
       : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
     if (project.id === 'identity') {
       const titles = lang === 'it' ? ['Innovation / Portale demo', 'Identity / SPID e identità digitale'] : ['Innovation / Demo portal', 'Identity / SPID and digital identity'];
-      expectedHeadings.splice(0, 2, ...titles);
+      expectedHeadings.splice(1, 2, ...titles);
     }
     if (h2.join('|') !== expectedHeadings.join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
@@ -335,7 +335,7 @@ const switched = boot('http://localhost/project.html?id=retail', 'project');
 click(switched.document.querySelector('[data-set-lang="it"]'));
 if (switched.location.search !== '?id=retail&lang=it') fail('language drop ' + switched.location.search);
 if (text(switched.document.querySelector('h1')) !== 'Applicazioni mobile Carrefour') fail('language render');
-if (switched.document.querySelector('#project-demo')) fail('language switch mounted a demo');
+if (!switched.document.querySelector('.store-preview')) fail('language switch lost the retail demo');
 click(switched.document.querySelector('[data-set-lang="en"]'));
 if (switched.location.search !== '?id=retail') fail('english url ' + switched.location.search);
 if (text(switched.document.querySelector('h1')) !== 'Carrefour mobile applications') fail('english render');
@@ -519,4 +519,4 @@ for (const lang of ['en', 'it']) {
   if (job.date !== '2024 – 2026' || !job.description.includes('20')) fail('Infocert timeline');
 }
 if (failed) process.exit(1);
-console.log('case ok: archive, bilingual case studies, technical details and three demo links');
+console.log('case ok: archive, bilingual case studies, technical details and six demo links');

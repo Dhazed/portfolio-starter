@@ -35,6 +35,30 @@ for(const lang of ['en','it']){
  check(buttons.length===8,'extended infrastructure switches');
  buttons[5].fire('click');check(textOf(system).includes(lang==='it'?'Bloccata: PHP-FPM':'Blocked: PHP-FPM'),'PHP runtime failure affects commerce');
  buttons[7].fire('click');check(textOf(system).includes(lang==='it'?'Bloccata: OpenDKIM':'Blocked: OpenDKIM'),'DKIM signing dependency');
+ const map=all(system,n=>n.tagName==='svg'&&n.attrs.class==='service-map')[0];
+ check(all(map,n=>n.tagName==='path'&&n.attrs.class==='down').length===4,'affected routes appear on the map');
+ system.querySelector('.secondary').fire('click');
+ check(all(map,n=>n.attrs.class==='down').length===0,'restoring services clears outages');
+ const retail=new Node('main'); demos.retail(retail,{lang});
+ const toggles=all(retail,n=>n.className==='lab-toggle');
+ toggles[0].fire('click'); toggles[1].fire('click');
+ check(textOf(retail).includes('10%') && textOf(retail).includes('0000') && textOf(retail).includes(lang==='it'?'in attesa':'waiting'),'store scenarios');
+ toggles[1].fire('click');
+ check(!textOf(retail).includes('10%'),'leaving beacon range');
+ const id=new Node('main');demos.identity(id,{lang});
+ const boxes=all(id,n=>n.tagName==='input');
+ check(boxes[1].disabled && !boxes[2].disabled,'initial required fields');
+ boxes[0].checked=true;boxes[0].fire('change');
+ all(id,n=>n.className==='lab-toggle')[1].fire('click');
+ check(id.querySelector('.flow-result').className.includes('complete'),'optional signature');
+ id.querySelector('.lab-toggle').fire('click');
+ check(!boxes[1].disabled && !id.querySelector('.flow-result').className.includes('complete'),'company rules');
+ const fpga=new Node('main'); demos.fpga(fpga,{lang});
+ const range=fpga.querySelector('input');
+ for(const us of [662,663,664]) {
+  range.value=String(us);range.fire('input');
+  check(fpga.querySelector('.flow-result').className.includes('complete')===(us>663),'strict published threshold '+us);
+ }
  const plant=new Node('main');demos.industry(plant,{lang});
  const firstPalette=all(plant,n=>n.className==='plant-palette')[0];
  firstPalette.children[2].fire('click');
@@ -56,4 +80,4 @@ for(const lang of ['en','it']){
  const tabs=all(host,n=>n.className==='instrument-tab');tabs[1].fire('click');
  check(tabs[1].getAttribute('aria-pressed')==='true','interference model selectable');
 }
-console.log('interactive: three system demos and parametric instrument respond in both languages');
+console.log('interactive: six demos and parametric instrument respond in both languages');
