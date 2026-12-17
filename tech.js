@@ -300,6 +300,10 @@ window.PORTFOLIO_TECH = {
       en: 'Parallel paths of execution inside a single process.',
       it: 'Percorsi di esecuzione paralleli dentro un solo processo.'
     },
+    Beacon: {
+      en: 'A small radio transmitter. A nearby phone can detect its signal to display a relevant store offer.',
+      it: 'Un piccolo trasmettitore. Un telefono nelle vicinanze può rilevarne il segnale e mostrare un’offerta del punto vendita.'
+    },
     TypeScript: {
       en: 'JavaScript with declared types, checked before the code runs.',
       it: 'JavaScript con tipi dichiarati, verificati prima dell’esecuzione.'

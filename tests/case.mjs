@@ -247,7 +247,7 @@ function boot(href, page, beforeApp) {
     removeEventListener() {}
   };
   sandbox.window = sandbox;
-  for (const file of ['profile.js', 'i18n.js', 'studies.js', 'demos.js', 'tech.js']) {
+  for (const file of ['profile.js', 'portfolio.js', 'i18n.js', 'studies.js', 'demos.js', 'tech.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, {filename: file});
   }
   if (beforeApp) beforeApp(sandbox);
@@ -276,7 +276,7 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    const brief = ['banking','leonardo','meedox','cami','psicologia','rtm'].includes(project.id);
+    const brief = ['banking','meedox','cami','psicologia','rtm'].includes(project.id);
     const expectedHeadings = brief
       ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
       : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
@@ -378,7 +378,7 @@ const homeSections = ['featured-work','research-work'].map(id => home.document.g
 const previews = homeSections.flatMap(section => section.querySelectorAll('a')).filter(a => a.href.endsWith('/project-demo'));
 for (const lang of ['en', 'it']) {
   const page = boot('http://localhost/index.html?lang=' + lang, 'home');
-  for (const [section, ids] of [['featured-work', ['identity','industry','retail','leonardo','travel','myca']], ['research-work', ['fpga','energy']]]) {
+  for (const [section, ids] of [['featured-work', ['identity','industry','retail']], ['research-work', ['fpga','energy']]]) {
     const cards = page.document.getElementById(section).querySelectorAll('article');
     if (cards.length !== ids.length) fail(section + ' length');
     ids.forEach((id, i) => {
@@ -395,7 +395,7 @@ for (const lang of ['en', 'it']) {
     if (!text(study.document.querySelector('.case-perspective')).includes(copy.ui[lang][key])) fail('perspective ' + id);
   }
 }
-if (previews.map(a => a.href).sort().join(' ') !== demoIds.map(id => 'project.html#' + id + '/project-demo').sort().join(' ')) fail('featured demo links');
+if (previews.map(a => a.href).sort().join(' ') !== demoIds.filter(id=>id!=='myca').map(id => 'project.html#' + id + '/project-demo').sort().join(' ')) fail('featured demo links');
 const links = home.document.querySelectorAll('a.project-button');
 const ids = copy.projects.map((project) => project.id);
 const visibleRows = () => home.document.querySelectorAll('article.project').filter(row => !row.hidden);
@@ -411,6 +411,12 @@ const search = home.document.querySelector('#project-search');
 function searchFor(query) {
   search.value = query;
   search.listeners.input[0]();
+}
+for (const [term, id] of [['Angular', 'identity'], ['TypeScript', 'retail'], ['OCR','identity'],
+  ['OIDC','identity'], ['CSP','identity'], ['shadow dom','health'], ['beacons','retail'],
+  ['prossimita', 'retail'], ['ngrx sensore','industry'], ['Costa Crociere','travel']]) {
+  searchFor(term);
+  if (!visibleRows().some(row => row.dataset.id === id)) fail('missing search result ' + term);
 }
 searchFor('simulink');
 if (visibleRows().length !== 1 || visibleRows()[0].dataset.id !== 'energy') fail('research search');

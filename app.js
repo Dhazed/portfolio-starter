@@ -55,10 +55,26 @@ const archiveProjects = [
 ];
 const timeline = document.querySelector('#timeline');
 const contact = document.querySelector('#contact-links');
+function normalizeSearch(value) {
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-_/’']/g, ' ');
+}
+function searchableText(value) {
+  if (typeof value === 'string') return value;
+  return Object.values(value || {}).map(searchableText).join(' ');
+}
+const searchIndex = new Map(projects.map(p => {
+  const role = roles.find(r => r.project === p.id);
+  const fields = [p.en, p.it, p.tags, role?.en, role?.it];
+  return [p.id, {
+    content: normalizeSearch(searchableText(fields)),
+    topics: normalizeSearch(searchableText(copy.topics[p.id]))
+  }];
+}));
 function renderProjects() {
   hideTechTip();
   const filter=document.querySelector('.filter.active')?.dataset.filter||'all';
-  const query=(document.querySelector('#project-search')?.value||'').trim().toLowerCase();
+  const query = normalizeSearch(document.querySelector('#project-search')?.value || '').trim();
+  const terms = query.split(/\s+/);
   const browsing = filter === 'all' && !query;
   grid.classList.toggle('is-filtered', !browsing);
   if (archiveToggle) {
@@ -72,15 +88,18 @@ function renderProjects() {
     const text=p[lang],card=el('article','project archive-row');
     card.dataset.id=p.id;card.dataset.categories=p.category.join(' ');
     const tags = text.tags || p.tags;
-    const teamWork = text.teams?.flatMap(team => [team.title, ...team.work]) || [];
-    const searchText = [text.title, text.summary, text.role, text.label, ...tags, ...teamWork, text.architecture, text.detail?.context].join(' ').toLowerCase();
+    const index = searchIndex.get(p.id);
+    const related = terms.filter(word => !index.content.includes(word));
     card.hidden = browsing
       ? !archiveExpanded && i >= archiveLimit
-      : (filter !== 'all' && !p.category.includes(filter)) || !searchText.includes(query);
+      : (filter !== 'all' && !p.category.includes(filter)) || related.some(word => !index.topics.includes(word));
     if(!card.hidden) visible++;
     const link=el('a','project-button',text.title);link.href=projectHref(p.id);link.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
     const body=el('div','archive-name');
     const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.summary));
+    if (related.length && !card.hidden) {
+      body.append(el('p','topic-match', t('archive.topic') + ' · ' + related.join(' ')));
+    }
     const role=el('div','archive-role');role.append(el('p','project-meta',text.role),techLine(tags.slice(0,4),'·','archive-tech'));
     const arrow = el('span', 'archive-arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');

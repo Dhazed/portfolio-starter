@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = {window: {}, console};
+vm.runInNewContext(fs.readFileSync(path.join(root, 'portfolio.js'), 'utf8'), sandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'i18n.js'), 'utf8'), sandbox, {filename: 'i18n.js'});
 const {ui, projects, roles, disciplines} = sandbox.window.PORTFOLIO_COPY;
 let failed = 0;
