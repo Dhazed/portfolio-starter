@@ -4,6 +4,16 @@
 
   const ui = {
     "en": {
+      "case.zoom": "Enlarge diagram",
+      "case.zoomReset": "Fit diagram",
+      "lab.retail": "Offline loyalty & proximity",
+      "lab.retail.text": "Turn off the network and approach a simulated in-store beacon.",
+      "lab.identity": "Dynamic onboarding",
+      "lab.identity.text": "Change the identity workflow and test field validation with sample data.",
+      "lab.fpga": "FPGA energy model",
+      "lab.fpga.text": "Explore the effect of idle time on energy consumption.",
+      "work.more": "Also explore Neoped / Neostar: white-label applications, WebSocket communication and Shadow DOM.",
+      "work.more.link": "Explore Neoped / Neostar ↗",
       "nav.profile": "Profile",
       "nav.contact": "Contact ↗",
       "archive.open": "Browse all projects ↗",
@@ -199,6 +209,16 @@
       "case.maintenanceSteps": "Engineering work"
     },
     "it": {
+      "case.zoom": "Ingrandisci diagramma",
+      "case.zoomReset": "Adatta diagramma",
+      "lab.retail": "Carta fedeltà e prossimità",
+      "lab.retail.text": "Disattiva la rete e avvicinati a un beacon simulato.",
+      "lab.identity": "Onboarding dinamico",
+      "lab.identity.text": "Modifica il flusso di identità e prova la validazione con dati di esempio.",
+      "lab.fpga": "Modello energetico FPGA",
+      "lab.fpga.text": "Esplora l’effetto del tempo di inattività sul consumo energetico.",
+      "work.more": "Scopri anche Neoped / Neostar: applicazioni white-label, comunicazione WebSocket e Shadow DOM.",
+      "work.more.link": "Esplora Neoped / Neostar ↗",
       "nav.profile": "Profilo",
       "nav.contact": "Scrivimi ↗",
       "archive.open": "Esplora tutti i progetti ↗",

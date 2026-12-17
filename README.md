@@ -14,7 +14,7 @@ From the repository root, run `python3 -m http.server 5173` (or `py -m http.serv
 - [FPGA experiment](http://localhost:5173/project.html?lang=it#fpga)
 - [Embedded control demo](http://localhost:5173/project.html?lang=it#energy/project-demo)
 
-The language switch remembers the choice in local storage when available. Project links use URL fragments so local redirects can preserve the project ID. The older query-based links still work.
+The language switch remembers the choice in local storage when available. Project links use dedicated `case-<id>.html` pages with crawlable English fallback content and social title/description. Legacy `project.html#id` and `project.html?id=id` links still work. Run `node scripts/generate-cases.mjs` after editing `portfolio.js` or `project.html`.
 
 ## Content and layout
 

@@ -415,3 +415,16 @@ body[data-page="archive"] .archive-section{padding-block:clamp(2rem,5vw,5rem)}
 body[data-page="geometry"] .hero.shell{min-height:70vh}
 [data-contact-nav][hidden]{display:none!important}
 @media(max-width:700px){.archive-invite{align-items:flex-start;flex-direction:column}.geometry-actions{align-items:flex-start}.motion-toggle{font-size:.875rem}}
+
+/* v5 case pages: zoom without widening the viewport. */
+.case-visual .diagram-zoom{display:block;margin:0 0 .75rem auto;color:inherit;border:1px solid currentColor;padding:.45rem .75rem;min-height:44px;font:500 .85rem var(--sans)}
+.case-visual.is-zoomed .case-visual-frame{overflow-x:auto;max-width:100%}
+.case-spread .case-visual.is-zoomed .case-visual-frame .study{min-width:760px;max-height:none;width:100%;height:auto}
+.case-spread .case-visual.is-portrait.is-zoomed .case-visual-frame .study{min-width:540px}
+.static-case{padding-block:3rem;max-width:80ch}
+.static-case h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.04;margin:1rem 0}
+.static-case h2{font-size:1.65rem;line-height:1.2;margin:2rem 0 .75rem}
+.featured-more{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--grid)}
+.featured-more p{max-width:64ch}
+body[data-page="archive"] .editorial-heading h1{font-size:clamp(2.5rem,5vw,4.15rem);line-height:1}
+@media(max-width:700px){.featured-more{align-items:flex-start;flex-direction:column}}

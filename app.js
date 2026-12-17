@@ -32,9 +32,7 @@ function projectHref(id, hash = '') {
   if (lang === 'it') params.set('lang', 'it');
   const query = params.toString();
   const extra = String(hash || '').replace(/^#/, '');
-  // The id stays in the fragment. `serve` redirects project.html and drops the query string.
-  const fragment = extra ? encodeURIComponent(id) + '/' + extra : encodeURIComponent(id);
-  return 'project.html' + (query ? '?' + query : '') + '#' + fragment;
+  return 'case-' + encodeURIComponent(id) + '.html' + (query ? '?' + query : '') + (extra ? '#' + extra : '');
 }
 function refreshHomeLinks() {
   document.querySelectorAll('[data-page-link]').forEach(a => {a.href = pageHref(a.getAttribute('data-page-link'), '');});
@@ -319,6 +317,8 @@ function stackLine(tags) {
   return techLine(tags, '·', 'case-stack');
 }
 function currentProject() {
+  const fixed = document.body.dataset.project;
+  if (fixed) return projects.find(project => project.id === fixed) || null;
   const fromQuery = new URLSearchParams(location.search).get('id');
   const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
   const hashId = raw.split('/')[0];
@@ -392,14 +392,22 @@ function renderProjectPage() {
   }
   if (typeof window.PORTFOLIO_DEMOS?.[project.id] === 'function') {
     // Query ids can jump with #project-demo. Fragment ids must keep the slug or the redirect loses the case.
-    const demoHref = new URLSearchParams(location.search).has('id') ? '#project-demo' : projectHref(project.id, 'project-demo');
+    const demoHref = document.body.dataset.project || new URLSearchParams(location.search).has('id') ? '#project-demo' : '#'+encodeURIComponent(project.id)+'/project-demo';
     intro.append(makeLink(t('case.try'), demoHref, 'case-demo-link', false));
   }
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
   const frame = el('div', 'shell case-visual-frame');
   if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual,project.id));
   frame.append(el('figcaption', '', t('project.conceptual')));
-  figure.append(frame);
+  const zoom = el('button', 'diagram-zoom', t('case.zoom'));
+  zoom.type = 'button';
+  zoom.setAttribute('aria-pressed', 'false');
+  zoom.addEventListener('click', () => {
+    const on = figure.classList.toggle('is-zoomed');
+    zoom.setAttribute('aria-pressed', String(on));
+    zoom.textContent = t(on ? 'case.zoomReset' : 'case.zoom');
+  });
+  figure.append(zoom, frame);
   const story = el('div', 'shell case-story');
   const detail=text.detail;
   const narrative=el('div','case-narrative');
@@ -750,7 +758,7 @@ window.addEventListener('scroll', () => {
 }, true);
 window.addEventListener('resize', () => {if (techTipOwner) placeTechTip(techTipOwner);});
 window.addEventListener('hashchange', () => {
-  if (isProject && !new URLSearchParams(location.search).has('id')) applyAll();
+  if (isProject && !document.body.dataset.project && !new URLSearchParams(location.search).has('id')) applyAll();
 });
 rememberLang();
 applyAll();
