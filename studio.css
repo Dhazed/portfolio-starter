@@ -404,3 +404,14 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 }
 .store-arrow { font-size:1rem; }
 .store-link:hover, .store-link:focus-visible { color:var(--paper); background:var(--ink); }
+
+/* v5: compact navigation and a separate experiment/archive workspace. */
+.geometry-actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-block:.6rem}
+.motion-toggle{min-height:44px;padding:.5rem .85rem;border:1px solid currentColor;font-family:var(--sans);font-size:.875rem}
+.motion-toggle[aria-pressed="true"]{border-color:var(--orange)}
+.archive-invite{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:clamp(2rem,4vw,4rem);border-bottom:1px solid var(--grid)}
+.archive-invite h2{font-size:clamp(2rem,4vw,3rem);margin:.6rem 0 1rem}
+body[data-page="archive"] .archive-section{padding-block:clamp(2rem,5vw,5rem)}
+body[data-page="geometry"] .hero.shell{min-height:70vh}
+[data-contact-nav][hidden]{display:none!important}
+@media(max-width:700px){.archive-invite{align-items:flex-start;flex-direction:column}.geometry-actions{align-items:flex-start}.motion-toggle{font-size:.875rem}}

@@ -297,7 +297,7 @@ for (const project of copy.projects) {
     if (document.querySelector('meta').getAttribute('content') !== project[lang].summary) fail(project.id + ' description');
     const back = document.querySelector('a.case-back');
     const origin = project.category.includes('featured') ? 'work' : project.category.includes('research') ? 'research' : 'archive';
-    const expectedBack = (lang === 'it' ? 'index.html?lang=it#' : 'index.html#') + origin;
+    const expectedBack = origin === 'archive' ? 'archive.html' + (lang === 'it' ? '?lang=it' : '') : (lang === 'it' ? 'index.html?lang=it#' : 'index.html#') + origin;
     if (!back || back.href !== expectedBack) fail(project.id + ' back link ' + back?.href);
     const prev = copy.projects[(index - 1 + copy.projects.length) % copy.projects.length];
     const next = copy.projects[(index + 1) % copy.projects.length];

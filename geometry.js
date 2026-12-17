@@ -964,11 +964,12 @@
     const caption = nodes.querySelector('.hero-caption');
     const explanation = nodes.querySelector('[data-geometry-description]');
     const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
+    const pauseButton = nodes.querySelector('[data-geometry-pause]');
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
     let systemReduced = reducedMedia.matches;
-    let userChoice = 'run';
+    let userChoice = null;
     let dead = false;
     let onScreen = true;
     let pageVisible = !document.hidden;
@@ -1401,6 +1402,7 @@
       if (hold === !engaged()) return;
       const now = performance.now() / 1000;
       if (hold) {
+        stop();
         frozenMotion = now - clockOffset;
         userChoice = 'pause';
       } else {
@@ -1425,6 +1427,10 @@
 
     function syncLabels() {
       const id = shownModel.id;
+      if (pauseButton) {
+        pauseButton.setAttribute('aria-pressed', String(!engaged()));
+        pauseButton.textContent = t(engaged() ? 'hero.motion.pause' : 'hero.motion.resume');
+      }
       if (hintNode) {
         hintNode.hidden = !engaged();
         hintNode.textContent = t(coarseMedia.matches ? 'hero.hintTouch' : 'hero.hint');
@@ -1490,6 +1496,7 @@
       }
     };
 
+    if (pauseButton) listen(pauseButton, 'click', () => setPaused(engaged()));
     listen(plate, 'pointermove', onMove);
     listen(plate, 'pointerdown', onDown);
     listen(plate, 'pointerup', onUp);

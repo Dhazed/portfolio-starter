@@ -10,6 +10,8 @@ const el = (tag, cls, content) => {const node = document.createElement(tag); if 
 const makeLink = (label, href, cls = 'text-link', external = true) => {const a = el('a', cls, label); a.href = href; if (external) {a.target = '_blank'; a.rel = 'noopener noreferrer';} return a;};
 const fill = (template, tokens) => Object.entries(tokens).reduce((s, [k, v]) => s.split('{' + k + '}').join(v), template);
 const isProject = document.body.dataset.page === 'project';
+const isArchive = document.body.dataset.page === 'archive';
+const isGeometry = document.body.dataset.page === 'geometry';
 function initialLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'it' || q === 'en') return q;
@@ -35,6 +37,8 @@ function projectHref(id, hash = '') {
   return 'project.html' + (query ? '?' + query : '') + '#' + fragment;
 }
 function refreshHomeLinks() {
+  document.querySelectorAll('[data-page-link]').forEach(a => {a.href = pageHref(a.getAttribute('data-page-link'), '');});
+  document.querySelectorAll('[data-contact-nav]').forEach(a => {a.hidden = !(profile.email || profile.linkedin || profile.cv);});
   document.querySelectorAll('[data-home]').forEach((anchor) => {
     anchor.href = pageHref('index.html', anchor.getAttribute('data-home') || '');
   });
@@ -42,7 +46,7 @@ function refreshHomeLinks() {
 const grid = document.querySelector('#project-grid');
 const archiveToggle = document.querySelector('#archive-toggle');
 const archiveLimit = 6;
-let archiveExpanded = false;
+let archiveExpanded = isArchive;
 // Keep the first six archive rows distinct from both selections above them.
 function sectionFor(project) {
   if (project.category.includes('featured')) return 'work';
@@ -375,7 +379,7 @@ function renderProjectPage() {
   const mark = el('span', 'case-back-mark', '←');
   mark.setAttribute('aria-hidden', 'true');
   const section = sectionFor(project);
-  back.href = pageHref('index.html', '#' + section);
+  back.href = section === 'archive' ? pageHref('archive.html', '') : pageHref('index.html', '#' + section);
   back.append(mark, document.createTextNode(t(section === 'work' ? 'case.back' : section + '.back')));
   const kicker = el('p', 'eyebrow');
   const rule = el('span', 'rule');
@@ -650,7 +654,9 @@ function applyAll() {
     renderProjectPage();
     return;
   }
-  renderProjects();
+  if (isArchive) {renderProjects(); return;}
+  if (isGeometry) return;
+  if (grid) renderProjects();
   renderSelection(document.querySelector('#featured-work'), 'work');
   renderSelection(document.querySelector('#research-work'), 'research');
   refreshStudio();

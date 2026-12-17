@@ -23,7 +23,7 @@ for (const key of enKeys) {
   if (typeof ui.it[key] !== 'string' || !ui.it[key].trim()) fail('empty it ' + key);
 }
 
-const html = [fs.readFileSync(path.join(root, 'index.html'), 'utf8'), fs.readFileSync(path.join(root, 'project.html'), 'utf8')].join('\n');
+const html = ['index.html','project.html','archive.html','geometry-lab.html'].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const geometry = fs.readFileSync(path.join(root, 'geometry.js'), 'utf8');
 const used = new Set();
@@ -100,14 +100,14 @@ if (html.includes('case-dialog') || html.includes('<dialog')) fail('case study d
 // Both pages must keep a usable, anonymous navigation before JavaScript runs.
 const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const casePage = fs.readFileSync(path.join(root, 'project.html'), 'utf8');
-const sections = ['work', 'research', 'lab', 'archive', 'expertise', 'experience', 'about'];
+const sections = ['work', 'lab', 'research', 'archive', 'expertise', 'experience', 'about'];
 const sectionOrder = [...homepage.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
 if (sectionOrder.filter(id => sections.includes(id)).join() !== sections.join()) {
   throw Error('Home section order');
 }
 for (const page of [homepage, casePage]) {
   const links = [...page.match(/<nav id="nav-links"[^]*?<\/nav>/)[0].matchAll(/href="(?:index.html)?#([^"]+)"/g)];
-  if (links.map(link => link[1]).join() !== sections.join()) throw Error('Menu destinations');
+  if (links.map(link => link[1]).join() !== ['work','research','lab','expertise','contact'].join()) throw Error('Menu destinations');
   if (/YOUR NAME|github\.com|contact-empty/i.test(page)) throw Error('Public profile or placeholder');
 }
 if (!homepage.includes('id="contact" hidden') || !homepage.includes('https://doi.org/10.3390/en11040739')) {

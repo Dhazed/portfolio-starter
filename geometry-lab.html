@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I build web and mobile applications, operate Linux infrastructure and lead software teams. Explore enterprise projects, FPGA research and interactive models.">
+  <meta name="theme-color" content="#EEE7D4">
+  <title>Living Geometry — Independent Engineer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="profile.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="studies.js" defer></script>
+  <script src="demos.js" defer></script>
+  <script src="tech.js" defer></script>
+  <script src="geometry.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="geometry">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="header"><div class="shell nav">
+    <a class="brand" href="index.html#home" data-home="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 3.5H3.5V8M16 3.5H20.5V8M20.5 16V20.5H16M3.5 16V20.5H8" fill="none" stroke="currentColor" stroke-width="1.25"/><rect x="10.25" y="10.25" width="3.5" height="3.5" fill="var(--orange)"/></svg></span><span data-name>ENGINEERING / PORTFOLIO</span></a>
+    <div class="nav-actions">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button"><span data-i18n="nav.menu">Menu</span> <span aria-hidden="true">+</span></button>
+      <nav id="nav-links" data-i18n-aria="nav.label" aria-label="Main navigation">
+        <a href="index.html#work" data-home="#work" data-i18n="nav.work">Projects</a>
+        <a href="index.html#research" data-home="#research" data-i18n="nav.research">Research</a>
+        <a href="index.html#lab" data-home="#lab" data-i18n="nav.lab">Lab</a>
+        <a href="index.html#expertise" data-home="#expertise" data-i18n="nav.profile">Profile</a>
+        <a href="index.html#contact" data-home="#contact" data-contact-nav hidden data-i18n="nav.contact">Contact ↗</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+        <button type="button" class="lang-opt" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" class="lang-opt" data-set-lang="it" lang="it" aria-pressed="false" aria-label="Italiano">IT</button>
+      </div>
+    </div>
+  </div></header>
+  <main id="main">
+    <section class="hero shell" id="home"><div class="hero-copy"><p class="eyebrow" data-i18n="lab.label">02 / Engineering lab</p><h1 class="studio-headline" data-i18n="lab.models">Living Geometry</h1><p class="hero-description" data-i18n="hero.explain.connection">Each figure starts with different equations, translated into code to show a mathematical model taking shape.</p><div class="actions"><a class="button secondary" href="index.html#lab" data-home="#lab" data-i18n="nav.lab">Lab</a></div></div>
+      <figure class="hero-figure">
+        <div class="hero-plate" data-geometry-model="harmonic">
+          <canvas class="living-canvas" aria-hidden="true"></canvas>
+        </div>
+        <p class="visually-hidden" data-geo="live" aria-live="polite"></p>
+        <figcaption class="living-explanation">
+          <div class="hero-telemetry" aria-hidden="true">
+            <p class="telemetry-row">
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.system">System</span> <span class="telemetry-value" data-geo="system">001</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.seed">Seed</span> <span class="telemetry-value" data-geo="seed">------</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.phase">Phase</span> <span class="telemetry-value" data-geo="phase">0.00</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.energy">Energy</span> <span class="telemetry-value" data-geo="energy">0.00</span></span>
+              <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
+            </p>
+            <p class="telemetry-row">
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Running</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.input">Input</span> <span class="telemetry-value" data-geo="input">Idle</span></span>
+            </p>
+          </div>
+          <div class="model-explanation">
+            <h2 data-i18n="hero.explain.title">Five models, five behaviours</h2>
+            <p data-i18n="hero.explain.connection">Each figure starts with different equations, translated into code to show a mathematical model taking shape.</p>
+          </div>
+          <button type="button" class="model-choice motion-toggle" data-geometry-pause aria-pressed="false" data-i18n="hero.motion.pause">Pause animation</button>
+          <div class="hero-models" role="group" data-i18n-aria="hero.model.label" aria-label="Choose a mathematical model">
+            <button type="button" class="model-choice" data-geometry-choice="harmonic" aria-pressed="true" data-i18n="hero.model.harmonic">Harmonic</button>
+            <button type="button" class="model-choice" data-geometry-choice="orbital" aria-pressed="false" data-i18n="hero.model.orbital">Orbital</button>
+            <button type="button" class="model-choice" data-geometry-choice="flow" aria-pressed="false" data-i18n="hero.model.flow">Flow</button>
+            <button type="button" class="model-choice" data-geometry-choice="wave" aria-pressed="false" data-i18n="hero.model.wave">Wave</button>
+            <button type="button" class="model-choice" data-geometry-choice="chaos" aria-pressed="false" data-i18n="hero.model.chaos">Chaos</button>
+          </div>
+          <div class="hero-footnote" aria-live="polite" aria-atomic="true">
+            <span class="hero-caption" data-i18n="hero.figure">FIG. 01 / SUM OF HARMONICS</span>
+            <p class="model-description" data-geometry-description data-i18n="hero.explain.harmonic">Two oscillations combine to vary the radius of each curve. One completes five cycles per turn, the other three.</p>
+          </div>
+          <p class="hero-hint" data-i18n="hero.hint" hidden>Move the pointer to bend the lines · Click to send a ripple</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="shell footer"><span>© <span id="year">2026</span> <span data-name>ENGINEERING / PORTFOLIO</span></span><span data-i18n="footer.tagline">Software, systems &amp; applied research</span><a href="index.html#home" data-home="#home"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
