@@ -56,7 +56,21 @@
         <div class="hero-plate" data-geometry-model="harmonic">
           <canvas class="living-canvas" aria-hidden="true"></canvas>
         </div>
+        <p class="visually-hidden" data-geo="live" aria-live="polite"></p>
         <figcaption class="living-explanation">
+          <div class="hero-telemetry" aria-hidden="true">
+            <p class="telemetry-row">
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.system">System</span> <span class="telemetry-value" data-geo="system">001</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.seed">Seed</span> <span class="telemetry-value" data-geo="seed">------</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.phase">Phase</span> <span class="telemetry-value" data-geo="phase">0.00</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.energy">Energy</span> <span class="telemetry-value" data-geo="energy">0.00</span></span>
+              <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
+            </p>
+            <p class="telemetry-row">
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Running</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.input">Input</span> <span class="telemetry-value" data-geo="input">Idle</span></span>
+            </p>
+          </div>
           <div class="model-explanation">
             <h2 data-i18n="hero.explain.title">Five models, five behaviours</h2>
             <p data-i18n="hero.explain.connection">Each figure starts with different equations, translated into code to show a mathematical model taking shape.</p>

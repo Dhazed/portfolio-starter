@@ -164,6 +164,7 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .hero .hero-plate{position:relative;display:block;width:100%;max-width:none;aspect-ratio:1.04;min-height:0;padding:0;border:0;background:transparent;overflow:hidden;touch-action:pan-y;cursor:crosshair}
 .hero .hero-plate canvas{display:block;width:100%;height:100%}.hero .hero-plate.is-static{cursor:default}
 .hero .living-explanation{width:100%;max-width:none;margin:0;padding-top:.7rem;border-top:1px solid var(--grid)}
+.hero .hero-telemetry{display:block;margin-bottom:.6rem}
 .hero .hero-models{margin:0 0 .45rem;gap:.45rem;display:flex;flex-wrap:wrap}
 .hero .model-choice{font:500 11px/1.3 var(--mono);min-height:36px;padding:.4rem .65rem;border:1px solid var(--grid)}
 .hero .model-choice[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}

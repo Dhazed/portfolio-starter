@@ -24,6 +24,7 @@
     rotDepthSpan: 0.03
   };
   const FORCE = { push: 0.16, bend: 0.04, wave: 0.15, speed: 560 };
+  const SPARK = 48;
 
   function resolveMotion(systemReduced, userChoice) {
     const choice = userChoice === 'run' || userChoice === 'pause' ? userChoice : null;
@@ -951,6 +952,14 @@
     if (!ctx) throw new Error('Canvas unavailable');
 
     const nodes = figure || plate;
+    const spark = nodes.querySelector('[data-geo="spark"]');
+    const sparkCtx = spark ? spark.getContext('2d') : null;
+    const seedNode = nodes.querySelector('[data-geo="seed"]');
+    const phaseNode = nodes.querySelector('[data-geo="phase"]');
+    const energyNode = nodes.querySelector('[data-geo="energy"]');
+    const stateNode = nodes.querySelector('[data-geo="state"]');
+    const inputNode = nodes.querySelector('[data-geo="input"]');
+    const liveNode = nodes.querySelector('[data-geo="live"]');
     const hintNode = nodes.querySelector('.hero-hint');
     const caption = nodes.querySelector('.hero-caption');
     const explanation = nodes.querySelector('[data-geometry-description]');
@@ -959,7 +968,7 @@
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
     let systemReduced = reducedMedia.matches;
-    let userChoice = null;
+    let userChoice = 'run';
     let dead = false;
     let onScreen = true;
     let pageVisible = !document.hidden;
@@ -988,6 +997,13 @@
     let previous = null;
     let blend = 1;
     let nextSpecCheck = 0;
+    const sparkBuf = new Float32Array(SPARK);
+    let sparkHead = 0;
+    let sparkFilled = false;
+    let sparkDpr = 1;
+    let lastPublish = 0;
+    let announced = '';
+    const shown = { seed: '', phase: '', energy: '', state: '', input: '' };
     const listeners = [];
     let ro = null;
     let io = null;
@@ -1081,6 +1097,31 @@
       }
     }
 
+    function seedText() {
+      const key = blend < 0.5 ? utcKey(shiftUtcDays(new Date(), -1)) : todayKey;
+      return hashString(key).toString(16).toUpperCase().padStart(8, '0').slice(0, 6);
+    }
+
+    function phaseText(motion) {
+      const rate = spec ? spec.rateA : 0.02;
+      const cycle = (motion * rate) / (Math.PI * 2);
+      const frac = cycle - Math.floor(cycle);
+      return frac.toFixed(2);
+    }
+
+    function currentInput(nowMs) {
+      let freshImpulse = false;
+      for (let i = 0; i < impulses.items.length; i += 1) {
+        const item = impulses.items[i];
+        if (item.on && item.age < 0.42) freshImpulse = true;
+      }
+      if (freshImpulse) return 'impulse';
+      const fresh = pointer.inside && nowMs - lastPointerT < 160;
+      if (fresh && pointer.kind === 'touch') return 'touch';
+      if (fresh && pointer.kind === 'pointer') return 'pointer';
+      return 'idle';
+    }
+
     function currentState() {
       const mode = policy().mode;
       if (mode === 'reduced') return 'reduced';
@@ -1093,6 +1134,83 @@
       if (energy > 0.2 || live) return 'perturbed';
       if (energy > 0.035) return 'recovering';
       return 'running';
+    }
+
+    function pushSpark(value) {
+      sparkBuf[sparkHead] = value;
+      sparkHead = (sparkHead + 1) % SPARK;
+      if (sparkHead === 0) sparkFilled = true;
+    }
+
+    function drawSpark() {
+      if (!spark || !sparkCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, quality.dprCap);
+      const w = 88;
+      const h = 18;
+      const bw = Math.round(w * dpr);
+      const bh = Math.round(h * dpr);
+      if (spark.width !== bw || spark.height !== bh || sparkDpr !== dpr) {
+        spark.width = bw;
+        spark.height = bh;
+        sparkDpr = dpr;
+      }
+      sparkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sparkCtx.clearRect(0, 0, w, h);
+      sparkCtx.beginPath();
+      sparkCtx.lineWidth = 1;
+      sparkCtx.strokeStyle = energy > 0.2 ? theme.signal : theme.ink;
+      for (let i = 0; i < SPARK; i += 1) {
+        const value = sparkFilled || i < sparkHead
+          ? sparkBuf[sparkFilled ? (sparkHead + i) % SPARK : i]
+          : 0;
+        const x = 1 + (i / (SPARK - 1)) * (w - 2);
+        const y = (h - 3) - Math.max(0, Math.min(1, value)) * (h - 6);
+        if (i === 0) sparkCtx.moveTo(x, y);
+        else sparkCtx.lineTo(x, y);
+      }
+      sparkCtx.stroke();
+    }
+
+    function publish(nowMs, force) {
+      if (!spec) return;
+      if (!force && nowMs - lastPublish < 125) return;
+      lastPublish = nowMs;
+      const state = currentState();
+      const input = currentInput(nowMs);
+      const motion = motionAt(nowMs);
+      const words = {
+        running: t('hero.state.running'),
+        perturbed: t('hero.state.perturbed'),
+        recovering: t('hero.state.recovering'),
+        paused: t('hero.state.paused'),
+        reduced: t('hero.state.reduced'),
+        idle: t('hero.input.idle'),
+        pointer: t('hero.input.pointer'),
+        touch: t('hero.input.touch'),
+        impulse: t('hero.input.impulse')
+      };
+      const next = {
+        seed: seedText(),
+        phase: phaseText(motion),
+        energy: energy.toFixed(2),
+        state: words[state] || state,
+        input: words[input] || input
+      };
+      if (seedNode && shown.seed !== next.seed) seedNode.textContent = shown.seed = next.seed;
+      if (phaseNode && shown.phase !== next.phase) phaseNode.textContent = shown.phase = next.phase;
+      if (energyNode && shown.energy !== next.energy) {
+        energyNode.textContent = shown.energy = next.energy;
+        energyNode.classList.toggle('is-signal', state === 'perturbed');
+      } else if (energyNode) energyNode.classList.toggle('is-signal', state === 'perturbed');
+      if (stateNode && shown.state !== next.state) stateNode.textContent = shown.state = next.state;
+      if (inputNode && shown.input !== next.input) inputNode.textContent = shown.input = next.input;
+      const sentence = next.state + ', ' + next.input;
+      if (liveNode && sentence !== announced) {
+        announced = sentence;
+        liveNode.textContent = sentence;
+      }
+      pushSpark(energy);
+      drawSpark();
     }
 
     function fitCanvas() {
@@ -1186,6 +1304,7 @@
       lastTick = nowMs;
       step(dt, nowMs);
       render();
+      publish(nowMs, false);
       if (!onScreen || !pageVisible || quiet()) {
         raf = 0;
         return;
@@ -1301,6 +1420,7 @@
       pointer.inside = false;
       impulses.clear();
       render();
+      publish(performance.now(), true);
     }
 
     function syncLabels() {
@@ -1318,6 +1438,7 @@
           button.setAttribute('aria-pressed', String(selected));
         }
       }
+      publish(performance.now(), true);
     }
 
     function onResize() {
@@ -1446,6 +1567,7 @@
     if (!engaged()) frozenMotion = canonicalNoon(new Date());
     render();
     syncLabels();
+    publish(performance.now(), true);
     start();
     active = apiSession;
     return apiSession;

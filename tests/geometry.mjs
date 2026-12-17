@@ -232,7 +232,8 @@ const plate = {...element({'data-geometry-model':'harmonic'}), getBoundingClient
   querySelector: key => nodes[key], querySelectorAll: key => key === '[data-geometry-choice]' ? choices : []};
 nodes['canvas.living-canvas'] = {parentNode: plate, getContext: () => context, getBoundingClientRect: rect};
 const session = api.mount(plate);
-if (!hint.hidden || !session.getState().reduced) fail('reduced motion ignored');
+const opened = session.getState();
+if (hint.hidden || opened.userChoice !== 'run' || !opened.engaged || opened.reduced) fail('hero does not start');
 for (const button of choices) {
   const id = button.getAttribute('data-geometry-choice');
   button.listeners.click();
