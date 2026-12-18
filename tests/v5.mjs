@@ -23,4 +23,14 @@ for (const model of ['harmonic','orbital','flow','wave','chaos']) assert.ok(home
 assert.ok(!home.includes('data-geometry-pause'));
 for (const field of ['system','seed','phase','energy','state','input']) assert.ok(home.includes('data-geo="'+field+'"'), field);
 assert.ok(!home.includes('geometry-lab.html'));
+const lab = home.match(/<section class="laboratory"[^]*?<\/section>/)[0];
+const entries = [...lab.matchAll(/<a class="lab-entry"[^]*?<\/a>/g)].map(m=>m[0]);
+assert.equal(entries.length,4);
+for (const name of ['energy','industry','myca','fpga']) {
+  const card = entries.find(entry=>entry.includes('data-project-link="'+name+'"'));
+  assert.ok(card?.includes('href="case-'+name+'.html#project-demo"'), name+' demo link');
+  assert.match(card, /<svg class="lab-diagram"[^>]+aria-hidden="true"/);
+  assert.match(card, /<h3 data-i18n="lab\.\w+\.question">[^<]+/);
+  assert.match(card, /data-i18n="lab\.\w+\.action">[^<]+/);
+}
 console.log('v5 static cases, archive and geometry entry points ok');
