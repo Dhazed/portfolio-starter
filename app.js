@@ -156,17 +156,22 @@ function renderSelection(target, section) {
     if (!research) lead.append(el('span', 'feature-no', String(index + 1).padStart(2, '0')));
     if (studies?.projectIcon) lead.append(studies.projectIcon(project.id));
     lead.append(el('span', 'index', text.label));
-    content.append(lead, el('h3', '', text.title), el('p', 'feature-summary', text.summary));
+    const title = el('h3');
+    if (research) title.textContent = text.title;
+    else title.append(makeLink(text.title, projectHref(project.id), 'feature-title', false));
+    const summary = research ? text.summary : text.spot || text.summary;
+    content.append(lead, title, el('p', 'feature-summary', summary));
     if (research) {
       const key = 'research.' + project.id;
       const note = el('div', 'research-note');
       note.append(el('p', 'index', t(key)), el('p', '', t(key + '.note')));
       content.append(note);
     } else {
-      content.append(techLine((text.tags || project.tags).slice(0, 6), '/', 'feature-tech'));
+      content.append(techLine((text.tags || project.tags).slice(0, 4), '·', 'feature-tech'));
     }
-    content.append(projectActions(project));
-    if (project.stores) content.append(storeLinks(project));
+    const actions = projectActions(project);
+    if (project.stores) actions.append(storeLinks(project));
+    content.append(actions);
     card.append(figure, content);
     target.append(card);
   });

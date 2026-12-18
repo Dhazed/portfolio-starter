@@ -384,6 +384,15 @@ for (const lang of ['en', 'it']) {
     ids.forEach((id, i) => {
       const project = copy.projects.find(p => p.id === id);
       if (text(cards[i].querySelector('h3')) !== project[lang].title) fail('selection ' + id);
+      const record = project[lang];
+      const featured = section === 'featured-work';
+      const summary = text(cards[i].querySelector('.feature-summary'));
+      if (summary !== (featured ? record.spot : record.summary)) fail('selection text ' + id);
+      if (featured) {
+        const title = cards[i].querySelector('a.feature-title');
+        if (title?.href !== cards[i].querySelector('a.feature-link').href) fail('heading destination ' + id);
+        if (id === 'retail' && !/beacon/i.test(summary)) fail('in-store offers ' + lang);
+      }
       if (cards[i].querySelector('a').href !== 'case-' + id + '.html' + (lang === 'it' ? '?lang=it' : '')) fail('case URL ' + id);
     });
   }

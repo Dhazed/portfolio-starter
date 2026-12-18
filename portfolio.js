@@ -63,7 +63,7 @@
         },
         "short": "Digital identity",
         "hook": "How one fix reaches several applications",
-        "spot": "Two teams shared a frontend engineer. I worked with DevOps to publish versioned libraries so each application could adopt a fix on its own schedule."
+        "spot": "I worked with DevOps to automate releases of shared frontend libraries. We could publish a fix once and each application could adopt it on its own schedule."
       },
       "it": {
         "label": "Innovation / Identity",
@@ -119,7 +119,7 @@
         ],
         "short": "Identità digitale",
         "hook": "Una correzione per più applicazioni",
-        "spot": "Ero il referente frontend di due team. Con DevOps ho automatizzato la pubblicazione delle librerie condivise. Ogni applicazione poteva scegliere quando adottare la versione corretta."
+        "spot": "Con DevOps ho automatizzato il rilascio delle librerie frontend condivise. Pubblicavamo la correzione in una nuova versione della libreria e ogni team decideva quando aggiornare le proprie applicazioni."
       }
     },
     {
@@ -181,7 +181,7 @@
         },
         "short": "DVCI",
         "hook": "Move a motor, keep the signal",
-        "spot": "Moving a motor on a diagram should never disconnect its sensor. In Angular and NgRx I kept the layout of the production line separate from live machine data."
+        "spot": "I used Angular and NgRx to keep the layout separate from live data. Operators could move a motor on the diagram while it stayed connected to the same OPC UA node."
       },
       "it": {
         "label": "INDUSTRY 4.0 / TEMPO REALE",
@@ -226,7 +226,7 @@
         },
         "short": "DVCI",
         "hook": "Spostare un motore senza perdere il segnale",
-        "spot": "Spostare un motore sul disegno non deve interrompere il collegamento al sensore. Con Angular e NgRx ho separato il layout della linea dai dati in tempo reale."
+        "spot": "Con Angular e NgRx ho separato la disposizione dei macchinari dai dati in tempo reale. Gli operatori potevano spostare un motore sullo schema mantenendo il collegamento al suo nodo OPC UA."
       }
     },
     {
