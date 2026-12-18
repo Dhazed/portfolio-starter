@@ -904,80 +904,127 @@
   }
 
   function travelAtlas(it=false){
-    const s=atlas('travel','05 / OTO TRAVEL',it?'CLIENTE / PARTNER / AGENZIA':'CUSTOMER / PARTNER / AGENCY');
+    const s=drawing('travel','05','OTO TRAVEL',it?'ITINERARIO':'ITINERARY');
+    pins(s,[[38,89],[842,89],[38,458],[842,458]]);
     const sources=[
-      ['ship',150,'CARNIVAL',it?'Sito pubblico':'Public website',true],
-      ['globe',440,'COSTAEXTRA',it?'Portale partner':'Partner portal',false],
-      ['users',730,'WELCOME TRAVEL',it?'Rete di agenzie':'Agency network',false]
+      ['ship','CARNIVAL',it?'Sito pubblico':'Public site'],
+      ['globe','COSTAEXTRA',it?'Portale partner':'Partner portal'],
+      ['users','WELCOME',it?'Rete di agenzie':'Agency network']
     ];
-    sources.forEach(([icon,x,name,sub,accent])=>mark(s,icon,x,108,name,sub,accent,32));
-    const bus=214;
-    stroke(s,sources.map((item)=>`M${item[1]} 204V${bus}`).join('')+`M150 ${bus}H730`,'ink');
-    rect(s,48,236,784,196,'surface',2);
-    symbol(s,'map',68,252,32,true);
-    textAt(s,112,271,it?'CMS AGENZIA':'AGENCY CMS','eyebrow');
-    textAt(s,112,296,it?'ITINERARIO':'ITINERARY','label');
-    const stops=[['ticket',176,'VOUCHER',true],['plane',352,it?'VOLO':'FLIGHT',false],['bus',528,'TRANSFER',false],['bed',704,it?'SOGGIORNO':'STAY',false]];
-    stroke(s,'M202 356H326M378 356H502M554 356H678','quiet');
-    stops.forEach(([icon,x,name,accent])=>{
-      disc(s,x,356,26,accent);
-      symbol(s,icon,x-14,342,28,accent);
-      textAt(s,x,404,name,'eyebrow','middle');
+    sources.forEach(([icon,name,sub],i)=>{
+      const x=48+i*278;
+      panel(s,x,92,250,108,i?'shade':'paper heavy',10);
+      symbol(s,icon,x+18,118,48,i===0);
+      label(s,x+82,140,name,'name');
+      label(s,x+82,172,sub,'sub');
     });
-    stroke(s,'M440 214V236M202 356H326','signal');
+    line(s,'M173 200V236H707V200','fine');
+    ring(s,440,236,5,'solid accent');
+    const stops=[
+      ['ticket',it?'Voucher':'Voucher',it?'Servizi':'Services'],
+      ['plane',it?'Volo':'Flight',it?'Tratte aeree':'Air segments'],
+      ['bus','Transfer',it?'Tratte a terra':'Ground'],
+      ['bed',it?'Soggiorno':'Stay',it?'Pernottamento':'Accommodation']
+    ];
+    stops.forEach(([icon,title,sub],i)=>{
+      const x=48+i*210;
+      panel(s,x,268,190,128,'paper heavy',8);
+      symbol(s,icon,x+16,292,40,i===0);
+      label(s,x+68,318,title,'name');
+      label(s,x+68,350,sub,'sub');
+      if(i<3) line(s,'M'+(x+190)+' 332h20','accent');
+    });
+    label(s,440,444,it?'Viaggio composto':'Composed trip','name','middle');
     return s;
   }
   function healthAtlas(it=false) {
-    const s=atlas('health','NEOPED / NEOSTAR','WEBSOCKET');
-    const names=it?['Clinica','Paziente']:['Clinic','Patient'];
-    for(const [i,x] of [144,736].entries()){
-      ring(s,x,213,62,'shade');
-      symbol(s,i?'user':'medical',x-33,180,66,i===0);
-      label(s,x,318,names[i],'name','middle');
-    }
-    stroke(s,'M206 213H302M578 213H674','signal');
-    stroke(s,'M144 345V376H302M578 376H736V345','ink');
-    phoneBody(s,302,78,276,383,true);
-    label(s,440,143,'NEOSTAR','code','middle');
+    const s=drawing('health','03','NEOPED / NEOSTAR','WEBSOCKET');
+    pins(s,[[38,96],[842,96],[38,458],[842,458]]);
+    panel(s,46,108,210,250,'paper heavy',12);
+    symbol(s,'medical',108,150,72,true);
+    label(s,151,292,it?'Clinica':'Clinic','name','middle');
+    label(s,151,324,it?'Ruolo medico':'Clinical role','sub','middle');
+    panel(s,318,96,244,332,'paper heavy',32);
+    line(s,'M392 116h96M392 406h96','heavy');
+    ring(s,440,116,3,'solid');
+    label(s,440,162,'NEOSTAR','code','middle');
     const flows=it?['Messaggi','Appuntamenti','Documenti','Prescrizioni']:['Messages','Appointments','Documents','Prescriptions'];
     ['chat','calendar','file','clipboard'].forEach((icon,i)=>{
-      const y=184+68*i;
-      line(s,'M328 '+(y-28)+'h224','guide');
-      symbol(s,icon,332,y-16,34,i===0);
-      label(s,384,y+8,flows[i],'sub');
+      const y=196+i*58;
+      line(s,'M346 '+(y-22)+'h188','guide');
+      symbol(s,icon,350,y-14,32,i===0);
+      label(s,394,y+10,flows[i],'sub');
     });
-    for(const x of [302,578])ring(s,x,213,5,'solid accent');
+    panel(s,624,150,206,176,'shade',12);
+    symbol(s,'user',686,186,64);
+    label(s,727,368,it?'Paziente':'Patient','name','middle');
+    line(s,'M256 230H318M562 230H624','accent');
+    ring(s,318,230,4,'solid accent');
+    ring(s,562,230,4,'solid accent');
     return s;
   }
 
   function videoAtlas(it=false,streaming=false){
-    const s=atlas('video',streaming?'RTM PLAY':'AUTOCaT',streaming?'STREAMING':it?'CAMBI DI SCENA':'SCENE DETECTION');
+    const s=drawing('video','04',streaming?'RTM PLAY':'AUTOCaT',streaming?'STREAMING':it?'CAMBI DI SCENA':'SCENE CUTS');
+    pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     if(streaming){
-      mark(s,'camera',132,210,it?'SORGENTE':'MEDIA SOURCE','Input',false,55);mark(s,'play',440,210,it?'SERVIZI VIDEO':'VIDEO SERVICES','api.video / bunny.net',true,55);mark(s,'phone',748,210,'CLIENT','Web / mobile',false,55);
-      stroke(s,'M187 210H385M495 210H693','signal');stroke(s,'M132 336V378H748V336','ink');textAt(s,440,418,'LARAVEL / VUE','label','middle');
+      const stages=[
+        ['camera',120,it?'Sorgente':'Source','Input'],
+        ['play',440,it?'Servizi video':'Video services','api.video'],
+        ['phone',760,'Client','Web / mobile']
+      ];
+      stages.forEach(([icon,x,title,sub],i)=>{
+        panel(s,x-90,140,180,160,i===1?'accent tint':'paper heavy',12);
+        symbol(s,icon,x-28,176,56,i===1);
+        label(s,x,340,title,'name','middle');
+        label(s,x,372,sub,'sub','middle');
+      });
+      line(s,'M210 220H350M530 220H670','accent');
+      label(s,440,430,'LARAVEL / VUE','code','middle');
     }else{
-      
-      for(let i=0;i<6;i++){const x=37+i*137;rect(s,x,85,120,125,'surface');symbol(s,'film',x+8,94,22,false);
-        if(i<2)stroke(s,'M'+(x+18)+' 168l20-22 18 16 16-20 20 26','ink');
-        else if(i<4){for(let j=0;j<3;j++)rect(s,x+16+j*32,150,22,44,'slot',1);}
-        else {for(let j=0;j<3;j++)stroke(s,'M'+(x+16)+' '+(150+j*16)+'q22 -12 44 0t44 0','ink');}
-        textAt(s,x+60,231,'F'+String(i+1).padStart(2,'0'),'eyebrow','middle');
+      for(let i=0;i<6;i++){
+        const x=48+i*136;
+        panel(s,x,108,118,132,i===2||i===4?'accent tint':'paper',6);
+        symbol(s,'film',x+12,122,28,i===2||i===4);
+        if(i<2) line(s,'M'+(x+16)+' 188l18-20 16 14 14-18 18 24','fine');
+        else if(i<4){for(let j=0;j<3;j++) panel(s,x+16+j*32,168,22,40,'shade',2);}
+        else {for(let j=0;j<3;j++) line(s,'M'+(x+16)+' '+(176+j*16)+'q20 -10 40 0t36 0','fine');}
+        label(s,x+59,268,'F'+String(i+1).padStart(2,'0'),'code','middle');
       }
-      stroke(s,'M37 273H841M37 368H841','quiet');
-      stroke(s,'M37 350l90-4 90 5 75-62 60 63 60-7 60 4 94-65 57 62 70 4 90-7','ink');
-      stroke(s,'M298 72V372M572 72V372','signal');symbol(s,'scissors',284,392,26,true);symbol(s,'scissors',558,392,26,true);
-      textAt(s,298,444,it?'TAGLIO 01':'CUT 01','label','middle');textAt(s,572,444,it?'TAGLIO 02':'CUT 02','label','middle');
+      line(s,'M48 300H832','guide');
+      line(s,'M48 332l88-6 92 8 78-58 64 60 58-8 62 6 90-62 60 58 68 6 84-8','heavy');
+      line(s,'M320 96V360M592 96V360','accent');
+      symbol(s,'scissors',296,378,28,true);
+      symbol(s,'scissors',568,378,28,true);
+      label(s,334,430,it?'Taglio 01':'Cut 01','sub');
+      label(s,606,430,it?'Taglio 02':'Cut 02','sub');
     }
     return s;
   }
   function aiAtlas(it=false){
-    const s=atlas('ai','MASTROGPT',it?'CIRCUITI / SIMULAZIONE':'CIRCUITS / SIMULATION');
-    mark(s,'file',120,155,it?'CONTESTO':'CONTEXT',it?'Dati forniti':'Custom data',false,45);mark(s,'chat',120,346,'PROMPT',it?'Richiesta':'User input',false,45);
-    disc(s,417,230,62,true);symbol(s,'network',389,202,56,true);textAt(s,417,316,'LLM / HAYSTACK','label','middle');
-    rect(s,624,94,220,282,'surface',2);textAt(s,648,122,it?'CIRCUITO':'CIRCUIT OUTPUT','eyebrow');symbol(s,'circuit',678,156,108,true);
-    stroke(s,'M648 318H820','quiet');symbol(s,'gauge',648,332,28);textAt(s,686,352,it?'Simulazione':'Simulation','small');
-    stroke(s,'M165 155H240M165 346H240M240 230H355M479 230H624','signal');stroke(s,'M240 155V346','ink');
-    textAt(s,34,479,it?'GENERAZIONE ≠ VERIFICA':'GENERATION ≠ VERIFICATION','eyebrow');return s;
+    const s=drawing('ai','05','MASTROGPT',it?'CIRCUITO':'CIRCUIT');
+    pins(s,[[38,96],[842,96],[38,458],[842,458]]);
+    panel(s,48,108,210,120,'paper heavy',8);
+    symbol(s,'file',68,136,48);
+    label(s,132,164,it?'Contesto':'Context','name');
+    label(s,132,196,it?'Dati forniti':'Custom data','sub');
+    panel(s,48,268,210,120,'shade',8);
+    symbol(s,'chat',68,296,48);
+    label(s,132,324,'Prompt','name');
+    label(s,132,356,it?'Richiesta':'User input','sub');
+    line(s,'M258 168H330V328H258','fine');
+    panel(s,330,168,196,196,'accent tint',16);
+    symbol(s,'network',388,210,80,true);
+    label(s,428,400,'LLM / HAYSTACK','code','middle');
+    line(s,'M526 266H612','accent');
+    panel(s,612,118,220,250,'paper heavy',8);
+    label(s,632,156,it?'Uscita':'Output','code');
+    symbol(s,'circuit',668,176,96,true);
+    line(s,'M640 300H804','guide');
+    symbol(s,'gauge',644,318,32);
+    label(s,688,344,it?'Simulazione':'Simulation','sub');
+    label(s,48,452,it?'Generazione ≠ verifica':'Generation ≠ verification','sub');
+    return s;
   }
   function fpgaAtlas(it=false) {
     const s=drawing('hardware','01','FPGA','ZEDBOARD');
@@ -1019,11 +1066,29 @@
   }
 
   function hardwareAtlas(it){
-    const s=atlas('hardware','METALLENS',it?'INVENTARIO HARDWARE':'HARDWARE INVENTORY');
-    mark(s,'chip',130,145,'HARDWARE',it?'CPU / dispositivi':'CPU / devices',false,48);mark(s,'terminal',130,344,'LINUX','/proc · /sys',false,48);
-    mark(s,'gear',440,245,'RUST / TAURI',it?'Sola lettura':'Read-only inventory',true,62);
-    rect(s,650,94,193,298,'surface',2);symbol(s,'monitor',702,132,88);textAt(s,746,252,'REACT UI','label','middle');symbol(s,'usb',722,278,44,true);textAt(s,746,348,it?'USB / in futuro':'USB / future goal','small','middle');
-    stroke(s,'M178 145H253V245H378M178 344H253V245M502 245H650','signal');stroke(s,'M253 145V344','ink');
+    const s=drawing('hardware','06','METALLENS',it?'INVENTARIO':'INVENTORY');
+    pins(s,[[38,96],[842,96],[38,458],[842,458]]);
+    panel(s,48,118,200,130,'paper heavy',8);
+    symbol(s,'chip',108,132,48);
+    label(s,148,206,'Hardware','name','middle');
+    label(s,148,230,it?'CPU / dispositivi':'CPU / devices','sub','middle');
+    panel(s,48,286,200,110,'shade',8);
+    symbol(s,'terminal',72,310,48);
+    label(s,140,348,'Linux','name');
+    label(s,140,378,'/proc · /sys','sub');
+    line(s,'M148 248V286','fine');
+    panel(s,312,168,230,180,'accent tint',12);
+    symbol(s,'gear',386,200,72,true);
+    label(s,427,390,'Rust / Tauri','name','middle');
+    label(s,427,420,it?'Sola lettura':'Read-only','sub','middle');
+    line(s,'M248 183H312M542 258H620','accent');
+    panel(s,620,118,210,250,'paper heavy',10);
+    symbol(s,'monitor',686,150,72);
+    label(s,725,248,'React UI','name','middle');
+    line(s,'M648 280H802','guide');
+    symbol(s,'usb',668,300,40,true);
+    label(s,720,332,'USB','sub');
+    label(s,720,360,it?'Obiettivo futuro':'Future goal','sub');
     return s;
   }
   function identityAtlas(it=false) {
@@ -1065,32 +1130,33 @@
   }
 
   function medicationAtlas(it){
-    const s=atlas('health','MEEDOX',it?'APP MOBILE':'MOBILE APP');
-    // Functional sketch with illustrative stock levels, no patient records.
-    const panels=[[38,it?'Farmaci':'Medicine cabinet'],[326,it?'Orari':'Daily schedule'],[614,it?'Promemoria':'Push reminder']];
-    for(const [x,title] of panels)textAt(s,x+114,421,title,'label','middle');
-    rect(s,38,109,228,254,'screen',8);
-    for(const [i,length] of [102,57,79].entries()){
-      const y=157+i*77;
-      rect(s,59,y-18,38,36,'surface',4);
-      stroke(s,'M69 '+y+'h18m-9 -9v18','ink');
-      stroke(s,'M120 '+(y-5)+'h120','quiet');
-      rect(s,120,y+6,length,6,'selected',2);
-    }
-    rect(s,326,109,228,254,'screen',8);
-    symbol(s,'calendar',419,125,42,true);
-    stroke(s,'M348 183H532M363 208V320','quiet');
-    for(const y of [213,264,315]){
-      dot(s,363,y,y===264);
-      stroke(s,'M382 '+y+'H520',y===264?'signal':'quiet');
-    }
-    stroke(s,'M554 264H650m-10 -7 10 7 -10 7','signal');
-    rect(s,650,91,156,288,'screen',18);
-    stroke(s,'M706 107H750M706 362H750','ink');
-    symbol(s,'heart',706,144,44);
-    rect(s,663,227,130,74,'selected',8);
-    symbol(s,'medical',673,247,34,true);
-    stroke(s,'M717 256H779M717 272H756','ink');
+    const s=drawing('health','03','MEEDOX',it?'APP MOBILE':'MOBILE APP');
+    pins(s,[[38,96],[842,96],[38,458],[842,458]]);
+    // Illustrative stock, schedule and reminder. No patient records.
+    panel(s,46,112,230,250,'paper heavy',12);
+    symbol(s,'medical',70,140,44,true);
+    [118,78,96].forEach((length,i)=>{
+      const y=210+i*42;
+      line(s,'M70 '+y+'h36m-18 -12v24','fine');
+      panel(s,120,y-8,length,12,'accent tint',4);
+    });
+    label(s,161,400,it?'Farmaci':'Cabinet','name','middle');
+    panel(s,310,112,230,250,'shade',12);
+    symbol(s,'calendar',392,140,48,true);
+    line(s,'M334 210H516','guide');
+    [236,278,320].forEach((y,i)=>{
+      ring(s,348,y,5,i===1?'solid accent':'solid');
+      line(s,'M368 '+y+'H510',i===1?'accent':'fine');
+    });
+    label(s,425,400,it?'Orari':'Schedule','name','middle');
+    line(s,'M540 236H612','accent');
+    panel(s,612,100,210,274,'paper heavy',28);
+    line(s,'M668 118h96M668 352h96','heavy');
+    symbol(s,'heart',678,150,48);
+    panel(s,640,230,154,78,'accent tint',10);
+    symbol(s,'medical',654,248,36,true);
+    line(s,'M700 262H770M700 284H748','fine');
+    label(s,717,420,it?'Promemoria':'Reminder','name','middle');
     return s;
   }
   function leadershipAtlas(it) {
@@ -1133,24 +1199,19 @@
       concurrent:['CHAT','C / SOCKETS / THREADS',['monitor','server','network'],it?['Client','Server socket','Sincronizzazione']:['Clients','Socket server','Synchronization']]
     };
     const [title,sub,icons,labels]=map[id];
-    const s=atlas(base,title,sub);
+    const s=drawing(base,'07',title,sub);
     pins(s,[[40,111],[840,111],[40,447],[840,447]]);
-    const xs=[150,440,730];
-    line(s,'M150 304v118H730V304','dash guide');
+    const xs=[160,440,720];
+    line(s,'M160 292H720','guide');
     xs.forEach((x,i)=>{
       const active=i===1;
-      const style=active?'tint accent':'shade';
-      // Layered tiles distinguish the central responsibility from its neighbours.
-      for(let j=2;j>=0;j--){
-        panel(s,x-74+j*8,149-j*8,148,148,'paper',14);
-        panel(s,x-74+j*8,149-j*8,148,148,style,14);
-      }
-      symbol(s,icons[i],x-40,183,80,active);
-      label(s,x,357,labels[i],'name','middle');
+      panel(s,x-78,148,156,156,active?'accent tint':'paper heavy',16);
+      line(s,'M'+(x-62)+' 168h124','fine');
+      symbol(s,icons[i],x-36,188,72,active);
+      label(s,x,348,labels[i],'name','middle');
+      if(i<2) line(s,'M'+(x+78)+' 226h'+(xs[i+1]-x-156),'accent');
     });
-    stroke(s,'M240 222H366M530 222H656','signal');
-    stroke(s,'M440 385v29','ink');
-    ring(s,440,422,6,'solid accent');
+    ring(s,440,226,5,'solid accent');
     return s;
   }
 

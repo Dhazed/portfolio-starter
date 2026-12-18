@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 class Node {
- constructor(tag){this.tagName=tag;this.children=[];this.textContent='';this.attrs={};this.listeners={};this.className='';this.value='';this.checked=false;this.classList={toggle:(name,on)=>{let names=this.className.split(/\s+/).filter(Boolean).filter(n=>n!==name);if(on)names.push(name);this.className=names.join(' ');}};}
+ constructor(tag){this.tagName=tag;this.children=[];this.textContent='';this.attrs={};this.listeners={};this.className='';this.value='';this.checked=false;this.style={setProperty(){}};this.classList={toggle:(name,on)=>{let names=this.className.split(/\s+/).filter(Boolean).filter(n=>n!==name);if(on)names.push(name);this.className=names.join(' ');}};}
  append(...nodes){this.children.push(...nodes)}
  replaceChildren(...nodes){this.children=nodes}
  setAttribute(k,v){this.attrs[k]=String(v)}

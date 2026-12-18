@@ -92,6 +92,29 @@ function fpga(stage,{lang}) {
   }
   const status=E('p','flow-result');
   status.setAttribute('role','status');
+  const chip=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  chip.setAttribute('class','fpga-sketch');
+  chip.setAttribute('viewBox','0 0 360 156');
+  chip.setAttribute('aria-hidden','true');
+  const point=(i,j)=>[188+(i-j)*16,22+(i+j)*8];
+  const cell=(pts,cls)=>{
+    const r=document.createElementNS('http://www.w3.org/2000/svg','path');
+    r.setAttribute('d','M'+pts.map(([i,j])=>point(i,j).join(' ')).join('L')+'Z');
+    r.setAttribute('class',cls);
+    chip.append(r);
+  };
+  const rule=document.createElementNS('http://www.w3.org/2000/svg','path');
+  rule.setAttribute('d','M24 14H336');
+  rule.setAttribute('class','rule');
+  const tick=document.createElementNS('http://www.w3.org/2000/svg','path');
+  tick.setAttribute('d','M24 14H72');
+  tick.setAttribute('class','tick');
+  chip.append(rule,tick);
+  for(let j=0;j<8;j++) for(let i=0;i<8;i++){
+    const hot=i>=5&&j>=1&&j<5;
+    cell([[i+.12,j+.12],[i+.88,j+.12],[i+.88,j+.88],[i+.12,j+.88]],hot?'hot':'cell');
+  }
+  box.append(chip);
   const note=E('p','demo-disclaimer',T(
     'Model for the ZedBoard configuration in this experiment compared with static hardware. The comparison with CPU software is separate. ',
     'Modello riferito alla configurazione ZedBoard dello studio e al confronto con hardware statico. Il confronto con il software su CPU è distinto. '));
@@ -108,6 +131,7 @@ function fpga(stage,{lang}) {
     duration.textContent=ms(value);
     interval.style.setProperty('--duration',100*value/Number(slider.max)+'%');
     interval.classList.toggle('above',value>threshold);
+    chip.classList.toggle('paid',value>threshold);
     for(const preset of presets.children) preset.setAttribute('aria-pressed',String(preset.textContent===ms(value)));
     status.classList.toggle('complete', value>threshold);
     status.textContent=value>threshold ? T('Above the threshold · the model predicts an energy saving.','Oltre la soglia · il modello prevede un risparmio energetico.')
@@ -163,7 +187,7 @@ function myca(stage,{lang}) {
     ['M345 110 H394',0,3], ['M345 182 H394',2,3], ['M148 276 H211',5,2]
   ].map(([d,index,count])=>({node:svg('path',{d}),ids:requests[index][1].slice(0,count)}));
   const nodes=[['proxy',14,110],['static',211,38],['app',211,110],['php',211,182],['db',394,110],['sql',394,182],['smtp',14,276],['dkim',211,276],['imap',394,276]].map(([id,x,y])=>{
-    const node=svg('rect',{x,y:y-22,width:134,height:44});
+    const node=svg('rect',{x,y:y-22,width:134,height:44,rx:'8'});
     const label=svg('text',{x:x+67,y:y+5,'text-anchor':'middle'},names[id] || requests[1][0]);
     return {id,node,label};
   });
