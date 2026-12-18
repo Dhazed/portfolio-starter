@@ -132,7 +132,11 @@
 .demo .button:disabled { opacity:.45; cursor:default; }
 .demo :is(.button,.idle-preset,.service-button,.signal-switch):focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
 .demo .power-meter { position:relative; height:1rem; background:var(--rail); }
-  content:""; position:absolute; inset:0;
+.power-meter::before,
+.power-meter::after {
+  content:"";
+  position:absolute;
+  inset:0;
 }
 .power-meter::before {
   background:linear-gradient(to right,var(--ink) var(--active),transparent var(--active)),
