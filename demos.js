@@ -690,7 +690,13 @@ function industry(stage,{lang}){
   // The host simulates devices, not the widgets. Two copies of W1 share one meter.
   const sequence=['1100','1110','1010','1011','1001','0001','0000','1000'];
   const nodes=[['M1',0],['S1',1],['V1',2],['M2',0],['W1',3,24],['N1',4,20],['W2',3,18]]
-    .map(([id,type,rate])=>({id,type,rate,address:'ns=2;s=Machine.'+id}));
+    .map(([id,type,rate])=>({id,type,rate,label:types[type][1]+' '+id.slice(1),address:'ns=2;s=Machine.'+id}));
+  const signalName=n=>n.label+' · '+n.id;
+  const deviceStates=[
+    [T('Stopped','Fermo'),T('Turning','In rotazione')],
+    [T('Clear','Nessun ortaggio'),T('Detected','Ortaggio rilevato')],
+    [T('Closed','Chiusa'),T('Open','Aperta')]
+  ];
   const washers=nodes.filter(n=>n.type===3),belt=nodes.find(n=>n.type===4);
   const dec=(num,digits=0)=>num.toFixed(digits).replace('.',T('.',','));
   const km=metres=>dec(metres/1000,2)+' km';
@@ -730,7 +736,7 @@ function industry(stage,{lang}){
     if(n.lost)return value(n);
     if(n.type===3)return flow(n)+' L/min · '+n.litres+' L';
     if(n.type===4)return (signal(n)?n.rate:0)+' m/min · '+km(belt.shiftMetres);
-    return value(n);
+    return n.fault?value(n):deviceStates[n.type][Number(n.on)];
   }
   // One sample integrates five minutes. Missing measurements stay null, never zero.
   function integrate(){
@@ -777,7 +783,7 @@ function industry(stage,{lang}){
   modes.append(edit,watch,reviewTab);header.append(modes,reset);
   const notice=E('p','plant-notice');
   notice.setAttribute('role','status');
-  const workbench=E('div','plant-workbench'),layout=E('div','plant-layout');
+  const workbench=E('div','plant-workbench');
   const palette=E('div','plant-palette'),capacity=E('span','plant-meter');
   const canvas=E('div','plant-canvas');
   canvas.setAttribute('role','group');
@@ -807,14 +813,13 @@ function industry(stage,{lang}){
     return b;
   });
   palette.append(...addButtons,capacity);
-  layout.append(palette,canvas);
   const inspector=E('div','plant-inspector'),editor=E('div','plant-fields'),detail=E('div','plant-detail');
   const name=E('input'),select=E('select');
   name.type='text';name.maxLength=26;name.autocomplete='off';
   const field=(label,control)=>{
     const row=E('label','plant-bind',label);row.append(control);return row;
   };
-  [T('Unbound','Non associato'),...nodes.map(n=>n.address)].forEach((text,i)=>{
+  [T('Unbound','Non associato'),...nodes.map(signalName)].forEach((text,i)=>{
     const opt=E('option','',text);opt.value=String(i-1);select.append(opt);
   });
   name.addEventListener('input',()=>{
@@ -857,7 +862,7 @@ function industry(stage,{lang}){
     (current()?.button||addButtons[0]).focus?.();
   });
   actions.append(left,right,flip,copy,remove);
-  editor.append(field(T('Component name','Nome componente'),name),field(T('OPC UA node','Nodo OPC UA'),select),actions);
+  editor.append(field(T('Component name','Nome componente'),name),field(T('Linked signal','Segnale associato'),select),actions);
   const link=E('p','plant-address'),reading=E('strong','plant-reading');
   const loss=button('','',()=>toggleAlarm('lost'));
   const fault=button('','',()=>toggleAlarm('fault'));
@@ -872,34 +877,39 @@ function industry(stage,{lang}){
   const journal=E('ol','plant-journal'),gauge=E('span','plant-meter');
   const scenarios=E('div','plant-scenarios');
   scenarios.append(fault,leak,wear,loss);
-  detail.append(link,reading,gauge,scenarios,E('p','index',T('Recent events','Ultimi eventi')),journal);
+  const meter=E('div','plant-device'),recent=E('div');
+  meter.append(link,reading,gauge);
+  recent.append(E('p','index',T('Recent events','Ultimi eventi')),journal);
+  detail.append(meter,scenarios,recent);
   const inspectorTitle=E('p','plant-title');
-  inspector.append(inspectorTitle,editor,detail);
-  workbench.append(layout,inspector);
+  const info=E('details','plant-info'),address=E('code'),explanation=E('p');
+  info.append(E('summary','',T('How does this signal work?','Come funziona il segnale?')),address,explanation);
+  inspector.append(inspectorTitle,editor,detail,info);
 
   const scope=E('div','plant-scope'),signals=E('div','plant-signals');
   const scopeHead=E('div','plant-toolbar');
-  scopeHead.append(E('strong','',T('Simulated OPC UA signals','Segnali OPC UA simulati')),
-    E('span','',T('16 samples · 5 min each','16 campioni · 5 min ciascuno')));
+  scopeHead.append(E('strong','',T('Line signals','Segnali di linea')),
+    E('span','','16 × 5 min'));
   const channels=nodes.map((n,i)=>{
     const b=button(undefined,'signal-switch',()=>{
       stop();
       if(n.lost)setAlarm(n,'lost',false);
       else if(n.fault)setAlarm(n,'fault',false);
       else n.on=!n.on;
+      const linked=items.filter(m=>m.node===i);
+      if(linked.length&&current()?.node!==i)selected=linked[0].key;
       render();
-      const names=items.filter(m=>m.node===i).map(title);
-      const message=n.id+' · '+value(n)+' → '+(names.join(', ')||T('No linked components','Nessun componente associato'));
+      const message=n.id+' · '+value(n)+' → '+(linked.map(title).join(', ')||T('No linked components','Nessun componente associato'));
       announce(message);record(message);
     });
     const trace=E('span','plant-wave'),state=E('strong'),targets=E('span','plant-targets');
-    b.append(E('span','plant-tag',n.id),state,trace,targets);
+    b.append(E('span','plant-tag',n.id),targets,trace,state);
     signals.append(b);
     return {b,trace,state,targets};
   });
   scope.append(scopeHead,signals,E('p','plant-key',T(
-    'Press a signal to toggle it. A cross marks a missing reading. M1, S1, V1 and M2 follow the automatic cycle.',
-    'Premi un segnale per cambiarne lo stato. Una croce indica un dato mancante. M1, S1, V1 e M2 seguono il ciclo automatico.')));
+    'Tap a row to change the signal. High means ON, low means OFF. A cross marks missing data.',
+    'Premi una riga per cambiare stato. Traccia alta per ON, bassa per OFF. Una croce indica un dato mancante.')));
   const summary=E('div','plant-summary');
   const totals=readout(summary,[T('Roller travel','Percorso rullo'),T('Water used','Acqua usata'),T('Active alerts','Avvisi attivi')]);
   const warning=E('p','plant-warning');warning.setAttribute('role','status');
@@ -969,7 +979,8 @@ function industry(stage,{lang}){
 
   const strip=E('div','plant-strip');
   strip.append(transport,notice);
-  box.append(header,summary,warning,strip,workbench,scope,report);
+  workbench.append(canvas,scope);
+  box.append(header,summary,warning,strip,palette,workbench,inspector,report);
 
   function stop(){
     if(timer)root.clearInterval(timer);
@@ -998,14 +1009,14 @@ function industry(stage,{lang}){
     const live=mode==='live',review=mode==='report';
     [edit,watch,reviewTab].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===['edit','live','report'][i])));
     palette.hidden=mode!=='edit';transport.hidden=review;
-    workbench.hidden=review;scope.hidden=review;report.hidden=!review;
+    workbench.hidden=review;inspector.hidden=review;report.hidden=!review;
     box.classList.toggle('monitor',live);
     announce(review?T('The shift is paused. Review the meters, faults and maintenance history.',
       'Turno in pausa. Consulta i consumi, i guasti e gli interventi sul rullo.'):
       live?T('Select a device to simulate a fault. Run the line or advance five minutes at a time.',
         'Seleziona un componente per simulare un’anomalia. Avvia il ciclo o avanza di 5 minuti per volta.'):
-      T('Drag a machine or use the arrows. Its meter follows the OPC UA node, even if you duplicate the machine.',
-        'Trascina un componente o usa le frecce. I contatori restano sul nodo OPC UA anche se duplichi il componente.'));
+      T('Select a machine to highlight its signal. Drag it or use the arrows to move it.',
+        'Seleziona una macchina per evidenziare il suo segnale. Per spostarla, trascinala o usa le frecce.'));
     render();
   }
   function advance(paint=true){
@@ -1021,14 +1032,14 @@ function industry(stage,{lang}){
     const m=machine(type,source?.node??free);
     if(source)m.reverse=source.reverse;
     items.splice(at,0,m);selected=m.key;
-    announce(title(m)+(m.node>=0?' · '+binding(m):T(' added. Choose an OPC UA node.',' aggiunto. Scegli un nodo OPC UA.')));
+    announce(title(m)+(m.node>=0?' · '+binding(m):T(' added. Choose a signal.',' · Scegli un segnale.')));
     render();
   }
   function move(m,to){
     const from=items.indexOf(m);
     if(mode!=='edit'||from<0||to<0||to>=items.length||from===to)return;
     items.splice(from,1);items.splice(to,0,m);selected=m.key;
-    const message=title(m)+' · '+slot(from)+' → '+slot(to)+' · '+(m.node<0?'':T('Same node ','Nodo invariato '))+binding(m);
+    const message=title(m)+' · '+slot(from)+' → '+slot(to)+' · '+(m.node<0?'':T('Same signal ','Segnale invariato '))+binding(m);
     announce(message);record(message);render();
     m.button.focus?.();
   }
@@ -1061,6 +1072,7 @@ function industry(stage,{lang}){
     b.append(m.position,m.picture,m.caption,m.rate,m.state);
     return b;
   }
+  let lastActive;
   function renderMachines(){
     const structureChanged=items.length!==canvas.children.length||items.some((m,i)=>!m.button||canvas.children[i]!==m.button);
     items.forEach((m,i)=>{
@@ -1072,7 +1084,7 @@ function industry(stage,{lang}){
       b.className='plant-node'+(m===current()?' selected':'')+(active?' running':'')+(n&&openAlarms().some(a=>a.n===n)?' lost':'');
       m.position.textContent=slot(i)+'   /   '+(n?.id||'—');
       m.caption.textContent=title(m);
-      m.rate.textContent=n&&n.rate?readDevice(n):binding(m);
+      m.rate.textContent=n?readDevice(n):'—';
       m.state.textContent=!n?T('Unbound','Non associato'):n.lost||n.fault?value(n):active?'RUN':'STOP';
       m.picture.className='machine-symbol'+(m.reverse?' reversed':'');
       const diagram=[active,n?.fault,n?.lost,n?.worn,n?.leak,n?.due].join('/');
@@ -1084,15 +1096,31 @@ function industry(stage,{lang}){
     });
     if(!items.length)canvas.replaceChildren(E('p','plant-empty',T('Add a component in the editor.','Aggiungi un componente in configurazione.')));
     else if(structureChanged)canvas.replaceChildren(...items.map(m=>m.button));
+    // Keep a newly selected machine in the local viewport without scrolling the page.
+    const active=current()?.button;
+    if(active&&(structureChanged||active!==lastActive)){
+      const rect=active.getBoundingClientRect?.(),view=canvas.getBoundingClientRect?.();
+      if(rect&&view){
+        const dx=Math.min(0,rect.left-view.left-7)||Math.max(0,rect.right-view.right+7);
+        const dy=Math.min(0,rect.top-view.top-7)||Math.max(0,rect.bottom-view.bottom+7);
+        canvas.scrollBy(dx,dy);
+      }
+    }
+    lastActive=active;
   }
   function renderSignals(){
     channels.forEach(({b,state,trace,targets},i)=>{
       const n=nodes[i],names=items.filter(m=>m.node===i).map(title);
-      state.textContent=value(n);targets.textContent=names.join(', ')||'—';
+      state.textContent=value(n);
+      targets.textContent=(names[0]||n.label)+(names.length>1?' +'+(names.length-1):'');
+      b.title=signalName(n);
+      if(!names.length)b.title+=T(' · Not on the line',' · Fuori linea');
+      else if(names.length>1||names[0]!==n.label)b.title+=' → '+names.join(', ');
+      b.setAttribute('data-linked',String(names.length>0));
       b.setAttribute('aria-pressed',n.lost?'mixed':String(signal(n)));
       b.setAttribute('data-selected',String(current()?.node===i));
       b.setAttribute('data-line',String(n.type===3||n.type===4));
-      b.setAttribute('aria-label',(n.lost||n.fault?T('Restore ','Ripristina '):T('Toggle ','Cambia '))+n.id+' · '+value(n)+' · '+targets.textContent);
+      b.setAttribute('aria-label',(n.lost||n.fault?T('Restore ','Ripristina '):T('Toggle ','Cambia '))+b.title+' · '+value(n));
       if(art?.nodeTrace){
         const points=[...n.history,signal(n)],stamp=points.join('|');
         if(n.trace!==stamp){trace.replaceChildren(art.nodeTrace(points));n.trace=stamp;}
@@ -1117,15 +1145,22 @@ function industry(stage,{lang}){
       name.value=title(m);select.value=String(m.node);
       for(const opt of select.children){
         const node=nodes[Number(opt.value)];
-        opt.disabled=Boolean(node&&node.type!==m.type);
+        opt.hidden=opt.disabled=Boolean(node&&node.type!==m.type);
       }
       left.disabled=index===0;right.disabled=index===items.length-1;copy.disabled=full;
       flip.setAttribute('aria-pressed',String(m.reverse));
     }
     const n=nodes[m?.node];
+    info.hidden=!n;
+    if(n&&address.textContent!==n.address){
+      address.textContent=n.address;
+      explanation.textContent=T(
+        'This OPC UA address tells the panel where to read the state of '+n.label+'. “ns=2” selects the group of signals (namespace 2). “s=Machine.'+n.id+'” identifies this signal by name. Copies share the same signal and meters.',
+        'Questo indirizzo OPC UA dice al pannello dove leggere lo stato di '+n.label+'. “ns=2” indica il gruppo in cui cercare (spazio dei nomi 2). “s=Machine.'+n.id+'” identifica il segnale per nome. Le copie condividono il segnale e i contatori.');
+    }
     if(mode==='live'){
-      link.textContent=n?.address||T('No node assigned','Nessun nodo assegnato');
-      reading.textContent=n?readDevice(n):T('Assign a node in the editor.','Associa un nodo in configurazione.');
+      link.textContent=n?signalName(n):T('No signal linked','Nessun segnale associato');
+      reading.textContent=n?readDevice(n):T('Choose a signal in the editor.','Scegli un segnale in Configura.');
       fault.disabled=!n||n.lost;
       fault.textContent=n?.fault?T('Clear fault','Risolvi guasto'):T('Simulate fault','Simula guasto');
       loss.disabled=!n;

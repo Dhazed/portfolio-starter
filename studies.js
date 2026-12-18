@@ -583,7 +583,7 @@
     [[290,225,'M','M01'],[446,225,'S','S01'],[554,225,'V','V01']].forEach(([x,y,kind,name],i)=>{outline(s,x-52,y-50,104,101,i===1?'selected':'panel');hardwareSymbol(s,x,y,kind);annotation(s,x-26,y+43,name,'heading');});
     s.append(path('M342 225H394M498 225H502M446 277V335H579','signal'),path('M240 335H620','ink'));
     annotation(s,240,359,'OPC UA / NODE BINDINGS');s.append(circle(579,335,5,'datum'));
-    annotation(s,655,119,'PROPERTIES','heading');['Component: Sensor','Node: ns=2;s=S01','State: RUN','Visibility: true'].forEach((line,i)=>{outline(s,656,138+i*57,183,43);annotation(s,666,164+i*57,line);});
+    annotation(s,655,119,'PROPERTIES','heading');['Component: Sensor','Signal: S01','State: RUN','Visibility: true'].forEach((line,i)=>{outline(s,656,138+i*57,183,43);annotation(s,666,164+i*57,line);});
     annotation(s,656,397,'SYNTHETIC STATE');return s;
   }
   function mobileEditorial(){
@@ -789,12 +789,13 @@
   }
 
   function nodeTrace(samples){
-    const s=plateSvg('node-trace',488,40);
+    const s=plateSvg('node-trace',175,40);
     s.setAttribute('preserveAspectRatio','none');
-    for(let i=0;i<16;i++)line(s,'M'+(4+32*i)+' 4v32','guide');
+    const xAt=i=>5+11*i;
+    for(let i=0;i<16;i++)line(s,'M'+xAt(i)+' 4v32','guide');
     let wave='',prev=null;
     samples.forEach((v,i)=>{
-      const x=4+(16-samples.length+i)*32;
+      const x=xAt(16-samples.length+i);
       if(v===null){
         line(s,'M'+(x-4)+' 16l8 8m-8 0 8-8','fine');
       }else{
@@ -883,6 +884,42 @@
   }
 
 
+  function motorDrawing(g,on) {
+    // Cast feet, slotted fan guard and cooling ribs.
+    block(g,-84,54,112,8,45);
+    for(const x of [-70,1]){
+      block(g,x,32,18,18,17,'shade');
+      block(g,x-5,49,28,5,15);
+    }
+    line(g,'M-79-34a20 34 0 0 0 0 68h34v-68Z','paper');
+    for(let y=-18;y<=18;y+=9)line(g,'M'+(-93+y*y/110)+' '+y+'h12','fine');
+    line(g,'M-56-42a23 42 0 0 0 0 84h90v-84Z','paper');
+    line(g,'M-48-42a23 42 0 0 0 0 84M26-42a23 42 0 0 0 0 84','fine');
+    for(const y of [-32,-24,-13,0,13,24,32]){
+      const x=-43-23*Math.sqrt(1-(y/42)**2);
+      line(g,'M'+x+' '+y+'h64','heavy');
+    }
+    // Terminal box with a cable gland and indicator.
+    block(g,-52,-57,45,20,19);
+    block(g,-55,-62,51,6,19,'shade');
+    block(g,-61,-50,9,10,7,'shade');
+    line(g,'M-61-45q-12 0-15 12');
+    ring(g,-38,-47,3,on?'solid accent':'');
+    line(g,'M-28-47h12','fine');
+    // End shield, four through bolts and a keyed drive shaft.
+    oval(g,34,0,23,42,'paper');
+    oval(g,36,0,18,33,'shade');
+    for(const x of [20,48])for(const y of [-26,26])ring(g,x,y,3,'paper');
+    line(g,'M36-20a12 20 0 0 0 0 40h14v-40Z','paper');
+    oval(g,50,0,12,20,'paper');
+    oval(g,50,0,9,15,on?'accent heavy':'fine');
+    line(g,'M50-10a6 10 0 0 0 0 20h43v-20Z','paper');
+    line(g,'M62-10v-4h22v4M62-6h22','fine');
+    oval(g,93,0,6,10,'paper');
+    const end=part(g,93,0);
+    line(end,'M-4 0h8M0-4v8',on?'accent spindle':'fine');
+  }
+
   function machineFigure(kind,running,device={}) {
     const s=plateSvg('machine',240,200);
     pins(s,[[14,14],[226,14],[14,186],[226,186]]);
@@ -890,25 +927,8 @@
     const g=part(s,120,94,1,9);
     if(kind==='washer')washerDrawing(g,running,device.leak&&!device.lost);
     else if(kind==='belt')conveyorDrawing(g,running,device.worn&&!device.lost);
-    else if(kind==='motor'){
-      block(g,-79,54,116,8,42);
-      block(g,-59,22,80,27,18,'shade');
-      // Ribbed casing, front flange, shaft and terminal box.
-      line(g,'M-56-47a30 46 0 0 0 0 92H32V-47Z','shade');
-      line(g,'M-45-47a30 46 0 0 0 0 92','fine');
-      for(let i=-3;i<=3;i++){
-        const y=i*11-1,x=-56-30*Math.sqrt(1-i*i*.057);
-        line(g,'M'+x+' '+y+'h88','heavy');
-      }
-      oval(g,32,-1,32,46,'paper');
-      oval(g,32,-1,26,39,'shade');
-      oval(g,32,-1,17,26,'paper');
-      line(g,'M32-11a7 10 0 0 0 0 20h60v-20Z','paper');
-      oval(g,92,-1,7,10,'shade');
-      if(running)line(part(g,92,-1),'M-5 0H5M0-5V5','accent spindle');
-      block(g,-52,-57,44,16,20,'shade');
-      line(g,'M55-36Q75-26 72-9m-6-6 6 6 6-8',hot);
-    }else if(kind==='sensor'){
+    else if(kind==='motor')motorDrawing(g,running);
+    else if(kind==='sensor'){
       block(g,-85,41,131,18,44);
       for(let i=0;i<7;i++)ring(g,-75+i*18,50,5,'shade');
       block(g,-49,-53,12,69,11,'shade');
@@ -1081,7 +1101,7 @@
     ring(s,813,402,5,'solid accent');
     symbol(s,'sensor',47,396,47,true);
     label(s,111,410,'OPC UA','code');
-    label(s,111,440,'Machine.S1','name');
+    label(s,111,440,it?'S1 · Presenza':'S1 · Presence','name');
     line(s,'M327 390v65M361 421h412','guide');
     line(s,'M366 440H418V402H483V440H578V402H642V440H704V402H765','heavy accent');
     ring(s,765,402,5,'solid accent');
