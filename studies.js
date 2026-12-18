@@ -1221,6 +1221,63 @@
     label(s,48,452,it?'Generazione ≠ verifica':'Generation ≠ verification','sub');
     return s;
   }
+  function powerTrace(){
+    const s=plateSvg('power-trace',612,260);
+    const x=i=>64+31*i, y=watts=>215-60*(watts-2);
+    for(let w=2;w<=5;w++){
+      line(s,'M64 '+y(w)+'H560','guide');
+      label(s,52,y(w)+6,w+' W','sub','end');
+    }
+    for(const i of [0,4,9,13,16])label(s,x(i),246,i+1,'sub','middle');
+    label(s,583,246,'ms','sub','middle');
+    line(s,'M64 35V215H560','fine');
+    const ink=svgEl('path',{class:'draft heavy'}),signal=svgEl('path',{class:'draft heavy accent dash'});
+    const cursor=svgEl('path',{class:'draft fine'});
+    const first=svgEl('circle',{r:7,class:'draft paper heavy'}),second=svgEl('circle',{r:4,class:'draft accent solid'});
+    s.append(ink,signal,cursor,first,second);
+    const points=series=>'M'+series.map((w,i)=>x(i)+' '+y(w)).join('L');
+    return {element:s,update(a,b,i){
+      ink.setAttribute('d',points(a));signal.setAttribute('d',points(b));
+      cursor.setAttribute('d','M'+x(i)+' 27V215');
+      first.setAttribute('cx',x(i));first.setAttribute('cy',y(a[i]));
+      second.setAttribute('cx',x(i));second.setAttribute('cy',y(b[i]));
+    }};
+  }
+
+
+  // Cumulative difference between the two idle power levels, in µJ.
+  function balancePlot(it,threshold,max,delta){
+    const s=plateSvg('balance',620,272);
+    const x=t=>80+500*t/max,y=t=>213-168*t/max;
+    const costY=y(threshold),cross=x(threshold);
+    const decimal=v=>String(v).replace('.',it?',':'.');
+    for(const t of [0,max/2,max]){
+      line(s,'M80 '+y(t)+'H580','guide');
+      label(s,64,y(t)+7,Math.round(t*delta),'sub','end');
+      label(s,x(t),245,t/1000,'sub',t===max?'end':'middle');
+    }
+    label(s,38,25,'µJ','sub','middle');
+    label(s,584,245,'ms','sub');
+    line(s,'M80 40V213H580','fine');
+    line(s,'M'+cross+' '+costY+'V213','guide dash');
+    label(s,cross,245,decimal(threshold/1000),'name accent','middle');
+    line(s,'M80 '+costY+'H580','heavy dash');
+    label(s,569,costY+27,it?'Costo extra':'Extra cost','sub','end');
+    line(s,'M80 213L580 45','accent fine');
+    label(s,562,33,it?'Recupero':'Recovered','sub accent','end');
+    ring(s,cross,costY,6,'paper');
+    const trace=svgEl('path',{class:'draft heavy accent'});
+    const cursor=svgEl('path',{class:'draft fine'});
+    const tip=svgEl('circle',{r:7,class:'draft paper accent heavy'});
+    s.append(trace,cursor,tip);
+    return {element:s,update(t){
+      trace.setAttribute('d','M80 213L'+x(t)+' '+y(t));
+      cursor.setAttribute('d','M'+x(t)+' '+costY+'V'+y(t));
+      tip.setAttribute('cx',x(t));tip.setAttribute('cy',y(t));
+    }};
+  }
+
+
   function fpgaAtlas(it=false,live=false) {
     const s=live?plateSvg('fpga-live',880,386):drawing('hardware','01','FPGA','ZEDBOARD');
     const board=live?part(s,0,-36):s;
@@ -1249,7 +1306,7 @@
     ring(board,xa,ya,5,'solid');
     label(board,60,104,it?'Logica fissa':'Fixed logic');
     if(live) {
-      // The switched region and the duration scale use the slider's single threshold.
+      // The live views share the same replaceable section of the chip.
       const patch=part(board,0,0);
       patch.setAttribute('class','filter-patch');
       for(let j=1;j<=4;j++)for(let i=5;i<8;i++){
@@ -1258,6 +1315,33 @@
         line(patch,shape([[a,d,-22],[c,d,-22],[c,b,-22],[c,b],[c,d],[a,d]]),'accent tint');
         line(patch,shape([[a,b,-22],[c,b,-22],[c,d,-22],[a,d,-22]]),'paper accent');
         line(patch,shape([[a,b,-22],[c,b,-22],[c,d,-22],[a,d,-22]]),'accent tint');
+      }
+      if(live==='filter'){
+        // Three illustrative wiring patterns, all confined to the same patch.
+        const wiring=part(patch,0,0);
+        const title=svgEl('text',{x:637,y:151,class:'drawing-label title accent'});
+        line(board,'M'+xb+' '+(yb-22)+'H580V142H618','accent');
+        board.append(title);
+        label(board,637,190,it?'Filtro attivo':'Active filter','name');
+        line(board,'M637 213H830','guide');
+        label(board,637,251,it?'Regione':'Dynamic','sub');
+        label(board,637,278,it?'dinamica':'region','sub');
+        return {element:s,configure(name){
+          title.textContent=name;
+          wiring.replaceChildren();
+          const pattern=part(wiring,0,0);
+          pattern.setAttribute('class','fpga-wires');
+          const routes={
+            Posterize:[[0,1,2],[3,4,5],[6,7,8],[9,10,11]],
+            Sobel:[[0,1,4,3,6,7,10,9],[2,5,8,11]],
+            FAST:[[0,1,2,5,8,11,10,9,6,3,0],[4,7]]
+          };
+          for(const route of routes[name]){
+            const points=route.map(i=>point(5.5+i%3,1.5+Math.floor(i/3),-22));
+            line(pattern,'M'+points.map(p=>p.join(' ')).join('L'),'heavy');
+            for(const [x,y] of points)ring(pattern,x,y,5,'solid');
+          }
+        }};
       }
       line(board,'M'+xb+' '+(yb-22)+'H580V122H626','accent');
       ring(board,xb,yb-22,5,'solid accent');
@@ -1521,5 +1605,5 @@
   }
 
   root.PORTFOLIO_STUDIES = {parametric, signal, field, recursive, clock, hero, project, icon, projectIcon,
-    live:{loadFigure,machineFigure,serviceAtlas,fpga:it=>fpgaAtlas(it,true)}};
+    live:{loadFigure,machineFigure,serviceAtlas,balancePlot,powerTrace,fpga:(it,mode=true)=>fpgaAtlas(it,mode)}};
 })(typeof window !== 'undefined' ? window : globalThis);

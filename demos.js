@@ -231,54 +231,390 @@ function controls(stage, lang, en, it) {
   return {T,E,box,button};
 }
 
+// The same synthetic frame feeds both paths. Frame rates come from the paper,
+// never from the browser's rendering speed.
+function conveyor(ctx, frame) {
+  const rect=(x,y,w,h,fill)=>{ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);};
+  const ink='#242426', orange='#d64e24', paper='#f3e8cc', steel='#778e93';
+  const bg=ctx.createLinearGradient(0,0,0,190);
+  bg.addColorStop(0,'#9baca8');bg.addColorStop(1,paper);
+  rect(0,0,400,190,bg);
+  for(let x=0;x<400;x+=25)rect(x,0,1,190,'#ffffff33');
+  for(let y=0;y<190;y+=25)rect(0,y,400,1,'#ffffff33');
+  rect(0,147,400,43,'#5c6e73');
+  rect(0,132,400,21,ink);
+  for(let j=0;j<20;j++){
+    const x=(j*24+frame*2)%480-32;
+    rect(x,135,20,13,steel);
+    rect(x+2,135,16,3,paper);
+    rect(x+7,141,7,5,ink);
+  }
+  rect(0,155,400,4,paper);
+  for(let i=0;i<4;i++){
+    const x=(i*152+frame*2+78)%608-110;
+    const h=i%2?54:71, y=132-h;
+    rect(x,y,87,h,ink);
+    rect(x+2,y+2,62,h-4,i%2?paper:'#edb270');
+    rect(x+65,y+2,20,h-4,i%2?steel:orange);
+    rect(x+25,y+2,13,17,'#93654c');
+    rect(x+8,y+h-25,35,17,paper);
+    for(const j of [0,3,7,9,13,17,18,24,27])rect(x+11+j,y+h-23,1,12,ink);
+    rect(x+69,y+h-14,11,5,ink);
+  }
+  rect(191,31,18,101,'#fe6a3138');
+  rect(199,36,2,96,orange);
+  rect(0,0,400,11,ink);
+  rect(170,8,60,29,ink);
+  rect(173,10,54,24,paper);
+  rect(179,17,8,8,orange);
+  rect(195,17,26,3,ink);
+  rect(195,24,19,3,ink);
+  rect(185,37,30,6,orange);
+  for(let i=0;i<40;i++)rect(i*10,172,1,i%5?5:12,paper);
+}
+
+// Small, local previews of the three operations, not bit-exact copies of the IP cores.
+function videoFilter(ctx,kind) {
+  const {width:w,height:h}=ctx.canvas;
+  const image=ctx.getImageData(0,0,w,h), pixels=image.data;
+  if(kind==='Posterize'){
+    for(let i=0;i<pixels.length;i+=4){
+      for(let j=i;j<i+3;j++)pixels[j]=(pixels[j]>>6)*85;
+    }
+    ctx.putImageData(image,0,0);
+    return;
+  }
+  const grey=new Uint8Array(w*h);
+  for(let i=0;i<grey.length;i++){
+    const p=i*4;
+    grey[i]=(77*pixels[p]+150*pixels[p+1]+29*pixels[p+2])>>8;
+  }
+  if(kind==='Sobel'){
+    pixels.fill(0);
+    for(let i=3;i<pixels.length;i+=4)pixels[i]=255;
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+      const i=y*w+x,a=i-w,b=i+w;
+      const gx=grey[a+1]-grey[a-1]+2*(grey[i+1]-grey[i-1])+grey[b+1]-grey[b-1];
+      const gy=grey[b-1]-grey[a-1]+2*(grey[b]-grey[a])+grey[b+1]-grey[a+1];
+      const edge=Math.min(255,Math.hypot(gx,gy));
+      pixels[4*i]=edge;pixels[4*i+1]=edge*.94;pixels[4*i+2]=edge*.82;
+    }
+    ctx.putImageData(image,0,0);
+    return;
+  }
+  // FAST-9. A contiguous arc of nine lighter or nine darker points on a radius-3 circle.
+  const circle=[-3*w,1-3*w,2-2*w,3-w,3,3+w,2+2*w,1+3*w,3*w,3*w-1,2*w-2,w-3,-3,-3-w,-2-2*w,-1-3*w];
+  const marked=new Set();
+  for(let y=3;y<h-3;y++)for(let x=3;x<w-3;x++){
+    const i=y*w+x,c=grey[i];
+    if(Math.abs(grey[i-3]-c)<=38 && Math.abs(grey[i+3]-c)<=38)continue;
+    let light=0,dark=0;
+    for(let j=0;j<24;j++){
+      const d=grey[i+circle[j%16]]-c;
+      light=d>38?light+1:0;dark=d< -38?dark+1:0;
+      if(light<9 && dark<9)continue;
+      // Keep at most one marker per display cell.
+      const key=Math.floor(y/13)*w+Math.floor(x/13);
+      if(!marked.has(key)){
+        marked.add(key);
+        ctx.strokeStyle='#171717';ctx.lineWidth=3;ctx.strokeRect(x-3,y-3,6,6);
+        ctx.strokeStyle='#ffec87';ctx.lineWidth=1.5;ctx.strokeRect(x-3,y-3,6,6);
+      }
+      break;
+    }
+  }
+}
+
 function fpga(stage,{lang}) {
-  const {E,T,box,button} = controls(stage,lang,
-    'How long must the video filter stay idle before reconfiguration pays off?',
-    'Quanto deve restare inattivo il filtro video perché la riconfigurazione convenga?');
-  // Energies 11(4), 739, section 6. Static vs reconfigurable only, after equation 13.
-  const threshold = 663; // microseconds, at the precision given in the study
-  const ms = us => (us/1000).toFixed(3).replace('.',lang==='it'?',':'.')+' ms';
-  const line = E('label','idle-control');
-  const duration = E('output','idle-value');
-  const slider = E('input','idle-slider');
-  slider.type='range'; slider.min='0'; slider.max='2000'; slider.step='1'; slider.value='500';
-  slider.addEventListener('input',update);
+  const {E,T,box,button}=controls(stage,lang,
+    'How much energy does one video frame take?',
+    'Quanta energia serve per elaborare un fotogramma?');
+  box.className+=' fpga-lab';
+  const number=(v,digits=0)=>v.toFixed(digits).replace('.',T('.',','));
+  const ms=us=>number(us/1000,3)+' ms';
+  const unit=(v,digits,suffix)=>number(v,digits)+' '+suffix;
+  // Energies 11(4), 739, tables 1 and 2. Mean board power in W and reported savings.
+  const filters=[
+    {name:'Posterize',sw:3.876,hw:3.960,saved:96.6,description:T(
+      'Four levels per colour channel turn smooth gradients into bands. Look at the wall behind the boxes.',
+      'Quattro livelli per canale di colore trasformano le sfumature in fasce. Guarda la parete dietro i pacchi.')},
+    {name:'Sobel',sw:3.900,hw:4.020,saved:96.5,description:T(
+      'Sobel measures changes in brightness along two axes. The edges of the boxes and the barcode stand out.',
+      'Sobel misura le variazioni di luminosità lungo due assi. Spiccano i bordi dei pacchi e il codice a barre.')},
+    {name:'FAST',sw:3.912,hw:4.680,saved:96.0,description:T(
+      'FAST searches a ring of 16 pixels for a bright or dark arc. The squares mark candidate corners.',
+      'FAST cerca un arco chiaro o scuro su un anello di 16 pixel. I quadratini evidenziano i possibili angoli.')}
+  ];
+  let filter=filters[0],mode=0;
+  function choices(names,title,choose,cls){
+    const row=E('div',cls);
+    row.setAttribute('role','group');row.setAttribute('aria-label',title);
+    const buttons=names.map((name,i)=>button(name,'',()=>choose(i)));
+    row.append(...buttons);
+    return {row,select(index){
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+    }};
+  }
+  const pages=choices([T('CPU vs FPGA','CPU e FPGA'),T('Video filters','Filtri video'),T('Reconfiguration','Riconfigurazione')],
+    T('Experiment','Esperimento'),show,'fpga-modes');
+  const selector=choices(filters.map(f=>f.name),T('Filter','Filtro'),i=>{
+    filter=filters[i];selector.select(i);
+    if(mode===0)refreshRace();else refreshFilter();
+  },'fpga-filters');
+  const nav=E('div','fpga-nav');
+  nav.append(pages.row,selector.row);
+  const race=E('div','fpga-panel'),filterPanel=E('div','fpga-panel'),idle=E('div','fpga-panel');
+  const panels=[race,filterPanel,idle];
+  const heading=box.children[0];
+  const questions=[heading.textContent,
+    T('What does the filter change?', 'Cosa cambia quando applichi il filtro?'),
+    T('How long must the filter stay idle to recover the switching cost?', 'Quanto deve durare la pausa per recuperare il costo della riconfigurazione?')];
+  const note=E('p','demo-disclaimer');
+  const reference=E('a','text-link','Energies · 11(4), 739 ↗');
+  reference.href='https://www.mdpi.com/1996-1073/11/4/739';
+  reference.target='_blank';reference.rel='noopener noreferrer';
+  box.append(nav,...panels,note);
+  function show(index){
+    stop();
+    mode=index;
+    heading.textContent=questions[index];
+    pages.select(index);
+    selector.row.hidden=index===2;
+    panels.forEach((panel,i)=>{panel.hidden=index!==i;});
+    if(index===0)refreshRace();
+    if(index===1)refreshFilter();
+    if(index===2){
+      pick.value=String(filters.indexOf(filter));
+      if(data.open)inspectSample();
+    }
+    const source=[
+      T('ZedBoard · Tables 1–2. Playback illustrates the reported rates. Energy per frame is estimated from mean board power ÷ fps. Savings are the published values.',
+        'ZedBoard · Tabelle 1–2. La riproduzione illustra le frequenze dello studio. Energia per fotogramma stimata dividendo la potenza media della scheda per gli fps. Risparmio riportato dagli autori.'),
+      T('Synthetic scene processed in your browser. The chip illustrates the region that changes.',
+        'Scena sintetica elaborata nel browser. Il chip illustra la regione che cambia.'),
+      T('ZedBoard · Equation 13 and Table 4. Estimates apply to the study configuration.',
+        'ZedBoard · Equazione 13 e tabella 4. Stime valide per la configurazione dello studio.')
+    ];
+    note.replaceChildren(E('span','',source[index]+' '),reference);
+  }
+
+  function screen(){
+    const canvas=E('canvas','fpga-frame');
+    canvas.width=400;canvas.height=190;
+    canvas.setAttribute('aria-hidden','true');
+    const ctx=canvas.getContext?.('2d',{willReadFrequently:true});
+    return {canvas,paint(n,kind){
+      if(!ctx)return;
+      conveyor(ctx,n);
+      if(kind)videoFilter(ctx,kind);
+    }};
+  }
+  // Both outputs advance on one clock, with no background rendering after playback.
+  const views=E('div','fpga-pair');
+  const lanes=[2,60].map((rate,i)=>{
+    const lane=E('div','fpga-lane'),image=screen(),head=E('div','fpga-caption');
+    const count=E('span'),power=E('strong'),energy=E('strong');
+    head.append(E('strong','',i?'FPGA · 60 fps':'CPU · 2 fps'),count);
+    const values=E('div','fpga-data');
+    values.append(E('span','',T('Time per frame','Tempo per frame')),E('strong','',unit(1000/rate,i?1:0,'ms')),
+      E('span','',T('Board power','Potenza scheda')),power,
+      E('span','',T('Energy per frame','Energia per frame')),energy);
+    lane.append(head,image.canvas,values);views.append(lane);
+    return {rate,count,power,energy,image,last:-1};
+  });
+  const playback=E('div','experiment-controls fpga-playback');
+  const play=button('','idle-preset',()=>{
+    if(animation){stop();return;}
+    if(tick===end)tick=0;
+    const start=root.performance.now()-tick*1000/60;
+    const advance=now=>{
+      if(!box.isConnected){stop();return;}
+      draw(Math.min(end,Math.max(1,Math.floor((now-start)*60/1000))));
+      if(tick===end)stop();else animation=root.requestAnimationFrame(advance);
+    };
+    play.textContent=T('Pause','Pausa');
+    animation=root.requestAnimationFrame(advance);
+  });
+  const step=button(T('+0.25 s','+0,25 s'),'idle-preset',()=>{
+    stop();draw(tick===end?15:Math.min(end,tick+15));
+  });
+  const stamp=E('span','fpga-time');
+  const verdict=E('p','fpga-verdict');
+  verdict.setAttribute('role','status');
+  playback.append(play,step,stamp);race.append(views,playback,verdict);
+  const end=180;
+  let tick=0,animation=0;
+  function playLabel(){
+    play.textContent=tick===end?T('Replay','Ripeti'):T('Play','Riproduci');
+  }
+  function stop(){
+    if(animation)root.cancelAnimationFrame(animation);
+    animation=0;
+    playLabel();
+  }
+  function draw(n){
+    tick=n;
+    stamp.textContent=unit(n/60,2,'s')+' / 3 s';
+    for(const lane of lanes){
+      const frames=Math.ceil(n*lane.rate/60);
+      if(frames===lane.last)continue;
+      lane.last=frames;
+      lane.image.paint(Math.max(0,frames-1)*60/lane.rate,filter.name);
+      lane.count.textContent=frames+' frame'+(lang!=='it'&&frames!==1?'s':'');
+    }
+    if(!animation)playLabel();
+  }
+  function refreshRace(){
+    lanes.forEach((lane,i)=>{
+      const power=i?filter.hw:filter.sw;
+      lane.power.textContent=unit(power,3,'W');
+      lane.energy.textContent=unit(1000*power/lane.rate,1,'mJ');
+      lane.last=-1;
+    });
+    draw(tick);
+    verdict.replaceChildren(E('strong','','−'+number(filter.saved,1)+'%'),E('span','',
+      filter.name+T(' · Energy per frame vs CPU. The FPGA draws more power but processes about 30 times as many frames per second.',
+        ' · Energia per fotogramma rispetto alla CPU. La FPGA assorbe più potenza ma elabora circa 30 volte più fotogrammi al secondo.')));
+  }
+
+  // Keep the frame fixed when comparing filters, so only the operation changes.
+  const split=E('div','fpga-pair fpga-filter-view');
+  const preview=E('div','fpga-preview'),images=E('div','fpga-wipe');
+  const original=screen(),processed=screen();
+  const divider=E('input','fpga-divider');
+  divider.type='range';divider.min='0';divider.max='100';divider.value='43';
+  divider.setAttribute('aria-label',T('Original image percentage','Percentuale di immagine originale'));
+  const caption=E('div','fpga-caption'),outputName=E('strong');
+  caption.append(E('strong','',T('Original','Originale')),outputName);
+  images.append(original.canvas,processed.canvas);
+  preview.append(caption,images,divider,E('p','demo-disclaimer',T(
+    'Slide to compare the same frame before and after filtering.',
+    'Sposta il cursore per confrontare lo stesso fotogramma prima e dopo il filtro.')));
+  const region=E('div','fpga-region'),logic=art?.fpga(lang==='it','filter');
+  const description=E('p','fpga-verdict');
+  description.setAttribute('role','status');
+  if(logic)region.append(logic.element);
+  split.append(preview,region);
+  const move=()=>{
+    images.style?.setProperty('--split',divider.value+'%');
+    divider.setAttribute('aria-valuetext',divider.value+T('% original','% originale'));
+  };
+  divider.addEventListener('input',move);
+  function refreshFilter(){
+    if(!filterPanel.children.length){
+      filterPanel.append(split,description);
+      original.paint(10);
+      move();
+    }
+    outputName.textContent=filter.name;
+    description.textContent=filter.description;
+    processed.paint(10,filter.name);
+    logic?.configure(filter.name);
+  }
+
+
+  // Eq. 13. Only the difference between the two idle states matters.
+  // W × µs = µJ. Calibrate the extra switching cost to the published crossover.
+  const threshold=663,limit=2000,loaded=3.674,blank=3.380;
+  const delta=loaded-blank,cost=delta*threshold;
+  const line=E('label','idle-control'),duration=E('output','idle-value'),slider=E('input','idle-slider');
+  slider.type='range';slider.min='0';slider.max=String(limit);slider.step='1';slider.value='500';
   line.append(E('span','',T('Idle time','Durata della pausa')),duration,slider);
-  const scale = E('div','idle-scale');
-  scale.append(E('span','','0 ms'),E('span','',T('Threshold','Soglia')+' · '+ms(threshold)),E('span','','2 ms'));
+  const scale=E('div','idle-scale');
+  scale.append(E('span','','0 ms'),E('span','',T('Break-even','Pareggio')+' · '+ms(threshold)),E('span','','2 ms'));
   const presets=E('div','experiment-controls');
-  for(const us of [250,threshold,1500]) {
-    presets.append(button(ms(us),'idle-preset',()=>{slider.value=String(us); update();}));
+  for(const us of [250,threshold,1326,1500]){
+    presets.append(button(ms(us),'idle-preset',()=>{slider.value=String(us);update();}));
   }
   const status=E('p','flow-result');
   status.setAttribute('role','status');
-  const chip=art?.fpga(lang==='it');
-  if(chip)box.append(chip.element);
-  const note=E('p','demo-disclaimer',T(
-    'Model for the ZedBoard configuration in this experiment compared with static hardware. The comparison with CPU software is separate. ',
-    'Modello riferito alla configurazione ZedBoard dello studio e al confronto con hardware statico. Il confronto con il software su CPU è distinto. '));
-  const cite=E('a','text-link',T('Energies · Eq. 13 ↗','Energies · Eq. 13 ↗'));
-  cite.href='https://doi.org/10.3390/en11040739'; cite.target='_blank'; cite.rel='noopener noreferrer';
-  note.append(cite);
-  const interval=E('div','idle-meter');
-  interval.setAttribute('aria-hidden','true');
-  interval.style.setProperty('--threshold',100*threshold/Number(slider.max)+'%');
-  box.append(line,interval,scale,presets,status,note);
-  function update(){
-    const value = Number(slider.value);
-    slider.setAttribute('aria-valuetext', ms(value));
-    duration.textContent=ms(value);
-    interval.style.setProperty('--duration',100*value/Number(slider.max)+'%');
-    interval.classList.toggle('above',value>threshold);
-    chip?.update(value,threshold,Number(slider.max),ms(value));
-    for(const preset of presets.children) preset.setAttribute('aria-pressed',String(preset.textContent===ms(value)));
-    status.classList.toggle('complete', value>threshold);
-    status.textContent=value>threshold ? T('Above the threshold · the model predicts an energy saving.','Oltre la soglia · il modello prevede un risparmio energetico.')
-      : value===threshold ? T('At the published threshold · no net saving predicted yet.','Alla soglia indicata nello studio · il modello non prevede ancora un risparmio netto.')
-      : T('Below the threshold · the idle interval is too short to recover the cost.','Sotto la soglia · la pausa è troppo breve per recuperare il costo della riconfigurazione.');
+  const idleViews=E('div','fpga-pair fpga-idle-views');
+  const chip=art?.fpga(lang==='it'),plot=art?.balancePlot?.(lang==='it',threshold,limit,delta);
+  if(chip&&plot){
+    const choice=E('figure'),chart=E('figure');
+    choice.append(E('figcaption','',T('Recommended configuration','Configurazione consigliata')),chip.element);
+    chart.append(E('figcaption','',T('Energy recovered vs switching cost','Energia recuperata e costo del cambio')),plot.element);
+    idleViews.append(choice,chart);
   }
-  update();
+  const explanation=E('p','demo-disclaimer',T(
+    'The static FPGA keeps the inactive filter loaded (3.674 W). A blank module draws 3.380 W, but switching to it takes energy.',
+    'Nella configurazione statica il filtro resta caricato anche durante la pausa (3,674 W). Con il modulo vuoto la scheda assorbe 3,380 W, ma il cambio costa energia.'));
+  idle.append(explanation,idleViews,line,scale,presets);
+  const energy=readout(idle,[T('Recovered','Recupero'),T('Extra cost','Costo extra'),T('Net saving','Saldo netto')]);
+  const method=E('details','fpga-method');
+  method.append(E('summary','',T('How is the balance calculated?','Come si calcola il saldo?')),
+    E('p','demo-disclaimer',T(
+      'Each microsecond with the blank module saves 0.294 µJ. At the reported break-even point of 663 µs this offsets an estimated 195 µJ of extra switching energy relative to static hardware. The balance is 0.294 × (idle time in µs − 663). Both alternatives cover the same interval.',
+      'Ogni microsecondo con il modulo vuoto fa risparmiare 0,294 µJ. Al pareggio indicato nello studio, dopo 663 µs, si recuperano circa 195 µJ di costo aggiuntivo rispetto alla FPGA statica. Il saldo in µJ è 0,294 × (pausa in µs − 663). Il confronto copre lo stesso intervallo.')));
+  idle.append(status,method);
+  function update(){
+    const value=Number(slider.value),net=delta*(value-threshold);
+    slider.setAttribute('aria-valuetext',ms(value));
+    duration.textContent=ms(value);
+    chip?.update(value,threshold,limit,ms(value));
+    plot?.update(value);
+    for(const preset of presets.children)preset.setAttribute('aria-pressed',String(preset.textContent===ms(value)));
+    const micro=v=>unit(v,1,'µJ');
+    energy(micro(value*delta),micro(cost),(net>0?'+':'')+micro(net));
+    status.className='flow-result'+(value>threshold?' complete':'');
+    status.textContent=value===threshold?T('Break-even. Both configurations use the same energy.',
+      'Pareggio. Le due configurazioni consumano la stessa energia.'):
+      value>threshold?T('Switch to the blank module. Estimated saving over static hardware is ',
+        'Conviene caricare il modulo vuoto. Risparmio stimato rispetto alla configurazione statica di ')+micro(net)+'.':
+      T('Keep the filter loaded. Switching would cost an extra ',
+        'Conviene mantenere il filtro caricato. Il cambio costerebbe ')+micro(-net)+T(' more than static hardware.',' in più rispetto alla FPGA statica.');
+  }
+
+  // Table 5. Each time sample is the mean of 15 runs, in W. The first
+  // ten samples are common to both configurations. No interpolation in the readout.
+  const traces=[
+    {both:[2.33,2.38,2.29,2.22,3.72,3.85,3.86,3.90,3.83,3.85],
+      fixed:[3.74,3.73,3.70,3.71,3.73,3.72,3.73],dynamic:[3.69,3.25,3.30,3.30,3.30,3.30,3.32]},
+    {both:[2.28,2.35,2.29,2.28,3.86,4.10,3.99,4.08,4.06,4.03],
+      fixed:[3.79,3.81,3.79,3.72,3.83,3.81,3.79],dynamic:[3.78,3.38,3.25,3.30,3.38,3.38,3.40]},
+    {both:[2.22,2.37,2.22,2.30,4.59,4.64,4.72,4.71,4.77,4.62],
+      fixed:[3.59,3.68,3.63,3.74,3.60,3.68,3.68],dynamic:[3.77,3.38,3.25,3.34,3.35,3.36,3.38]}
+  ];
+  const data=E('details','fpga-method'),trace=E('div','fpga-trace');
+  const inspect=E('div','fpga-inspect'),sample=E('input'),sampleName=E('output');
+  const sampleLabel=E('label','idle-control'),pick=E('select');
+  pick.setAttribute('aria-label',T('Measured filter','Filtro misurato'));
+  filters.forEach((f,i)=>{
+    const option=E('option','',f.name);
+    option.value=String(i);pick.append(option);
+  });
+  sample.type='range';sample.min='1';sample.max='17';sample.step='1';sample.value='12';
+  sampleLabel.append(E('span','',T('Sample','Campione')),sampleName,sample);
+  sample.className='idle-slider';
+  const wattage=E('div','fpga-data');
+  const fixed=E('strong'),dynamic=E('strong');
+  wattage.append(E('span','',T('Static FPGA','FPGA statica')),fixed,
+    E('span','',T('Dynamic FPGA','FPGA dinamica')),dynamic);
+  const scope=art?.powerTrace?.();
+  if(scope)trace.append(scope.element);
+  inspect.append(pick,sampleLabel,wattage);trace.append(inspect);
+  data.append(E('summary','',T('Measured power over 17 ms','Potenza misurata nei 17 ms di prova')),trace,
+    E('p','demo-disclaimer',T(
+      'Table 5 · Each point averages 15 measurements. Up to 10 ms the traces overlap. Then the static design disables the filter while the dynamic design loads a blank module.',
+      'Tabella 5 · Ogni punto è la media di 15 misure. Fino a 10 ms le curve coincidono. Poi la configurazione statica disattiva il filtro, quella dinamica carica il modulo vuoto.')));
+  idle.append(data);
+  function inspectSample(){
+    const row=traces[Number(pick.value)],i=Number(sample.value)-1;
+    const series=values=>row.both.concat(values);
+    const a=series(row.fixed),b=series(row.dynamic);
+    fixed.textContent=unit(a[i],2,'W');dynamic.textContent=unit(b[i],2,'W');
+    sampleName.textContent=(i+1)+' ms';
+    sample.setAttribute('aria-valuetext',sampleName.textContent);
+    scope?.update(a,b,i);
+  }
+  sample.addEventListener('input',inspectSample);
+  pick.addEventListener('change',inspectSample);
+  data.addEventListener('toggle',()=>{if(data.open)inspectSample();});
+
+  slider.addEventListener('input',update);
+  update();selector.select(0);show(0);
 }
+
 
 function myca(stage,{lang}) {
   const {E,T,box,button} = controls(stage,lang,

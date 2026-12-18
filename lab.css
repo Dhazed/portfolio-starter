@@ -131,8 +131,7 @@
 .demo .lab-readout,.demo .idle-value { overflow-wrap:anywhere; }
 .demo .button:disabled { opacity:.45; cursor:default; }
 .demo :is(.button,.idle-preset,.service-button,.signal-switch):focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
-.demo :is(.power-meter,.idle-meter) { position:relative; height:1rem; background:var(--rail); }
-.power-meter::before,.idle-meter::before,.power-meter::after,.idle-meter::after {
+.demo .power-meter { position:relative; height:1rem; background:var(--rail); }
   content:""; position:absolute; inset:0;
 }
 .power-meter::before {
@@ -140,9 +139,9 @@
     repeating-linear-gradient(115deg,var(--signal) 0 2px,transparent 2px 6px);
   clip-path:inset(0 calc(100% - var(--request)) 0 0);
 }
-.power-meter::after,.idle-meter::after {
+.power-meter::after {
   inset:-.4rem auto;
-  left:var(--cap,var(--threshold));
+  left:var(--cap);
   width:3px;
   background:var(--signal);
 }
@@ -159,9 +158,6 @@
 .energy-device.is-dim { border-color:var(--signal); }
 .energy-device.is-dim .energy-device-status { color:#9b3313; }
 .demo .energy-device-status,.demo .machine-state { font-size:.81rem; }
-.demo .idle-meter { margin-top:-1.1rem; height:.65rem; }
-.idle-meter::before { width:var(--duration); background:var(--ink); }
-.idle-meter.above::before { background:var(--signal); }
 .demo .idle-scale { margin-top:-.7rem; }
 .demo .idle-preset { font-family:var(--mono); font-variant-numeric:tabular-nums; }
 .demo .idle-preset[aria-pressed=true] { background:var(--ink); color:var(--paper); }
@@ -216,3 +212,97 @@
   .demo-stage .study-network-live .drawing-label.name { font-size:28px; }
 }
 
+/* ZedBoard. Keep the two signals next to one another, even on a phone. */
+.fpga-lab [hidden] { display:none !important; }
+.fpga-nav,.fpga-modes,.fpga-filters,.fpga-caption,.fpga-verdict {
+  display:flex;
+  align-items:center;
+}
+.fpga-nav { justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap; order:-1; }
+.fpga-nav button { min-height:44px; padding:.65rem .95rem; font:500 .92rem var(--display); }
+.fpga-modes { border:1px solid var(--ink); }
+.fpga-modes button { border:0; }
+.fpga-modes button + button { border-left:1px solid var(--ink); }
+.fpga-modes [aria-pressed=true],.fpga-playback button:first-child { background:var(--ink); color:var(--paper); }
+.fpga-filters { gap:.4rem; }
+.fpga-filters button { border:0; border-bottom:2px solid var(--rail); font:500 .88rem var(--mono); }
+.fpga-filters [aria-pressed=true] { border-color:currentColor; color:var(--signal); }
+.fpga-lab :is(button,input,summary):focus-visible { outline:2px solid var(--signal); outline-offset:3px; z-index:1; }
+.fpga-lab button:hover { text-decoration:underline; text-underline-offset:.2em; }
+.fpga-panel { display:grid; grid-template-columns:minmax(0,1fr); gap:1.15rem; }
+.fpga-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.85rem,2.4vw,2rem); }
+.fpga-caption,.fpga-data,.fpga-time,.fpga-idle-views figcaption {
+  font:500 .86rem/1.35 var(--mono); font-variant-numeric:tabular-nums;
+}
+.fpga-caption { justify-content:space-between; gap:.4rem; padding:.7rem 0; border-top:1px solid; }
+.fpga-caption strong,.fpga-data strong { font-weight:500; }
+.fpga-caption :last-child { color:var(--signal); }
+.fpga-frame { width:100%; height:auto; aspect-ratio:40 / 19; display:block; }
+.fpga-data {
+  display:grid; grid-template-columns:1fr auto; gap:.48rem .6rem; align-items:baseline;
+  padding:.9rem 0; border-bottom:1px solid var(--rail);
+}
+.fpga-data span { font:400 .94rem var(--sans); }
+.fpga-data strong { text-align:right; }
+.fpga-data strong:last-child { color:var(--signal); font-size:1.1rem; }
+.fpga-playback { align-items:center; }
+.fpga-playback button:first-child { min-width:8rem; }
+.fpga-time { margin-left:auto; }
+.fpga-verdict { gap:1.4rem; padding:1rem 1.3rem; background:var(--well); border-left:3px solid var(--signal); line-height:1.45; }
+.fpga-verdict strong { font:500 clamp(1.7rem,3vw,2.6rem)/1 var(--display); color:var(--signal); letter-spacing:-.04em; }
+.fpga-wipe { position:relative; }
+.fpga-wipe canvas + canvas { position:absolute; inset:0; clip-path:inset(0 0 0 var(--split)); }
+.fpga-wipe::after {
+  content:""; position:absolute; top:0; bottom:0; left:var(--split); width:2px;
+  transform:translateX(-1px); background:var(--paper); box-shadow:0 0 0 1px var(--ink);
+}
+.fpga-filter-view { align-items:center; }
+.fpga-region { display:grid; align-items:center; align-self:stretch; background:var(--well); }
+.fpga-region .study-fpga-live { border:0; }
+.fpga-idle-views figure { margin:0; align-content:start; }
+.fpga-idle-views figcaption { margin-bottom:.55rem; }
+.fpga-idle-views .study-project { background:var(--well); border-block:1px solid var(--rail); }
+.fpga-lab .demo-disclaimer { max-width:100%; font:400 .92rem/1.5 var(--sans); }
+.fpga-lab > .demo-disclaimer { padding-top:.9rem; border-top:1px solid var(--grid); font-size:.84rem; }
+.fpga-method summary { cursor:pointer; padding-block:.45rem; font-weight:500; }
+.fpga-method p { margin-top:.4rem; }
+@media(prefers-reduced-motion:no-preference) {
+  .fpga-region .fpga-wires { animation:connect-fpga .35s ease-out; }
+  @keyframes connect-fpga { from { opacity:.15; transform:translateY(-13px); } }
+}
+@media(max-width:850px) {
+  .fpga-filters,.fpga-modes { width:100%; }
+  .fpga-nav button { flex:auto; padding-inline:.5rem; }
+  .fpga-filter-view,.fpga-idle-views { grid-template-columns:minmax(0,1fr); }
+  .fpga-idle-views figure,.fpga-region { width:100%; max-width:36rem; margin-inline:auto; }
+}
+@media(max-width:600px) {
+  .fpga-nav button { padding-inline:.2rem; font-size:clamp(.74rem,3.3vw,.87rem); }
+  .fpga-filters button { padding-block:.4rem; }
+  .fpga-caption,.fpga-verdict { align-items:start; flex-direction:column; gap:.4rem; }
+  .fpga-caption,.fpga-time,.fpga-idle-views figcaption { font-size:.78rem; }
+  .fpga-data { grid-template-columns:1fr; gap:.15rem; }
+  .fpga-data strong { text-align:left; font-size:.78rem; }
+  .fpga-data span { font-size:.77rem; }
+  .fpga-data span:not(:first-child) { margin-top:.5rem; }
+  .fpga-data strong:last-child { font-size:.95rem; }
+  .fpga-verdict { padding:.9rem; font-size:.92rem; }
+  .fpga-playback button:first-child { min-width:0; }
+  .fpga-lab .experiment-controls:not(.fpga-playback) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fpga-lab .lab-readout { grid-template-columns:1fr; gap:.5rem; }
+  .fpga-lab .lab-readout > div { grid-template-columns:1fr auto; align-items:center; border:0; padding:0; }
+}
+
+.fpga-trace {
+  display:grid; grid-template-columns:minmax(0,1.5fr) minmax(14rem,1fr);
+  align-items:center; gap:1.5rem; padding:1rem 0;
+}
+.fpga-trace .study-project { background:var(--well); }
+.fpga-inspect { display:grid; gap:.75rem; }
+.fpga-inspect .fpga-data { grid-template-columns:1fr auto; }
+.fpga-inspect .fpga-data span::before {
+  content:""; display:inline-block; width:1.6rem; margin-right:.45rem;
+  vertical-align:middle; border-top:2px solid;
+}
+.fpga-inspect .fpga-data span:last-of-type::before { border-top:2px dashed var(--signal); }
+@media(max-width:740px) { .fpga-trace { grid-template-columns:minmax(0,1fr); gap:.75rem; } }
