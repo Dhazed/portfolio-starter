@@ -300,7 +300,7 @@ for (const project of copy.projects) {
     frame.scrollLeft = 120;
     figure.listeners.keydown[0]({key:'Escape'});
     if (frame.scrollLeft !== 0 || zoom.getAttribute('aria-pressed') !== 'false' || frame.getAttribute('tabindex') !== null) fail('diagram reset');
-    if (project.id === 'industry' && ![lang === 'it' ? 'Sensore' : 'Sensor','Machine.S1','OPC UA'].every(part=>text(image).includes(part))) fail('DVCI signal');
+    if (project.id === 'industry' && ![lang === 'it' ? 'Sensore' : 'Sensor',lang === 'it' ? 'S1 · Presenza' : 'S1 · Presence','OPC UA'].every(part=>text(image).includes(part))) fail('DVCI signal');
     if (project.id === 'retail' && ![lang === 'it' ? 'Carta offline' : 'Offline card','WebView','Cordova','Beacon'].every(part=>text(image).includes(part))) fail('Carrefour layers');
     if (text(document.querySelector('figcaption')) !== copy.ui[lang]['project.conceptual']) fail(project.id + ' conceptual label');
     if (Boolean(document.querySelector('#project-demo')) !== (demoIds.includes(project.id))) fail(project.id + ' ' + lang + ' demo mounting');
