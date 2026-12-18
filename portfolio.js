@@ -63,7 +63,7 @@
         },
         "short": "Digital identity",
         "hook": "How one fix reaches several applications",
-        "spot": "I worked with DevOps to automate releases of shared frontend libraries. We could publish a fix once and each application could adopt it on its own schedule."
+        "spot": "I worked with the DevOps team to automate releases of shared frontend libraries. We could publish a fix once and each team could choose when to update its applications."
       },
       "it": {
         "label": "Innovation / Identity",
@@ -119,7 +119,7 @@
         ],
         "short": "Identità digitale",
         "hook": "Una correzione per più applicazioni",
-        "spot": "Con DevOps ho automatizzato il rilascio delle librerie frontend condivise. Pubblicavamo la correzione in una nuova versione della libreria e ogni team decideva quando aggiornare le proprie applicazioni."
+        "spot": "Con il team DevOps ho automatizzato il rilascio delle librerie frontend condivise. Bastava pubblicare la correzione una volta e ogni team poteva decidere quando aggiornare le proprie applicazioni."
       }
     },
     {
@@ -294,7 +294,7 @@
         "storeNote": "These links open the current Carrefour Italia customer app. My work in 2021–2022 also covered internal apps for store staff.",
         "short": "Carrefour",
         "hook": "A loyalty card that works offline",
-        "spot": "I kept the loyalty barcode available offline at checkout. In the aisles, I worked on offers that appeared when a shopper came near an in-store beacon."
+        "spot": "I made the loyalty card barcode available offline at checkout. I also worked on offers that appeared when a shopper’s phone came within range of an in-store beacon."
       },
       "it": {
         "label": "RETAIL / B2C E B2B",
@@ -344,7 +344,7 @@
         "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro risale al 2021–2022 e comprendeva anche le app interne per i punti vendita.",
         "short": "Carrefour",
         "hook": "La carta fedeltà senza connessione",
-        "spot": "Alla cassa ho reso disponibile il codice a barre anche senza rete. Tra gli scaffali ho lavorato alle offerte che apparivano sul telefono in prossimità dei beacon."
+        "spot": "Per l’app Carrefour ho reso il codice a barre della carta fedeltà accessibile anche senza rete. Ho lavorato alle offerte che apparivano sul telefono in prossimità dei beacon del negozio."
       },
       "stores": {
         "ios": "https://apps.apple.com/it/app/carrefour-italia/id1496016087",
@@ -1498,14 +1498,14 @@
         "date": "May 2024 – Aug 2024",
         "title": "Web Architecture & Backend Development",
         "org": "ITS Steve Jobs Academy",
-        "description": "What happens between an HTTP request and the response a client receives? In my server-side JavaScript classes we traced a request through Express middleware and routes.",
+        "description": "I taught server-side JavaScript. My students and I traced HTTP requests through Express middleware and routes to see how the server builds a response.",
         "workshop": "In Catania and Palermo, each group built a Node.js backend with a REST API. Students implemented the four CRUD operations to create, read, update and delete records."
       },
       "it": {
         "date": "mag 2024 – ago 2024",
         "title": "Architetture web e sviluppo backend",
         "org": "ITS Steve Jobs Academy",
-        "description": "Che cosa succede tra una richiesta HTTP e la risposta che riceve il client? Nelle lezioni di JavaScript lato server abbiamo seguito il percorso della richiesta attraverso middleware e rotte di Express.",
+        "description": "Ho insegnato a sviluppare applicazioni lato server in JavaScript. Con gli studenti abbiamo seguito il percorso di una richiesta HTTP attraverso i middleware e le rotte di Express fino alla risposta del server.",
         "workshop": "A Catania e a Palermo, ogni gruppo ha sviluppato un backend in Node.js con un’API REST. Gli studenti hanno implementato le quattro operazioni CRUD per creare, leggere, modificare ed eliminare dati."
       },
       "teaching": true
@@ -1548,13 +1548,13 @@
         "date": "Feb 2021 – Present",
         "title": "Freelance IT Engineer",
         "org": "Independent consulting",
-        "description": "My assignments ranged from managing the RTM Play and Psicologia.io mobile teams to technical leadership on Leonardo / Bit2Win and responsibility for MYCA’s applications and servers."
+        "description": "I led the mobile teams for RTM Play and Psicologia.io, coordinated technical work on Bit2Win for Leonardo and managed applications and servers at MYCA."
       },
       "it": {
         "date": "feb 2021 – in corso",
         "title": "Ingegnere informatico freelance",
         "org": "Consulenza indipendente",
-        "description": "Gli incarichi spaziano dal coordinamento dei team mobile di RTM Play e Psicologia.io alla guida tecnica per Leonardo / Bit2Win e alla gestione di applicazioni e server per MYCA."
+        "description": "Ho coordinato i team mobile di RTM Play e Psicologia.io e guidato il lavoro tecnico su Bit2Win per Leonardo. Per MYCA ho gestito sia lo sviluppo delle applicazioni sia i server."
       }
     },
     {
@@ -1625,7 +1625,7 @@
       "links": ["identity","industry","travel","myca","health","banking","meedox","rtm","autocat"].map(id => ({type:"project", id})),
       "en": {
         "title": "Frontend Architecture",
-        "text": "An upgrade can affect several applications. Across migrations from Angular 14 to Angular 21, for example, shared library compatibility shaped the order of the work. I also work with browser Content Security Policy (CSP).",
+        "text": "I design components that multiple applications can share. During migrations from Angular 14 to 21, I checked library compatibility to decide which applications to upgrade first.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 02  /  PARAMETRIC GEOMETRY",
@@ -1646,7 +1646,7 @@
       },
       "it": {
         "title": "Architettura frontend",
-        "text": "Un aggiornamento può coinvolgere molte applicazioni. Nelle migrazioni da Angular 14 ad Angular 21, per esempio, la compatibilità delle librerie condivise condizionava l’ordine degli interventi. Tra le mie competenze rientra anche la gestione delle Content Security Policy (CSP).",
+        "text": "Progetto componenti che più applicazioni possono condividere. Nelle migrazioni da Angular 14 a 21 ho verificato la compatibilità delle librerie per stabilire quali applicazioni aggiornare per prime.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 02  /  GEOMETRIA PARAMETRICA",
@@ -1693,7 +1693,7 @@
       ],
       "en": {
         "title": "Mobile Engineering",
-        "text": "At Carrefour I worked on the offline card and beacon-triggered offers. In Neostar I separated clinic branding from doctor and patient permissions. For Meedox I used push notifications to deliver reminders outside the app.",
+        "text": "I use Ionic to build iOS and Android apps from a shared codebase. In Neostar, I made each clinic’s branding configurable and managed access for doctors and patients separately.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 03  /  SIGNAL PROPAGATION",
@@ -1711,7 +1711,7 @@
       },
       "it": {
         "title": "Ingegneria mobile",
-        "text": "Per Carrefour ho lavorato alla carta offline e alle offerte di prossimità con beacon. Su Neostar ho distinto i temi grafici delle cliniche dai permessi di medici e pazienti. Con Meedox ho portato i promemoria fuori dall’app tramite notifiche push.",
+        "text": "Uso Ionic per sviluppare app iOS e Android da un’unica base di codice. In Neostar ho reso configurabile il tema grafico di ogni clinica e gestito separatamente i permessi di medici e pazienti.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 03  /  PROPAGAZIONE DEL SEGNALE",
@@ -1734,7 +1734,7 @@
       "links": ["myca","autocat","banking","rtm","psicologia"].map(id => ({type:"project", id})),
       "en": {
         "title": "Backend & infrastructure",
-        "text": "I follow a request from the browser through NGINX to the application, then use service logs to find where it failed.",
+        "text": "At MYCA I built APIs in Node.js and configured NGINX on Debian to route requests to the right application. When a request fails, I compare the proxy and application logs to pinpoint the cause.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 04  /  COMPUTATIONAL FIELD",
@@ -1763,7 +1763,7 @@
       },
       "it": {
         "title": "Backend e infrastruttura",
-        "text": "Seguo il percorso di una richiesta dal browser all’applicazione attraverso NGINX. Se qualcosa si interrompe, uso i log dei servizi per risalire al guasto.",
+        "text": "Per MYCA ho sviluppato API in Node.js e configurato NGINX su Debian per indirizzare le richieste alle diverse applicazioni. Quando una richiesta fallisce, confronto i log del proxy e dell’applicazione per risalire alla causa.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 04  /  CAMPO COMPUTAZIONALE",
@@ -1797,7 +1797,7 @@
       "links": ["leonardo","identity","health","travel","cami"].map(id => ({type:"project", id})),
       "en": {
         "title": "Technical Leadership",
-        "text": "I combine technical coordination and code review with hands-on development. How much guidance I give depends on the person and the task.",
+        "text": "I served as Tech Lead and Scrum Master for the team adapting Bit2Win for Leonardo. In reviews, I ask the team to demonstrate what changes for users and check that existing workflows still work.",
         "meta": "Practice",
         "related": "Related work",
         "figure": "FIG. 05  /  RECURSIVE STRUCTURES",
@@ -1812,7 +1812,7 @@
       },
       "it": {
         "title": "Leadership tecnica",
-        "text": "Affianco al coordinamento tecnico la revisione del codice e lo sviluppo. Decido quanto intervenire in base al compito e alla preparazione di chi lo affronta.",
+        "text": "Per Leonardo ho coordinato il lavoro su Bit2Win come Tech Lead e Scrum Master. In revisione chiedo al team di mostrare cosa cambia per l’utente e verifico che i flussi esistenti continuino a funzionare.",
         "meta": "Pratica",
         "related": "Lavori collegati",
         "figure": "FIG. 05  /  STRUTTURE RICORSIVE",
@@ -1832,7 +1832,7 @@
       "links": ["fpga","energy","ai","metallens","concurrent","autocat"].map(id => ({type:"project", id})),
       "en": {
         "title": "Research & Engineering",
-        "text": "I use models to predict behaviour and experiments to test it. My training included analogue and digital circuits, signal analysis and network simulation with OMNeT++.",
+        "text": "I used Simulink to design a controller that decides which household loads to disconnect when demand exceeds the power limit. I adapted the generated C code for the MultiF24 board and checked the switching order on the prototype.",
         "meta": "Technologies",
         "related": "Related work",
         "figure": "FIG. 06  /  RECURSIVE CLOCK",
@@ -1853,7 +1853,7 @@
       },
       "it": {
         "title": "Ricerca e ingegneria",
-        "text": "Uso i modelli per prevedere un comportamento e gli esperimenti per verificarlo. Nella mia formazione ho studiato circuiti analogici e digitali, analisi dei segnali e simulazione di reti con OMNeT++.",
+        "text": "In Simulink ho progettato un controllore che decide quali carichi scollegare quando la richiesta supera la potenza disponibile. Ho adattato il codice C generato alla scheda MultiF24 e verificato sul prototipo l’ordine di distacco.",
         "meta": "Tecnologie",
         "related": "Lavori collegati",
         "figure": "FIG. 06  /  CLOCK RICORSIVO",
