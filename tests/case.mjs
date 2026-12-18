@@ -291,6 +291,17 @@ for (const project of copy.projects) {
     if (figure && index % 2 === 0 && !figure.classList.contains('on-dark')) fail(project.id + ' dark plate');
     if (figure && index % 2 === 1 && figure.classList.contains('on-dark')) fail(project.id + ' light plate');
     if (figure && project.visual === 'mobile' && !figure.classList.contains('is-portrait')) fail('portrait plate');
+    const image = figure.querySelector('.study');
+    if (image.getAttribute('role') !== 'img' || !image.getAttribute('aria-label') || image.getAttribute('aria-hidden') === 'true') fail('project image semantics');
+    const zoom = figure.querySelector('.diagram-zoom');
+    const frame = document.getElementById(zoom.getAttribute('aria-controls'));
+    click(zoom);
+    if (!figure.classList.contains('is-zoomed') || frame.getAttribute('tabindex') !== '0') fail('diagram keyboard access');
+    frame.scrollLeft = 120;
+    figure.listeners.keydown[0]({key:'Escape'});
+    if (frame.scrollLeft !== 0 || zoom.getAttribute('aria-pressed') !== 'false' || frame.getAttribute('tabindex') !== null) fail('diagram reset');
+    if (project.id === 'industry' && ![lang === 'it' ? 'Sensore' : 'Sensor','Machine.S1','OPC UA'].every(part=>text(image).includes(part))) fail('DVCI signal');
+    if (project.id === 'retail' && ![lang === 'it' ? 'Carta offline' : 'Offline card','WebView','Cordova','Beacon'].every(part=>text(image).includes(part))) fail('Carrefour layers');
     if (text(document.querySelector('figcaption')) !== copy.ui[lang]['project.conceptual']) fail(project.id + ' conceptual label');
     if (Boolean(document.querySelector('#project-demo')) !== (demoIds.includes(project.id))) fail(project.id + ' ' + lang + ' demo mounting');
     if (!document.title.startsWith(project[lang].title + ' |')) fail(project.id + ' metadata ' + document.title);
@@ -535,7 +546,8 @@ for (const lang of ['en', 'it']) {
   for (const phrase of [sole, '2024 – 2026', '20', 'Innovation', 'Identity', 'SPID', 'rebrand', 'audit', 'DevOps']) {
     if (!story.includes(phrase)) fail('Infocert scope ' + phrase + ' ' + lang);
   }
-  if (!story.includes('External audits') || !story.includes('Shared libraries')) fail('responsibility diagram');
+  const captions = lang === 'it' ? ['Audit esterni', 'Librerie condivise'] : ['External audits','Shared libraries'];
+  if (!captions.every(label => text(study.document.querySelector('.study')).includes(label))) fail('responsibility diagram ' + lang);
   if (identity[0].tags.join('|') !== 'Frontend architecture|Application security|Dependency management|Release automation') fail('Infocert responsibilities');
   if (/Angular|WebSocket|GitLab|Kubernetes|OIDC|OTP|polling/i.test(JSON.stringify(identity[0]))) fail('Infocert implementation details');
   const job = copy.roles.find(r => r.project === 'identity')[lang];

@@ -346,9 +346,9 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .archive-category .theme-icon{width:19px;height:19px;color:var(--orange)}
 .case-intro .eyebrow .theme-icon{width:28px;height:28px;color:var(--orange)}
 .method-icon{color:var(--ink);display:block;margin:.2rem 0 .35rem}.method-icon .theme-icon{width:31px;height:31px}
-.study .atlas-eyebrow{font:500 12px var(--mono);letter-spacing:.06em;fill:currentColor;opacity:.82}
-.study .atlas-label{font:500 15px var(--mono);letter-spacing:.015em;fill:currentColor}
-.study .atlas-small{font:400 12px var(--mono);letter-spacing:.01em;fill:currentColor;opacity:.78}
+.study .atlas-eyebrow{font:500 16px var(--mono);letter-spacing:.045em;fill:currentColor;opacity:.82}
+.study .atlas-label{font:500 19px var(--mono);letter-spacing:.015em;fill:currentColor}
+.study .atlas-small{font:400 16px var(--mono);letter-spacing:0;fill:currentColor;opacity:.9}
 .study .atlas-metric{font:500 22px var(--mono);letter-spacing:-.04em;fill:currentColor}
 .atlas-surface,.atlas-screen{fill:currentColor;fill-opacity:.035;stroke:currentColor;stroke-width:1;stroke-opacity:.55}
 .atlas-boundary{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:6 6;opacity:.65}
@@ -362,7 +362,7 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .feature-visual{padding:1.1rem;background:var(--well)}
 .feature-case .feature-visual .study{max-height:380px}
 .feature-case:first-child .feature-visual .study{max-height:500px}
-.feature-case:first-child .feature-visual .study text,.case-visual.on-dark .study text{fill:var(--paper)}
+.feature-case:first-child .feature-visual .study text:not(.drawing-label),.case-visual.on-dark .study text:not(.drawing-label){fill:var(--paper)}
 .feature-case:first-child .domain-accent,.case-visual.on-dark .domain-accent{stroke:#f18a66}
 .case-visual .study{width:100%;height:auto}.case-spread .case-visual.is-portrait .study{width:100%}
 .case-spread .case-visual{padding:clamp(.65rem,1.8vw,1.4rem)}
@@ -408,8 +408,6 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .feature-visual .study-project .signal,.case-visual .study-project .signal{stroke-width:1.7px}
 .feature-visual .study-project .quiet,.case-visual .study-project .quiet{stroke-width:1px}
 .domain-glyph path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.35px;vector-effect:non-scaling-stroke}
-.study-industry .atlas-machine,.study-industry .atlas-selected{fill:var(--well);fill-opacity:1}
-.feature-case:first-child .study-industry .atlas-machine,.feature-case:first-child .study-industry .atlas-selected,.case-visual.on-dark .study-industry .atlas-machine,.case-visual.on-dark .study-industry .atlas-selected{fill:var(--ink)}
 .archive-category .theme-icon{width:16px;height:16px}
 .feature-visual{padding:1rem 1.05rem .8rem}
 .case-spread .case-visual{padding:clamp(1rem,2vw,1.55rem)}
@@ -592,9 +590,14 @@ body[data-page="archive"] .archive-section{padding-block:clamp(2rem,5vw,5rem)}
 
 /* v5 case pages: zoom without widening the viewport. */
 .case-visual .diagram-zoom{display:block;margin:0 0 .75rem auto;color:inherit;border:1px solid currentColor;padding:.45rem .75rem;min-height:44px;font:500 .85rem var(--sans)}
-.case-visual.is-zoomed .case-visual-frame{overflow-x:auto;max-width:100%}
-.case-spread .case-visual.is-zoomed .case-visual-frame .study{min-width:760px;max-height:none;width:100%;height:auto}
-.case-spread .case-visual.is-portrait.is-zoomed .case-visual-frame .study{min-width:540px}
+.case-visual.is-zoomed .case-visual-frame {
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  max-width:100%;
+  padding-bottom:.4rem;
+}
+.case-visual.is-zoomed .case-visual-frame:focus-visible { outline-offset:3px; }
+.case-spread .case-visual.is-zoomed .case-visual-frame .study{min-width:880px;max-height:none;width:100%;height:auto}
 .static-case{padding-block:3rem;max-width:80ch}
 .static-case h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.04;margin:1rem 0}
 .static-case h2{font-size:1.65rem;line-height:1.2;margin:2rem 0 .75rem}
@@ -602,3 +605,39 @@ body[data-page="archive"] .archive-section{padding-block:clamp(2rem,5vw,5rem)}
 .featured-more p{max-width:64ch}
 body[data-page="archive"] .editorial-heading h1{font-size:clamp(2.5rem,5vw,4.15rem);line-height:1}
 @media(max-width:700px){.featured-more{align-items:flex-start;flex-direction:column}}
+
+/* Project drawing system */
+.study-project {
+  --plot-surface:var(--well);
+  --plot-ink:var(--ink);
+  --plot-accent:#bb3915;
+  color:var(--plot-ink);
+}
+.feature-case:first-child .study-project, .on-dark .study-project {
+  --plot-surface:var(--ink);
+  --plot-ink:var(--paper);
+  --plot-accent:#ff855a;
+}
+.study-project .draft {
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.2;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.study-project .draft.paper { fill:var(--plot-surface); }
+.study-project .draft.solid { fill:currentColor; stroke:none; }
+.study-project .draft.shade { fill:currentColor; fill-opacity:.09; }
+.study-project .draft.tint { fill:currentColor; fill-opacity:.14; }
+.study-project .draft.guide { opacity:.32; stroke-width:1.55; }
+.study-project .draft.dash { stroke-dasharray:6 7; }
+.study-project .draft.fine { stroke-width:1.65; }
+.study-project .draft.heavy { stroke-width:3.2; }
+.study-project .plate-rule { opacity:.38; }
+.study-project .draft.accent { color:var(--plot-accent); }
+.study-project text.drawing-label { fill:currentColor; letter-spacing:0; }
+.study-project text.drawing-label.code { font:500 17px var(--mono); letter-spacing:.075em; }
+.study-project text.drawing-label.title { font:600 32px var(--display); letter-spacing:-.035em; }
+.study-project text.drawing-label.name { font:600 24px var(--display); letter-spacing:-.025em; }
+.study-project text.drawing-label.sub { font:500 20px var(--display); }
+.study-project text.drawing-label.accent { fill:var(--plot-accent); }

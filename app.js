@@ -142,6 +142,15 @@ function projectActions(project) {
   return actions;
 }
 
+function projectDrawing(project) {
+  const svg = studies.project(project.visual, project.id, lang);
+  const text = project[lang];
+  svg.removeAttribute('aria-hidden');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', text.detail?.diagram || text.title);
+  return svg;
+}
+
 function renderSelection(target, section) {
   target.replaceChildren();
   const research = section === 'research';
@@ -149,7 +158,7 @@ function renderSelection(target, section) {
     const text = project[lang];
     const card = el('article', (research ? 'research-case' : 'feature-case') + ' feature-' + project.id);
     const figure = el('figure', 'feature-visual');
-    if (studies?.project) figure.append(studies.project(project.visual, project.id));
+    if (studies?.project) figure.append(projectDrawing(project));
     figure.append(el('figcaption', 'index', t('project.conceptual')));
     const content = el('div', 'feature-copy');
     const lead = el('p', 'feature-label');
@@ -402,15 +411,29 @@ function renderProjectPage() {
   }
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
   const frame = el('div', 'shell case-visual-frame');
-  if (studies && typeof studies.project === 'function') frame.append(studies.project(project.visual,project.id));
+  if (studies && typeof studies.project === 'function') frame.append(projectDrawing(project));
   frame.append(el('figcaption', '', t('project.conceptual')));
   const zoom = el('button', 'diagram-zoom', t('case.zoom'));
   zoom.type = 'button';
+  frame.id = 'project-drawing';
+  zoom.setAttribute('aria-controls', frame.id);
   zoom.setAttribute('aria-pressed', 'false');
-  zoom.addEventListener('click', () => {
-    const on = figure.classList.toggle('is-zoomed');
+  function setZoom(on) {
+    figure.classList.toggle('is-zoomed', on);
+    if (on) {
+      frame.setAttribute('tabindex','0');
+      frame.focus({preventScroll:true});
+    } else {
+      frame.scrollLeft = 0;
+      frame.removeAttribute('tabindex');
+      zoom.focus({preventScroll:true});
+    }
     zoom.setAttribute('aria-pressed', String(on));
     zoom.textContent = t(on ? 'case.zoomReset' : 'case.zoom');
+  }
+  zoom.addEventListener('click', () => setZoom(!figure.classList.contains('is-zoomed')));
+  figure.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && figure.classList.contains('is-zoomed')) setZoom(false);
   });
   figure.append(zoom, frame);
   const story = el('div', 'shell case-story');
