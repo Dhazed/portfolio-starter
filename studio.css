@@ -163,14 +163,71 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .hero .hero-figure{display:flex;align-items:stretch}
 .hero .hero-plate{position:relative;display:block;width:100%;max-width:none;aspect-ratio:1.04;min-height:0;padding:0;border:0;background:transparent;overflow:hidden;touch-action:pan-y;cursor:crosshair}
 .hero .hero-plate canvas{display:block;width:100%;height:100%}.hero .hero-plate.is-static{cursor:default}
-.hero .living-explanation{width:100%;max-width:none;margin:0;padding-top:.7rem;border-top:1px solid var(--grid)}
-.hero .hero-telemetry{display:block;margin-bottom:.6rem}
-.hero .hero-models{margin:0 0 .45rem;gap:.45rem;display:flex;flex-wrap:wrap}
-.hero .model-choice{font:500 11px/1.3 var(--mono);min-height:36px;padding:.4rem .65rem;border:1px solid var(--grid)}
-.hero .model-choice[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
-.model-description,.model-explanation p{font-size:.94rem;line-height:1.55;text-wrap:pretty}
-.model-explanation{margin-bottom:.85rem}
-.model-explanation h2{font:500 1.18rem/1.25 var(--display);letter-spacing:-.025em;margin-bottom:.35rem}
+/* Keep the model controls and readouts aligned as the values change. */
+.hero .living-explanation {
+  container-type:inline-size;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid var(--ink);
+}
+.hero .hero-telemetry {
+  padding-block:.7rem;
+  margin-bottom:1rem;
+  border-bottom:1px solid var(--grid);
+}
+.hero .telemetry-row {
+  display:grid;
+  grid-template-columns:repeat(4,auto);
+  justify-content:space-between;
+  gap:.25rem .4rem;
+  font-size:.75rem;
+  letter-spacing:.015em;
+  font-variant-numeric:tabular-nums;
+}
+.hero .telemetry-row + .telemetry-row {
+  grid-template-columns:1.35fr 1fr auto;
+  margin-top:.4rem;
+}
+.hero .telemetry-value { letter-spacing:0; }
+.hero .telemetry-value.is-signal { color:#a53617; }
+.hero .telemetry-spark { width:clamp(3rem,17cqi,5.5rem); justify-self:end; }
+.hero .model-explanation h2 {
+  font:500 1.18rem/1.2 var(--display);
+  letter-spacing:-.03em;
+  margin-bottom:.7rem;
+}
+.hero .hero-models {
+  display:grid;
+  grid-template-columns:1.25fr 1.2fr 1fr .9fr .95fr;
+  gap:.3rem;
+  margin:0;
+}
+.hero .model-choice {
+  min-width:0;
+  min-height:44px;
+  padding:.35rem .15rem;
+  font:500 clamp(.68rem,2.7cqi,.8rem)/1.3 var(--mono);
+  letter-spacing:0;
+  border:1px solid #aaa592;
+  color:var(--ink-quiet);
+}
+.hero .model-choice:hover { border-color:var(--ink); }
+.hero .model-choice[aria-pressed=true] { color:var(--paper); background:var(--ink); border-color:var(--ink); }
+.hero .hero-caption { font-size:.75rem; color:#983416; }
+.hero .model-description { font-size:.95rem; line-height:1.48; text-wrap:pretty; }
+.hero .hero-hint { font-size:.78rem; line-height:1.45; letter-spacing:0; text-transform:none; }
+@container (max-width:27rem) {
+  .hero .telemetry-item { display:grid; white-space:normal; }
+  .hero .telemetry-value { font-size:.82rem; }
+  .hero .telemetry-row + .telemetry-row { grid-template-columns:1.45fr 1fr auto; }
+}
+@container (max-width:20rem) {
+  .hero .hero-models { grid-template-columns:repeat(6,1fr); }
+  .hero .model-choice { grid-column:span 2; }
+  .hero .model-choice:nth-child(-n+2) { grid-column:span 3; }
+}
 .case-narrative-shell{padding-block:2.6rem 0}
 .case-narrative{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(2rem,5vw,5rem);border-bottom:1px solid var(--grid);padding-bottom:2.4rem}
 .case-narrative .index,.case-walkthrough>.index,.case-perspective>.index,.case-boundary>.index{display:block;color:#a53617;font-size:12px;margin-bottom:1rem}
@@ -281,13 +338,11 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
   overflow-wrap:anywhere;
 }
 :lang(it) .hero .studio-headline { font-size:clamp(2rem, 13.4cqi, 6.25rem); }
-.hero-description, .hero-motivation { max-width:52ch; text-wrap:pretty; }
+.hero-description { max-width:48ch; font-size:clamp(1.05rem,1.35vw,1.22rem); line-height:1.55; text-wrap:pretty; }
+.hero .hero-meta { margin-top:1rem; font-size:.82rem; }
 .hero-motivation { margin-top:1rem; font:500 clamp(1.15rem, 3.65cqi, 1.5rem)/1.35 var(--display); letter-spacing:-.025em; }
 .hero .hero-figure { margin-inline:auto; max-width:36rem; }
-.hero .hero-plate { width:min(100%, 55svh); margin-inline:auto; }
-.hero .model-choice { flex:auto; color:var(--ink-quiet); min-height:40px; padding-inline:.45rem; letter-spacing:.025em; }
-.hero .model-choice:hover { border-color:var(--ink); }
-.hero .model-choice[aria-pressed="true"] { color:var(--paper); background:var(--ink); border-color:var(--ink); }
+.hero .hero-plate { width:min(100%, 46svh, 26rem); margin-inline:auto; }
 .editorial-heading h2, .feature-copy h3, .case-spread .case-intro h1, .about h2 {
   overflow-wrap:anywhere;
   text-wrap:balance;
@@ -346,7 +401,6 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
   .hero-copy .eyebrow { margin-bottom:1.2rem; }
   .hero-description, .hero .actions, .hero-meta { margin-top:1.15rem; }
   .hero .hero-plate { width:min(100%,21rem); }
-  .hero .model-choice { min-height:44px; min-width:44px; }
   .hero .actions { width:100%; gap:.6rem; }
   .hero .actions .button { flex:1 1 auto; gap:.5rem; padding:.7rem; font-size:.875rem; }
   .feature-label { gap:.6rem; }
