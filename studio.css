@@ -80,7 +80,7 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .laboratory{background:var(--ink);color:var(--paper);padding-block:clamp(3rem,7vw,6rem)}
 .laboratory h2,.laboratory h3,.laboratory p,.laboratory .eyebrow{color:var(--paper)}
 .laboratory .eyebrow,.laboratory .lab-link{color:#f18a66}
-.lab-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#494943;border:1px solid #494943}
+.lab-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#494943;border:1px solid #494943}
 .lab-entry{display:flex;flex-direction:column;gap:1.1rem;padding:1.7rem;background:var(--ink)}
 .lab-icon{max-width:125px;color:#d9d7cc}.lab-icon svg{width:100%;height:auto}
 .lab-entry h3{font-size:1.6rem;margin-bottom:.65rem}.lab-entry p{font-size:.92rem;line-height:1.6;color:#c9c7bd}
@@ -405,16 +405,12 @@ html,body{background:var(--paper)} body{font-size:16px;line-height:1.55} .shell{
 .store-arrow { font-size:1rem; }
 .store-link:hover, .store-link:focus-visible { color:var(--paper); background:var(--ink); }
 
-/* v5: compact navigation and a separate experiment/archive workspace. */
-.geometry-actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-block:.6rem}
-.motion-toggle{min-height:44px;padding:.5rem .85rem;border:1px solid currentColor;font-family:var(--sans);font-size:.875rem}
-.motion-toggle[aria-pressed="true"]{border-color:var(--orange)}
+/* v5: compact navigation and a separate archive workspace. */
 .archive-invite{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:clamp(2rem,4vw,4rem);border-bottom:1px solid var(--grid)}
 .archive-invite h2{font-size:clamp(2rem,4vw,3rem);margin:.6rem 0 1rem}
 body[data-page="archive"] .archive-section{padding-block:clamp(2rem,5vw,5rem)}
-body[data-page="geometry"] .hero.shell{min-height:70vh}
 [data-contact-nav][hidden]{display:none!important}
-@media(max-width:700px){.archive-invite{align-items:flex-start;flex-direction:column}.geometry-actions{align-items:flex-start}.motion-toggle{font-size:.875rem}}
+@media(max-width:700px){.archive-invite{align-items:flex-start;flex-direction:column}}
 
 /* v5 case pages: zoom without widening the viewport. */
 .case-visual .diagram-zoom{display:block;margin:0 0 .75rem auto;color:inherit;border:1px solid currentColor;padding:.45rem .75rem;min-height:44px;font:500 .85rem var(--sans)}

@@ -261,7 +261,7 @@ function click(node) {
 
 const copy = boot('http://localhost/project.html?id=identity', 'project').sandbox.PORTFOLIO_COPY;
 const headings = Object.fromEntries(['en','it'].map(lang=>[lang,['case.challenge','case.contribution','case.architecture','case.decisions','case.related'].map(k=>copy.ui[lang][k])]));
-const demoIds=['energy','myca','industry','retail','identity','fpga'];
+const demoIds=['energy','myca','industry','fpga'];
 
 for (const project of copy.projects) {
   for (const lang of ['en', 'it']) {
@@ -282,7 +282,7 @@ for (const project of copy.projects) {
       : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
     if (project.id === 'identity') {
       const titles = lang === 'it' ? ['Innovation / Portale demo', 'Identity / SPID e identità digitale'] : ['Innovation / Demo portal', 'Identity / SPID and digital identity'];
-      expectedHeadings.splice(1, 2, ...titles);
+      expectedHeadings.splice(demoIds.includes(project.id) ? 1 : 0, 2, ...titles);
     }
     if (h2.join('|') !== expectedHeadings.join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
@@ -335,15 +335,15 @@ const switched = boot('http://localhost/project.html?id=retail', 'project');
 click(switched.document.querySelector('[data-set-lang="it"]'));
 if (switched.location.search !== '?id=retail&lang=it') fail('language drop ' + switched.location.search);
 if (text(switched.document.querySelector('h1')) !== 'Applicazioni mobile Carrefour') fail('language render');
-if (!switched.document.querySelector('.store-preview')) fail('language switch lost the retail demo');
+if (switched.document.querySelector('#project-demo')) fail('retail case should not mount a demo');
 click(switched.document.querySelector('[data-set-lang="en"]'));
 if (switched.location.search !== '?id=retail') fail('english url ' + switched.location.search);
 if (text(switched.document.querySelector('h1')) !== 'Carrefour mobile applications') fail('english render');
 const homeLink = switched.document.querySelector('[data-home="#work"]');
 if (homeLink.href !== 'index.html#work') fail('home link ' + homeLink.href);
 
-const mounted = boot('http://localhost/project.html?id=identity', 'project', (sandbox) => {
-  sandbox.PORTFOLIO_DEMOS.identity = (stage) => stage.append(sandbox.document.createElement('p'));
+const mounted = boot('http://localhost/project.html?id=energy', 'project', (sandbox) => {
+  sandbox.PORTFOLIO_DEMOS.energy = (stage) => stage.append(sandbox.document.createElement('p'));
 });
 if (!mounted.document.querySelector('#project-demo')) fail('demo slot did not mount a registered study');
 
@@ -519,4 +519,4 @@ for (const lang of ['en', 'it']) {
   if (job.date !== '2024 – 2026' || !job.description.includes('20')) fail('Infocert timeline');
 }
 if (failed) process.exit(1);
-console.log('case ok: archive, bilingual case studies, technical details and six demo links');
+console.log('case ok: archive, bilingual case studies, technical details and four interactive models');

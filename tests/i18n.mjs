@@ -23,7 +23,7 @@ for (const key of enKeys) {
   if (typeof ui.it[key] !== 'string' || !ui.it[key].trim()) fail('empty it ' + key);
 }
 
-const html = ['index.html','project.html','archive.html','geometry-lab.html'].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+const html = ['index.html','project.html','archive.html'].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const geometry = fs.readFileSync(path.join(root, 'geometry.js'), 'utf8');
 const used = new Set();

@@ -30,89 +30,10 @@ function controls(stage, lang, en, it) {
     b.addEventListener('click', onClick);
     return b;
   };
-  const toggle = (label, initial, update) => {
-    const b = button(label, 'lab-toggle', () => {
-      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-      update();
-    });
-    b.setAttribute('aria-pressed', String(initial));
-    return b;
-  };
-  const on = b => b.getAttribute('aria-pressed') === 'true';
   const box = E('div', 'experiment');
   box.append(E('p','experiment-question',T(en,it)));
   stage.append(box);
-  return {T,E,box,button,toggle,on};
-}
-
-function retail(stage,{lang}) {
-  const {E,T,box,toggle,on} = controls(stage,lang,
-    'Turn off the network, then move near a beacon. What can the phone still show?',
-    'Disattiva la rete, poi avvicinati a un beacon. Che cosa puoi ancora vedere sul telefono?');
-  const input = E('div','experiment-controls');
-  const network = toggle(T('Network','Rete'),true,update);
-  const nearby = toggle(T('Near a beacon','Vicino a un beacon'),false,update);
-  input.append(network, nearby);
-  const preview = E('div','store-preview');
-  const card = E('div','store-card');
-  const code = E('div','sample-code');
-  code.setAttribute('aria-hidden','true');
-  card.append(E('span','index',T('Loyalty card','Carta fedeltà')),code,E('strong','','DEMO  ·  0000  0000'));
-  const messages = E('div','store-status');
-  messages.setAttribute('role','status');
-  preview.append(card,messages);
-  box.append(input,preview,E('p','demo-disclaimer',T(
-    'Illustrative barcode and offer. The simulated offer is already on the device. This example never uses Bluetooth, location services or real orders.',
-    'Codice e offerta di esempio. Nella simulazione l’offerta è già sul dispositivo. La demo non usa Bluetooth, posizione o ordini reali.')));
-  function update() {
-    messages.replaceChildren(
-      E('strong','',T('Checkout · barcode available','Cassa · codice disponibile')),
-      E('p','order-status',on(network) ? T('Staff device · orders up to date','Palmare · ordini aggiornati') : T('Staff device · waiting for a connection','Palmare · in attesa di connessione')),
-      E('p','offer-status',on(nearby) ? T('Nearby offer · 10% off fruit','Offerta vicina · 10% sulla frutta') : T('Out of beacon range','Fuori dalla portata del beacon'))
-    );
-    messages.classList.toggle('nearby',on(nearby));
-  }
-  update();
-}
-
-function identity(stage,{lang}) {
-  const {E,T,box,toggle,on} = controls(stage,lang,
-    'Configure an onboarding form. Which steps are required before you can finish?',
-    'Configura un modulo di registrazione. Quali passaggi servono per completarlo?');
-  const input = E('div','experiment-controls');
-  const business = toggle(T('Company account','Profilo aziendale'),false,update);
-  const signature = toggle(T('Require a signature','Richiedi firma'),true,update);
-  input.append(business,signature);
-  const form = E('fieldset','flow-steps');
-  const legend = E('legend','index',T('Sample record','Pratica di esempio'));
-  form.append(legend);
-  const output = E('p','flow-result');
-  output.setAttribute('role','status');
-  const steps = [T('Document checked','Documento verificato'),T('Company details added','Dati aziendali inseriti'),T('Signature added','Firma inserita')].map(name=>{
-    const row = E('label','flow-step');
-    const check = E('input');
-    check.type='checkbox';
-    check.addEventListener('change',update);
-    row.append(check,E('span','',name));
-    form.append(row);
-    return {row,check,name};
-  });
-  box.append(input,form,output,E('p','demo-disclaimer',T(
-    'Fictional rules and data. Nothing is submitted and no identity checks are performed.',
-    'Regole e dati di fantasia. Nessun invio o controllo di identità reale.')));
-  function update(){
-    const enabled = [true, on(business), on(signature)];
-    const missing = [];
-    steps.forEach(({row,check,name},i)=>{
-      row.hidden = !enabled[i];
-      check.disabled = !enabled[i];
-      if (!enabled[i]) check.checked = false;
-      if (enabled[i] && !check.checked) missing.push(name);
-    });
-    output.textContent = missing.length ? T('Steps remaining','Passaggi mancanti')+' · '+missing.length : T('All required steps complete','Tutti i passaggi obbligatori sono completi');
-    output.classList.toggle('complete', missing.length===0);
-  }
-  update();
+  return {T,E,box,button};
 }
 
 function fpga(stage,{lang}) {
@@ -261,5 +182,5 @@ function industry(stage,{lang}){
   nodes.forEach(n=>{const b=E('button','signal-switch',n.id+' / '+(n.on?'1':'0'));b.type='button';b.setAttribute('aria-pressed',String(n.on));b.addEventListener('click',()=>{n.on=!n.on;draw();signals.children[nodes.indexOf(n)+1]?.focus?.();});signals.append(b);});
  }draw();
 }
-root.PORTFOLIO_DEMOS = {energy, myca, industry, retail, identity, fpga};
+root.PORTFOLIO_DEMOS = {energy, myca, industry, fpga};
 })(typeof window!=='undefined'?window:globalThis);

@@ -969,7 +969,7 @@
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
     let systemReduced = reducedMedia.matches;
-    let userChoice = null;
+    let userChoice = 'run';
     let dead = false;
     let onScreen = true;
     let pageVisible = !document.hidden;

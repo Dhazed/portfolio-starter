@@ -272,7 +272,7 @@
             },
             {
               "title": "Offers in the aisles",
-              "text": "When a phone detected a nearby beacon, the app could show a relevant offer. In the demo you can simulate a shopper moving into range independently of the network switch."
+              "text": "When a phone detected a nearby beacon, the app could show a relevant offer. That behaviour did not depend on whether the phone could reach the network."
             },
             {
               "title": "The native–web boundary",
@@ -288,7 +288,7 @@
             }
           ],
           "value": "The decisive question at checkout was simple. If the phone loses signal right now, what still works? That is why the loyalty barcode had to be available on the device.",
-          "scope": "The demo uses a fictional offer and an illustrative barcode. Proximity is simulated without Bluetooth, location access or customer data.",
+          "scope": "The account stays at this level of detail. It does not include Bluetooth traces, location access or customer data.",
           "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
         },
         "storeNote": "These links open the current Carrefour Italia customer app. My work in 2021–2022 also covered internal apps for store staff.",
@@ -322,7 +322,7 @@
             },
             {
               "title": "Offerte tra gli scaffali",
-              "text": "Quando il telefono rilevava un beacon nelle vicinanze, l’app poteva mostrare un’offerta pertinente. Nella demo puoi simulare l’avvicinamento separatamente dalla connessione di rete."
+              "text": "Quando il telefono rilevava un beacon nelle vicinanze, l’app poteva mostrare un’offerta pertinente. Quel comportamento non dipendeva dalla connessione di rete."
             },
             {
               "title": "Il confine nativo–web",
@@ -338,7 +338,7 @@
             }
           ],
           "value": "La domanda utile alla cassa era molto concreta. Se il telefono perde la rete proprio adesso, quali funzioni restano disponibili? Da lì è nata la scelta di tenere il codice a barre sul dispositivo.",
-          "scope": "La demo usa un’offerta inventata e un codice illustrativo. La prossimità è simulata senza Bluetooth, posizione o dati cliente.",
+          "scope": "La scheda resta a questo livello di dettaglio. Non include tracce Bluetooth, posizione o dati dei clienti.",
           "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
         },
         "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro risale al 2021–2022 e comprendeva anche le app interne per i punti vendita.",
