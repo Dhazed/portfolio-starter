@@ -505,6 +505,20 @@ for (const lang of ['en', 'it']) {
   const teaching = document.querySelectorAll('#teaching');
   if (teaching.length !== 1 || !['Catania','Palermo','REST','CRUD','Node.js'].every(word => text(teaching[0]).includes(word))) fail('teaching entry');
   const timeline = document.getElementById('timeline');
+  const earlier = timeline.querySelector('details.earlier-roles');
+  const top = timeline.children.filter(child => child.classList.contains('role'));
+  if (!earlier || earlier.open || top.length !== 3 || !top.includes(teaching[0])) fail('timeline selection');
+  if (earlier.querySelectorAll('article.role').length !== 5) fail('previous roles');
+  if (!text(top[0]).includes(copy.roles.find(r=>r.current)[lang].title) || !text(top[1]).includes('Infocert')) fail('current work');
+  const entries = timeline.querySelectorAll('article.role');
+  for (const role of copy.roles) {
+    if (entries.filter(row=>text(row).includes(role[lang].org)).length !== 1) fail('missing or duplicate employer ' + role[lang].org);
+  }
+  earlier.open = true;
+  const other = lang === 'it' ? 'en' : 'it';
+  click(document.querySelector('[data-set-lang="'+other+'"]'));
+  if (!timeline.querySelector('details.earlier-roles').open) fail('previous roles collapsed on language change');
+  click(document.querySelector('[data-set-lang="'+lang+'"]'));
   if (!['Infocert','UniCredit Services','Costa Crociere','Welcome Travel Group'].every(name => text(timeline).includes(name))) fail('assignments');
   const archiveSearch = document.getElementById('project-search');
   for (const term of ['SPID', 'audit', 'rebrand', 'DevOps', lang === 'it' ? 'sicurezza' : 'security']) {

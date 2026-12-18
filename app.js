@@ -500,8 +500,18 @@ function renderProjectPage() {
   if (meta) meta.setAttribute('content', text.summary);
 }
 function renderRoles() {
-  timeline.replaceChildren();
-  roles.forEach(role => {
+  const previous = el('details', 'earlier-roles');
+  previous.open = Boolean(timeline.querySelector('.earlier-roles')?.open);
+  const recent = roles.find(role => !role.current && !role.teaching);
+  const visible = [
+    ...roles.filter(role => role.current),
+    ...(recent ? [recent] : []),
+    ...roles.filter(role => role.teaching)
+  ];
+  const earlier = roles.filter(role => !visible.includes(role));
+  previous.append(el('summary', '', fill(t('experience.earlier'), {count: earlier.length})));
+
+  function roleEntry(role) {
     const text = role[lang];
     const row = el('article', 'role');
     const details = el('div');
@@ -525,9 +535,15 @@ function renderRoles() {
       link.setAttribute('aria-label', t('case.openWork') + ' · ' + project[lang].title);
       details.append(link);
     }
-    row.append(el('time', '', text.date), details);
-    timeline.append(row);
-  });
+    row.append(el('span', 'role-date', text.date), details);
+    return row;
+  }
+
+  timeline.replaceChildren(...visible.map(roleEntry));
+  if (earlier.length) {
+    previous.append(...earlier.map(roleEntry));
+    timeline.append(previous);
+  }
 }
 function renderContact() {
   contact.replaceChildren();

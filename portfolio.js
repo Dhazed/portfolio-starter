@@ -1552,6 +1552,7 @@
       "project": "retail"
     },
     {
+      "current": true,
       "en": {
         "date": "Feb 2021 – Present",
         "title": "Freelance IT Engineer",
