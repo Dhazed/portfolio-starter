@@ -152,6 +152,10 @@ window.PORTFOLIO_TECH = {
       en: 'A UI toolkit for mobile apps built with web technologies.',
       it: 'Un toolkit di interfaccia per app mobili costruite con tecnologie web.'
     },
+    Java: {
+      en: 'A general-purpose language used here for server applications.',
+      it: 'Un linguaggio generalista usato qui per le applicazioni server.'
+    },
     'Java EE': {
       en: 'The Java platform for server-side enterprise applications.',
       it: 'La piattaforma Java per applicazioni enterprise lato server.'

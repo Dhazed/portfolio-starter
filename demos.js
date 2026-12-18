@@ -21,39 +21,194 @@ function readout(host, fields) {
 
 function energy(stage,{lang}){
 const it=lang==='it',say=(a,b)=>it?b:a,node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const LIGHT=3;
+const SPARK=100;
+const SPAN=5000;
 const loads=[['Heater','Riscaldatore',1800,'heater'],['Appliance','Elettrodomestico',1200,'appliance'],['Computer','Computer',450,'monitor'],['Lighting','Illuminazione',200,'bulb']];
+const short=[['Heater','Riscaldatore'],['Appliance','Elettrodom.'],['Computer','Computer'],['Lights','Luci']];
+const importance=[4,3,2,1];
+const wobble=[{rate:1.6,amp:.05,phase:.4},{rate:2.4,amp:.07,phase:1.2},{rate:3.1,amp:.055,phase:2.1},{rate:5.2,amp:.1,phase:.7}];
 const panel=node('div');panel.className='energy-demo';panel.append(node('p',say('Simplified educational model using synthetic loads; no real devices connected.','Modello didattico semplificato con carichi sintetici; nessun dispositivo reale collegato.')));
 function slider(label,min,max,value,step,container=panel,glyph){const row=node('label');row.className='energy-control';const input=node('input');input.setAttribute('type','range');input.min=min;input.max=max;input.step=step;input.value=String(value);const output=node('output',value+' W');const title=node('span');title.className='energy-control-label';if(glyph)addGlyph(title,glyph);title.append(node('span',label));row.append(title,input,output);container.append(row);return {input,output};}
+function option(select,value,label){const opt=node('option',label);opt.value=value;select.append(opt);}
 panel.append(node('h3',say('How do you keep the lights on under a lower power limit?', 'Come tenere accese le luci se la potenza disponibile cala?')));
 const power=readout(panel,[say('Requested','Richiesta'),say('Connected','Collegata'),say('Limit','Limite')]);
 const meter=node('div');
 meter.className='power-meter';
 meter.setAttribute('aria-hidden','true');
 panel.append(meter);
-const limit=slider(say('Power limit','Limite di potenza'),500,5000,3000,100,panel,'gauge');
-const autoLabel=node('label');autoLabel.className='energy-auto';const auto=node('input');auto.setAttribute('type','checkbox');auto.checked=true;autoLabel.append(auto,node('span',say('Automatic load shedding','Distacco automatico')));panel.append(autoLabel);
+const consoleBox=node('div');consoleBox.className='energy-console';
+const limitBox=node('div');limitBox.className='energy-limit';
+const limitHead=node('div');limitHead.className='energy-limit-head';
+const limitTitle=node('span');limitTitle.className='energy-field-label';
+addGlyph(limitTitle,'gauge');
+limitTitle.append(node('span',say('Power limit','Limite di potenza')));
+const limitOutput=node('output','3000 W');
+limitHead.append(limitTitle,limitOutput);
+const limitInput=node('input');
+limitInput.setAttribute('type','range');
+limitInput.min='1000';limitInput.max='4500';limitInput.step='100';limitInput.value='3000';
+limitInput.setAttribute('aria-label',say('Power limit','Limite di potenza'));
+const scale=node('div');scale.className='energy-scale';
+scale.append(node('span',limitInput.min+' W'),node('span',limitInput.max+' W'));
+limitBox.append(limitHead,limitInput,scale);
+const mode=node('select');
+mode.id='energy-response';
+mode.className='energy-mode-select';
+option(mode,'dim',say('Dynamic lighting','Illuminazione dinamica'));
+option(mode,'shed',say('Disconnect by priority','Distacca per priorità'));
+mode.value='dim';
+const modeLabel=node('label');modeLabel.className='energy-field-label';modeLabel.htmlFor=mode.id;
+addGlyph(modeLabel,'network');
+modeLabel.append(node('span',say('Overload response','Gestione sovraccarico')));
+const note=node('p',say('Lighting power drops on its own when that is enough to stay within the limit.','La potenza delle luci si abbassa da sola, quando basta a restare entro il limite.'));
+note.className='energy-mode-note';
+const manage=node('div');manage.className='energy-manage';manage.append(modeLabel,mode,note);
+consoleBox.append(limitBox,manage);
+const chart=node('div');chart.className='priority-chart';chart.setAttribute('aria-hidden','true');
+const priorityRow=node('div');priorityRow.className='energy-priority-row';
+priorityRow.append(node('p',say('Priority','Priorità')),chart);
+panel.append(consoleBox,priorityRow);
+const limit={input:limitInput,output:limitOutput};
 const loadGrid=node('div');loadGrid.className='energy-load-grid';panel.append(loadGrid);
-const controls=loads.map((load,i)=>{const device=node('div');device.className='energy-device';loadGrid.append(device);if(art)device.append(art.loadFigure(load[3]));
-const s=slider(say(load[0],load[1]),0,2000,load[2],50,device);const row=node('label');row.className='energy-control';const priority=node('select');for(let p=1;p<=4;p++){const opt=node('option',String(p));opt.value=String(p);priority.append(opt);}priority.value=String(i+1);priority.setAttribute('aria-label',load[it?1:0]+say(' priority',' · priorità'));row.className='energy-priority';row.append(node('span',say('Priority (1 = first off)','Priorità (1 = primo distacco)')),priority);device.append(row);const status=node('p');status.className='energy-device-status';device.append(status);return {...s,priority,device,status};});
-const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');const reset=node('button',say('Reset experiment','Ripristina esperimento'));reset.type='button';reset.className='button secondary';panel.append(result,reset);stage.append(panel);
-function update(){const cap=Number(limit.input.value);limit.output.textContent=cap+' W';const demand=controls.map(c=>Number(c.input.value));controls.forEach((c,i)=>c.output.textContent=demand[i]+' W');const total=demand.reduce((a,b)=>a+b,0);let active=total;const off=[];if(auto.checked){const order=controls.map((c,i)=>i).sort((a,b)=>Number(controls[a].priority.value)-Number(controls[b].priority.value)||a-b);for(const i of order){if(active<=cap)break;if(demand[i]>0){active-=demand[i];off.push(i);}}}controls.forEach((c,i)=>{const disconnected=off.includes(i);c.device.classList.toggle('is-off',disconnected);
-  c.device.classList.toggle('no-load',demand[i]===0);
-  c.device.style.setProperty('--level',disconnected?0:demand[i]/Number(c.input.max));
-  c.status.textContent=disconnected?say('DISCONNECTED / 0 W','SCOLLEGATO / 0 W'):say('CONNECTED / ','COLLEGATO / ')+demand[i]+' W';});
+const controls=loads.map((load,i)=>{
+  const device=node('div');device.className='energy-device';loadGrid.append(device);
+  if(art)device.append(art.loadFigure(load[3]));
+  const spark=node('canvas');spark.className='load-spark';spark.setAttribute('aria-hidden','true');device.append(spark);
+  const s=slider(say(load[0],load[1]),0,2000,load[2],50,device);
+  const row=node('label');row.className='energy-priority';
+  const priority=node('select');
+  for(let p=1;p<=4;p++)option(priority,String(p),String(p));
+  priority.value=String(importance[i]);
+  priority.setAttribute('aria-label',load[it?1:0]+say(' priority',' · priorità'));
+  row.append(node('span',say('Priority','Priorità')),priority);
+  device.append(row);
+  const status=node('p');status.className='energy-device-status';device.append(status);
+  return {...s,priority,device,status,spark,ctx:spark.getContext?.('2d')||null,buf:new Float32Array(SPARK),head:0,filled:false,delivered:load[2],state:'on'};
+});
+const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');
+const reset=node('button',say('Reset experiment','Ripristina esperimento'));reset.type='button';reset.className='button secondary';
+panel.append(result,reset);stage.append(panel);
+function statusLine(state,watts){
+  const shown=Math.round(watts);
+  if(state==='off')return say('DISCONNECTED / 0 W','SCOLLEGATO / 0 W');
+  if(state==='dim')return say('REDUCED / ','ABBASSATA / ')+shown+' W';
+  return say('CONNECTED / ','COLLEGATO / ')+shown+' W';
+}
+function paint(c){
+  const ctx=c.ctx;if(!ctx)return;
+  const dpr=Math.min(root.devicePixelRatio||1,2);
+  const w=160,h=28,bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+  if(c.spark.width!==bw||c.spark.height!==bh){c.spark.width=bw;c.spark.height=bh;}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.beginPath();
+  ctx.lineWidth=1.25;
+  ctx.strokeStyle=c.delivered>0?'#a43516':'#171717';
+  for(let i=0;i<SPARK;i++){
+    const value=c.filled||i<c.head?c.buf[c.filled?(c.head+i)%SPARK:i]:0;
+    const x=1+(i/(SPARK-1))*(w-2);
+    const y=(h-3)-Math.max(0,Math.min(1,value))*(h-6);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+function sample(c,i,now){
+  if(c.delivered<=0)return c.delivered;
+  const wave=wobble[i];
+  const t=(now||0)/1000;
+  const flutter=Math.sin(t*wave.rate+wave.phase)*wave.amp+Math.sin(t*wave.rate*2.7+1.1)*wave.amp*.45;
+  return Math.max(0,Math.min(Number(c.input.max),c.delivered*(1+flutter)));
+}
+function trace(c,watts){
+  if(c.delivered<=0)return 0;
+  const level=c.delivered/Number(c.input.max);
+  const shape=(watts-c.delivered)/(c.delivered*0.08||1);
+  return Math.max(0.04,Math.min(0.96,0.14+level*0.58+shape*0.28));
+}
+function live(now){
+  if(live.last&&now-live.last<SPAN/SPARK)return;
+  live.last=now;
+  controls.forEach((c,i)=>{
+    c.buf[c.head]=trace(c,sample(c,i,now));
+    c.head=(c.head+1)%SPARK;
+    if(c.head===0)c.filled=true;
+    paint(c);
+  });
+}
+function priorities(){
+  const order=controls.map((c,i)=>({i,p:Number(c.priority.value)})).sort((a,b)=>a.p-b.p||a.i-b.i);
+  chart.replaceChildren(...order.map(item=>{
+    const row=node('div');
+    row.className='priority-rank';
+    row.textContent=item.p+' · '+say(short[item.i][0],short[item.i][1]);
+    return row;
+  }));
+}
+function update(){
+  note.textContent=mode.value==='dim'
+    ?say('Lighting power drops on its own when that is enough to stay within the limit.','La potenza delle luci si abbassa da sola, quando basta a restare entro il limite.')
+    :say('The least important load disconnects first, until demand is back within the limit.','Si scollega prima il carico meno importante, finché la richiesta rientra nel limite.');
+  const cap=Number(limit.input.value);
+  limit.output.textContent=cap+' W';
+  const demand=controls.map(c=>Number(c.input.value));
+  controls.forEach((c,i)=>c.output.textContent=demand[i]+' W');
+  const total=demand.reduce((a,b)=>a+b,0);
+  const delivered=demand.slice();
+  const off=[];
+  let active=total;
+  let dimmed=false;
+  if(total>cap&&mode.value==='dim'&&demand[LIGHT]>0&&total-cap<=demand[LIGHT]){
+    delivered[LIGHT]=demand[LIGHT]-(total-cap);
+    active=cap;
+    dimmed=true;
+  }else if(total>cap){
+    const order=controls.map((_,i)=>i).sort((a,b)=>Number(controls[b].priority.value)-Number(controls[a].priority.value)||a-b);
+    for(const i of order){if(active<=cap)break;if(delivered[i]>0){active-=delivered[i];delivered[i]=0;off.push(i);}}
+  }
+  controls.forEach((c,i)=>{
+    const state=off.includes(i)?'off':dimmed&&i===LIGHT?'dim':'on';
+    c.delivered=state==='off'?0:delivered[i];
+    c.state=state;
+    c.device.classList.toggle('is-off',state==='off');
+    c.device.classList.toggle('is-dim',state==='dim');
+    c.device.classList.toggle('no-load',demand[i]===0);
+    c.device.style.setProperty('--level',c.delivered/Number(c.input.max));
+    c.status.textContent=statusLine(state,c.delivered);
+  });
+  priorities();
   power(total+' W',active+' W',cap+' W');
   const percent=value=>100*value/8000+'%';
   meter.style.setProperty('--active',percent(active));
   meter.style.setProperty('--request',percent(total));
   meter.style.setProperty('--cap',percent(cap));
-  const title=active>cap?say('Overload','Sovraccarico'):off.length?say('Load shedding active','Distacco attivo'):say('Within limit','Entro il limite');
+  const title=active>cap?say('Overload','Sovraccarico'):dimmed?say('Lights reduced','Luci abbassate'):off.length?say('Load shedding active','Distacco attivo'):say('Within limit','Entro il limite');
   const margin=cap-active;
-  const message=margin<0?say('Over limit by ','Limite superato di ')+(-margin)+' W':
-    say('Available power: ','Potenza residua: ')+margin+' W';
+  const message=margin<0?say('Over limit by ','Limite superato di ')+(-margin)+' W':say('Available power: ','Potenza residua: ')+margin+' W';
   result.classList.toggle('overload',margin<0);
   result.replaceChildren(node('h3',title),node('p',message));
-  if(off.length) result.append(node('p',say('Disconnected: ','Scollegati: ')+off.map(i=>say(loads[i][0],loads[i][1])).join(', ')));
+  if(dimmed)result.append(node('p',say('Lighting lowered to ','Illuminazione abbassata a ')+Math.round(delivered[LIGHT])+' W'));
+  if(off.length)result.append(node('p',say('Disconnected: ','Scollegati: ')+off.map(i=>say(loads[i][0],loads[i][1])).join(', ')));
+  if(typeof root.requestAnimationFrame!=='function'){
+    controls.forEach(c=>{c.buf.fill(trace(c,c.delivered));c.filled=true;c.head=0;paint(c);});
+  }
 }
-limit.input.addEventListener('input',update);auto.addEventListener('change',update);controls.forEach(c=>{c.input.addEventListener('input',update);c.priority.addEventListener('change',update);});reset.addEventListener('click',()=>{limit.input.value='3000';auto.checked=true;controls.forEach((c,i)=>{c.input.value=String(loads[i][2]);c.priority.value=String(i+1);});update();});update();
+limit.input.addEventListener('input',update);
+mode.addEventListener('change',update);
+controls.forEach(c=>{c.input.addEventListener('input',update);c.priority.addEventListener('change',update);});
+reset.addEventListener('click',()=>{limit.input.value='3000';mode.value='dim';controls.forEach((c,i)=>{c.input.value=String(loads[i][2]);c.priority.value=String(importance[i]);});update();});
+update();
+if(typeof root.requestAnimationFrame==='function'){
+  controls.forEach(c=>{c.buf.fill(trace(c,c.delivered));c.filled=true;c.head=0;paint(c);});
+  let seen=false;
+  const loop=now=>{
+    if(panel.isConnected)seen=true;
+    else if(seen)return;
+    live(now);
+    root.requestAnimationFrame(loop);
+  };
+  root.requestAnimationFrame(loop);
+}
 }
 // All inputs and outputs stay in this document. No hardware APIs or store data.
 function controls(stage, lang, en, it) {

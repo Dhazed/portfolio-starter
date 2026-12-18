@@ -319,7 +319,10 @@ for (const project of copy.projects) {
       if (details || document.querySelector('.case-narrative-shell') || !text(article).includes(project[lang].brief)) fail(project.id + ' brief');
     } else if (!details || details.open || !details.querySelector('.case-walkthrough') || details.querySelectorAll('.case-block').length !== 2) fail(project.id + ' technical disclosure');
     if (demoIds.includes(project.id)) {
-      if (!article.children[1].querySelector('#project-demo')) fail(project.id + ' demo position');
+      const kids = [...article.children];
+      const demoAt = kids.findIndex((child) => child.querySelector('#project-demo'));
+      const narrativeAt = kids.findIndex((child) => child.querySelector('.case-narrative'));
+      if (demoAt < 0 || narrativeAt < 0 || narrativeAt > demoAt) fail(project.id + ' demo position');
       const jump = new URL(document.querySelector('.case-demo-link').href, href);
       if (jump.searchParams.get('id') !== project.id || jump.hash !== '#project-demo') fail('demo anchor');
     }
@@ -331,10 +334,14 @@ for (const project of copy.projects) {
     if (document.querySelector('.tags')) fail(project.id + ' badges');
     if (!brief && (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective'))) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
-    const tags = project[lang].tags || project.tags;
-    if (!tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
-    const stackTokens = document.querySelector('.case-stack').querySelectorAll('.tech-token');
-    if (stackTokens.length !== tags.length || stackTokens.some((token, i) => token.textContent !== tags[i] || !token.getAttribute('data-tip'))) fail(project.id + ' ' + lang + ' tech tips');
+    const tags = project[lang].tags || project.tags || [];
+    const stack = document.querySelector('.case-stack');
+    if (!tags.length) { if (stack) fail(project.id + ' empty stack'); }
+    else {
+      if (!stack || !tags.every((tag) => text(stack).includes(tag))) fail(project.id + ' stack');
+      const stackTokens = stack.querySelectorAll('.tech-token');
+      if (stackTokens.length !== tags.length || stackTokens.some((token, i) => token.textContent !== tags[i] || !token.getAttribute('data-tip'))) fail(project.id + ' ' + lang + ' tech tips');
+    }
   }
 }
 
@@ -498,7 +505,7 @@ for (const lang of ['en', 'it']) {
   const board = document.getElementById('discipline-board');
   const target = document.getElementById('discipline-tab-mobile');
   board.listeners.click.forEach(fn => fn({target}));
-  checkStores(board, Object.values(stores).flat());
+  checkStores(board, []);
   checkStores(document.querySelector('.feature-retail'), stores.retail);
   if (board.querySelectorAll('a.text-link').length !== 5) fail('mobile case links');
   for (const [id, urls] of Object.entries({...stores, psicologia: [], health: []})) {
@@ -518,12 +525,15 @@ for (const lang of ['en', 'it']) {
   const timeline = document.getElementById('timeline');
   const earlier = timeline.querySelector('details.earlier-roles');
   const top = timeline.children.filter(child => child.classList.contains('role'));
-  if (!earlier || earlier.open || top.length !== 3 || !top.includes(teaching[0])) fail('timeline selection');
-  if (earlier.querySelectorAll('article.role').length !== 5) fail('previous roles');
-  if (!text(top[0]).includes(copy.roles.find(r=>r.current)[lang].title) || !text(top[1]).includes('Infocert')) fail('current work');
-  const entries = timeline.querySelectorAll('article.role');
+  if (!earlier || earlier.open || top.length !== 2 || top[0] !== teaching[0]) fail('timeline selection');
+  if (earlier.querySelectorAll('article.role').length !== 2) fail('previous roles');
+  const consulting = top[1];
+  const engagements = consulting.querySelector('details.role-engagements');
+  if (!engagements || engagements.open || engagements.querySelectorAll('article.role').length !== 4) fail('consulting engagements');
+  if (!text(consulting).includes(copy.roles.find(r=>r.current)[lang].title) || !text(consulting).includes('Infocert')) fail('current work');
+  const orgs = [...timeline.querySelectorAll('p.org')].map(node => text(node));
   for (const role of copy.roles) {
-    if (entries.filter(row=>text(row).includes(role[lang].org)).length !== 1) fail('missing or duplicate employer ' + role[lang].org);
+    if (orgs.filter(org => org === role[lang].org).length !== 1) fail('missing or duplicate employer ' + role[lang].org);
   }
   earlier.open = true;
   const other = lang === 'it' ? 'en' : 'it';

@@ -24,11 +24,11 @@ assert.ok(!home.includes('data-geometry-pause'));
 for (const field of ['system','seed','phase','energy','state','input']) assert.ok(home.includes('data-geo="'+field+'"'), field);
 assert.ok(!home.includes('geometry-lab.html'));
 const education = home.match(/<section [^>]+id="about"[^]*?<\/section>/)[0];
-const extra = education.match(/<details class="education-extra">[^]*?<\/details>/)[0];
-for (const key of ['edu.title','cert.index','pub.index','languages']) {
-  assert.ok(education.replace(extra,'').includes('data-i18n="about.'+key+'"'), key);
+for (const key of ['edu.title','cert.index','pub.index']) {
+  assert.ok(education.includes('data-i18n="about.'+key+'"'), key);
 }
-for (const key of ['diploma','coderful']) assert.ok(extra.includes('data-i18n="about.'+key+'"'), key);
+assert.ok(!/about\.(languages|diploma|coderful|more)/.test(education));
+assert.ok(home.indexOf('id="principles-title"') < home.indexOf('id="about"'));
 const lab = home.match(/<section class="laboratory"[^]*?<\/section>/)[0];
 const entries = [...lab.matchAll(/<a class="lab-entry"[^]*?<\/a>/g)].map(m=>m[0]);
 assert.equal(entries.length,4);

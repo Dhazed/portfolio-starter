@@ -22,6 +22,20 @@
 .nearby .offer-status { font-weight:600; color:#963112; }
 .flow-steps { border:none; margin:0; padding:0; min-width:0; }
 .flow-step, .energy-auto { display:flex; align-items:center; gap:1rem; padding:.75rem 0; cursor:pointer; }
+.energy-console { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(16rem,.8fr); gap:1.25rem 2rem; align-items:start; }
+.energy-limit, .energy-manage { display:grid; gap:.55rem; min-width:0; }
+.energy-limit-head { display:flex; align-items:baseline; gap:1.35rem; }
+.energy-field-label { display:flex; align-items:center; gap:.45rem; margin:0; font:500 1rem/1.2 var(--sans); }
+.energy-console .theme-icon { width:22px; height:22px; color:#a43516; }
+.energy-limit output { font:600 1.45rem/1 var(--sans); color:#a43516; }
+.energy-scale { display:flex; justify-content:space-between; margin-top:-.2rem; font:500 .78rem/1 var(--mono); color:var(--graphite); }
+.energy-demo .energy-manage select { width:100%; min-height:48px; padding:.65rem 2.2rem .65rem .85rem; border:1px solid #cfc6b4; border-radius:2px; background-color:var(--paper); color:var(--ink); font:500 .95rem var(--sans); appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.2 6 6.2 11 1.2' fill='none' stroke='%23171717' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .85rem center; background-size:12px 8px; }
+.energy-mode-note { margin:0; width:100%; font-size:.78rem; line-height:1.45; color:var(--graphite); }
+.energy-priority-row { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem .8rem; border-top:1px solid var(--grid); padding-top:1rem; }
+.energy-priority-row > p { margin:0; font:500 .72rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--graphite); }
+.priority-chart { display:flex; flex-wrap:wrap; gap:.4rem; min-width:0; }
+.priority-rank { margin:0; padding:.32rem .6rem; background:#e3dcc8; font:500 .86rem/1.2 var(--sans); color:var(--ink); white-space:nowrap; }
+.load-spark { display:block; width:100%; height:28px; }
 .flow-step { border-bottom:1px solid var(--grid); }
 .demo input[type=checkbox] { margin:0; width:1.3rem; height:1.3rem; }
 .flow-result { padding:1rem 1.25rem; background:var(--well); border-left:3px solid #aa3717; }
@@ -29,6 +43,12 @@
 .idle-control { display:grid; grid-template-columns:1fr auto; align-items:center; }
 .idle-value { font:500 1.65rem var(--mono); color:#a43516; }
 .demo input[type=range] { width:100%; margin:0; cursor:ew-resize; min-height:44px; }
+.energy-limit input[type=range] { height:28px; min-height:28px; background:transparent; appearance:none; }
+.energy-limit input[type=range]::-webkit-slider-runnable-track { height:10px; border-radius:999px; background:#ddd4c2; }
+.energy-limit input[type=range]::-webkit-slider-thumb { appearance:none; width:22px; height:22px; margin-top:-6px; border:0; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(23,23,23,.22); }
+.energy-limit input[type=range]::-moz-range-track { height:10px; border:0; border-radius:999px; background:#ddd4c2; }
+.energy-limit input[type=range]::-moz-range-thumb { width:22px; height:22px; border:0; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(23,23,23,.22); }
+.energy-limit input[type=range]:focus-visible { outline:2px solid #a43516; outline-offset:3px; }
 .idle-slider { grid-column:1/-1; }
 .idle-scale { display:grid; grid-template-columns:33.15% 1fr auto; margin-top:-1.6rem; font:400 .78rem var(--mono); max-width:none; }
 .idle-scale span:nth-child(2) { border-left:1px solid #aa3717; padding-left:.4rem; }
@@ -74,6 +94,9 @@
   .service-grid,.store-preview { grid-template-columns:minmax(0,1fr); }
   .store-card { width:min(100%,22rem); }
   .service-map { max-width:540px; margin:auto; }
+}
+@media(max-width:760px) {
+  .energy-console { grid-template-columns:minmax(0,1fr); }
 }
 @media(max-width:540px) {
   .service-button { display:grid; gap:.25rem; padding:.6rem; }
@@ -133,6 +156,8 @@
 .demo .energy-result h3 { margin-bottom:.35rem; }
 .demo .energy-result p { font-size:.96rem; }
 .demo .energy-device.is-off { border-color:var(--signal); }
+.energy-device.is-dim { border-color:var(--signal); }
+.energy-device.is-dim .energy-device-status { color:#9b3313; }
 .demo .energy-device-status,.demo .machine-state { font-size:.81rem; }
 .demo .idle-meter { margin-top:-1.1rem; height:.65rem; }
 .idle-meter::before { width:var(--duration); background:var(--ink); }

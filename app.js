@@ -399,7 +399,9 @@ function renderProjectPage() {
   const rule = el('span', 'rule');
   rule.setAttribute('aria-hidden', 'true');
   kicker.append(rule);if(studies?.projectIcon)kicker.append(studies.projectIcon(project.id));kicker.append(document.createTextNode(text.label));
-  intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role), el('p', 'case-kicker', t(text.teams ? 'case.areas' : 'case.stack')), stackLine(text.tags || project.tags));
+  const tags = text.tags || project.tags || [];
+  intro.append(back, kicker, el('h1', '', text.title), el('p', 'case-lead', text.summary), el('p', 'case-role', text.role));
+  if (tags.length) intro.append(el('p', 'case-kicker', t(text.teams ? 'case.areas' : 'case.stack')), stackLine(tags));
   if (project.stores) {
     intro.append(storeLinks(project));
     if (text.storeNote) intro.append(el('p', 'store-note', text.storeNote));
@@ -510,9 +512,9 @@ function renderProjectPage() {
   close.append(closeInner);
   const spread=el('div','case-spread');spread.append(intro,figure);
   const shell=el('div','shell case-narrative-shell');shell.append(narrative);
-  article.append(spread, demoHost);
+  article.append(spread);
   if (detail) article.append(shell);
-  article.append(story, close);
+  article.append(demoHost, story, close);
   main.append(article);
   const rawHash = decodeURIComponent(location.hash.replace(/^#/, ''));
   if ((rawHash === 'project-demo' || rawHash.endsWith('/project-demo')) && demoHost.querySelector('#project-demo')?.focus) {
@@ -525,13 +527,12 @@ function renderProjectPage() {
 function renderRoles() {
   const previous = el('details', 'earlier-roles');
   previous.open = Boolean(timeline.querySelector('.earlier-roles')?.open);
-  const recent = roles.find(role => !role.current && !role.teaching);
+  const engagements = roles.filter(role => role.engagement);
   const visible = [
-    ...roles.filter(role => role.current),
-    ...(recent ? [recent] : []),
-    ...roles.filter(role => role.teaching)
+    ...roles.filter(role => role.teaching),
+    ...roles.filter(role => role.current)
   ];
-  const earlier = roles.filter(role => !visible.includes(role));
+  const earlier = roles.filter(role => !visible.includes(role) && !role.engagement);
   previous.append(el('summary', '', fill(t('experience.earlier'), {count: earlier.length})));
 
   function roleEntry(role) {
@@ -557,6 +558,13 @@ function renderRoles() {
       const link = makeLink(t('case.openWork') + ' ↗', projectHref(role.project), 'text-link', false);
       link.setAttribute('aria-label', t('case.openWork') + ' · ' + project[lang].title);
       details.append(link);
+    }
+    if (role.current && engagements.length) {
+      const group = el('details', 'role-engagements');
+      group.open = Boolean(timeline.querySelector('.role-engagements')?.open);
+      group.append(el('summary', '', fill(t('experience.engagements'), {count: engagements.length})));
+      group.append(...engagements.map(roleEntry));
+      details.append(group);
     }
     row.append(el('span', 'role-date', text.date), details);
     return row;
@@ -628,7 +636,6 @@ function fillStage(stage) {
       open.href = projectHref(project.id);
       open.setAttribute('aria-label', fill(t('project.viewLabel'), {title: project[lang].title}));
       item.append(open);
-      if (project.stores) item.append(storeLinks(project));
     } else item.append(makeLink(link[lang], link.href));
     list.append(item);
   });

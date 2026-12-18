@@ -1062,7 +1062,7 @@
       "visual": "video",
       "en": {
         "label": "FREELANCE / MEDIA",
-        "title": "RTM Play",
+        "title": "RTM Play / Live and on demand",
         "summary": "Radio Trasmissioni Modica broadcasts live and on demand. I led the RTM Play team and developed the web and mobile clients.",
         "role": "Project Manager · Team Lead · Web & Mobile Developer",
         "contribution": [
@@ -1074,7 +1074,7 @@
       },
       "it": {
         "label": "FREELANCE / MEDIA",
-        "title": "RTM Play",
+        "title": "RTM Play / Dirette e repliche",
         "summary": "Le dirette e le repliche di Radio Trasmissioni Modica si possono seguire dal web e dal telefono. Per RTM Play ho coordinato il team e sviluppato entrambe le versioni.",
         "role": "Project Manager · Team Lead · Sviluppatore web e mobile",
         "contribution": [
@@ -1110,7 +1110,7 @@
       "visual": "mobile",
       "en": {
         "label": "FREELANCE / PROFESSIONAL EDUCATION",
-        "title": "Psicologia.io",
+        "title": "Psicologia.io / Seminars and lessons",
         "summary": "I led the mobile team for Psicologia.io. The app let psychologists attend seminars and replay recorded lessons on their phones.",
         "role": "Project Manager · Team Lead · Mobile Developer",
         "contribution": [
@@ -1121,7 +1121,7 @@
       },
       "it": {
         "label": "FREELANCE / FORMAZIONE PROFESSIONALE",
-        "title": "Psicologia.io",
+        "title": "Psicologia.io / Seminari e lezioni",
         "summary": "Per Psicologia.io guidavo il team mobile. L’app permetteva agli psicologi di seguire seminari e rivedere lezioni registrate dal telefono.",
         "role": "Project Manager · Team Lead · Sviluppatore mobile",
         "contribution": [
@@ -1142,7 +1142,7 @@
       "visual": "network",
       "en": {
         "label": "CONSULTING / HEALTH & FITNESS",
-        "title": "C.A.M.I.",
+        "title": "C.A.M.I. / Digital services",
         "summary": "In 2020 the Centro Attività Motoria Integrata worked on digitising its services.",
         "role": "Technical Director · April – December 2020",
         "contribution": [
@@ -1152,7 +1152,7 @@
       },
       "it": {
         "label": "CONSULENZA / SALUTE E FITNESS",
-        "title": "C.A.M.I.",
+        "title": "C.A.M.I. / Servizi digitali",
         "summary": "Nel 2020 il Centro Attività Motoria Integrata ha avviato un progetto per digitalizzare i propri servizi.",
         "role": "Direttore tecnico · aprile – dicembre 2020",
         "contribution": [
@@ -1175,7 +1175,7 @@
       "visual": "hardware",
       "en": {
         "label": "INDEPENDENT / PROTOTYPE",
-        "title": "MetalLens",
+        "title": "MetalLens / Hardware inventory",
         "summary": "What can Linux tell you about the hardware it runs on? MetalLens is my desktop prototype for exploring that inventory.",
         "role": "Independent project · Prototype",
         "challenge": "Explore hardware information independently of a conventional installed operating system.",
@@ -1210,7 +1210,7 @@
       },
       "it": {
         "label": "INDIPENDENTE / PROTOTIPO",
-        "title": "MetalLens",
+        "title": "MetalLens / Inventario hardware",
         "summary": "Quali informazioni sull’hardware si possono ricavare direttamente da Linux? MetalLens è il mio prototipo desktop per esplorarle.",
         "role": "Progetto indipendente · Prototipo",
         "challenge": "Esplorare le informazioni hardware indipendentemente da un sistema operativo convenzionale installato.",
@@ -1261,7 +1261,7 @@
       "url": "https://autocat.video",
       "en": {
         "label": "PERSONAL PROJECT / VIDEO",
-        "title": "AUTOCaT",
+        "title": "AUTOCaT / Scene changes",
         "summary": "A scene change can mark a useful place to cut a video. My app uses FFmpeg to detect those points and split the footage into clips.",
         "role": "Creator · January 2023",
         "challenge": "Automate the repetitive task of splitting a video into segments using scene-change detection.",
@@ -1297,7 +1297,7 @@
       },
       "it": {
         "label": "PROGETTO PERSONALE / VIDEO",
-        "title": "AUTOCaT",
+        "title": "AUTOCaT / Cambi di scena",
         "summary": "Un cambio di scena può indicare dove tagliare un video. In AUTOCaT uso FFmpeg per individuare questi punti e dividere il filmato in clip.",
         "role": "Autore · gennaio 2023",
         "challenge": "Automatizzare il compito ripetitivo di dividere un video in segmenti usando il rilevamento dei cambi scena.",
@@ -1346,7 +1346,7 @@
       "visual": "network",
       "en": {
         "label": "ACADEMIC / OPERATING SYSTEMS",
-        "title": "Concurrent chat server",
+        "title": "Mercury / Concurrent chat",
         "summary": "What happens when several users send messages at once? I built a text chat in C to explore how threads share resources.",
         "role": "University project",
         "challenge": "Explore concurrent network communication.",
@@ -1376,7 +1376,7 @@
       },
       "it": {
         "label": "UNIVERSITÀ / SISTEMI OPERATIVI",
-        "title": "Server chat concorrente",
+        "title": "Mercury / Chat concorrente",
         "summary": "Cosa succede quando più utenti scrivono nello stesso momento? Una chat testuale in C è stata il mio banco di prova per la sincronizzazione tra thread.",
         "role": "Progetto universitario",
         "challenge": "Esplorare la comunicazione di rete concorrente.",
@@ -1410,80 +1410,68 @@
       "category": [
         "personal"
       ],
-      "tags": [
-        "OpenAI LLM",
-        "Haystack",
-        "Custom data"
-      ],
+      "tags": [],
       "visual": "ai",
       "en": {
         "label": "APPLIED AI / R&D",
-        "title": "MastroGPT",
-        "summary": "MastroGPT was a Nuvolaris prototype exploring how a language model could help generate and simulate circuits.",
-        "role": "Tester and developer · Feb – Apr 2024 · Alpha",
-        "challenge": "Explore customized LLM outputs for circuit generation and simulation.",
+        "title": "circuitGPT / A.I. circuit generation",
+        "summary": "circuitGPT is my own version for generating circuits with a language model. I rebuilt it without the MastroGPT infrastructure.",
+        "role": "Personal project",
+        "challenge": "Generate circuits with a language model, without the MastroGPT infrastructure.",
         "contribution": [
-          "As a tester and developer I used Haystack to supply custom data and examine how it affected the model’s responses about circuits."
+          "I rebuilt the experiment as circuitGPT, keeping the aim of generating circuits and leaving out the MastroGPT infrastructure."
         ],
-        "architecture": "OpenAI ChatGPT-3.5-turbo and Haystack.",
+        "architecture": "A personal rebuild for A.I. circuit generation. It does not use the MastroGPT infrastructure.",
         "decisions": [
-          "I based the experiment on the existing Nuvolaris project.",
-          "The prototype reached alpha. Development stopped before release."
+          "Start again from the circuit-generation aim, without the MastroGPT infrastructure.",
+          "Treat a generated circuit as a proposal. Checking that it behaves correctly is a separate step."
         ],
         "detail": {
-          "context": "The experiment explored how supplying additional data could steer the model towards generating and simulating circuits.",
+          "context": "circuitGPT is my own version of the circuit-generation experiment. I rebuilt it without the MastroGPT infrastructure.",
           "steps": [
             {
-              "title": "Grounding the model",
-              "text": "The experiment used OpenAI GPT-3.5-turbo with Haystack to work with customized data and investigate circuit-oriented outputs."
+              "title": "A separate version",
+              "text": "circuitGPT follows the same question, generating circuits with a language model, and does not run on the MastroGPT infrastructure."
             },
             {
-              "title": "Generation and simulation",
-              "text": "The intended flow connected a user request, customized model context and output related to circuit generation and simulation. I tested and contributed to the alpha behavior."
-            },
-            {
-              "title": "Prototype boundary",
-              "text": "A functioning alpha was reached, but development was discontinued. It remains an experiment, not a production system."
+              "title": "Generation and verification",
+              "text": "The useful output is a circuit proposal. Generation and verification stay separate: a model response does not show that the circuit behaves correctly."
             }
           ],
           "value": "A language-model response is not proof that a circuit is valid or behaves correctly. Generation and validation are separate engineering tasks.",
-          "scope": "My work covered testing and tailoring the model’s responses.",
-          "diagram": "The diagram separates customized input context, model-generated circuit-oriented output and simulation or validation."
+          "scope": "This page describes my own version. It does not document the MastroGPT infrastructure.",
+          "diagram": "The diagram separates the request, the generated circuit and the check that the circuit still needs."
         }
       },
       "it": {
         "label": "AI APPLICATA / R&S",
-        "title": "MastroGPT",
-        "summary": "MastroGPT era un prototipo di Nuvolaris per esplorare la generazione e la simulazione di circuiti con un modello linguistico.",
-        "role": "Tester e sviluppatore · feb – apr 2024 · Alpha",
-        "challenge": "Esplorare output LLM personalizzati per la generazione e la simulazione di circuiti.",
+        "title": "circuitGPT / Generazione A.I. di circuiti",
+        "summary": "circuitGPT è la mia versione per generare circuiti con un modello linguistico. L’ho rifatta senza l’infrastruttura di MastroGPT.",
+        "role": "Progetto personale",
+        "challenge": "Generare circuiti con un modello linguistico, senza l’infrastruttura di MastroGPT.",
         "contribution": [
-          "Come tester e sviluppatore ho usato Haystack per fornire al modello dati specifici e studiare come cambiavano le risposte relative ai circuiti."
+          "Ho rifatto l’esperimento come circuitGPT: stesso obiettivo, la generazione di circuiti, senza l’infrastruttura di MastroGPT."
         ],
-        "architecture": "OpenAI ChatGPT-3.5-turbo e Haystack.",
+        "architecture": "Una versione personale per la generazione A.I. di circuiti. Non usa l’infrastruttura di MastroGPT.",
         "decisions": [
-          "Per l’esperimento sono partito dal progetto esistente di Nuvolaris.",
-          "Il prototipo è arrivato alla fase alpha. Lo sviluppo si è fermato prima del rilascio."
+          "Ripartire dall’obiettivo, la generazione di circuiti, senza l’infrastruttura di MastroGPT.",
+          "Considerare il circuito generato come una proposta. Verificare che si comporti correttamente è un passo distinto."
         ],
         "detail": {
-          "context": "L’esperimento studiava come utilizzare dati specifici per orientare le risposte del modello verso la generazione e la simulazione di circuiti.",
+          "context": "circuitGPT è la mia versione dell’esperimento sulla generazione di circuiti. L’ho rifatta senza l’infrastruttura di MastroGPT.",
           "steps": [
             {
-              "title": "Contesto del modello",
-              "text": "L’esperimento usava OpenAI GPT-3.5-turbo con Haystack per lavorare su dati personalizzati e investigare output orientati ai circuiti."
+              "title": "Una versione a parte",
+              "text": "circuitGPT insegue la stessa domanda, generare circuiti con un modello linguistico, e non poggia sull’infrastruttura di MastroGPT."
             },
             {
-              "title": "Generazione e simulazione",
-              "text": "Il flusso collegava richiesta dell’utente, contesto personalizzato e output relativo alla generazione e simulazione di circuiti. Ho testato e contribuito al comportamento alpha."
-            },
-            {
-              "title": "Perimetro del prototipo",
-              "text": "È stata raggiunta un’alpha funzionante, ma lo sviluppo è stato interrotto. Resta un esperimento, non un sistema di produzione."
+              "title": "Generazione e verifica",
+              "text": "Il risultato utile è una proposta di circuito. Generazione e verifica restano distinte: la risposta di un modello non dimostra che il circuito si comporti correttamente."
             }
           ],
-          "value": "La risposta di un LLM non dimostra da sola la correttezza o il funzionamento del circuito. Generazione e validazione sono operazioni diverse.",
-          "scope": "Il mio contributo riguardava i test e la personalizzazione delle risposte del modello.",
-          "diagram": "La figura separa il contesto di input personalizzato, l’output generato e la simulazione o validazione."
+          "value": "La risposta di un modello linguistico non dimostra da sola la correttezza o il funzionamento del circuito. Generazione e validazione sono operazioni diverse.",
+          "scope": "Questa scheda descrive la mia versione. Non documenta l’infrastruttura di MastroGPT.",
+          "diagram": "La figura separa la richiesta, il circuito generato e la verifica che quel circuito richiede ancora."
         }
       }
     }
@@ -1491,6 +1479,7 @@
   const roles = [
     {
       "project": "identity",
+      "engagement": true,
       "en": {
         "date": "2024 – 2026",
         "title": "Front-End Engineer",
@@ -1534,7 +1523,8 @@
         "org": "Neoped / Neostar",
         "description": "La mia responsabilità principale era lo sviluppo mobile di Neostar. Sul versante web ho contribuito all’architettura frontend di Neoped."
       },
-      "project": "health"
+      "project": "health",
+      "engagement": true
     },
     {
       "en": {
@@ -1549,7 +1539,8 @@
         "org": "Carrefour · B2C e B2B",
         "description": "Unico sviluppatore mobile del team, seguivo l’app per i clienti e i palmari dei negozi. Ho lavorato alla carta offline, alle offerte di prossimità con beacon e alla consultazione degli ordini."
       },
-      "project": "retail"
+      "project": "retail",
+      "engagement": true
     },
     {
       "current": true,
@@ -1579,7 +1570,8 @@
         "org": "Progetto DVCI / Industry 4.0",
         "description": "Il mio compito era progettare il frontend della dashboard industriale, dall’editor delle linee di produzione al monitoraggio in tempo reale."
       },
-      "project": "industry"
+      "project": "industry",
+      "engagement": true
     },
     {
       "en": {
@@ -1630,16 +1622,7 @@
     {
       "id": "frontend",
       "visual": "parametric",
-      "links": [
-        {
-          "type": "project",
-          "id": "identity"
-        },
-        {
-          "type": "project",
-          "id": "industry"
-        }
-      ],
+      "links": ["identity","industry","travel","myca","health","banking","meedox","rtm","autocat"].map(id => ({type:"project", id})),
       "en": {
         "title": "Frontend Architecture",
         "text": "An upgrade can affect several applications. Across migrations from Angular 14 to Angular 21, for example, shared library compatibility shaped the order of the work. I also work with browser Content Security Policy (CSP).",
@@ -1652,7 +1635,9 @@
           "NgRx",
           "Vue",
           "React",
-          "Tailwind CSS"
+          "Tailwind CSS",
+          "Nebular",
+          "Leaflet"
         ]
       },
       "it": {
@@ -1667,7 +1652,9 @@
           "NgRx",
           "Vue",
           "React",
-          "Tailwind CSS"
+          "Tailwind CSS",
+          "Nebular",
+          "Leaflet"
         ]
       }
     },
@@ -1707,8 +1694,16 @@
           "Capacitor",
           "Cordova",
           "Android / iOS",
+          "Angular",
           "Vue",
-          "Angular"
+          "TypeScript",
+          "NgRx",
+          "Tailwind CSS",
+          "Push notifications",
+          "Beacon",
+          "Vite",
+          "Apple Pay",
+          "Google Pay"
         ]
       },
       "it": {
@@ -1722,28 +1717,23 @@
           "Capacitor",
           "Cordova",
           "Android / iOS",
+          "Angular",
           "Vue",
-          "Angular"
+          "TypeScript",
+          "NgRx",
+          "Tailwind CSS",
+          "Push notifications",
+          "Beacon",
+          "Vite",
+          "Apple Pay",
+          "Google Pay"
         ]
       }
     },
     {
       "id": "systems",
       "visual": "field",
-      "links": [
-        {
-          "type": "project",
-          "id": "myca"
-        },
-        {
-          "type": "project",
-          "id": "autocat"
-        },
-        {
-          "type": "project",
-          "id": "industry"
-        }
-      ],
+      "links": ["myca","autocat","banking","rtm","psicologia"].map(id => ({type:"project", id})),
       "en": {
         "title": "Backend & infrastructure",
         "text": "I follow a request from the browser through NGINX to the application, then use service logs to find where it failed.",
@@ -1752,12 +1742,43 @@
         "figure": "FIG. 04  /  COMPUTATIONAL FIELD",
         "technologies": [
           "Node.js",
-          "NestJS",
+          "Java",
+          "Java EE",
+          "Spring",
           "PHP",
+          "Laravel",
+          "NestJS",
+          "Strapi",
+          "NGINX",
           "REST",
           "WebSocket",
+          "OPC UA",
           "Docker",
-          "GitLab CI/CD"
+          "GitLab CI/CD",
+          "MySQL",
+          "MariaDB",
+          "MongoDB",
+          "Oracle",
+          "Python",
+          "Debian",
+          "PM2",
+          "systemd",
+          "PHP-FPM",
+          "WordPress",
+          "WooCommerce",
+          "OVHcloud",
+          "TLS",
+          "SSH",
+          "UFW",
+          "Fail2ban",
+          "Postfix",
+          "Dovecot",
+          "OpenDKIM",
+          "FFmpeg",
+          "api.video",
+          "bunny.net",
+          "Drupal API",
+          "Salesforce"
         ]
       },
       "it": {
@@ -1768,32 +1789,50 @@
         "figure": "FIG. 04  /  CAMPO COMPUTAZIONALE",
         "technologies": [
           "Node.js",
-          "NestJS",
+          "Java",
+          "Java EE",
+          "Spring",
           "PHP",
+          "Laravel",
+          "NestJS",
+          "Strapi",
+          "NGINX",
           "REST",
           "WebSocket",
+          "OPC UA",
           "Docker",
-          "GitLab CI/CD"
+          "GitLab CI/CD",
+          "MySQL",
+          "MariaDB",
+          "MongoDB",
+          "Oracle",
+          "Python",
+          "Debian",
+          "PM2",
+          "systemd",
+          "PHP-FPM",
+          "WordPress",
+          "WooCommerce",
+          "OVHcloud",
+          "TLS",
+          "SSH",
+          "UFW",
+          "Fail2ban",
+          "Postfix",
+          "Dovecot",
+          "OpenDKIM",
+          "FFmpeg",
+          "api.video",
+          "bunny.net",
+          "Drupal API",
+          "Salesforce"
         ]
       }
     },
     {
       "id": "leadership",
       "visual": "recursive",
-      "links": [
-        {
-          "type": "project",
-          "id": "leonardo"
-        },
-        {
-          "type": "project",
-          "id": "identity"
-        },
-        {
-          "type": "project",
-          "id": "health"
-        }
-      ],
+      "links": ["leonardo","identity","health","travel","cami"].map(id => ({type:"project", id})),
       "en": {
         "title": "Technical Leadership",
         "text": "I combine technical coordination and code review with hands-on development. How much guidance I give depends on the person and the task.",
@@ -1826,16 +1865,7 @@
     {
       "id": "research",
       "visual": "clock",
-      "links": [
-        {
-          "type": "project",
-          "id": "fpga"
-        },
-        {
-          "type": "project",
-          "id": "energy"
-        }
-      ],
+      "links": ["fpga","energy","ai","metallens","concurrent","autocat"].map(id => ({type:"project", id})),
       "en": {
         "title": "Research & Engineering",
         "text": "I use models to predict behaviour and experiments to test it. My training included analogue and digital circuits, signal analysis and network simulation with OMNeT++.",
@@ -1845,12 +1875,26 @@
         "technologies": [
           "FPGA",
           "ZedBoard",
+          "Zynq-7000",
+          "Partial reconfiguration",
+          "Vivado",
+          "VHDL",
+          "Verilog",
           "MATLAB",
           "Simulink",
           "C",
-          "Vivado",
-          "VHDL",
-          "Verilog"
+          "MultiF24",
+          "Embedded systems",
+          "IoT",
+          "Load shedding",
+          "Rust",
+          "Tauri",
+          "Linux",
+          "Sockets",
+          "Threads",
+          "Semaphores",
+          "FFmpeg",
+          "Python"
         ]
       },
       "it": {
@@ -1862,12 +1906,26 @@
         "technologies": [
           "FPGA",
           "ZedBoard",
+          "Zynq-7000",
+          "Partial reconfiguration",
+          "Vivado",
+          "VHDL",
+          "Verilog",
           "MATLAB",
           "Simulink",
           "C",
-          "Vivado",
-          "VHDL",
-          "Verilog"
+          "MultiF24",
+          "Embedded systems",
+          "IoT",
+          "Load shedding",
+          "Rust",
+          "Tauri",
+          "Linux",
+          "Sockets",
+          "Threads",
+          "Semaphores",
+          "FFmpeg",
+          "Python"
         ]
       }
     }
