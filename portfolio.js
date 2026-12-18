@@ -172,7 +172,7 @@
             },
             {
               "title": "Operational analysis",
-              "text": "I built charts with configurable data sources for reports. Alerts flagged status changes during monitoring."
+              "text": "I built reporting charts with configurable data sources. At a vegetable packing plant, operators could track conveyor roller travel and washer water use. Reports highlighted faults, leaks and wear."
             }
           ],
           "value": "When an operator moves a motor on the diagram, the real motor keeps running. The sensor link needs to stay intact even as the layout changes.",
@@ -217,7 +217,7 @@
             },
             {
               "title": "Analisi operativa",
-              "text": "Per i report ho sviluppato grafici con sorgenti dati configurabili. Gli avvisi segnalavano i cambiamenti di stato durante il monitoraggio."
+              "text": "Ho sviluppato grafici con sorgenti dati configurabili. In un impianto di imbustamento degli ortaggi si potevano consultare i chilometri percorsi dai rulli dei nastri e il consumo d’acqua delle lavatrici. I report evidenziavano guasti, perdite e usura."
             }
           ],
           "value": "Se un operatore sposta un motore sul disegno, il motore reale continua a girare. Il collegamento al sensore deve rimanere valido anche mentre cambia la disposizione sullo schermo.",

@@ -788,12 +788,109 @@
     return s;
   }
 
-  function machineFigure(kind,running) {
+  function nodeTrace(samples){
+    const s=plateSvg('node-trace',488,40);
+    s.setAttribute('preserveAspectRatio','none');
+    for(let i=0;i<16;i++)line(s,'M'+(4+32*i)+' 4v32','guide');
+    let wave='',prev=null;
+    samples.forEach((v,i)=>{
+      const x=4+(16-samples.length+i)*32;
+      if(v===null){
+        line(s,'M'+(x-4)+' 16l8 8m-8 0 8-8','fine');
+      }else{
+        const y=v?9:31;
+        wave+=prev===null?'M'+x+' '+y:'H'+x+'V'+y;
+        if(i===samples.length-1)ring(s,x,y,3,'solid');
+      }
+      prev=v;
+    });
+    if(wave)line(s,wave,'heavy');
+    return s;
+  }
+
+  function shiftPlot(points,limit,start,end,unit){
+    const s=plateSvg('shift-plot',500,176);
+    for(const y of [26,76,126])line(s,'M28 '+y+'H472','guide');
+    label(s,28,20,limit+' '+unit,'code');
+    const width=444/points.length;
+    points.forEach((pair,i)=>{
+      const x=28+width*(i+.5),w=Math.min(30,width*.7);
+      if(!pair){line(s,'M'+(x-6)+' 111l12 12m-12 0 12-12','heavy');return;}
+      const [total,loss]=pair;
+      if(total===0){line(s,'M'+(x-w/2)+' 126h'+w,'heavy');return;}
+      const height=100*total/limit;
+      panel(s,x-w/2,126-height,w,height,'solid');
+      if(loss)panel(s,x-w/2,126-height,w,100*loss/limit,'solid accent');
+    });
+    label(s,28,155,start,'code');
+    label(s,472,155,end,'code','end');
+    return s;
+  }
+
+  function vegetable(g,x,y){
+    const leaf=part(g,x,y);
+    line(leaf,'M0 0q-20-4-15-17Q-1-16 0 0q-3-18 9-21Q15-9 0 0q8-11 17-9Q13 1 0 0Z','paper');
+    line(leaf,'M-10-12 0 0l6-14M0 0l10-6','fine');
+    oval(leaf,0,2,10,7,'paper');
+    line(leaf,'M-6 2q2 5 9 3','accent');
+  }
+  function washerDrawing(g,on,leaking){
+    // Open wash tank, spray manifold, overflow and inspection panel.
+    for(const x of [-80,42])block(g,x,38,10,21,9,'shade');
+    block(g,-92,-3,151,46,41);
+    line(g,'M-79-6l27-14H86L57-6Z',on?'accent tint':'shade');
+    for(const x of [-63,64])block(g,x,-57,8,36,6);
+    block(g,-78,-66,152,10,10);
+    for(const x of [-49,-12,25,54]){
+      line(g,'M'+(x-2)+'-56v7h6v-7','shade');
+      if(on)line(g,'M'+(x+1)+'-46l-9 27m9-27v27m0-27 9 27','accent fine jets');
+    }
+    vegetable(g,-29,-14);vegetable(g,6,-14);vegetable(g,41,-14);
+    panel(g,-80,6,74,28,'shade',5);
+    for(let i=0;i<2;i++)line(g,'M-75 '+(15+9*i)+'q8-6 16 0t16 0t16 0t16 0',on?'accent':'fine');
+    ring(g,12,20,9,'paper');
+    line(g,'M12 20l5-4');
+    for(let i=0;i<4;i++)line(g,'M'+(31+5*i)+' 11v17','fine');
+    line(g,'M70 18h16v13m-16-5h8v5h8','heavy');
+    if(leaking){
+      line(g,'M82 34q-13 18 0 19q13-1 0-19Z','solid accent drop');
+      oval(g,82,57,14,3,'accent');
+    }
+  }
+  function conveyorDrawing(g,on,worn){
+    // The top runs over an exposed drum at either end of the belt.
+    for(const x of [-76,44]){
+      block(g,x,22,10,38,9);
+      line(g,'M'+(x-6)+' 61h22m-11-8 22-31','heavy');
+    }
+    block(g,-97,-9,162,28,38);
+    for(let x=-85;x<55;x+=17)line(g,'M'+x+'-10l35-20','fine');
+    panel(g,-103,-9,176,32,'paper',16);
+    for(let j=0;j<9;j++){
+      const x=-87+18*j;
+      const drum=part(g,x,7);
+      ring(drum,0,0,j===0||j===8?12:7,j===8&&worn?'accent tint':'shade');
+      ring(drum,0,0,2,'solid');
+      if(j===0||j===8)line(drum,'M-8 0H8M0-8V8',on?'accent spindle':'fine');
+    }
+    const bed=svgEl('svg',{x:-79,y:-55,width:165,height:46,viewBox:'-79 -55 165 46',overflow:'hidden'});
+    const load=part(bed,0,0);
+    if(on)load.setAttribute('class','plant-produce');
+    for(const x of [-106,-51,4,59])vegetable(load,x,-24);
+    g.append(bed);
+    line(g,'M-43 39h76m-7-6 7 6-7 6',on?'heavy accent feed':'guide dash');
+    if(worn)line(g,'M48-6l8 6-4 8 9 5-7 8','accent heavy');
+  }
+
+
+  function machineFigure(kind,running,device={}) {
     const s=plateSvg('machine',240,200);
     pins(s,[[14,14],[226,14],[14,186],[226,186]]);
     const hot=running?'accent heavy':'guide dash';
     const g=part(s,120,94,1,9);
-    if(kind==='motor'){
+    if(kind==='washer')washerDrawing(g,running,device.leak&&!device.lost);
+    else if(kind==='belt')conveyorDrawing(g,running,device.worn&&!device.lost);
+    else if(kind==='motor'){
       block(g,-79,54,116,8,42);
       block(g,-59,22,80,27,18,'shade');
       // Ribbed casing, front flange, shaft and terminal box.
@@ -808,6 +905,7 @@
       oval(g,32,-1,17,26,'paper');
       line(g,'M32-11a7 10 0 0 0 0 20h60v-20Z','paper');
       oval(g,92,-1,7,10,'shade');
+      if(running)line(part(g,92,-1),'M-5 0H5M0-5V5','accent spindle');
       block(g,-52,-57,44,16,20,'shade');
       line(g,'M55-36Q75-26 72-9m-6-6 6 6 6-8',hot);
     }else if(kind==='sensor'){
@@ -817,7 +915,7 @@
       block(g,-61,-59,87,10,16);
       block(g,-21,-57,44,23,19);
       ring(g,-10,-46,3,running?'solid accent':'');
-      line(g,'M0-34l-21 64h42Z',running?'tint accent':'guide dash');
+      line(g,'M0-34l-21 64h42Z',running?'tint accent beam':'guide dash');
       line(g,'M0-34V30m-20 0h40',hot);
       block(g,-70,0,36,37,21);
       line(g,'M-58 0v12h9V0M-58 0l21-12');
@@ -839,7 +937,12 @@
       ring(g,0,-57,5,'paper');
       line(g,running?'M-28 23H24l-8-8m8 8-8 8':'M-9 13l18 18m0-18-18 18','accent heavy');
     }
-    line(s,'M38 186h34v-9h24v9h36v-9h24v9h46',running?'accent':'guide dash');
+    line(s,'M39 186H201','guide');
+    if(running)line(s,'M87 186h66m-8-6 8 6-8 6','accent heavy');
+    if(device.fault||device.lost||device.worn||device.leak||device.due){
+      line(s,'M190 36l14-25 14 25Z','paper accent');
+      line(s,'M204 20v7m0 4v.1','accent heavy');
+    }
     return s;
   }
 
@@ -1605,5 +1708,5 @@
   }
 
   root.PORTFOLIO_STUDIES = {parametric, signal, field, recursive, clock, hero, project, icon, projectIcon,
-    live:{loadFigure,machineFigure,serviceAtlas,balancePlot,powerTrace,fpga:(it,mode=true)=>fpgaAtlas(it,mode)}};
+    live:{loadFigure,machineFigure,nodeTrace,shiftPlot,serviceAtlas,balancePlot,powerTrace,fpga:(it,mode=true)=>fpgaAtlas(it,mode)}};
 })(typeof window !== 'undefined' ? window : globalThis);

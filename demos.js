@@ -678,38 +678,469 @@ function myca(stage,{lang}) {
 }
 
 function industry(stage,{lang}){
- const it=lang==='it',T=(a,b)=>it?b:a,E=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
- const types=[['motor',T('Motor','Motore'),'M'],['sensor',T('Sensor','Sensore'),'S'],['valve',T('Valve','Valvola'),'V']];
- const nodes=[{id:'ns=2;s=Machine.M1',on:true},{id:'ns=2;s=Machine.S1',on:true},{id:'ns=2;s=Machine.V1',on:false},{id:'ns=2;s=Machine.M2',on:false}];
- let serial=2,items=[{key:1,type:0,node:0},{key:2,type:1,node:1}],selected=1;
- const box=E('div','plant-demo');box.append(E('p','demo-disclaimer',T('Original simplified interaction study. All OPC UA nodes and states are simulated.','Studio interattivo originale semplificato. Tutti i nodi OPC UA e gli stati sono simulati.')));
- const palette=E('div','plant-palette'),canvas=E('div','plant-canvas'),inspector=E('div','plant-inspector'),signals=E('div','plant-signals');
- function add(type){if(!Number.isInteger(type)||type<0||type>=types.length||items.length>=8)return;items.push({key:++serial,type,node:-1});selected=serial;draw();}
- types.forEach((t,index)=>{const b=E('button','button secondary');b.type='button';addGlyph(b,t[0]);b.append(E('span','', '+ '+t[1]));b.draggable=true;b.addEventListener('click',()=>add(index));b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','component:'+index);e.dataTransfer.effectAllowed='copy';});palette.append(b);});
- canvas.addEventListener('dragover',e=>{e.preventDefault();});canvas.addEventListener('drop',e=>{e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(v.startsWith('component:'))add(Number(v.slice(10)));});
- box.append(E('p','experiment-question',T('Move the motor, then toggle M1. Does it still receive the signal?', 'Sposta il motore, poi cambia il segnale M1. Il collegamento è ancora attivo?')),E('p','plant-hint',T('Drag a component into the line, or click to add it. Select a machine to bind a node; use the arrows to reorder.','Trascina un componente nella linea oppure clicca per aggiungerlo. Seleziona un macchinario per associare un nodo; usa le frecce per riordinarlo.')),palette,canvas);stage.append(box);
- const selection=E('div','plant-selection');
- const selectedInfo=readout(selection,[T('Selected','Selezione'),T('Position','Posizione'),T('Node / signal','Nodo / segnale')]);
- selection.setAttribute('role','status');
- box.append(selection,inspector,signals);
- function draw(){
-  canvas.replaceChildren();
-  items.forEach((item,index)=>{const b=E('button','plant-node'+(selected===item.key?' selected':''));b.type='button';const bound=nodes[item.node];const machine=E('span','machine-symbol');if(art)machine.append(art.machineFigure(types[item.type][0],bound?.on));
-    else machine.textContent=types[item.type][2];
-    b.append(machine,E('strong','',types[item.type][1]+' '+item.key),E('small','machine-id',bound?bound.id.split('.').pop():'—'),E('small','machine-state',bound?(bound.on?'RUN':'STOP'):'UNBOUND'));b.draggable=true;b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','machine:'+item.key);e.dataTransfer.effectAllowed='move';});b.addEventListener('dragover',e=>e.preventDefault());b.addEventListener('drop',e=>{const v=e.dataTransfer.getData('text/plain');if(!v.startsWith('machine:'))return;e.preventDefault();e.stopPropagation();const from=items.findIndex(i=>i.key===Number(v.slice(8)));const to=items.indexOf(item);if(from<0||to<0||from===to)return;const [moved]=items.splice(from,1);items.splice(to,0,moved);selected=moved.key;draw();});b.setAttribute('aria-pressed',String(selected===item.key));b.classList.toggle('running',Boolean(bound?.on));b.addEventListener('click',()=>{selected=item.key;draw();canvas.children[index]?.focus?.();});canvas.append(b);});
-  inspector.replaceChildren();
-  const item=items.find(i=>i.key===selected);
-  selection.hidden=!item;
-  if(item){
-   const bound=nodes[item.node];
-   selectedInfo(types[item.type][1]+' '+item.key,(items.indexOf(item)+1)+' / '+items.length,
-     bound?bound.id.split('.').pop()+' · '+(bound.on?'ON':'OFF'):T('Unbound','Non associato'));
-   const label=E('label','plant-bind',T('Bind selected component to simulated node','Associa il componente selezionato al nodo simulato'));const select=E('select');const opts=[[-1,T('Unbound','Non associato')],...nodes.map((n,i)=>[i,n.id])];opts.forEach(([i,name])=>{const o=E('option','',name);o.value=String(i);select.append(o);});select.value=String(item.node);select.addEventListener('change',()=>{item.node=Number(select.value);draw();inspector.querySelector('select')?.focus?.();});label.append(select);inspector.append(label);
-   const actions=E('div','actions');[-1,1].forEach(dir=>{const b=E('button','button secondary',dir<0?'←': '→');b.type='button';b.disabled=dir<0?items.indexOf(item)===0:items.indexOf(item)===items.length-1;b.setAttribute('aria-label',dir<0?T('Move left','Sposta a sinistra'):T('Move right','Sposta a destra'));b.addEventListener('click',()=>{const i=items.indexOf(item),j=i+dir;if(j>=0&&j<items.length){[items[i],items[j]]=[items[j],items[i]];draw();canvas.children[j]?.focus?.();}});actions.append(b);});const del=E('button','button secondary',T('Remove','Rimuovi'));del.type='button';del.addEventListener('click',()=>{items=items.filter(i=>i.key!==item.key);selected=items[0]?.key;draw();});actions.append(del);inspector.append(actions);
+  const {E,T,box,button}=controls(stage,lang,
+    'Washing and conveying vegetables', 'Lavaggio e trasporto degli ortaggi');
+  box.className='plant-demo';
+  box.append(E('p','demo-disclaimer',T(
+    'DVCI was used in a vegetable packing plant. This example starts 80 minutes into a simulated shift. Each step represents five minutes. All readings and limits are illustrative.',
+    'La linea si ispira a un impianto di imbustamento degli ortaggi in cui è stato usato DVCI. La demo include 80 minuti di esempio. Ogni passo simula 5 minuti. Dati e soglie sono illustrativi.')));
+  const types=[['motor',T('Motor','Motore')],['sensor',T('Sensor','Sensore')],['valve',T('Valve','Valvola')],
+    ['washer',T('Washer','Lavatrice')],['belt',T('Conveyor','Nastro')]];
+  const limit=8, windowSize=16, minutes=5, serviceMetres=2500000;
+  // The host simulates devices, not the widgets. Two copies of W1 share one meter.
+  const sequence=['1100','1110','1010','1011','1001','0001','0000','1000'];
+  const nodes=[['M1',0],['S1',1],['V1',2],['M2',0],['W1',3,24],['N1',4,20],['W2',3,18]]
+    .map(([id,type,rate])=>({id,type,rate,address:'ns=2;s=Machine.'+id}));
+  const washers=nodes.filter(n=>n.type===3),belt=nodes.find(n=>n.type===4);
+  const dec=(num,digits=0)=>num.toFixed(digits).replace('.',T('.',','));
+  const km=metres=>dec(metres/1000,2)+' km';
+  const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  const alarmNames={fault:T('Fault','Guasto'),leak:T('Water leak','Perdita d’acqua'),lost:T('Signal lost','Segnale perso'),
+    worn:T('Roller wear','Usura rullo'),due:T('Roller inspection due','Controllo rullo')};
+  let items,serial,selected,mode,timer,events,history,alarms;
+  const current=()=>items.find(m=>m.key===selected);
+  const title=m=>m.name||types[m.type][1]+' '+m.key;
+  const signal=n=>n.lost?null:n.on&&!n.fault;
+  const value=n=>n.lost?T('No data','Dati assenti'):n.fault?alarmNames.fault:n.on?'ON':'OFF';
+  const elapsed=()=>history.length*minutes;
+  const openAlarms=()=>alarms.filter(a=>a.end===null);
+  const flow=n=>(n.on&&!n.fault?n.rate:0)+(n.leak?6:0);
+  const water=()=>washers.reduce((sum,n)=>sum+n.litres,0);
+  function setAlarm(n,key,enabled){
+    if(n[key]===enabled)return;
+    n[key]=enabled;
+    const event=alarmNames[key]+' · '+n.id;
+    if(enabled)alarms.push({n,key,start:elapsed(),end:null,baseline:n.wasted});
+    else{
+      const entry=openAlarms().find(a=>a.key===key&&a.n===n);
+      entry.end=elapsed();
+      if(key==='leak')entry.litres=n.wasted-entry.baseline;
+    }
+    record(clock(elapsed())+' · '+event+(enabled?'':T(' cleared',' · OK')));
   }
-  signals.replaceChildren(E('p','index',T('SIMULATED SIGNALS / CLICK TO CHANGE','SEGNALI SIMULATI / CLICCA PER MODIFICARE')));
-  nodes.forEach(n=>{const b=E('button','signal-switch',n.id.split('.').pop()+' · '+(n.on?'ON':'OFF'));b.type='button';b.setAttribute('aria-pressed',String(n.on));b.addEventListener('click',()=>{n.on=!n.on;draw();signals.children[nodes.indexOf(n)+1]?.focus?.();});signals.append(b);});
- }draw();
+  function toggleAlarm(key){
+    const n=nodes[current()?.node];if(!n)return;
+    setAlarm(n,key,!n[key]);
+    const hint=key==='leak'&&n.leak?T(' · +6 L/min. Advance the clock to see the loss.',' · +6 L/min. Avanza di un passo per misurare la perdita.'):
+      n[key]?T(' active',' · ON'):T(' cleared',' · OFF');
+    announce(n.id+' · '+alarmNames[key]+hint);
+    render();
+  }
+  function readDevice(n){
+    if(n.lost)return value(n);
+    if(n.type===3)return flow(n)+' L/min · '+n.litres+' L';
+    if(n.type===4)return (signal(n)?n.rate:0)+' m/min · '+km(belt.shiftMetres);
+    return value(n);
+  }
+  // One sample integrates five minutes. Missing measurements stay null, never zero.
+  function integrate(){
+    const sample={water:[],leaks:[],travel:null};
+    for(const n of nodes){
+      n.history.push(signal(n));
+      if(n.history.length>=windowSize)n.history.shift();
+    }
+    for(const n of washers){
+      const amount=n.lost?null:flow(n)*minutes;
+      const wasted=n.lost?null:n.leak?6*minutes:0;
+      sample.water.push(amount);sample.leaks.push(wasted);
+      if(!n.lost){n.litres+=amount;n.wasted+=wasted;}
+    }
+    const metres=signal(belt)?belt.rate*minutes:0;
+    sample.travel=belt.lost?null:metres;
+    sample.elapsed=elapsed()+minutes;
+    history.push(sample);
+    belt.metres+=metres;belt.shiftMetres+=metres;
+    if(!belt.lost&&belt.metres>=serviceMetres)setAlarm(belt,'due',true);
+  }
+
+  const binding=m=>nodes[m.node]?.id||T('Unbound','Non associato');
+  const slot=i=>String(i+1).padStart(2,'0');
+  function machine(type,node=-1){
+    let number=1;
+    const label=types[type][1]+' ';
+    while(items.some(m=>title(m)===label+number))number++;
+    return {key:++serial,type,node,name:label+number,reverse:false};
+  }
+  function announce(message){
+    notice.textContent=message;
+  }
+  function record(message){
+    events.unshift(message);
+    events.length=Math.min(4,events.length);
+    journal.replaceChildren(...events.map(text=>E('li','',text)));
+  }
+  const header=E('div','plant-toolbar'),modes=E('div','plant-modes');
+  const edit=button(T('Edit line','Configura'),'',()=>setMode('edit'));
+  const watch=button(T('Monitor','Monitoraggio'),'',()=>setMode('live'));
+  const reviewTab=button('Report','',()=>setMode('report'));
+  const reset=button(T('Reset example','Ripristina esempio'),'plant-reset',()=>initialise());
+  modes.append(edit,watch,reviewTab);header.append(modes,reset);
+  const notice=E('p','plant-notice');
+  notice.setAttribute('role','status');
+  const workbench=E('div','plant-workbench'),layout=E('div','plant-layout');
+  const palette=E('div','plant-palette'),capacity=E('span','plant-meter');
+  const canvas=E('div','plant-canvas');
+  canvas.setAttribute('role','group');
+  canvas.setAttribute('aria-label',T('Line layout','Disposizione della linea'));
+  const transport=E('div','plant-transport'),counter=E('span','plant-meter');
+  const play=button('','',()=>{
+    if(timer){stop();return;}
+    if(mode==='edit')setMode('live');
+    play.textContent=T('Pause','Pausa');
+    box.classList.toggle('cycling',true);
+    timer=root.setInterval(()=>{
+      if(!box.isConnected||document.hidden){stop();return;}
+      advance();
+    },1200);
+  });
+  const step=button('+5 min','',()=>{stop();advance();});
+  transport.append(play,step,counter);
+  const addButtons=types.map(([icon,name],i)=>{
+    const b=button(undefined,'button secondary',()=>insert(i));
+    addGlyph(b,['washer','belt'].includes(icon)?(icon==='washer'?'appliance':'factory'):icon);b.append(E('span','','+ '+name));
+    b.draggable=true;
+    b.addEventListener('dragstart',e=>{
+      if(mode!=='edit'||items.length>=limit){e.preventDefault();return;}
+      e.dataTransfer.setData('text/plain','component:'+i);
+      e.dataTransfer.effectAllowed='copy';
+    });
+    return b;
+  });
+  palette.append(...addButtons,capacity);
+  layout.append(palette,canvas);
+  const inspector=E('div','plant-inspector'),editor=E('div','plant-fields'),detail=E('div','plant-detail');
+  const name=E('input'),select=E('select');
+  name.type='text';name.maxLength=26;name.autocomplete='off';
+  const field=(label,control)=>{
+    const row=E('label','plant-bind',label);row.append(control);return row;
+  };
+  [T('Unbound','Non associato'),...nodes.map(n=>n.address)].forEach((text,i)=>{
+    const opt=E('option','',text);opt.value=String(i-1);select.append(opt);
+  });
+  name.addEventListener('input',()=>{
+    const item=current();
+    if(!item||mode!=='edit')return;
+    item.name=name.value.trim();
+    inspectorTitle.textContent=slot(items.indexOf(item))+' / '+title(item);
+    renderMachines();
+    renderSignals();
+  });
+  name.addEventListener('change',()=>{
+    if(!current())return;
+    name.value=title(current());
+    announce(title(current())+' · '+binding(current()));
+  });
+  select.addEventListener('change',()=>{
+    const item=current();
+    if(!item||mode!=='edit')return;
+    const was=binding(item);
+    const next=Number(select.value);
+    if(next!==-1&&nodes[next]?.type!==item.type)return;
+    item.node=next;
+    const message=title(item)+' · '+was+' → '+binding(item);
+    record(message);announce(message);render();
+  });
+  const actions=E('div','plant-actions');
+  const left=button('←','',()=>shift(-1)),right=button('→','',()=>shift(1));
+  left.setAttribute('aria-label',T('Move earlier','Sposta prima'));
+  right.setAttribute('aria-label',T('Move later','Sposta dopo'));
+  const flip=button(T('Reverse','Inverti verso'),'',()=>{
+    const m=current();m.reverse=!m.reverse;render();
+  });
+  const copy=button(T('Duplicate','Duplica'),'',()=>insert(current().type,items.indexOf(current())+1,current()));
+  const remove=button(T('Remove','Rimuovi'),'',()=>{
+    const m=current(),i=items.indexOf(m);
+    items.splice(i,1);
+    selected=items[Math.min(i,items.length-1)]?.key;
+    announce(T('Removed ','Rimosso ')+title(m)+'.');
+    render();
+    (current()?.button||addButtons[0]).focus?.();
+  });
+  actions.append(left,right,flip,copy,remove);
+  editor.append(field(T('Component name','Nome componente'),name),field(T('OPC UA node','Nodo OPC UA'),select),actions);
+  const link=E('p','plant-address'),reading=E('strong','plant-reading');
+  const loss=button('','',()=>toggleAlarm('lost'));
+  const fault=button('','',()=>toggleAlarm('fault'));
+  const leak=button('','',()=>toggleAlarm('leak'));
+  const wear=button('','',()=>{
+    if(!belt.worn&&!belt.due){toggleAlarm('worn');return;}
+    belt.metres=0;
+    setAlarm(belt,'worn',false);setAlarm(belt,'due',false);
+    announce(T('Roller replaced. Shift distance retained.','Rullo sostituito. Il percorso del turno resta registrato.'));
+    render();
+  });
+  const journal=E('ol','plant-journal'),gauge=E('span','plant-meter');
+  const scenarios=E('div','plant-scenarios');
+  scenarios.append(fault,leak,wear,loss);
+  detail.append(link,reading,gauge,scenarios,E('p','index',T('Recent events','Ultimi eventi')),journal);
+  const inspectorTitle=E('p','plant-title');
+  inspector.append(inspectorTitle,editor,detail);
+  workbench.append(layout,inspector);
+
+  const scope=E('div','plant-scope'),signals=E('div','plant-signals');
+  const scopeHead=E('div','plant-toolbar');
+  scopeHead.append(E('strong','',T('Simulated OPC UA signals','Segnali OPC UA simulati')),
+    E('span','',T('16 samples · 5 min each','16 campioni · 5 min ciascuno')));
+  const channels=nodes.map((n,i)=>{
+    const b=button(undefined,'signal-switch',()=>{
+      stop();
+      if(n.lost)setAlarm(n,'lost',false);
+      else if(n.fault)setAlarm(n,'fault',false);
+      else n.on=!n.on;
+      render();
+      const names=items.filter(m=>m.node===i).map(title);
+      const message=n.id+' · '+value(n)+' → '+(names.join(', ')||T('No linked components','Nessun componente associato'));
+      announce(message);record(message);
+    });
+    const trace=E('span','plant-wave'),state=E('strong'),targets=E('span','plant-targets');
+    b.append(E('span','plant-tag',n.id),state,trace,targets);
+    signals.append(b);
+    return {b,trace,state,targets};
+  });
+  scope.append(scopeHead,signals,E('p','plant-key',T(
+    'Press a signal to toggle it. A cross marks a missing reading. M1, S1, V1 and M2 follow the automatic cycle.',
+    'Premi un segnale per cambiarne lo stato. Una croce indica un dato mancante. M1, S1, V1 e M2 seguono il ciclo automatico.')));
+  const summary=E('div','plant-summary');
+  const totals=readout(summary,[T('Roller travel','Percorso rullo'),T('Water used','Acqua usata'),T('Active alerts','Avvisi attivi')]);
+  const warning=E('p','plant-warning');warning.setAttribute('role','status');
+  const report=E('div','plant-report'),charts=E('div','plant-charts');
+  const incidentList=E('ol','plant-incidents');
+  const reportNote=E('p','demo-disclaimer');
+  const leakLitres=a=>a.key==='leak'?(a.litres??(a.n.wasted-a.baseline)):null;
+  const exportButton=button(T('Download CSV','Scarica CSV'),'button secondary',()=>{
+    const rows=[['sim_min','W1_L','W2_L','W1_leak_L','W2_leak_L','N1_m'],
+      ...history.map(h=>[h.elapsed,...h.water,...h.leaks,h.travel]),[],
+      ['node','event','start_min','end_min','observed_leak_L'],...alarms.map(a=>[a.n.id,a.key,a.start,a.end,leakLitres(a)])];
+    const blob=new Blob([rows.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=E('a');
+    a.href=url;a.download='dvci-sim-'+elapsed()+'min.csv';a.click();
+    root.setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  const startOver=button(T('New shift','Nuovo turno'),'button secondary',()=>{
+    const pending=openAlarms();
+    history=[];events=[];alarms=pending;
+    for(const a of pending){a.start=0;a.baseline=0;}
+    for(const n of nodes){n.history=[];n.litres=0;n.wasted=0;}
+    belt.shiftMetres=0;
+    record(T('New shift','Nuovo turno'));
+    setMode('live');watch.focus?.();
+  });
+  const tools=E('div','plant-transport');tools.append(exportButton,startOver);
+  report.append(charts,E('h3','',T('Incident history','Registro anomalie')),incidentList,reportNote,tools);
+  function chart(title,amount,rows,points,limit,unit){
+    const figure=E('figure','plant-chart');
+    figure.append(E('figcaption','',title),E('strong','',amount));
+    if(art?.shiftPlot&&points.length)figure.append(art.shiftPlot(points,limit,clock(elapsed()-points.length*minutes),clock(elapsed()),unit));
+    for(const [label,val] of rows){
+      const row=E('div','plant-stat');
+      row.append(E('span','',label),E('strong','',val));figure.append(row);
+    }
+    charts.append(figure);
+  }
+  function reportShift(){
+    charts.replaceChildren();
+    const recent=history.slice(-windowSize);
+    const wasted=washers.reduce((s,n)=>s+n.wasted,0);
+    const gaps=history.filter(h=>h.travel===null||h.water.includes(null)).length;
+    chart(T('Conveyor · N1','Nastro · N1'),km(belt.shiftMetres),[
+      [T('Roller odometer','Contachilometri rullo'),km(belt.metres)],
+      [T('Inspection interval','Soglia di controllo'),km(serviceMetres)],
+      [T('Running time','Tempo in marcia'),history.filter(h=>h.travel>0).length*minutes+' min']
+    ],recent.map(h=>h.travel===null?null:[h.travel,0]),belt.rate*minutes,'m');
+    chart(T('Washers · W1 / W2','Lavatrici · W1 / W2'),water()+' L',[
+      ...washers.map(n=>[n.id,n.litres+' L']),
+      [T('Of which lost to leaks','Di cui dispersi per perdite'),wasted+' L']
+    ],recent.map(h=>h.water.includes(null)?null:[h.water[0]+h.water[1],h.leaks[0]+h.leaks[1]]),54*minutes,'L');
+    incidentList.replaceChildren();
+    for(const a of [...alarms].reverse()){
+      const row=E('li',a.end===null?'open':'');
+      const incident=alarmNames[a.key]+(a.key==='leak'?' · '+leakLitres(a)+' L':'');
+      row.append(E('span','',a.n.id),E('strong','',incident),
+        E('span','',clock(a.start)+' – '+(a.end===null?T('Active','In corso'):clock(a.end))),
+        E('span','',((a.end??elapsed())-a.start)+' min'));
+      incidentList.append(row);
+    }
+    if(!alarms.length)incidentList.append(E('li','',T('No incidents recorded.','Nessuna anomalia registrata.')));
+    reportNote.textContent=T('Simulated shift','Turno simulato')+' · '+clock(elapsed())+' (hh:mm). '+
+      T('Bars show the last 16 five-minute intervals. Orange marks leaked water. The roller inspection limit is illustrative.',
+        'Le barre mostrano gli ultimi 16 intervalli di 5 minuti. L’arancione indica l’acqua dispersa. La soglia del rullo è indicativa.')+
+      (gaps?T(' Partial totals. Missing intervals ',' Totali parziali. Intervalli senza dati ')+gaps+'.':'');
+  }
+
+  const strip=E('div','plant-strip');
+  strip.append(transport,notice);
+  box.append(header,summary,warning,strip,workbench,scope,report);
+
+  function stop(){
+    if(timer)root.clearInterval(timer);
+    timer=null;
+    box.classList.toggle('cycling',false);
+    play.textContent=T('Run cycle','Avvia ciclo');
+  }
+  function initialise(){
+    stop();serial=0;
+    items=[];items.push(machine(3,4),machine(4,5));selected=items[0].key;
+    history=[];alarms=[];events=[];
+    nodes.forEach((n,i)=>Object.assign(n,{on:i===4||i===5||sequence[0][i]==='1',history:[],
+      litres:0,wasted:0,fault:false,lost:false,worn:false,leak:false,due:false}));
+    belt.metres=2498000;belt.shiftMetres=0;
+    // A replayable sample shift includes a repaired leak and a stopped roller.
+    for(let j=0;j<windowSize;j++){
+      if(j===3||j===6)setAlarm(washers[0],'leak',j===3);
+      if(j===9||j===11)setAlarm(belt,'fault',j===9);
+      advance(false);
+    }
+    record(clock(elapsed())+' · '+T('Line ready','Linea pronta'));
+    setMode('edit');
+  }
+  function setMode(next){
+    stop();mode=next;
+    const live=mode==='live',review=mode==='report';
+    [edit,watch,reviewTab].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===['edit','live','report'][i])));
+    palette.hidden=mode!=='edit';transport.hidden=review;
+    workbench.hidden=review;scope.hidden=review;report.hidden=!review;
+    box.classList.toggle('monitor',live);
+    announce(review?T('The shift is paused. Review the meters, faults and maintenance history.',
+      'Turno in pausa. Consulta i consumi, i guasti e gli interventi sul rullo.'):
+      live?T('Select a device to simulate a fault. Run the line or advance five minutes at a time.',
+        'Seleziona un componente per simulare un’anomalia. Avvia il ciclo o avanza di 5 minuti per volta.'):
+      T('Drag a machine or use the arrows. Its meter follows the OPC UA node, even if you duplicate the machine.',
+        'Trascina un componente o usa le frecce. I contatori restano sul nodo OPC UA anche se duplichi il componente.'));
+    render();
+  }
+  function advance(paint=true){
+    const row=sequence[(history.length+1)%sequence.length];
+    for(let i=0;i<row.length;i++)nodes[i].on=row[i]==='1';
+    integrate();
+    if(paint)render();
+  }
+
+  function insert(type,at=items.length,source){
+    if(mode!=='edit'||!types[type]||items.length>=limit)return;
+    const free=nodes.findIndex((n,i)=>n.type===type&&!items.some(item=>item.node===i));
+    const m=machine(type,source?.node??free);
+    if(source)m.reverse=source.reverse;
+    items.splice(at,0,m);selected=m.key;
+    announce(title(m)+(m.node>=0?' · '+binding(m):T(' added. Choose an OPC UA node.',' aggiunto. Scegli un nodo OPC UA.')));
+    render();
+  }
+  function move(m,to){
+    const from=items.indexOf(m);
+    if(mode!=='edit'||from<0||to<0||to>=items.length||from===to)return;
+    items.splice(from,1);items.splice(to,0,m);selected=m.key;
+    const message=title(m)+' · '+slot(from)+' → '+slot(to)+' · '+(m.node<0?'':T('Same node ','Nodo invariato '))+binding(m);
+    announce(message);record(message);render();
+    m.button.focus?.();
+  }
+  function shift(delta){move(current(),items.indexOf(current())+delta);}
+  canvas.addEventListener('dragover',e=>{if(mode==='edit')e.preventDefault();});
+  canvas.addEventListener('drop',e=>{
+    if(mode!=='edit')return;
+    e.preventDefault();
+    const data=e.dataTransfer.getData('text/plain');
+    const target=items.findIndex(m=>m.button.contains(e.target));
+    if(/^component:[0-4]$/.test(data))insert(Number(data.slice(10)),target<0?items.length:target);
+    if(/^machine:\d+$/.test(data))move(items.find(m=>m.key===Number(data.slice(8))),target<0?items.length-1:target);
+  });
+  function makeButton(m){
+    const b=button(undefined,'plant-node',()=>{
+      selected=m.key;
+      announce(title(m)+' · '+binding(m));
+      render();
+    });
+    b.addEventListener('dragstart',e=>{
+      e.dataTransfer.setData('text/plain','machine:'+m.key);e.dataTransfer.effectAllowed='move';
+    });
+    b.addEventListener('keydown',e=>{
+      if(mode!=='edit'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      move(m,items.indexOf(m)+(e.key==='ArrowLeft'?-1:1));
+    });
+    m.position=E('span','machine-id');m.picture=E('span','machine-symbol');
+    m.caption=E('strong');m.rate=E('span','plant-rate');m.state=E('span','machine-state');
+    b.append(m.position,m.picture,m.caption,m.rate,m.state);
+    return b;
+  }
+  function renderMachines(){
+    const structureChanged=items.length!==canvas.children.length||items.some((m,i)=>!m.button||canvas.children[i]!==m.button);
+    items.forEach((m,i)=>{
+      const n=nodes[m.node],active=n&&signal(n)===true;
+      if(!m.button)m.button=makeButton(m);
+      const b=m.button;
+      b.draggable=mode==='edit';
+      b.setAttribute('aria-pressed',String(m===current()));
+      b.className='plant-node'+(m===current()?' selected':'')+(active?' running':'')+(n&&openAlarms().some(a=>a.n===n)?' lost':'');
+      m.position.textContent=slot(i)+'   /   '+(n?.id||'—');
+      m.caption.textContent=title(m);
+      m.rate.textContent=n&&n.rate?readDevice(n):binding(m);
+      m.state.textContent=!n?T('Unbound','Non associato'):n.lost||n.fault?value(n):active?'RUN':'STOP';
+      m.picture.className='machine-symbol'+(m.reverse?' reversed':'');
+      const diagram=[active,n?.fault,n?.lost,n?.worn,n?.leak,n?.due].join('/');
+      if(m.diagram!==diagram){
+        m.diagram=diagram;
+        if(art)m.picture.replaceChildren(art.machineFigure(types[m.type][0],active,n));
+        else m.picture.textContent=types[m.type][1];
+      }
+    });
+    if(!items.length)canvas.replaceChildren(E('p','plant-empty',T('Add a component in the editor.','Aggiungi un componente in configurazione.')));
+    else if(structureChanged)canvas.replaceChildren(...items.map(m=>m.button));
+  }
+  function renderSignals(){
+    channels.forEach(({b,state,trace,targets},i)=>{
+      const n=nodes[i],names=items.filter(m=>m.node===i).map(title);
+      state.textContent=value(n);targets.textContent=names.join(', ')||'—';
+      b.setAttribute('aria-pressed',n.lost?'mixed':String(signal(n)));
+      b.setAttribute('data-selected',String(current()?.node===i));
+      b.setAttribute('data-line',String(n.type===3||n.type===4));
+      b.setAttribute('aria-label',(n.lost||n.fault?T('Restore ','Ripristina '):T('Toggle ','Cambia '))+n.id+' · '+value(n)+' · '+targets.textContent);
+      if(art?.nodeTrace){
+        const points=[...n.history,signal(n)],stamp=points.join('|');
+        if(n.trace!==stamp){trace.replaceChildren(art.nodeTrace(points));n.trace=stamp;}
+      }
+    });
+  }
+  function render(){
+    const m=current(),index=items.indexOf(m),full=items.length>=limit;
+    const active=openAlarms();
+    totals(km(belt.shiftMetres),water()+' L',String(active.length));
+    const message=active.map(a=>a.n.id+' · '+alarmNames[a.key]).join('   /   ');
+    warning.hidden=!message;
+    if(warning.textContent!==message)warning.textContent=message;
+    if(mode==='report'){reportShift();return;}
+    capacity.textContent=items.length+' / '+limit;
+    addButtons.forEach(b=>b.disabled=full);
+    counter.textContent=T('Shift ','Turno ')+clock(elapsed());
+    renderMachines();renderSignals();
+    inspectorTitle.textContent=m?slot(index)+' / '+title(m):T('Empty line','Linea vuota');
+    editor.hidden=mode!=='edit'||!m;detail.hidden=mode!=='live';
+    if(m&&mode==='edit'){
+      name.value=title(m);select.value=String(m.node);
+      for(const opt of select.children){
+        const node=nodes[Number(opt.value)];
+        opt.disabled=Boolean(node&&node.type!==m.type);
+      }
+      left.disabled=index===0;right.disabled=index===items.length-1;copy.disabled=full;
+      flip.setAttribute('aria-pressed',String(m.reverse));
+    }
+    const n=nodes[m?.node];
+    if(mode==='live'){
+      link.textContent=n?.address||T('No node assigned','Nessun nodo assegnato');
+      reading.textContent=n?readDevice(n):T('Assign a node in the editor.','Associa un nodo in configurazione.');
+      fault.disabled=!n||n.lost;
+      fault.textContent=n?.fault?T('Clear fault','Risolvi guasto'):T('Simulate fault','Simula guasto');
+      loss.disabled=!n;
+      loss.textContent=n?.lost?T('Restore signal','Ripristina segnale'):T('Lose signal','Interrompi segnale');
+      leak.hidden=n?.type!==3;
+      leak.disabled=Boolean(n?.lost);
+      leak.textContent=n?.leak?T('Fix leak','Ripara perdita'):T('Simulate leak','Simula perdita');
+      wear.hidden=n!==belt;wear.disabled=belt.lost;
+      wear.textContent=belt.worn||belt.due?T('Replace roller','Sostituisci rullo'):T('Simulate wear','Simula usura');
+      gauge.hidden=n!==belt;
+      gauge.textContent=T('Roller','Rullo')+' · '+km(belt.metres)+' / '+km(serviceMetres);
+    }
+  }
+  initialise();
 }
+
 root.PORTFOLIO_DEMOS = {energy, myca, industry, fpga};
 })(typeof window!=='undefined'?window:globalThis);
