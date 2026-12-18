@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const art=root.PORTFOLIO_STUDIES?.live;
 function addGlyph(host,name){const draw=root.PORTFOLIO_STUDIES?.icon;if(draw)host.append(draw(name));}
 // Shared live readouts. Bars use the same domain as the underlying controls.
 function readout(host, fields) {
@@ -32,9 +33,13 @@ panel.append(meter);
 const limit=slider(say('Power limit','Limite di potenza'),500,5000,3000,100,panel,'gauge');
 const autoLabel=node('label');autoLabel.className='energy-auto';const auto=node('input');auto.setAttribute('type','checkbox');auto.checked=true;autoLabel.append(auto,node('span',say('Automatic load shedding','Distacco automatico')));panel.append(autoLabel);
 const loadGrid=node('div');loadGrid.className='energy-load-grid';panel.append(loadGrid);
-const controls=loads.map((load,i)=>{const device=node('div');device.className='energy-device';loadGrid.append(device);const s=slider(say(load[0],load[1]),0,2000,load[2],50,device,load[3]);const row=node('label');row.className='energy-control';const priority=node('select');for(let p=1;p<=4;p++){const opt=node('option',String(p));opt.value=String(p);priority.append(opt);}priority.value=String(i+1);priority.setAttribute('aria-label',load[it?1:0]+say(' priority',' · priorità'));row.className='energy-priority';row.append(node('span',say('Priority (1 = first off)','Priorità (1 = primo distacco)')),priority);device.append(row);const status=node('p');status.className='energy-device-status';device.append(status);return {...s,priority,device,status};});
+const controls=loads.map((load,i)=>{const device=node('div');device.className='energy-device';loadGrid.append(device);if(art)device.append(art.loadFigure(load[3]));
+const s=slider(say(load[0],load[1]),0,2000,load[2],50,device);const row=node('label');row.className='energy-control';const priority=node('select');for(let p=1;p<=4;p++){const opt=node('option',String(p));opt.value=String(p);priority.append(opt);}priority.value=String(i+1);priority.setAttribute('aria-label',load[it?1:0]+say(' priority',' · priorità'));row.className='energy-priority';row.append(node('span',say('Priority (1 = first off)','Priorità (1 = primo distacco)')),priority);device.append(row);const status=node('p');status.className='energy-device-status';device.append(status);return {...s,priority,device,status};});
 const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');const reset=node('button',say('Reset experiment','Ripristina esperimento'));reset.type='button';reset.className='button secondary';panel.append(result,reset);stage.append(panel);
-function update(){const cap=Number(limit.input.value);limit.output.textContent=cap+' W';const demand=controls.map(c=>Number(c.input.value));controls.forEach((c,i)=>c.output.textContent=demand[i]+' W');const total=demand.reduce((a,b)=>a+b,0);let active=total;const off=[];if(auto.checked){const order=controls.map((c,i)=>i).sort((a,b)=>Number(controls[a].priority.value)-Number(controls[b].priority.value)||a-b);for(const i of order){if(active<=cap)break;if(demand[i]>0){active-=demand[i];off.push(i);}}}controls.forEach((c,i)=>{const disconnected=off.includes(i);c.device.classList.toggle('is-off',disconnected);c.status.textContent=disconnected?say('DISCONNECTED / 0 W','SCOLLEGATO / 0 W'):say('CONNECTED / ','COLLEGATO / ')+demand[i]+' W';});
+function update(){const cap=Number(limit.input.value);limit.output.textContent=cap+' W';const demand=controls.map(c=>Number(c.input.value));controls.forEach((c,i)=>c.output.textContent=demand[i]+' W');const total=demand.reduce((a,b)=>a+b,0);let active=total;const off=[];if(auto.checked){const order=controls.map((c,i)=>i).sort((a,b)=>Number(controls[a].priority.value)-Number(controls[b].priority.value)||a-b);for(const i of order){if(active<=cap)break;if(demand[i]>0){active-=demand[i];off.push(i);}}}controls.forEach((c,i)=>{const disconnected=off.includes(i);c.device.classList.toggle('is-off',disconnected);
+  c.device.classList.toggle('no-load',demand[i]===0);
+  c.device.style.setProperty('--level',disconnected?0:demand[i]/Number(c.input.max));
+  c.status.textContent=disconnected?say('DISCONNECTED / 0 W','SCOLLEGATO / 0 W'):say('CONNECTED / ','COLLEGATO / ')+demand[i]+' W';});
   power(total+' W',active+' W',cap+' W');
   const percent=value=>100*value/8000+'%';
   meter.style.setProperty('--active',percent(active));
@@ -92,29 +97,8 @@ function fpga(stage,{lang}) {
   }
   const status=E('p','flow-result');
   status.setAttribute('role','status');
-  const chip=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  chip.setAttribute('class','fpga-sketch');
-  chip.setAttribute('viewBox','0 0 360 156');
-  chip.setAttribute('aria-hidden','true');
-  const point=(i,j)=>[188+(i-j)*16,22+(i+j)*8];
-  const cell=(pts,cls)=>{
-    const r=document.createElementNS('http://www.w3.org/2000/svg','path');
-    r.setAttribute('d','M'+pts.map(([i,j])=>point(i,j).join(' ')).join('L')+'Z');
-    r.setAttribute('class',cls);
-    chip.append(r);
-  };
-  const rule=document.createElementNS('http://www.w3.org/2000/svg','path');
-  rule.setAttribute('d','M24 14H336');
-  rule.setAttribute('class','rule');
-  const tick=document.createElementNS('http://www.w3.org/2000/svg','path');
-  tick.setAttribute('d','M24 14H72');
-  tick.setAttribute('class','tick');
-  chip.append(rule,tick);
-  for(let j=0;j<8;j++) for(let i=0;i<8;i++){
-    const hot=i>=5&&j>=1&&j<5;
-    cell([[i+.12,j+.12],[i+.88,j+.12],[i+.88,j+.88],[i+.12,j+.88]],hot?'hot':'cell');
-  }
-  box.append(chip);
+  const chip=art?.fpga(lang==='it');
+  if(chip)box.append(chip.element);
   const note=E('p','demo-disclaimer',T(
     'Model for the ZedBoard configuration in this experiment compared with static hardware. The comparison with CPU software is separate. ',
     'Modello riferito alla configurazione ZedBoard dello studio e al confronto con hardware statico. Il confronto con il software su CPU è distinto. '));
@@ -131,7 +115,7 @@ function fpga(stage,{lang}) {
     duration.textContent=ms(value);
     interval.style.setProperty('--duration',100*value/Number(slider.max)+'%');
     interval.classList.toggle('above',value>threshold);
-    chip.classList.toggle('paid',value>threshold);
+    chip?.update(value,threshold,Number(slider.max),ms(value));
     for(const preset of presets.children) preset.setAttribute('aria-pressed',String(preset.textContent===ms(value)));
     status.classList.toggle('complete', value>threshold);
     status.textContent=value>threshold ? T('Above the threshold · the model predicts an energy saving.','Oltre la soglia · il modello prevede un risparmio energetico.')
@@ -170,27 +154,7 @@ function myca(stage,{lang}) {
     rack.append(b);
     return b;
   });
-  const diagram = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  diagram.setAttribute('class','service-map');
-  diagram.setAttribute('viewBox','0 0 540 328');
-  diagram.setAttribute('aria-hidden','true');
-  const svg = (tag,attrs,text) => {
-    const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
-    for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);
-    if(text)n.textContent=text;
-    diagram.append(n);
-    return n;
-  };
-  // Each downstream branch carries precisely the dependencies listed in the results.
-  const wires = [
-    ['M148 110 H180 V38 H211',0,1], ['M148 110 H211',0,2], ['M148 110 H180 V182 H211',2,2],
-    ['M345 110 H394',0,3], ['M345 182 H394',2,3], ['M148 276 H211',5,2]
-  ].map(([d,index,count])=>({node:svg('path',{d}),ids:requests[index][1].slice(0,count)}));
-  const nodes=[['proxy',14,110],['static',211,38],['app',211,110],['php',211,182],['db',394,110],['sql',394,182],['smtp',14,276],['dkim',211,276],['imap',394,276]].map(([id,x,y])=>{
-    const node=svg('rect',{x,y:y-22,width:134,height:44,rx:'8'});
-    const label=svg('text',{x:x+67,y:y+5,'text-anchor':'middle'},names[id] || requests[1][0]);
-    return {id,node,label};
-  });
+  const diagram=E('div','service-map');
   const grid=E('div','service-grid');
   grid.append(diagram,results);
   const reset=button(T('Restore services','Ripristina servizi'),'button secondary',()=>{
@@ -208,12 +172,7 @@ function myca(stage,{lang}) {
       b.setAttribute('aria-pressed',String(on));
       b.querySelector('.service-state').textContent=on?'ON':'OFF';
     });
-    for(const {node,ids} of wires)node.setAttribute('class',ids.some(id=>!state[id])?'down':'up');
-    for(const {node,label,id} of nodes){
-      const on=state[id]!==false;
-      node.setAttribute('class',on?'up':'down');
-      label.setAttribute('class',on?'up':'down');
-    }
+    if(art)diagram.replaceChildren(art.serviceAtlas(lang==='it',state));
     const available=requests.filter(([,ids])=>ids.every(id=>state[id])).length;
     servicesInfo(services.filter(([id])=>state[id]).length+' / '+services.length,
       available+' / '+requests.length,String(requests.length-available));
@@ -244,7 +203,9 @@ function industry(stage,{lang}){
  box.append(selection,inspector,signals);
  function draw(){
   canvas.replaceChildren();
-  items.forEach((item,index)=>{const b=E('button','plant-node'+(selected===item.key?' selected':''));b.type='button';const bound=nodes[item.node];const machine=E('span','machine-symbol');if(root.PORTFOLIO_STUDIES?.icon)addGlyph(machine,types[item.type][0]);else machine.textContent=types[item.type][2];b.append(machine,E('strong','',types[item.type][1]+' '+item.key),E('small','machine-id',bound?bound.id.split('.').pop():'—'),E('small','machine-state',bound?(bound.on?'RUN':'STOP'):'UNBOUND'));b.draggable=true;b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','machine:'+item.key);e.dataTransfer.effectAllowed='move';});b.addEventListener('dragover',e=>e.preventDefault());b.addEventListener('drop',e=>{const v=e.dataTransfer.getData('text/plain');if(!v.startsWith('machine:'))return;e.preventDefault();e.stopPropagation();const from=items.findIndex(i=>i.key===Number(v.slice(8)));const to=items.indexOf(item);if(from<0||to<0||from===to)return;const [moved]=items.splice(from,1);items.splice(to,0,moved);selected=moved.key;draw();});b.setAttribute('aria-pressed',String(selected===item.key));b.classList.toggle('running',Boolean(bound?.on));b.addEventListener('click',()=>{selected=item.key;draw();canvas.children[index]?.focus?.();});canvas.append(b);});
+  items.forEach((item,index)=>{const b=E('button','plant-node'+(selected===item.key?' selected':''));b.type='button';const bound=nodes[item.node];const machine=E('span','machine-symbol');if(art)machine.append(art.machineFigure(types[item.type][0],bound?.on));
+    else machine.textContent=types[item.type][2];
+    b.append(machine,E('strong','',types[item.type][1]+' '+item.key),E('small','machine-id',bound?bound.id.split('.').pop():'—'),E('small','machine-state',bound?(bound.on?'RUN':'STOP'):'UNBOUND'));b.draggable=true;b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','machine:'+item.key);e.dataTransfer.effectAllowed='move';});b.addEventListener('dragover',e=>e.preventDefault());b.addEventListener('drop',e=>{const v=e.dataTransfer.getData('text/plain');if(!v.startsWith('machine:'))return;e.preventDefault();e.stopPropagation();const from=items.findIndex(i=>i.key===Number(v.slice(8)));const to=items.indexOf(item);if(from<0||to<0||from===to)return;const [moved]=items.splice(from,1);items.splice(to,0,moved);selected=moved.key;draw();});b.setAttribute('aria-pressed',String(selected===item.key));b.classList.toggle('running',Boolean(bound?.on));b.addEventListener('click',()=>{selected=item.key;draw();canvas.children[index]?.focus?.();});canvas.append(b);});
   inspector.replaceChildren();
   const item=items.find(i=>i.key===selected);
   selection.hidden=!item;

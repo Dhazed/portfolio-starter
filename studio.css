@@ -641,3 +641,7 @@ body[data-page="archive"] .editorial-heading h1{font-size:clamp(2.5rem,5vw,4.15r
 .study-project text.drawing-label.name { font:600 24px var(--display); letter-spacing:-.025em; }
 .study-project text.drawing-label.sub { font:500 20px var(--display); }
 .study-project text.drawing-label.accent { fill:var(--plot-accent); }
+
+.study-energy .is-off .energized { display:none; }
+.study-energy .is-off { opacity:.64; --plot-accent:var(--plot-ink); }
+

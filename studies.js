@@ -665,50 +665,231 @@
     for(let i=0;i<bays;i++){const by=y+12+i*(h-18)/bays;rect(s,x+12,by,w-24,(h-18)/bays-8,'slot',3);dot(s,x+25,by+12,i===0);stroke(s,'M'+(x+45)+' '+(by+12)+'h'+(w-68),'quiet');}
     stroke(s,'M'+(x+6)+' '+(y+h)+'v8M'+(x+w-6)+' '+(y+h)+'v8','ink');
   }
-  function infrastructureAtlas(it=false) {
-    const s=drawing('infrastructure','06','MYCA + VPS','DEBIAN / NGINX');
-    // Web requests enter through NGINX. Each database belongs to one application path.
-    label(s,37,106,'HTTPS','code');
-    line(s,'M38 129H98V159m-8-9 8 9 8-9','accent');
-    panel(s,40,169,116,112,'shade',5);
-    for(let y=181;y<=249;y+=33){
-      panel(s,50,y,96,23,'paper',3);
-      ring(s,62,y+11,3,'solid accent');
-      line(s,'M76 '+(y+11)+'h12m7 0h38','fine');
+  // Local coordinates keep the same objects legible on a plate and on a control.
+  function part(s,x,y,k=1,angle=0) {
+    const g=svgEl('g',{transform:'translate('+x+' '+y+') scale('+k+') skewY('+angle+')'});
+    s.append(g);
+    return g;
+  }
+  function oval(s,cx,cy,rx,ry,style='') {
+    s.append(svgEl('ellipse',{cx,cy,rx,ry,class:'draft '+style}));
+  }
+  function block(s,x,y,w,h,d,face='') {
+    const edge='M'+x+' '+y+'l'+d+' '+(-d*.56)+'h'+w+'v'+h+'l'+(-d)+' '+(d*.56)+'Z';
+    line(s,edge,'paper');
+    line(s,edge,'shade');
+    line(s,'M'+(x+w)+' '+y+'l'+d+' '+(-d*.56)+'v'+h+'l'+(-d)+' '+(d*.56)+'Z','shade');
+    panel(s,x,y,w,h,'paper');
+    if(face) panel(s,x,y,w,h,face);
+  }
+  function display(s,icon) {
+    const g=part(s,0,0,1,9);
+    block(g,-40,63,69,5,20);
+    block(g,-15,28,21,31,9,'shade');
+    block(g,-91,-65,173,108,10);
+    panel(g,-83,-57,157,83,'shade');
+    ring(g,69,34,2.4,'solid accent');
+    if(icon) symbol(g,icon,-33,-44,58,true);
+    return g;
+  }
+  function handset(s,kind) {
+    const g=part(s,0,0,1,9);
+    for(let i=8;i>=0;i-=4)panel(g,-53+i,-91-i*.55,100,182,'paper',13);
+    panel(g,-47,-72,88,143,'shade',3);
+    line(g,'M-17-82h28M-14 81H9','heavy');
+    if(kind==='play'){
+      panel(g,-42,-37,78,59,'paper',3);
+      symbol(g,'play',-22,-27,38,true);
+      line(g,'M-40 38h74','guide');
+      line(g,'M-40 38h44','accent heavy');
+      ring(g,4,38,4,'solid accent');
+    }else{
+      symbol(g,kind,-29,-56,52,true);
+      for(let j=0;j<3;j++){
+        ring(g,-32,15+17*j,3,'solid');
+        line(g,'M-19 '+(15+17*j)+'h'+(j===2?28:48));
+      }
     }
-    label(s,98,317,'NGINX','name','middle');
-    line(s,'M156 225H222V122H295M222 225H295M222 225V328H295','accent');
-    ring(s,222,225,5,'solid accent');
-    const routes=[
-      ['monitor','Angular',it?'File statici':'Static files'],
-      ['code','Node.js / Strapi','API','MongoDB'],
-      ['gear','PHP-FPM','WordPress','MariaDB']
-    ];
-    routes.forEach(([icon,title,sub,db],i)=>{
-      const y=122+i*103;
-      panel(s,296,y-39,285,78,'shade',5);
-      symbol(s,icon,314,y-21,42,true);
-      label(s,378,y-3,title);
-      label(s,378,y+24,sub,'sub');
-      if(!db) return;
-      line(s,'M581 '+y+'h62','fine');
-      const path='M643 '+(y-21)+'a28 9 0 1 1 56 0a28 9 0 1 1 -56 0';
-      line(s,path,'shade');
-      line(s,'M643 '+(y-21)+'v42a28 9 0 0 0 56 0v-42M643 '+y+'a28 9 0 0 0 56 0');
-      label(s,716,y+8,db);
-    });
-    line(s,'M35 394H845','guide');
-    symbol(s,'mail',39,425,36,true);
-    label(s,92,451,it?'Posta':'Mail');
-    line(s,'M201 417v49','guide');
-    for(const [x,icon,title] of [[237,'mail','Postfix'],[444,'user','Dovecot'],[655,'shield','OpenDKIM']]){
-      symbol(s,icon,x,425,33);
-      label(s,x+49,450,title,'sub');
+  }
+  function server(s,on=true) {
+    const g=part(s,0,0,1,9);
+    for(let j=0;j<3;j++){
+      const y=30-j*43;
+      block(g,-82,y,119,35,48);
+      panel(g,-72,y+8,55,18,'shade',2);
+      ring(g,-62,y+17,3,on?'solid accent':'');
+      line(g,'M-52 '+(y+17)+'h26','fine');
+      for(let i=0;i<6;i++)line(g,'M'+(-4+i*6)+' '+(y+9)+'v16','fine');
+      if(on)line(g,'M46 '+(y+12)+'l30-17','accent heavy');
     }
+  }
+  function storage(s,on=true) {
+    for(let j=0;j<3;j++){
+      const y=22-39*j;
+      const body='M-63 '+y+'v32a63 19 0 0 0 126 0v-32';
+      line(s,body,'paper');
+      line(s,body,'shade');
+      oval(s,0,y,63,19,'paper');
+      ring(s,34,y+32,4,on?'solid accent':'');
+      line(s,'M-48 '+(y+23)+'l16 5m-16 2 16 5','fine');
+    }
+    oval(s,0,-56,45,12,'guide');
+  }
+
+  function appliance(s,kind) {
+    const g=part(s,0,0,1,9);
+    if(kind==='heater'){
+      for(const x of [-65,34]){
+        line(g,'M'+x+' 33v24h24','heavy');
+        ring(g,x,61,6,'paper');
+        ring(g,x+21,61,6,'paper');
+      }
+      for(let i=0;i<8;i++){
+        const x=-76+i*17;
+        block(g,x,-39,12,86,22,'shade');
+        line(g,'M'+(x+6)+'-29v65','fine');
+      }
+      block(g,60,-39,19,86,22);
+      ring(g,69,-25,5);
+      ring(g,69,-10,3,'solid accent');
+      for(let i=0;i<4;i++)line(g,'M'+(i*28-56)+'-60q-7-6 0-13t0-13','accent heavy energized');
+    }else if(kind==='appliance'){
+      block(g,-65,-57,101,125,39);
+      line(g,'M-65-31H36M-65 53H36M-57-46h24');
+      ring(g,-13,-44,7,'shade');
+      panel(g,4,-49,23,10,'accent tint');
+      ring(g,-15,11,34,'shade');
+      ring(g,-15,11,27,'paper');
+      line(g,'M-40 9q13-9 25 0t25 0a25 25 0 0 1-50 0Z','tint accent energized');
+      line(g,'M-32 3l9-10m-3 12 6-7M47-31l15-9v76l-15 9Z','fine');
+    }else if(kind==='monitor'){
+      const screen=display(s);
+      line(screen,'M-69 0h19l10-17 14 29 18-51 16 39h18l10-18 9 18h23','accent heavy energized');
+      line(screen,'M-68-42h24m-24 9h12','guide');
+    }else{
+      oval(s,0,60,54,13,'shade');
+      oval(s,0,55,54,13,'paper');
+      line(s,'M-16 55l-41-57 50-60 8 7-44 53 39 57Z','shade');
+      ring(s,-50,-2,8,'paper');
+      ring(s,-50,-2,3,'solid');
+      line(s,'M22-24 4 41Q51 56 85 35L59-38Z','accent tint energized');
+      line(s,'M-9-66q13-25 34-4l34 32-37 16Z','paper');
+      oval(s,40,-30,23,9,'shade');
+      ring(s,38,-27,9,'paper');
+      for(let i=-1;i<=1;i++)line(s,'M'+(42+i*10)+'-9l'+(6+i*13)+' 30','accent energized');
+    }
+  }
+  function loadFigure(kind) {
+    const s=plateSvg('load',240,200);
+    pins(s,[[14,14],[226,14],[14,186],[226,186]]);
+    appliance(part(s,120,98),kind);
+    line(s,'M38 186H202','guide');
+    line(s,'M38 186H202','accent heavy load-level');
     return s;
   }
 
-  // A single coordinate system for the overview, case page and enlarged view.
+  function machineFigure(kind,running) {
+    const s=plateSvg('machine',240,200);
+    pins(s,[[14,14],[226,14],[14,186],[226,186]]);
+    const hot=running?'accent heavy':'guide dash';
+    const g=part(s,120,94,1,9);
+    if(kind==='motor'){
+      block(g,-79,54,116,8,42);
+      block(g,-59,22,80,27,18,'shade');
+      // Ribbed casing, front flange, shaft and terminal box.
+      line(g,'M-56-47a30 46 0 0 0 0 92H32V-47Z','shade');
+      line(g,'M-45-47a30 46 0 0 0 0 92','fine');
+      for(let i=-3;i<=3;i++){
+        const y=i*11-1,x=-56-30*Math.sqrt(1-i*i*.057);
+        line(g,'M'+x+' '+y+'h88','heavy');
+      }
+      oval(g,32,-1,32,46,'paper');
+      oval(g,32,-1,26,39,'shade');
+      oval(g,32,-1,17,26,'paper');
+      line(g,'M32-11a7 10 0 0 0 0 20h60v-20Z','paper');
+      oval(g,92,-1,7,10,'shade');
+      block(g,-52,-57,44,16,20,'shade');
+      line(g,'M55-36Q75-26 72-9m-6-6 6 6 6-8',hot);
+    }else if(kind==='sensor'){
+      block(g,-85,41,131,18,44);
+      for(let i=0;i<7;i++)ring(g,-75+i*18,50,5,'shade');
+      block(g,-49,-53,12,69,11,'shade');
+      block(g,-61,-59,87,10,16);
+      block(g,-21,-57,44,23,19);
+      ring(g,-10,-46,3,running?'solid accent':'');
+      line(g,'M0-34l-21 64h42Z',running?'tint accent':'guide dash');
+      line(g,'M0-34V30m-20 0h40',hot);
+      block(g,-70,0,36,37,21);
+      line(g,'M-58 0v12h9V0M-58 0l21-12');
+    }else{
+      line(g,'M-88 4H86v38H-88Z','shade');
+      oval(g,86,23,13,19,'paper');
+      oval(g,86,23,8,13);
+      for(const x of [-55,42]){
+        oval(g,x,23,18,31,'shade');
+        oval(g,x+6,23,18,31,'paper');
+      }
+      line(g,'M-48-2H43L24 45Q0 68-25 45Z','paper');
+      line(g,'M-26 0l8-21h32l10 21Z','shade');
+      line(g,'M-5-21v-32H5v32M-28-21h56','heavy');
+      oval(g,0,-53,49,17,'shade');
+      oval(g,0,-57,49,17,'paper');
+      oval(g,0,-57,41,12,hot);
+      line(g,'M-41-57h82M0-69v24',hot);
+      ring(g,0,-57,5,'paper');
+      line(g,running?'M-28 23H24l-8-8m8 8-8 8':'M-9 13l18 18m0-18-18 18','accent heavy');
+    }
+    line(s,'M38 186h34v-9h24v9h36v-9h24v9h46',running?'accent':'guide dash');
+    return s;
+  }
+
+
+  function serviceAtlas(it=false,state=null) {
+    const s=state?plateSvg('network-live',880,470):drawing('infrastructure','06','MYCA + VPS','DEBIAN / NGINX');
+    const g=part(s,state?0:32,state?0:63,state?1:.93);
+    const on=id=>state?.[id]!==false;
+    function route(d,ids){
+      const live=ids.every(on);
+      line(g,d,live?'accent heavy':'dash');
+    }
+    function equipment(id,x,y,draw,title,k=.54) {
+      const body=part(g,x,y,k);
+      draw(body,on(id));
+      if(!on(id)){
+        body.setAttribute('opacity','.43');
+        ring(g,x+36,y-25,14,'paper accent');
+        line(g,'M'+(x+30)+' '+(y-31)+'l12 12m0-12-12 12','accent heavy');
+      }
+      label(g,x,y+68,title,'name','middle');
+    }
+    route('M152 175H230V68H359',['proxy']);
+    route('M230 175V239H270',['proxy','app']);
+    route('M230 175H622V208',['proxy','php']);
+    route('M363 239H434',['proxy','app','db']);
+    route('M670 239H742',['proxy','php','sql']);
+    ring(g,230,175,5,'solid');
+    label(g,109,92,'HTTPS','code','middle');
+    equipment('proxy',109,175,server,'NGINX',.6);
+    equipment('static',409,68,p=>display(p,'globe'),state?(it?'Sito statico':'Static site'):'Angular');
+    equipment('app',314,239,p=>display(p,'code'),'Strapi');
+    equipment('db',468,239,storage,'MongoDB');
+    equipment('php',622,239,p=>display(p,'gear'),'PHP-FPM');
+    equipment('sql',776,239,storage,'MariaDB');
+    line(g,'M36 335H844','guide');
+    label(g,52,401,it?'POSTA':'MAIL','code');
+    route('M245 389H421',['smtp','dkim']);
+    const mail=icon=>p=>{
+      const face=part(p,0,0,1,9);
+      block(face,-72,-43,122,89,20);
+      symbol(face,icon,-47,-36,72,true);
+    };
+    equipment('smtp',203,389,mail('mail'),'Postfix');
+    equipment('dkim',459,389,mail('shield'),'OpenDKIM');
+    equipment('imap',737,389,server,'Dovecot');
+    return s;
+  }
+
+
   function drawing(name, number, title, caption) {
     const s = plateSvg(name, 880, 500);
     stroke(s,'M32 54H848','ink plate-rule');
@@ -895,8 +1076,9 @@
         ring(s,120,260,3,'solid');
         ring(s,120,289,3,'solid');
       }
-      ring(s,x,349,42,i?'accent tint':'dash');
-      symbol(s,icon,x-24,325,48,Boolean(i));
+      const device=part(s,x,354,.69);
+      if(!i)device.setAttribute('class','is-off');
+      appliance(device,icon);
       label(s,x,428,title,'sub','middle');
       label(s,x,465,watts,'name','middle');
     });
@@ -906,61 +1088,55 @@
   function travelAtlas(it=false){
     const s=drawing('travel','05','OTO TRAVEL',it?'ITINERARIO':'ITINERARY');
     pins(s,[[38,89],[842,89],[38,458],[842,458]]);
-    const sources=[
-      ['ship','CARNIVAL',it?'Sito pubblico':'Public site'],
-      ['globe','COSTAEXTRA',it?'Portale partner':'Partner portal'],
-      ['users','WELCOME',it?'Rete di agenzie':'Agency network']
-    ];
-    sources.forEach(([icon,name,sub],i)=>{
-      const x=48+i*278;
-      panel(s,x,92,250,108,i?'shade':'paper heavy',10);
-      symbol(s,icon,x+18,118,48,i===0);
-      label(s,x+82,140,name,'name');
-      label(s,x+82,172,sub,'sub');
+    // A ship in elevation and three separate channels above a perforated itinerary.
+    const ship=part(s,68,124,1.08);
+    line(ship,'M0 94H338L292 140H34Z','shade');
+    line(ship,'M13 109H322M20 121H309','accent');
+    for(let i=0;i<4;i++){
+      const x=22+19*i,y=75-18*i;
+      panel(ship,x,y,265-34*i,18,'paper');
+      for(let j=0;j<20-3*i;j++)panel(ship,x+7+12*j,y+6,6,5,'shade');
+    }
+    line(ship,'M98 21l-9-24h42l9 24M159 21l-9-24h42l9 24','accent tint');
+    line(ship,'M224 21V-9m-12 10h24M224-6l34 45M-10 143H321M19 150H90m13 0h163','fine');
+    const channels=it?['Sito pubblico','Portale partner','Rete di agenzie']:['Public site','Partner portal','Agency network'];
+    ['CARNIVAL','COSTAEXTRA','WELCOME'].forEach((name,i)=>{
+      const y=137+i*60;
+      label(s,494,y,name,'name');
+      label(s,810,y,channels[i],'sub','end');
+      line(s,'M494 '+(y+12)+'H810','guide');
     });
-    line(s,'M173 200V236H707V200','fine');
-    ring(s,440,236,5,'solid accent');
-    const stops=[
-      ['ticket',it?'Voucher':'Voucher',it?'Servizi':'Services'],
-      ['plane',it?'Volo':'Flight',it?'Tratte aeree':'Air segments'],
-      ['bus','Transfer',it?'Tratte a terra':'Ground'],
-      ['bed',it?'Soggiorno':'Stay',it?'Pernottamento':'Accommodation']
-    ];
-    stops.forEach(([icon,title,sub],i)=>{
-      const x=48+i*210;
-      panel(s,x,268,190,128,'paper heavy',8);
-      symbol(s,icon,x+16,292,40,i===0);
-      label(s,x+68,318,title,'name');
-      label(s,x+68,350,sub,'sub');
-      if(i<3) line(s,'M'+(x+190)+' 332h20','accent');
+    line(s,'M52 329H828V411H52Z','paper heavy');
+    const stops=it?['Voucher','Volo','Transfer','Soggiorno']:['Voucher','Flight','Transfer','Stay'];
+    ['ticket','plane','bus','bed'].forEach((icon,i)=>{
+      const x=52+i*194;
+      if(i)line(s,'M'+x+' 330v81','dash');
+      symbol(s,icon,x+14,349,42,true);
+      label(s,x+68,379,stops[i],'name');
     });
-    label(s,440,444,it?'Viaggio composto':'Composed trip','name','middle');
+    label(s,440,457,it?'Viaggio composto':'Composed trip','name','middle');
     return s;
   }
+
   function healthAtlas(it=false) {
     const s=drawing('health','03','NEOPED / NEOSTAR','WEBSOCKET');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
-    panel(s,46,108,210,250,'paper heavy',12);
-    symbol(s,'medical',108,150,72,true);
-    label(s,151,292,it?'Clinica':'Clinic','name','middle');
-    label(s,151,324,it?'Ruolo medico':'Clinical role','sub','middle');
-    panel(s,318,96,244,332,'paper heavy',32);
-    line(s,'M392 116h96M392 406h96','heavy');
-    ring(s,440,116,3,'solid');
-    label(s,440,162,'NEOSTAR','code','middle');
+    line(s,'M155 230H726','accent');
+    display(part(s,157,225,1.12),'medical');
+    label(s,157,374,it?'Clinica':'Clinic','name','middle');
+    label(s,157,405,'NEOPED','code','middle');
+    handset(part(s,721,222,1.18),'chat');
+    label(s,721,374,it?'Paziente':'Patient','name','middle');
+    label(s,721,405,'NEOSTAR','code','middle');
+    block(s,321,117,220,246,19);
     const flows=it?['Messaggi','Appuntamenti','Documenti','Prescrizioni']:['Messages','Appointments','Documents','Prescriptions'];
     ['chat','calendar','file','clipboard'].forEach((icon,i)=>{
-      const y=196+i*58;
-      line(s,'M346 '+(y-22)+'h188','guide');
-      symbol(s,icon,350,y-14,32,i===0);
-      label(s,394,y+10,flows[i],'sub');
+      const y=153+i*58;
+      if(i)line(s,'M340 '+(y-28)+'h183','guide');
+      symbol(s,icon,339,y-16,32,i===0);
+      label(s,388,y+7,flows[i],'sub');
     });
-    panel(s,624,150,206,176,'shade',12);
-    symbol(s,'user',686,186,64);
-    label(s,727,368,it?'Paziente':'Patient','name','middle');
-    line(s,'M256 230H318M562 230H624','accent');
-    ring(s,318,230,4,'solid accent');
-    ring(s,562,230,4,'solid accent');
+    line(s,'M336 396H528l-10-9m10 30H336l10 9','accent');
     return s;
   }
 
@@ -969,19 +1145,31 @@
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     if(streaming){
       const stages=[
-        ['camera',120,it?'Sorgente':'Source','Input'],
-        ['play',440,it?'Servizi video':'Video services','api.video'],
-        ['phone',760,'Client','Web / mobile']
+        [130,it?'Sorgente':'Source','Input'],
+        [440,it?'Servizi video':'Video services','api.video'],
+        [741,'Client','Web / mobile']
       ];
-      stages.forEach(([icon,x,title,sub],i)=>{
-        panel(s,x-90,140,180,160,i===1?'accent tint':'paper heavy',12);
-        symbol(s,icon,x-28,176,56,i===1);
-        label(s,x,340,title,'name','middle');
-        label(s,x,372,sub,'sub','middle');
+      line(s,'M178 219H702','accent');
+      const cam=part(s,134,212,1,9);
+      line(cam,'M-22 4v45l-39 60m39-60 39 60m-39-60v69','heavy');
+      block(cam,-82,-47,104,75,27);
+      block(cam,-63,-65,48,18,14,'shade');
+      panel(cam,-66,-30,65,41,'shade');
+      ring(cam,-51,-18,4,'solid accent');
+      line(cam,'M40-29H72V13H40Z','paper');
+      oval(cam,72,-8,14,24,'shade');
+      oval(cam,72,-8,9,16,'paper accent');
+      server(part(s,440,223,1.16));
+      for(let i=0;i<3;i++)line(s,'M'+(554+17*i)+' '+(194-12*i)+'q'+(19+12*i)+' '+(25+12*i)+' 0 '+(50+24*i),'accent');
+      handset(part(s,741,212,1.1),'play');
+      stages.forEach(([x,title,sub])=>{
+        label(s,x,360,title,'name','middle');
+        label(s,x,389,sub,'sub','middle');
       });
-      line(s,'M210 220H350M530 220H670','accent');
       label(s,440,430,'LARAVEL / VUE','code','middle');
     }else{
+      block(s,37,96,807,158,13,'shade');
+      for(let j=0;j<41;j++)for(const y of [101,245])panel(s,43+j*19.5,y,11,5,'paper');
       for(let i=0;i<6;i++){
         const x=48+i*136;
         panel(s,x,108,118,132,i===2||i===4?'accent tint':'paper',6);
@@ -989,11 +1177,11 @@
         if(i<2) line(s,'M'+(x+16)+' 188l18-20 16 14 14-18 18 24','fine');
         else if(i<4){for(let j=0;j<3;j++) panel(s,x+16+j*32,168,22,40,'shade',2);}
         else {for(let j=0;j<3;j++) line(s,'M'+(x+16)+' '+(176+j*16)+'q20 -10 40 0t36 0','fine');}
-        label(s,x+59,268,'F'+String(i+1).padStart(2,'0'),'code','middle');
+        label(s,x+59,285,'F'+String(i+1).padStart(2,'0'),'code','middle');
       }
-      line(s,'M48 300H832','guide');
-      line(s,'M48 332l88-6 92 8 78-58 64 60 58-8 62 6 90-62 60 58 68 6 84-8','heavy');
-      line(s,'M320 96V360M592 96V360','accent');
+      line(s,'M48 313H832','guide');
+      line(s,'M48 332l88-6 92 8 83-50 59 52 58-8 62 6 93-50 60 58 68 6 84-8','heavy');
+      line(s,'M311 85V360M583 85V360','accent');
       symbol(s,'scissors',296,378,28,true);
       symbol(s,'scissors',568,378,28,true);
       label(s,334,430,it?'Taglio 01':'Cut 01','sub');
@@ -1004,54 +1192,96 @@
   function aiAtlas(it=false){
     const s=drawing('ai','05','MASTROGPT',it?'CIRCUITO':'CIRCUIT');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
-    panel(s,48,108,210,120,'paper heavy',8);
-    symbol(s,'file',68,136,48);
-    label(s,132,164,it?'Contesto':'Context','name');
-    label(s,132,196,it?'Dati forniti':'Custom data','sub');
-    panel(s,48,268,210,120,'shade',8);
-    symbol(s,'chat',68,296,48);
-    label(s,132,324,'Prompt','name');
-    label(s,132,356,it?'Richiesta':'User input','sub');
-    line(s,'M258 168H330V328H258','fine');
-    panel(s,330,168,196,196,'accent tint',16);
-    symbol(s,'network',388,210,80,true);
-    label(s,428,400,'LLM / HAYSTACK','code','middle');
-    line(s,'M526 266H612','accent');
-    panel(s,612,118,220,250,'paper heavy',8);
-    label(s,632,156,it?'Uscita':'Output','code');
-    symbol(s,'circuit',668,176,96,true);
-    line(s,'M640 300H804','guide');
-    symbol(s,'gauge',644,318,32);
-    label(s,688,344,it?'Simulazione':'Simulation','sub');
+    line(s,'M208 155H287V330H203M287 243H620','accent');
+    ring(s,287,243,5,'solid accent');
+    for(const [y,icon,name,sub] of [[155,'file',it?'Contesto':'Context',it?'Dati forniti':'Custom data'],[330,'chat','Prompt',it?'Richiesta':'User input']]){
+      block(s,53,y-52,188,100,15);
+      symbol(s,icon,61,y-22,43);
+      label(s,113,y-4,name);
+      label(s,113,y+27,sub,'sub');
+    }
+    const layers=[[343,3],[438,5],[533,3]];
+    layers.forEach(([x,count],i)=>{
+      if(!i)return;
+      for(let j=0;j<count;j++){
+        const y=243+(j-(count-1)/2)*49;
+        for(let k=0;k<layers[i-1][1];k++){
+          line(s,'M'+(x-95)+' '+(243+(k-(layers[i-1][1]-1)/2)*49)+'L'+x+' '+y,'guide');
+        }
+      }
+    });
+    for(const [x,count] of layers)for(let j=0;j<count;j++){
+      const y=243+(j-(count-1)/2)*49;
+      ring(s,x,y,12,'paper');
+      ring(s,x,y,7,x===438?'solid accent':'shade');
+    }
+    label(s,438,396,'LLM / HAYSTACK','code','middle');
+    display(part(s,720,235,1.19),'circuit');
+    label(s,720,396,it?'Simulazione':'Simulation','name','middle');
     label(s,48,452,it?'Generazione ≠ verifica':'Generation ≠ verification','sub');
     return s;
   }
-  function fpgaAtlas(it=false) {
-    const s=drawing('hardware','01','FPGA','ZEDBOARD');
+  function fpgaAtlas(it=false,live=false) {
+    const s=live?plateSvg('fpga-live',880,386):drawing('hardware','01','FPGA','ZEDBOARD');
+    const board=live?part(s,0,-36):s;
     // Axonometric lattice. Only the highlighted region is reconfigurable.
     const point=(i,j,z=0)=>[315+(i-j)*32,92+(i+j)*16+z];
     const shape=points=>'M'+points.map(args=>point(...args).join(' ')).join('L')+'Z';
     for (let n=.5;n<8;n+=.5) {
       const [x,y]=point(n,8,14);
-      line(s,'M'+x+' '+y+'l-13 6v10l-9 5','fine');
+      line(board,'M'+x+' '+y+'l-13 6v10l-9 5','fine');
       const [u,v]=point(8,n,14);
-      line(s,'M'+u+' '+v+'l13 6v10l9 5','fine');
+      line(board,'M'+u+' '+v+'l13 6v10l9 5','fine');
     }
-    line(s,shape([[0,8],[8,8],[8,8,23],[0,8,23]]),'shade');
-    line(s,shape([[8,0],[8,8],[8,8,23],[8,0,23]]),'shade');
-    line(s,shape([[0,0],[8,0],[8,8],[0,8]]),'paper heavy');
+    line(board,shape([[0,8],[8,8],[8,8,23],[0,8,23]]),'shade');
+    line(board,shape([[8,0],[8,8],[8,8,23],[8,0,23]]),'shade');
+    line(board,shape([[0,0],[8,0],[8,8],[0,8]]),'paper heavy');
     for(let i=0;i<8;i++){
       for(let j=0;j<8;j++){
         const active=i>=5 && j>=1 && j<5;
-        line(s,shape([[i+.1,j+.1],[i+.9,j+.1],[i+.9,j+.9],[i+.1,j+.9]]),
-          active?'tint accent':'fine guide');
+        line(board,shape([[i+.1,j+.1],[i+.9,j+.1],[i+.9,j+.9],[i+.1,j+.9]]),
+          active?'tint accent logic-cell':'fine guide');
       }
     }
-    line(s,shape([[5,1],[8,1],[8,5],[5,5]]),'accent heavy');
+    line(board,shape([[5,1],[8,1],[8,5],[5,5]]),'accent heavy');
     const [xa,ya]=point(2.5,4.5), [xb,yb]=point(6.5,3);
-    line(s,'M'+xa+' '+ya+'V118H60','fine');
-    ring(s,xa,ya,5,'solid');
-    label(s,60,104,it?'Logica fissa':'Fixed logic');
+    line(board,'M'+xa+' '+ya+'V118H60','fine');
+    ring(board,xa,ya,5,'solid');
+    label(board,60,104,it?'Logica fissa':'Fixed logic');
+    if(live) {
+      // The switched region and the duration scale use the slider's single threshold.
+      const patch=part(board,0,0);
+      patch.setAttribute('class','filter-patch');
+      for(let j=1;j<=4;j++)for(let i=5;i<8;i++){
+        const a=i+.1,b=j+.1,c=i+.9,d=j+.9;
+        line(patch,shape([[a,d,-22],[c,d,-22],[c,b,-22],[c,b],[c,d],[a,d]]),'paper');
+        line(patch,shape([[a,d,-22],[c,d,-22],[c,b,-22],[c,b],[c,d],[a,d]]),'accent tint');
+        line(patch,shape([[a,b,-22],[c,b,-22],[c,d,-22],[a,d,-22]]),'paper accent');
+        line(patch,shape([[a,b,-22],[c,b,-22],[c,d,-22],[a,d,-22]]),'accent tint');
+      }
+      line(board,'M'+xb+' '+(yb-22)+'H580V122H626','accent');
+      ring(board,xb,yb-22,5,'solid accent');
+      label(board,637,131,it?'Filtro':'Filter','title filter-patch');
+      label(board,637,131,it?'Vuoto':'Blank','title blank-patch');
+      label(board,637,162,it?'Regione dinamica':'Dynamic region','name');
+      line(board,'M602 204H842','guide');
+      label(board,602,247,it?'Pausa':'Idle time','name');
+      const time=svgEl('text',{x:602,y:292,class:'drawing-label title accent'});
+      const track=svgEl('rect',{x:602,y:319,height:20,class:'draft tint accent'});
+      panel(board,602,319,240,20,'shade');
+      board.append(time,track);
+      const mark=svgEl('path',{class:'draft heavy'});
+      board.append(mark);
+      label(board,602,373,'0','sub');
+      label(board,842,373,'2 ms','sub','end');
+      return {element:s,update(value,threshold,max,formatted){
+        const x=602+240*threshold/max;
+        mark.setAttribute('d','M'+x+' 310v37');
+        track.setAttribute('width',240*value/max);
+        time.textContent=formatted;
+        s.setAttribute('class','study study-project study-fpga-live'+(value>threshold?' paid':''));
+      }};
+    }
     line(s,'M'+xb+' '+yb+'H579V180H614M579 244V309H614','accent');
     ring(s,xb,yb,5,'solid accent');
     ring(s,579,244,5,'solid accent');
@@ -1068,51 +1298,55 @@
   function hardwareAtlas(it){
     const s=drawing('hardware','06','METALLENS',it?'INVENTARIO':'INVENTORY');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
-    panel(s,48,118,200,130,'paper heavy',8);
-    symbol(s,'chip',108,132,48);
-    label(s,148,206,'Hardware','name','middle');
-    label(s,148,230,it?'CPU / dispositivi':'CPU / devices','sub','middle');
-    panel(s,48,286,200,110,'shade',8);
-    symbol(s,'terminal',72,310,48);
-    label(s,140,348,'Linux','name');
-    label(s,140,378,'/proc · /sys','sub');
-    line(s,'M148 248V286','fine');
-    panel(s,312,168,230,180,'accent tint',12);
-    symbol(s,'gear',386,200,72,true);
-    label(s,427,390,'Rust / Tauri','name','middle');
-    label(s,427,420,it?'Sola lettura':'Read-only','sub','middle');
-    line(s,'M248 183H312M542 258H620','accent');
-    panel(s,620,118,210,250,'paper heavy',10);
-    symbol(s,'monitor',686,150,72);
-    label(s,725,248,'React UI','name','middle');
-    line(s,'M648 280H802','guide');
-    symbol(s,'usb',668,300,40,true);
-    label(s,720,332,'USB','sub');
-    label(s,720,360,it?'Obiettivo futuro':'Future goal','sub');
+    line(s,'M143 222H721','accent');
+    // Exploded CPU, socket and board.
+    const cpu=part(s,155,223,.98);
+    for(const y of [35,21,-40]){
+      const plane=part(cpu,0,y);
+      const w=y===-40?72:105;
+      const shape='M-'+w+' 0l'+w+' '+(-w/2)+' '+w+' '+w/2+' -'+w+' '+w/2+'Z';
+      line(part(plane,0,9),shape,'shade');
+      line(plane,shape,'paper');
+      line(plane,shape,y===-40?'tint accent':'shade');
+    }
+    for(let i=0;i<8;i++){
+      const n=i*8;
+      line(cpu,'M'+(n-62)+' '+(n/2-29)+'v31M'+(62-n)+' '+(n/2-29)+'v31','fine');
+    }
+    label(s,155,354,'Hardware','name','middle');
+    label(s,155,386,it?'CPU / dispositivi':'CPU / devices','sub','middle');
+    const terminal=part(s,435,214,1,8);
+    block(terminal,-94,-61,175,126,17);
+    line(terminal,'M-94-35H81M-70-11l14 10-14 10m23 2h30','heavy');
+    label(terminal,-70,46,'/proc · /sys','code');
+    label(s,435,354,'Linux','name','middle');
+    label(s,435,386,'Rust / Tauri','sub','middle');
+    display(part(s,724,223,1.1),'code');
+    label(s,724,354,'React UI','name','middle');
+    label(s,724,386,it?'Sola lettura':'Read-only','sub','middle');
+    line(s,'M215 424H676','guide dash');
+    label(s,440,458,it?'USB · Obiettivo futuro':'USB · Future goal','sub','middle');
     return s;
   }
   function identityAtlas(it=false) {
     const s=drawing('identity','01','INFOCERT','FRONTEND');
     // Shared responsibilities across two teams, not the topology of a customer system.
-    for(const x of [37,457]){
-      panel(s,x,95,386,138,'shade',9);
-      line(s,'M'+(x+134)+' 117v94','guide');
-    }
-    // Browser window, with three controls and a pointer.
-    panel(s,60,130,89,66,'paper',6);
-    line(s,'M60 147h89M73 160h33m-33 10h22','fine');
-    for(let i=0;i<3;i++)ring(s,71+i*9,139,2,'solid accent');
-    line(s,'M114 167l34 19-16 4 9 16-8 4-9-16-10 11Z','paper accent');
-    label(s,196,160,'Innovation','title');
-    label(s,196,193,it?'Portale demo':'Demo portal','sub');
-    // Identity document, with a seal indicating a verified identity.
-    panel(s,476,126,87,63,'paper',7);
-    ring(s,501,150,9);
-    line(s,'M486 176q1-21 15-13 14-8 15 13M525 142h26m-26 10h17','fine');
-    line(s,'M547 155l25 9v12q0 20-25 34-25-14-25-34v-12Z','paper accent');
-    line(s,'M535 179l8 8 15-16','heavy accent');
-    label(s,614,160,'Identity','title');
-    label(s,614,193,it?'Identità digitale':'Digital identity','sub');
+    for(const x of [34,454]) block(s,x,100,369,133,22);
+    const portal=part(s,116,166,.7);
+    const browser=display(portal);
+    line(browser,'M-82-36H73M-70-19h60m-60 13h40','fine');
+    for(let i=0;i<3;i++)ring(browser,-70+i*11,-46,2,'solid accent');
+    line(browser,'M10-20l44 22-18 5 10 20-10 5-11-20-15 12Z','paper accent');
+    label(s,199,160,'Innovation','title');
+    label(s,199,193,it?'Portale demo':'Demo portal','sub');
+    const badge=part(s,531,170,1.05,9);
+    block(badge,-52,-36,94,67,10,'shade');
+    ring(badge,-26,-13,10);
+    line(badge,'M-42 17q1-23 16-14 16-9 16 14M-1-18h32m-32 10h19');
+    line(badge,'M28-4l26 9v12q0 20-26 35Q2 37 2 17V5Z','paper accent');
+    line(badge,'M16 20l8 8 15-16','heavy accent');
+    label(s,610,160,'Identity','title');
+    label(s,610,193,it?'Identità digitale':'Digital identity','sub');
     line(s,'M230 233v38h420v-38M440 271v36M158 331v-24h564v24M440 307v24','fine');
     for(const x of [158,440,722]) ring(s,x,307,5,'solid accent');
     ring(s,440,271,6,'solid accent');
@@ -1121,7 +1355,9 @@
       : [['layers','Architecture','Components'],['search','Security','External audits'],['code','Releases','Shared libraries']];
     areas.forEach(([icon,name,detail],i)=>{
       const x=158+i*282;
-      ring(s,x,366,35,i===1?'tint accent':'shade');
+      oval(s,x,388,51,17,'shade');
+      oval(s,x,380,51,17,'paper');
+      if(i===1)oval(s,x,380,51,17,'accent tint');
       symbol(s,icon,x-20,346,40,i===1);
       label(s,x,435,name,'name','middle');
       label(s,x,466,detail,'sub','middle');
@@ -1133,29 +1369,32 @@
     const s=drawing('health','03','MEEDOX',it?'APP MOBILE':'MOBILE APP');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     // Illustrative stock, schedule and reminder. No patient records.
-    panel(s,46,112,230,250,'paper heavy',12);
-    symbol(s,'medical',70,140,44,true);
-    [118,78,96].forEach((length,i)=>{
-      const y=210+i*42;
-      line(s,'M70 '+y+'h36m-18 -12v24','fine');
-      panel(s,120,y-8,length,12,'accent tint',4);
-    });
-    label(s,161,400,it?'Farmaci':'Cabinet','name','middle');
-    panel(s,310,112,230,250,'shade',12);
-    symbol(s,'calendar',392,140,48,true);
-    line(s,'M334 210H516','guide');
-    [236,278,320].forEach((y,i)=>{
-      ring(s,348,y,5,i===1?'solid accent':'solid');
-      line(s,'M368 '+y+'H510',i===1?'accent':'fine');
-    });
-    label(s,425,400,it?'Orari':'Schedule','name','middle');
-    line(s,'M540 236H612','accent');
-    panel(s,612,100,210,274,'paper heavy',28);
-    line(s,'M668 118h96M668 352h96','heavy');
-    symbol(s,'heart',678,150,48);
-    panel(s,640,230,154,78,'accent tint',10);
-    symbol(s,'medical',654,248,36,true);
-    line(s,'M700 262H770M700 284H748','fine');
+    line(s,'M169 238H702','accent');
+    const bottle=part(s,139,220);
+    line(bottle,'M-57-53q0-12 18-21v-26h78v26q18 9 18 21v117a57 15 0 0 1-114 0Z','paper');
+    line(bottle,'M-46-101v25a46 12 0 0 0 92 0v-25Z','shade');
+    oval(bottle,0,-101,46,12,'paper');
+    for(let i=-4;i<=4;i++)line(bottle,'M'+(9*i)+' '+(-85-i*i*.28)+'v15','fine');
+    line(bottle,'M-57-34a57 13 0 0 0 114 0v76a57 13 0 0 1-114 0Z','shade');
+    symbol(bottle,'medical',-30,-16,60,true);
+    const pills=part(s,219,292,1,11);
+    block(pills,-40,-55,74,108,7);
+    for(let i=0;i<3;i++)for(const x of [-20,13]){
+      oval(pills,x,i*33-35,12,14,'shade');
+      oval(pills,x,i*33-38,12,13,'paper');
+    }
+    label(s,161,420,it?'Farmaci':'Cabinet','name','middle');
+    const cal=part(s,428,246,1,8);
+    block(cal,-100,-82,172,156,30);
+    line(cal,'M-100-42H72','heavy');
+    for(const x of [-72,43])panel(cal,x,-98,10,35,'paper',5);
+    for(let i=0;i<5;i++)for(let j=0;j<3;j++)
+      panel(cal,i*30-84,j*30-23,20,20,i===2&&j===1?'solid accent':'shade');
+    label(s,425,420,it?'Orari':'Schedule','name','middle');
+    handset(part(s,717,237,1.29),'heart');
+    block(s,591,241,172,64,7);
+    symbol(s,'medical',605,253,40,true);
+    line(s,'M656 263h86m-86 18h63');
     label(s,717,420,it?'Promemoria':'Reminder','name','middle');
     return s;
   }
@@ -1166,10 +1405,7 @@
       ? ['Piattaforma','Requisiti','Verifica']
       : ['Platform','Requirements','Review'];
     pins(s,[[38,101],[842,101],[38,448],[842,448]]);
-    panel(s,57,171,182,117,'shade',8);
-    line(s,'M57 198h182M147 288v21m-33 0h66','heavy');
-    for(let i=0;i<3;i++)ring(s,73+i*12,185,3,'solid');
-    symbol(s,'code',121,214,54,true);
+    display(part(s,148,239,1.04),'code');
     for(const x of [256,551]){
       line(s,'M'+x+' 244h68m-8-8 8 8-8 8','accent');
     }
@@ -1193,30 +1429,73 @@
 
   function domainAtlas(id,base,it){
     const map={
-      banking:['BANKING','RISK MANAGEMENT',['bank','code','database'],it?['Applicazione','Servizi','Oracle']:['Application','Services','Oracle']],
-      psicologia:['PSICOLOGIA.IO','MOBILE',['card','phone','file'],it?['Pagamenti','App mobile','Contenuti']:['Payments','Mobile app','Content API']],
-      cami:['C.A.M.I.',it?'SERVIZI DIGITALI':'DIGITAL SERVICES',['activity','users','clipboard'],it?['Attività','Coordinamento','Flusso digitale']:['Activity','Coordination','Digital workflow']],
-      concurrent:['CHAT','C / SOCKETS / THREADS',['monitor','server','network'],it?['Client','Server socket','Sincronizzazione']:['Clients','Socket server','Synchronization']]
+      banking:['BANKING','RISK MANAGEMENT',it?['Applicazione','Servizi','Oracle']:['Application','Services','Oracle']],
+      psicologia:['PSICOLOGIA.IO','MOBILE',it?['Pagamenti','App mobile','Contenuti']:['Payments','Mobile app','Content API']],
+      cami:['C.A.M.I.',it?'SERVIZI DIGITALI':'DIGITAL SERVICES',it?['Attività','Coordinamento','Flusso digitale']:['Activity','Coordination','Digital workflow']],
+      concurrent:['CHAT','C / SOCKETS / THREADS',it?['Client','Server socket','Sincronizzazione']:['Clients','Socket server','Synchronization']]
     };
-    const [title,sub,icons,labels]=map[id];
+    const [title,sub,labels]=map[id];
     const s=drawing(base,'07',title,sub);
     pins(s,[[40,111],[840,111],[40,447],[840,447]]);
-    const xs=[160,440,720];
-    line(s,'M160 292H720','guide');
-    xs.forEach((x,i)=>{
-      const active=i===1;
-      panel(s,x-78,148,156,156,active?'accent tint':'paper heavy',16);
-      line(s,'M'+(x-62)+' 168h124','fine');
-      symbol(s,icons[i],x-36,188,72,active);
-      label(s,x,348,labels[i],'name','middle');
-      if(i<2) line(s,'M'+(x+78)+' 226h'+(xs[i+1]-x-156),'accent');
-    });
-    ring(s,440,226,5,'solid accent');
+    const xs=[155,440,725];
+    line(s,id==='concurrent'?'M287 235H705':'M157 235H721','accent');
+    if(id==='banking'){
+      const bank=part(s,155,232,1.08,9);
+      block(bank,-98,65,182,14,18);
+      for(let x=-80;x<80;x+=44){
+        block(bank,x,-19,16,79,10,'shade');
+        panel(bank,x-4,-28,24,9,'paper');
+        panel(bank,x-4,56,24,9,'paper');
+      }
+      line(bank,'M-105-29L-8-91 93-29Z','paper');
+      line(bank,'M-78-37L-9-80 65-37Z','shade');
+      ring(bank,-8,-53,8,'accent');
+      server(part(s,440,235,1.2));
+      storage(part(s,725,235,1.18));
+    }else if(id==='psicologia'){
+      const wallet=part(s,153,242,1.02,10);
+      block(wallet,-68,-86,164,103,7,'shade');
+      panel(wallet,-68,-70,164,17,'solid');
+      block(wallet,-98,-29,164,103,7);
+      panel(wallet,-80,-10,36,26,'accent tint',5);
+      line(wallet,'M-80 42h24m10 0h24m10 0h24m10 0h24M-80 57h71','heavy');
+      handset(part(s,440,229,1.28),'heart');
+      for(let i=2;i>=0;i--){
+        const page=part(s,707+i*14,245-i*14,1,8);
+        block(page,-61,-78,128,160,6);
+        symbol(page,'file',-46,-63,40,true);
+        for(let j=0;j<5;j++)line(page,'M-42 '+(j*16-10)+'h'+(j===4?54:88));
+      }
+    }else if(id==='cami'){
+      display(part(s,155,238,1.16),'activity');
+      const group=part(s,440,246);
+      for(const [x,y] of [[-54,-19],[54,-19],[0,17]]){
+        oval(group,x,y+47,49,17,'shade');
+        line(group,'M'+(x-37)+' '+(y+44)+'v-32q0-44 37-44t37 44v32a37 12 0 0 1-74 0Z','paper');
+        ring(group,x,y-46,26,'paper');
+        if(!x)ring(group,x,y-46,26,'accent tint');
+      }
+      handset(part(s,725,229,1.15),'clipboard');
+    }else{
+      display(part(s,145,179,.8),'chat');
+      display(part(s,166,291,.8),'chat');
+      line(s,'M213 181H287V291H232','accent');
+      server(part(s,440,235,1.21));
+      for(let j=0;j<4;j++){
+        const y=154+52*j;
+        line(s,'M588 '+y+'h221','guide');
+        block(s,597+j%2*34,y-12,54,24,7);
+        block(s,735+(j%2)*18,y-12,38,24,7,'shade');
+      }
+      line(s,'M705 117V349','accent heavy');
+      for(let j=0;j<4;j++)ring(s,705,154+j*52,5,'solid accent');
+    }
+    xs.forEach((x,i)=>label(s,x,412,labels[i],'name','middle'));
     return s;
   }
 
   const projectPlates = {
-    infrastructure:infrastructureAtlas,energy:energyAtlas,
+    infrastructure:serviceAtlas,energy:energyAtlas,
     travel:travelAtlas,
     hardware:()=>systemPlate('hardware',['HARDWARE','SYSTEM','INTERFACE']),
     network:()=>systemPlate('network',['INPUT','SERVICE','OUTPUT']),
@@ -1240,5 +1519,6 @@
     return draw(it);
   }
 
-  root.PORTFOLIO_STUDIES = {parametric, signal, field, recursive, clock, hero, project, icon, projectIcon};
+  root.PORTFOLIO_STUDIES = {parametric, signal, field, recursive, clock, hero, project, icon, projectIcon,
+    live:{loadFigure,machineFigure,serviceAtlas,fpga:it=>fpgaAtlas(it,true)}};
 })(typeof window !== 'undefined' ? window : globalThis);

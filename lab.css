@@ -1,4 +1,4 @@
-/* Controls shared by the six interactive studies. */
+/* Controls shared by the interactive studies. */
 .demo { border-bottom:1px solid var(--grid); padding-block:clamp(2rem,4vw,4rem); }
 .demo h2 { font:500 .84rem var(--mono); letter-spacing:.08em; color:#983414; text-transform:uppercase; }
 .demo-stage { margin-top:1rem; }
@@ -38,19 +38,12 @@
 .service-button strong { font:500 1rem var(--sans); }
 .service-state { font:500 .78rem var(--mono); margin-left:auto; }
 .service-button.is-off { border:1px dashed #9a3214; color:#922e10; background:transparent; }
-.service-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1rem,4vw,4rem); align-items:center; }
+.service-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(1rem,2vw,2rem); align-items:center; }
 .service-result { display:flex; justify-content:space-between; gap:.6rem; padding:.8rem 0; border-top:1px solid var(--grid); font-size:.94rem; }
 .service-result strong { font-weight:500; }
 .service-result span { text-align:right; }
 .service-result .failure, .energy-device.is-off .energy-device-status { color:#9b3313; font-weight:600; }
 .service-map { width:100%; display:block; }
-.service-map rect,.service-map path { stroke:currentColor; stroke-width:2.1; fill:none; stroke-linejoin:round; stroke-linecap:round; }
-.service-map rect.up { fill:var(--well); }
-.service-map path.guide { stroke-width:1.4; opacity:.35; }
-.service-map text { font:500 15px var(--display); fill:currentColor; }
-.service-map path.down { stroke:#a73514; stroke-width:3; stroke-dasharray:6 5; }
-.service-map rect.down { fill:#a73514; stroke:#a73514; }
-.service-map text.down { fill:white; }
 .plant-canvas { background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--well); padding:1rem; }
 .plant-node { background:var(--paper); display:grid; justify-items:center; gap:.45rem; padding:1rem .25rem; cursor:grab; border:1.5px solid var(--ink); }
 .plant-node.selected { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
@@ -71,12 +64,6 @@
 .energy-device .theme-icon { width:2rem; height:2rem; color:#a43516; }
 .energy-device.is-off { background:transparent; border:1.5px dashed var(--grid); }
 .energy-device.is-off .theme-icon { color:var(--graphite); }
-.fpga-sketch { width:min(100%,520px); height:auto; display:block; }
-.fpga-sketch .cell,.fpga-sketch .hot,.fpga-sketch .rule { fill:var(--well); stroke:currentColor; stroke-width:1.35; stroke-linejoin:round; }
-.fpga-sketch .rule { fill:none; opacity:.35; }
-.fpga-sketch .tick { fill:none; stroke:#a43516; stroke-width:2.4; }
-.fpga-sketch .hot { stroke:#a43516; }
-.fpga-sketch.paid .hot { fill:#a43516; fill-opacity:.28; }
 .energy-device .energy-control { grid-template-columns:1fr; }
 .energy-priority { font-size:.88rem; }
 .energy-device-status,.energy-control output { font:500 .84rem/1.5 var(--mono); }
@@ -172,3 +159,35 @@
   .demo .plant-signals .signal-switch { flex:1 1 40%; }
   .demo .idle-preset { flex:1; padding-inline:.45rem; font-size:.84rem; white-space:nowrap; }
 }
+
+/* The drawings share the plate palette, with state carried by shape as well as colour. */
+.demo-stage .study-project { display:block; width:100%; height:auto; max-height:none; pointer-events:none; }
+.demo-stage .study-project:is(.study-machine,.study-load) {
+  --plot-surface:var(--paper);
+  max-width:15rem;
+  margin:auto;
+}
+.demo-stage .plant-node .machine-symbol {
+  width:100%; height:auto; border:0; border-radius:0; display:block;
+}
+.demo-stage .plant-node { grid-template-columns:minmax(0,1fr); align-content:start; }
+.demo-stage .plant-canvas { grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.demo-stage .plant-node:not(.running) .study-machine { --plot-accent:var(--ink); }
+.demo-stage .plant-node.running .machine-state { background:var(--signal); color:white; border-color:var(--signal); }
+.demo-stage .study-load .load-level { transform-origin:38px 186px; transform:scaleX(var(--level,0)); }
+.energy-device:is(.is-off,.no-load) .study-load { --plot-accent:var(--ink); }
+.energy-device:is(.is-off,.no-load) .energized { display:none; }
+.energy-device.is-off .study-load { opacity:.55; }
+.demo .service-map { max-width:50rem; margin-inline:auto; }
+.demo-stage .study-fpga-live {
+  max-width:52rem; margin:auto; background:var(--well); border-block:1px solid var(--rail);
+}
+.study-fpga-live:not(.paid) .blank-patch,.study-fpga-live.paid .filter-patch { display:none; }
+.study-fpga-live.paid .logic-cell { fill:none; stroke-dasharray:4 5; }
+@media(max-width:620px) {
+  .demo-stage .plant-canvas { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .demo-stage .plant-node { font-size:.9rem; }
+  .demo .service-map { padding:.2rem; }
+  .demo-stage .study-network-live .drawing-label.name { font-size:28px; }
+}
+
