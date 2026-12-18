@@ -1331,22 +1331,25 @@
   function identityAtlas(it=false) {
     const s=drawing('identity','01','INFOCERT','FRONTEND');
     // Shared responsibilities across two teams, not the topology of a customer system.
-    for(const x of [34,454]) block(s,x,100,369,133,22);
-    const portal=part(s,116,166,.7);
-    const browser=display(portal);
-    line(browser,'M-82-36H73M-70-19h60m-60 13h40','fine');
-    for(let i=0;i<3;i++)ring(browser,-70+i*11,-46,2,'solid accent');
-    line(browser,'M10-20l44 22-18 5 10 20-10 5-11-20-15 12Z','paper accent');
-    label(s,199,160,'Innovation','title');
-    label(s,199,193,it?'Portale demo':'Demo portal','sub');
-    const badge=part(s,531,170,1.05,9);
-    block(badge,-52,-36,94,67,10,'shade');
-    ring(badge,-26,-13,10);
-    line(badge,'M-42 17q1-23 16-14 16-9 16 14M-1-18h32m-32 10h19');
-    line(badge,'M28-4l26 9v12q0 20-26 35Q2 37 2 17V5Z','paper accent');
-    line(badge,'M16 20l8 8 15-16','heavy accent');
-    label(s,610,160,'Identity','title');
-    label(s,610,193,it?'Identità digitale':'Digital identity','sub');
+    for(const x of [37,457]){
+      panel(s,x,95,386,138,'shade',9);
+      line(s,'M'+(x+134)+' 117v94','guide');
+    }
+    // Browser window, with three controls and a pointer.
+    panel(s,60,130,89,66,'paper',6);
+    line(s,'M60 147h89M73 160h33m-33 10h22','fine');
+    for(let i=0;i<3;i++)ring(s,71+i*9,139,2,'solid accent');
+    line(s,'M114 167l34 19-16 4 9 16-8 4-9-16-10 11Z','paper accent');
+    label(s,196,160,'Innovation','title');
+    label(s,196,193,it?'Portale demo':'Demo portal','sub');
+    // Identity document, with a seal indicating a verified identity.
+    panel(s,476,126,87,63,'paper',7);
+    ring(s,501,150,9);
+    line(s,'M486 176q1-21 15-13 14-8 15 13M525 142h26m-26 10h17','fine');
+    line(s,'M547 155l25 9v12q0 20-25 34-25-14-25-34v-12Z','paper accent');
+    line(s,'M535 179l8 8 15-16','heavy accent');
+    label(s,614,160,'Identity','title');
+    label(s,614,193,it?'Identità digitale':'Digital identity','sub');
     line(s,'M230 233v38h420v-38M440 271v36M158 331v-24h564v24M440 307v24','fine');
     for(const x of [158,440,722]) ring(s,x,307,5,'solid accent');
     ring(s,440,271,6,'solid accent');
@@ -1355,9 +1358,7 @@
       : [['layers','Architecture','Components'],['search','Security','External audits'],['code','Releases','Shared libraries']];
     areas.forEach(([icon,name,detail],i)=>{
       const x=158+i*282;
-      oval(s,x,388,51,17,'shade');
-      oval(s,x,380,51,17,'paper');
-      if(i===1)oval(s,x,380,51,17,'accent tint');
+      ring(s,x,366,35,i===1?'tint accent':'shade');
       symbol(s,icon,x-20,346,40,i===1);
       label(s,x,435,name,'name','middle');
       label(s,x,466,detail,'sub','middle');
