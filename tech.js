@@ -1,6 +1,8 @@
 'use strict';
 window.PORTFOLIO_TECH = {
   alias: {
+    'Notifiche push': 'Push notifications',
+    'Riconfigurazione parziale': 'Partial reconfiguration',
     'Architettura frontend': 'Frontend architecture',
     'Sicurezza applicativa': 'Application security',
     'Gestione dipendenze': 'Dependency management',
@@ -8,6 +10,62 @@ window.PORTFOLIO_TECH = {
     'Revisione del codice': 'Code review'
   },
   entries: {
+    'Reactive Forms': {
+      en: 'Angular’s API for modelling form fields, validation rules and changes in TypeScript.',
+      it: 'API di Angular per definire in TypeScript i campi di un modulo, le regole di validazione e le reazioni alle modifiche.'
+    },
+    JavaScript: {
+      en: 'A language for writing interactive web pages and server applications.',
+      it: 'Linguaggio per sviluppare pagine web interattive e applicazioni lato server.'
+    },
+    Sass: {
+      en: 'A language that compiles to CSS. Its SCSS syntax supports variables, modules and reusable style rules.',
+      it: 'Linguaggio che genera CSS. La sintassi SCSS permette di usare variabili, moduli e regole di stile riutilizzabili.'
+    },
+    CSP: {
+      en: 'Content Security Policy lets a site restrict where the browser loads scripts, images and other resources from.',
+      it: 'Con la Content Security Policy un sito può limitare le fonti da cui il browser carica script, immagini e altre risorse.'
+    },
+    'OpenID Connect': {
+      en: 'An authentication protocol that lets an app verify a user’s identity through an identity provider.',
+      it: 'Protocollo di autenticazione con cui un’app verifica l’identità di un utente tramite un fornitore di identità.'
+    },
+    WebView: {
+      en: 'A component that displays web content inside a mobile app and can exchange messages with native code.',
+      it: 'Componente che mostra contenuti web dentro un’app e può scambiare messaggi con il codice nativo.'
+    },
+    'Shadow DOM': {
+      en: 'A browser feature that isolates a component’s internal markup and styles from the rest of the page.',
+      it: 'Funzionalità del browser che separa la struttura interna e gli stili di un componente dal resto della pagina.'
+    },
+    Firebase: {
+      en: 'A suite of app services from Google, including Cloud Messaging for push notifications.',
+      it: 'Piattaforma di Google per le app. Tra i servizi offre Cloud Messaging per le notifiche push.'
+    },
+    Express: {
+      en: 'A Node.js framework for routing HTTP requests and handling them through middleware.',
+      it: 'Framework per Node.js che permette di instradare le richieste HTTP e gestirle tramite middleware.'
+    },
+    'Spring Boot': {
+      en: 'Tools and conventions for building standalone Java applications and web services with Spring.',
+      it: 'Strumenti e convenzioni per creare applicazioni Java autonome e servizi web con Spring.'
+    },
+    Redis: {
+      en: 'An in-memory data store used for caching, messaging and fast access to shared data.',
+      it: 'Archivio in memoria usato per la cache, lo scambio di messaggi e l’accesso rapido a dati condivisi.'
+    },
+    Kubernetes: {
+      en: 'A platform that manages how containerised applications run, scale and receive updates.',
+      it: 'Piattaforma che gestisce l’esecuzione, il numero di repliche e gli aggiornamenti di applicazioni in container.'
+    },
+    Confluence: {
+      en: 'A shared workspace for documenting technical decisions, requirements and team processes.',
+      it: 'Spazio condiviso per documentare decisioni tecniche, requisiti e procedure di lavoro del team.'
+    },
+    'OMNeT++': {
+      en: 'A discrete-event simulation framework for modelling networks and communication protocols.',
+      it: 'Ambiente di simulazione a eventi discreti per modellare reti e protocolli di comunicazione.'
+    },
     'Push notifications': {
       en: 'Phone notifications that let a reminder appear outside the app.',
       it: 'Notifiche del telefono che rendono visibile un promemoria anche fuori dall’app.'
