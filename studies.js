@@ -556,7 +556,7 @@
   }
   function infrastructureEditorial(){
     const s=plateSvg('infrastructure',880,480);
-    annotation(s,35,27,'01 / SERVICE TOPOLOGY','heading');annotation(s,620,27,'CONCEPTUAL MODEL');
+    annotation(s,35,27,'01 / SERVICE TOPOLOGY','heading');
     outline(s,25,48,830,405,'boundary');
     annotation(s,45,73,'DEBIAN / VPS');
     outline(s,52,98,170,80);annotation(s,67,124,'REQUESTS','heading');annotation(s,67,145,'HTTP / SMTP / IMAP');
@@ -607,7 +607,7 @@
   }
   function travelEditorial(){
     const s=plateSvg('travel',880,480);
-    annotation(s,35,27,'05 / TRAVEL SYSTEMS','heading');annotation(s,620,27,'CONCEPTUAL MODEL');
+    annotation(s,35,27,'05 / TRAVEL SYSTEMS','heading');
     outline(s,35,56,810,93);annotation(s,53,84,'CUSTOMER & PARTNER APPLICATIONS','heading');annotation(s,53,112,'Carnival / CostaExtra / Welcome Travel');
     outline(s,35,178,810,255);annotation(s,53,208,'AGENCY CMS / ITINERARY','heading');
     const cards=[['01','VOUCHER','Travel services'],['02','FLIGHT','Air segments'],['03','BUS','Ground transfer'],['04','STAY','Accommodation']];cards.forEach(([no,title,desc],i)=>{const x=53+i*194;outline(s,x,239,178,139);annotation(s,x+12,265,no);annotation(s,x+12,295,title,'heading');annotation(s,x+12,320,desc);s.append(path('M'+(x+12)+' 342h145','quiet'));});
@@ -968,7 +968,7 @@
 
 
   function serviceAtlas(it=false,state=null) {
-    const s=state?plateSvg('network-live',880,470):drawing('infrastructure','06','MYCA + VPS','DEBIAN / NGINX');
+    const s=state?plateSvg('network-live',880,470):drawing('infrastructure');
     const g=part(s,state?0:32,state?0:63,state?1:.93);
     const on=id=>state?.[id]!==false;
     function route(d,ids){
@@ -1013,13 +1013,9 @@
   }
 
 
-  function drawing(name, number, title, caption) {
-    const s = plateSvg(name, 880, 500);
-    stroke(s,'M32 54H848','ink plate-rule');
-    stroke(s,'M32 54H88','signal');
-    label(s,32,36,number,'code accent');
-    label(s,94,36,title,'code');
-    label(s,848,36,caption,'code','end');
+  function drawing(name) {
+    const s=plateSvg(name,880,466);
+    s.setAttribute('viewBox','0 34 880 466');
     return s;
   }
   function line(s,d,style='') {
@@ -1041,7 +1037,7 @@
   }
 
   function industrialAtlas(it=false) {
-    const s=drawing('industry','02','DVCI',it?'LINEA VIRTUALE':'VIRTUAL LINE');
+    const s=drawing('industry');
     // Orthographic elevation. Only the signal from the selected sensor is highlighted.
     pins(s,[[38,89],[842,89],[38,346],[842,346]]);
     line(s,'M38 365H842M89 348H780','guide');
@@ -1113,7 +1109,7 @@
     stroke(s,'M'+(x+w*.37)+' '+(y+10)+'h'+w*.26+'M'+(x+w*.37)+' '+(y+h-9)+'h'+w*.26,'ink');
   }
   function mobileAtlas(it=false) {
-    const s=drawing('mobile','03','CARREFOUR','ANGULAR / IONIC');
+    const s=drawing('mobile');
     pins(s,[[38,89],[842,89],[38,458],[842,458]]);
     // A conceptual loyalty pass. The irregular bars do not encode a customer ID.
     panel(s,237,88,215,370,'shade heavy',32);
@@ -1167,7 +1163,7 @@
   }
 
   function energyAtlas(it=false) {
-    const s=drawing('energy','02',it?'CONTROLLO ENERGETICO':'ENERGY CONTROL',it?'SIMULAZIONE':'SIMULATION');
+    const s=drawing('energy');
     // Same four loads and priority order as the initial example in the lab.
     symbol(s,'gauge',46,110,66,true);
     label(s,131,127,it?'LIMITE':'LIMIT','code');
@@ -1209,7 +1205,7 @@
   }
 
   function travelAtlas(it=false){
-    const s=drawing('travel','05','OTO TRAVEL',it?'ITINERARIO':'ITINERARY');
+    const s=drawing('travel');
     pins(s,[[38,89],[842,89],[38,458],[842,458]]);
     // A ship in elevation and three separate channels above a perforated itinerary.
     const ship=part(s,68,124,1.08);
@@ -1242,7 +1238,7 @@
   }
 
   function healthAtlas(it=false) {
-    const s=drawing('health','03','NEOPED / NEOSTAR','WEBSOCKET');
+    const s=drawing('health');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     line(s,'M155 230H726','accent');
     display(part(s,157,225,1.12),'medical');
@@ -1264,7 +1260,7 @@
   }
 
   function videoAtlas(it=false,streaming=false){
-    const s=drawing('video','04',streaming?'RTM PLAY':'AUTOCaT',streaming?'STREAMING':it?'CAMBI DI SCENA':'SCENE CUTS');
+    const s=drawing('video');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     if(streaming){
       const stages=[
@@ -1313,7 +1309,7 @@
     return s;
   }
   function aiAtlas(it=false){
-    const s=drawing('ai','05','CIRCUITGPT',it?'CIRCUITO':'CIRCUIT');
+    const s=drawing('ai');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     line(s,'M208 155H287V330H203M287 243H620','accent');
     ring(s,287,243,5,'solid accent');
@@ -1402,7 +1398,7 @@
 
 
   function fpgaAtlas(it=false,live=false) {
-    const s=live?plateSvg('fpga-live',880,386):drawing('hardware','01','FPGA','ZEDBOARD');
+    const s=live?plateSvg('fpga-live',880,386):drawing('hardware');
     const board=live?part(s,0,-36):s;
     // Axonometric lattice. Only the highlighted region is reconfigurable.
     const point=(i,j,z=0)=>[315+(i-j)*32,92+(i+j)*16+z];
@@ -1503,7 +1499,7 @@
   }
 
   function hardwareAtlas(it){
-    const s=drawing('hardware','06','METALLENS',it?'INVENTARIO':'INVENTORY');
+    const s=drawing('hardware');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     line(s,'M143 222H721','accent');
     // Exploded CPU, socket and board.
@@ -1536,7 +1532,7 @@
     return s;
   }
   function identityAtlas(it=false) {
-    const s=drawing('identity','01','INFOCERT','FRONTEND');
+    const s=drawing('identity');
     // Shared responsibilities across two teams, not the topology of a customer system.
     for(const x of [37,457]){
       panel(s,x,95,386,138,'shade',9);
@@ -1574,7 +1570,7 @@
   }
 
   function medicationAtlas(it){
-    const s=drawing('health','03','MEEDOX',it?'APP MOBILE':'MOBILE APP');
+    const s=drawing('health');
     pins(s,[[38,96],[842,96],[38,458],[842,458]]);
     // Illustrative stock, schedule and reminder. No patient records.
     line(s,'M169 238H702','accent');
@@ -1607,7 +1603,7 @@
     return s;
   }
   function leadershipAtlas(it) {
-    const s=drawing('network','04','LEONARDO / BIT2WIN','TECH LEAD + SCRUM MASTER');
+    const s=drawing('network');
     // From platform constraints to a reviewable change. No customer fields or screens.
     const labels=it
       ? ['Piattaforma','Requisiti','Verifica']
@@ -1637,13 +1633,13 @@
 
   function domainAtlas(id,base,it){
     const map={
-      banking:['BANKING','RISK MANAGEMENT',it?['Applicazione','Servizi','Oracle']:['Application','Services','Oracle']],
-      psicologia:['PSICOLOGIA.IO','MOBILE',it?['Pagamenti','App mobile','Contenuti']:['Payments','Mobile app','Content API']],
-      cami:['C.A.M.I.',it?'SERVIZI DIGITALI':'DIGITAL SERVICES',it?['Attività','Coordinamento','Flusso digitale']:['Activity','Coordination','Digital workflow']],
-      concurrent:['MERCURY','C / SOCKETS / THREADS',it?['Client','Server socket','Sincronizzazione']:['Clients','Socket server','Synchronization']]
+      banking:it?['Applicazione','Servizi','Oracle']:['Application','Services','Oracle'],
+      psicologia:it?['Pagamenti','App mobile','Contenuti']:['Payments','Mobile app','Content API'],
+      cami:it?['Attività','Coordinamento','Flusso digitale']:['Activity','Coordination','Digital workflow'],
+      concurrent:it?['Client','Server socket','Sincronizzazione']:['Clients','Socket server','Synchronization']
     };
-    const [title,sub,labels]=map[id];
-    const s=drawing(base,'07',title,sub);
+    const labels=map[id];
+    const s=drawing(base);
     pins(s,[[40,111],[840,111],[40,447],[840,447]]);
     const xs=[155,440,725];
     line(s,id==='concurrent'?'M287 235H705':'M157 235H721','accent');

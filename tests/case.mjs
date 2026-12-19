@@ -302,7 +302,7 @@ for (const project of copy.projects) {
     if (frame.scrollLeft !== 0 || zoom.getAttribute('aria-pressed') !== 'false' || frame.getAttribute('tabindex') !== null) fail('diagram reset');
     if (project.id === 'industry' && ![lang === 'it' ? 'Sensore' : 'Sensor',lang === 'it' ? 'S1 · Presenza' : 'S1 · Presence','OPC UA'].every(part=>text(image).includes(part))) fail('DVCI signal');
     if (project.id === 'retail' && ![lang === 'it' ? 'Carta offline' : 'Offline card','WebView','Cordova','Beacon'].every(part=>text(image).includes(part))) fail('Carrefour layers');
-    if (text(document.querySelector('figcaption')) !== copy.ui[lang]['project.conceptual']) fail(project.id + ' conceptual label');
+    if (figure.querySelector('figcaption')) fail(project.id + ' redundant diagram caption');
     if (Boolean(document.querySelector('#project-demo')) !== (demoIds.includes(project.id))) fail(project.id + ' ' + lang + ' demo mounting');
     if (!document.title.startsWith(project[lang].title + ' |')) fail(project.id + ' metadata ' + document.title);
     if (document.querySelector('meta').getAttribute('content') !== project[lang].summary) fail(project.id + ' description');

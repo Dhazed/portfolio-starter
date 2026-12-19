@@ -850,16 +850,7 @@ body[data-page="project"] .footer { margin-top: 0; }
 .on-dark .study text { fill: #C4C2B8; }
 .on-dark .study-project .ink { stroke-width: 1.35; }
 .on-dark .study-project .signal { stroke-width: 1.8; }
-.case-visual figcaption {
-  margin-top: 0.85rem;
-  color: var(--ink-quiet);
-  font: 500 11px/1.45 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.case-visual.on-dark figcaption { color: #C4C2B8; }
 .case-visual.is-portrait .study,
-.case-visual.is-portrait figcaption { width: min(100%, 28rem); margin-inline: auto; }
 .case-story { padding-top: clamp(0.4rem, 2vw, 1rem); }
 .case-block {
   display: grid;
@@ -877,14 +868,6 @@ body[data-page="project"] .footer { margin-top: 0; }
 .case-block li { max-width: 40rem; color: var(--ink-quiet); }
 .case-block ul { margin: 0; padding-left: 1.1rem; }
 .case-block li + li { margin-top: 0.45rem; }
-.case-note {
-  max-width: 40rem;
-  margin-top: 0.35rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--grid);
-  color: var(--ink-quiet);
-  font: 400 12px/1.55 var(--mono);
-}
 .case-story .text-link { margin-top: 1.15rem; }
 .case-demo-host:empty { display: none; }
 .demo { padding: clamp(2rem, 5vw, 3rem) 0; border-top: 1px solid var(--ink); }

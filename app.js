@@ -154,15 +154,13 @@ function projectDrawing(project) {
 function renderSelection(target, section) {
   target.replaceChildren();
   const research = section === 'research';
-  projects.filter(p => sectionFor(p) === section).forEach((project, index) => {
+  projects.filter(p => sectionFor(p) === section).forEach(project => {
     const text = project[lang];
     const card = el('article', (research ? 'research-case' : 'feature-case') + ' feature-' + project.id);
     const figure = el('figure', 'feature-visual');
     if (studies?.project) figure.append(projectDrawing(project));
-    figure.append(el('figcaption', 'index', t('project.conceptual')));
     const content = el('div', 'feature-copy');
     const lead = el('p', 'feature-label');
-    if (!research) lead.append(el('span', 'feature-no', String(index + 1).padStart(2, '0')));
     if (studies?.projectIcon) lead.append(studies.projectIcon(project.id));
     lead.append(el('span', 'index', text.label));
     const title = el('h3');
@@ -414,7 +412,6 @@ function renderProjectPage() {
   const figure = el('figure', 'case-visual' + (dark ? ' on-dark' : '') + (project.visual === 'mobile' ? ' is-portrait' : ''));
   const frame = el('div', 'shell case-visual-frame');
   if (studies && typeof studies.project === 'function') frame.append(projectDrawing(project));
-  frame.append(el('figcaption', '', t('project.conceptual')));
   const zoom = el('button', 'diagram-zoom', t('case.zoom'));
   zoom.type = 'button';
   frame.id = 'project-drawing';
@@ -443,7 +440,7 @@ function renderProjectPage() {
   const narrative=el('div','case-narrative');
   if(detail){
     const overview=el('section','case-context');
-    const contextLabel=el('p','index',t('case.context'));overview.append(contextLabel,el('p','case-context-text',detail.context));
+    overview.append(el('p','case-context-text',detail.context));
     const reading=el('aside','diagram-reading');
     reading.append(el('p','index',t('case.diagram')),el('p','',detail.diagram));
     narrative.append(overview,reading);
@@ -481,10 +478,9 @@ function renderProjectPage() {
     const perspective = project.id === 'myca' ? 'case.rethink' : project.id === 'fpga' ? 'case.results' : 'case.value';
     conclusion.append(el('p','index',t(perspective)),el('p','perspective-text',detail.value));
     const boundary=el('aside','case-boundary');boundary.append(el('p','index',t('case.scope')),el('p','',detail.scope));
-    technicalBody.append(walkthrough);
-    story.append(conclusion, boundary);
+    technicalBody.append(walkthrough, boundary);
+    story.append(conclusion);
   }
-  if (detail) story.append(el('p', 'case-note', t('case.note')));
   if (project.url) {
     const label = project.id === 'fpga' ? t('about.pub.link') + ' ↗' : t('case.reference');
     story.append(makeLink(label, project.url));
