@@ -524,7 +524,7 @@ html:has(.demo-screen[open]) { overflow:hidden; }
 .demo-console .energy-priority select:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
 @media(forced-colors:active) { .demo-console .energy-priority select { appearance:auto; padding:.35rem; } }
 .demo-console .energy-device .energy-control { grid-template-columns:minmax(0,1fr) auto; gap:.2rem; }
-.demo-console .energy-control input { min-width:0; accent-color:var(--ink); }
+.demo-console .energy-control input { min-width:0; accent-color:var(--signal); }
 .demo-console .energy-priority-row { padding-top:.45rem; }
 .demo-console .energy-console { gap:.55rem 1.5rem; }
 .demo-console :is(.energy-limit,.energy-manage) { gap:.35rem; }

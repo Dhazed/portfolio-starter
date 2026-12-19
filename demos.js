@@ -107,7 +107,7 @@ function paint(c){
   ctx.lineWidth=1.5;
   ctx.lineJoin='round';
   ctx.lineCap='round';
-  ctx.strokeStyle=c.delivered>0?'#171717':'#969182';
+  ctx.strokeStyle=c.delivered>0?'#a43516':'#969182';
   for(let i=0;i<SPARK;i++){
     const value=c.filled||i<c.head?c.buf[c.filled?(c.head+i)%SPARK:i]:0;
     const x=1+(i/(SPARK-1))*(w-2);
