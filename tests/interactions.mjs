@@ -25,7 +25,8 @@ for(const lang of ['en','it']){
  check(textOf(energy).includes('1850 W'),'default load shedding');
  check(!textOf(energy).includes(lang==='it'?'primo distacco':'first off'),'priority caption removed');
  const ranks=textOf(all(energy,n=>String(n.className).split(' ').includes('priority-chart'))[0]);
- check(ranks.includes(lang==='it'?'1 · Luci 2 · Computer 3 · Elettrodom. 4 · Riscaldatore':'1 · Lights 2 · Computer 3 · Appliance 4 · Heater'),'priority 1 is the most important load');
+ const lights=energy.querySelector('.energy-automatic');
+ check(!lights.hidden&&!ranks.includes(lang==='it'?'Luci':'Lights'),'automatic lights excluded from manual ranking');
  energyInputs[0].value='1000';energyInputs[0].fire('input');
  check(textOf(energy).includes('650 W'),'power limit updates connected load');
  energyInputs[0].value='3500';energyInputs[0].fire('input');
@@ -34,6 +35,7 @@ for(const lang of ['en','it']){
  const mode=all(energy,n=>n.tagName==='select')[0];
  check(textOf(energy).includes(lang==='it'?'si abbassa da sola':'drops on its own'),'dynamic lighting note');
  mode.value='shed';mode.fire('change');
+ check(lights.hidden&&textOf(energy.querySelector('.priority-chart')).includes(lang==='it'?'1 · Luci':'1 · Lights'),'manual lighting priority restored');
  check(textOf(energy).includes(lang==='it'?'carico meno importante':'least important load'),'priority note follows the selection');
  check(textOf(energy).includes('1850 W'),'priority shedding disconnects the first load');
  const system=new Node('main');demos.myca(system,{lang});

@@ -78,6 +78,8 @@
 .energy-device.is-off .theme-icon { color:var(--graphite); }
 .energy-device .energy-control { grid-template-columns:1fr; }
 .energy-priority { font-size:.88rem; }
+.energy-device [hidden] { display:none !important; }
+.energy-automatic { align-self:center; font:500 .88rem var(--sans); color:var(--ink-quiet); }
 .energy-device-status,.energy-control output { font:500 .84rem/1.5 var(--mono); }
 .energy-result { border-top:1px solid; padding-top:1.5rem; }
 

@@ -79,8 +79,13 @@ const controls=loads.map((load,i)=>{
   priority.setAttribute('aria-label',load[it?1:0]+say(' priority',' · priorità'));
   row.append(node('span',say('Priority','Priorità')),priority);
   device.append(row);
+  const automatic=i===LIGHT?node('span',say('Automatic','Automatica')):null;
+  if(automatic){
+    automatic.className='energy-automatic';
+    device.append(automatic);
+  }
   const status=node('p');status.className='energy-device-status';device.append(status);
-  return {...s,priority,device,status,spark,ctx:spark.getContext?.('2d')||null,buf:new Float32Array(SPARK),head:0,filled:false,delivered:load[2],state:'on'};
+  return {...s,priority,row,automatic,device,status,spark,ctx:spark.getContext?.('2d')||null,buf:new Float32Array(SPARK),head:0,filled:false,delivered:load[2],state:'on'};
 });
 const maxPower=controls.reduce((sum,c)=>sum+Number(c.input.max),0);
 const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');
@@ -139,8 +144,8 @@ function live(now){
     paint(c);
   });
 }
-function priorities(){
-  const order=controls.map((c,i)=>({i,p:Number(c.priority.value)})).sort((a,b)=>a.p-b.p||a.i-b.i);
+function priorities(ranked){
+  const order=ranked.map(i=>({i,p:Number(controls[i].priority.value)})).sort((a,b)=>a.p-b.p||a.i-b.i);
   chart.replaceChildren(...order.map(item=>{
     const row=node('div');
     row.className='priority-rank';
@@ -149,7 +154,13 @@ function priorities(){
   }));
 }
 function update(){
-  note.textContent=mode.value==='dim'
+  const dynamic=mode.value==='dim';
+  const light=controls[LIGHT];
+  light.row.hidden=dynamic;
+  light.priority.disabled=dynamic;
+  light.automatic.hidden=!dynamic;
+  const ranked=controls.map((_,i)=>i).filter(i=>!dynamic||i!==LIGHT);
+  note.textContent=dynamic
     ?say('Lighting power drops on its own when that is enough to stay within the limit.','La potenza delle luci si abbassa da sola, quando basta a restare entro il limite.')
     :say('The least important load disconnects first, until demand is back within the limit.','Si scollega prima il carico meno importante, finché la richiesta rientra nel limite.');
   const cap=Number(limitInput.value);
@@ -161,13 +172,17 @@ function update(){
   const off=[];
   let active=total;
   let dimmed=false;
-  if(total>cap&&mode.value==='dim'&&demand[LIGHT]>0&&total-cap<=demand[LIGHT]){
-    delivered[LIGHT]=demand[LIGHT]-(total-cap);
-    active=cap;
-    dimmed=true;
-  }else if(total>cap){
-    const order=controls.map((_,i)=>i).sort((a,b)=>Number(controls[b].priority.value)-Number(controls[a].priority.value)||a-b);
-    for(const i of order){if(active<=cap)break;if(delivered[i]>0){active-=delivered[i];delivered[i]=0;off.push(i);}}
+  if(active>cap){
+    const order=ranked.slice().sort((a,b)=>Number(controls[b].priority.value)-Number(controls[a].priority.value)||a-b);
+    for(const i of order){
+      if(active<=cap||(dynamic&&active-cap<=demand[LIGHT]))break;
+      if(delivered[i]>0){active-=delivered[i];delivered[i]=0;off.push(i);}
+    }
+    if(dynamic&&active>cap){
+      delivered[LIGHT]-=active-cap;
+      active=cap;
+      dimmed=true;
+    }
   }
   controls.forEach((c,i)=>{
     const state=off.includes(i)?'off':dimmed&&i===LIGHT?'dim':'on';
@@ -178,7 +193,7 @@ function update(){
     c.device.classList.toggle('no-load',demand[i]===0);
     c.status.textContent=statusLine(state,c.delivered);
   });
-  priorities();
+  priorities(ranked);
   power(total+' W',active+' W',cap+' W');
   const percent=value=>100*value/maxPower+'%';
   meter.style.setProperty('--active',percent(active));
