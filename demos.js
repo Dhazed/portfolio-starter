@@ -28,7 +28,7 @@ const loads=[['Heater','Riscaldatore',1800,'heater'],['Appliance','Elettrodomest
 const short=[['Heater','Riscaldatore'],['Appliance','Elettrodom.'],['Computer','Computer'],['Lights','Luci']];
 const importance=[4,3,2,1];
 const wobble=[{rate:1.6,amp:.05,phase:.4},{rate:2.4,amp:.07,phase:1.2},{rate:3.1,amp:.055,phase:2.1},{rate:5.2,amp:.1,phase:.7}];
-const panel=node('div');panel.className='energy-demo';panel.append(node('p',say('Simulated loads. No connected appliances.','Carichi simulati. Nessun dispositivo connesso.')));
+const panel=node('div');panel.className='energy-demo';
 function slider(label,min,max,value,step,container=panel,glyph){const row=node('label');row.className='energy-control';const input=node('input');input.setAttribute('type','range');input.min=min;input.max=max;input.step=step;input.value=String(value);const output=node('output',value+' W');const title=node('span');title.className='energy-control-label';if(glyph)addGlyph(title,glyph);title.append(node('span',label));row.append(title,input,output);container.append(row);return {input,output};}
 function option(select,value,label){const opt=node('option',label);opt.value=value;select.append(opt);}
 panel.append(node('h3',say('How do you keep the lights on under a lower power limit?', 'Come tenere accese le luci se la potenza disponibile cala?')));
@@ -391,12 +391,11 @@ function fpga(stage,{lang}) {
     const source=[
       T('ZedBoard · Tables 1–2. Playback illustrates the reported rates. Energy per frame is estimated from mean board power ÷ fps. Savings are the published values.',
         'ZedBoard · Tabelle 1–2. La riproduzione illustra le frequenze dello studio. Energia per fotogramma stimata dividendo la potenza media della scheda per gli fps. Risparmio riportato dagli autori.'),
-      T('Synthetic scene processed in your browser. The chip illustrates the region that changes.',
-        'Scena sintetica elaborata nel browser. Il chip illustra la regione che cambia.'),
+      '',
       T('ZedBoard · Equation 13 and Table 4. Estimates apply to the study configuration.',
         'ZedBoard · Equazione 13 e tabella 4. Stime valide per la configurazione dello studio.')
     ];
-    note.replaceChildren(E('span','',source[index]+' '),reference);
+    note.replaceChildren(...(source[index]?[E('span','',source[index]+' ')]:[]),reference);
   }
 
   function screen(){
@@ -654,9 +653,7 @@ function myca(stage,{lang}) {
     update();
   });
   const servicesInfo=readout(box,[T('Services online','Servizi attivi'),T('Available routes','Richieste disponibili'),T('Blocked routes','Richieste bloccate')]);
-  box.append(rack,grid,reset,E('p','demo-disclaimer',T(
-    'Simplified model spanning two environments. Mail runs separately from web requests. No live services are connected.',
-    'Modello semplificato di due ambienti. La posta è indipendente dai servizi web. Nessun servizio reale è collegato.')));
+  box.append(rack,grid,reset);
   function update(){
     buttons.forEach((b,i)=>{
       const on=state[services[i][0]];
@@ -682,9 +679,6 @@ function industry(stage,{lang}){
   const {E,T,box,button}=controls(stage,lang,
     'Washing and conveying vegetables', 'Lavaggio e trasporto degli ortaggi');
   box.className='plant-demo';
-  box.append(E('p','demo-disclaimer',T(
-    'Simulated shift in a vegetable packing plant. Each step covers 5 minutes.',
-    'Turno simulato in un impianto di imbustamento degli ortaggi. Ogni passo vale 5 minuti.')));
   const types=[['motor',T('Motor','Motore')],['sensor',T('Sensor','Sensore')],['valve',T('Valve','Valvola')],
     ['washer',T('Washer','Lavatrice')],['belt',T('Conveyor','Nastro')]];
   const limit=8, windowSize=16, minutes=5, serviceMetres=2500000;
@@ -1003,7 +997,7 @@ function industry(stage,{lang}){
     ],recent.map(h=>h.water===null?null:[h.water,h.leaks]),used.reduce((sum,n)=>sum+n.rate+6,0)*minutes,'L');
     charts.hidden=!charts.children.length;
     renderIncidents(0);
-    reportNote.textContent=T('Simulated shift','Turno simulato')+' · '+clock(elapsed())+' (hh:mm). '+
+    reportNote.textContent=T('Shift duration','Durata turno')+' · '+clock(elapsed())+' (hh:mm). '+
       (charts.hidden?'':T('Bars show the last 16 five-minute intervals. Orange marks leaked water.',
         'Le barre mostrano gli ultimi 16 intervalli di 5 minuti. L’arancione indica l’acqua dispersa.'))+
       (gaps?T(' Partial totals. Missing intervals ',' Totali parziali. Intervalli senza dati ')+gaps+'.':'');
