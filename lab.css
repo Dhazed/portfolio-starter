@@ -124,6 +124,20 @@
 .demo .lab-readout,.demo .idle-value { overflow-wrap:anywhere; }
 .demo .button:disabled { opacity:.45; cursor:default; }
 .demo :is(.button,.idle-preset,.service-button,.signal-switch):focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
+.energy-demo .power-meter {
+  position:relative; overflow:hidden; width:100%; min-width:0; height:1rem;
+  background:var(--rail);
+}
+.energy-demo .power-meter::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to right,var(--ink) var(--active),transparent var(--active)),
+    repeating-linear-gradient(115deg,var(--signal) 0 2px,transparent 2px 6px);
+  clip-path:inset(0 calc(100% - var(--request)) 0 0);
+}
+.energy-demo .power-meter::after {
+  content:""; position:absolute; inset-block:0; left:var(--cap); width:3px;
+  transform:translateX(-50%); background:var(--signal); box-shadow:0 0 0 1px var(--paper);
+}
 .demo .energy-device { grid-template-columns:minmax(0,1fr); }
 .demo .energy-device :is(.load-spark,.study-load) { max-width:100%; overflow:hidden; }
 .demo .energy-demo .lab-readout { border-block:0; }

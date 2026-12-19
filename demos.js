@@ -33,6 +33,10 @@ function slider(label,min,max,value,step,container=panel,glyph){const row=node('
 function option(select,value,label){const opt=node('option',label);opt.value=value;select.append(opt);}
 panel.append(node('h3',say('How do you keep the lights on under a lower power limit?', 'Come tenere accese le luci se la potenza disponibile cala?')));
 const power=readout(panel,[say('Requested','Richiesta'),say('Connected','Collegata'),say('Limit','Limite')]);
+const meter=node('div');
+meter.className='power-meter';
+meter.setAttribute('aria-hidden','true');
+panel.append(meter);
 const consoleBox=node('div');consoleBox.className='energy-console';
 const limitBox=node('div');limitBox.className='energy-limit';
 const limitHead=node('div');limitHead.className='energy-limit-head';
@@ -82,6 +86,7 @@ const controls=loads.map((load,i)=>{
   const status=node('p');status.className='energy-device-status';device.append(status);
   return {...s,priority,device,status,spark,ctx:spark.getContext?.('2d')||null,buf:new Float32Array(SPARK),head:0,filled:false,delivered:load[2],state:'on'};
 });
+const maxPower=controls.reduce((sum,c)=>sum+Number(c.input.max),0);
 const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');
 const reset=node('button',say('Reset experiment','Ripristina esperimento'));reset.type='button';reset.className='button secondary';
 const outcome=node('div');outcome.className='energy-outcome';outcome.append(result,reset);
@@ -175,6 +180,10 @@ function update(){
   });
   priorities();
   power(total+' W',active+' W',cap+' W');
+  const percent=value=>100*value/maxPower+'%';
+  meter.style.setProperty('--active',percent(active));
+  meter.style.setProperty('--request',percent(total));
+  meter.style.setProperty('--cap',percent(cap));
   const title=active>cap?say('Overload','Sovraccarico'):dimmed?say('Lights reduced','Luci abbassate'):off.length?say('Load shedding active','Distacco attivo'):say('Within limit','Entro il limite');
   const margin=cap-active;
   const message=margin<0?say('Over limit by ','Limite superato di ')+(-margin)+' W':say('Available power: ','Potenza residua: ')+margin+' W';
