@@ -33,10 +33,6 @@ function slider(label,min,max,value,step,container=panel,glyph){const row=node('
 function option(select,value,label){const opt=node('option',label);opt.value=value;select.append(opt);}
 panel.append(node('h3',say('How do you keep the lights on under a lower power limit?', 'Come tenere accese le luci se la potenza disponibile cala?')));
 const power=readout(panel,[say('Requested','Richiesta'),say('Connected','Collegata'),say('Limit','Limite')]);
-const meter=node('div');
-meter.className='power-meter';
-meter.setAttribute('aria-hidden','true');
-panel.append(meter);
 const consoleBox=node('div');consoleBox.className='energy-console';
 const limitBox=node('div');limitBox.className='energy-limit';
 const limitHead=node('div');limitHead.className='energy-limit-head';
@@ -179,10 +175,6 @@ function update(){
   });
   priorities();
   power(total+' W',active+' W',cap+' W');
-  const percent=value=>100*value/8000+'%';
-  meter.style.setProperty('--active',percent(active));
-  meter.style.setProperty('--request',percent(total));
-  meter.style.setProperty('--cap',percent(cap));
   const title=active>cap?say('Overload','Sovraccarico'):dimmed?say('Lights reduced','Luci abbassate'):off.length?say('Load shedding active','Distacco attivo'):say('Within limit','Entro il limite');
   const margin=cap-active;
   const message=margin<0?say('Over limit by ','Limite superato di ')+(-margin)+' W':say('Available power: ','Potenza residua: ')+margin+' W';
@@ -702,6 +694,8 @@ function industry(stage,{lang}){
   const resolved={fault:T('Fault cleared','Guasto risolto'),leak:T('Leak fixed','Perdita riparata'),
     lost:T('Signal restored','Segnale ripristinato'),worn:T('Roller replaced','Rullo sostituito'),due:T('Roller serviced','Controllo rullo completato')};
   let items,serial,selected,mode,timer,events,history,alarms;
+  const faultInterval=6;
+  let faultCountdown, faultCursor;
   const current=()=>items.find(m=>m.key===selected);
   // One signal per source, in the order of the machines on the plan.
   const connected=()=>new Set(items.map(m=>nodes[m.node]).filter(Boolean));
@@ -960,6 +954,7 @@ function industry(stage,{lang}){
   const startOver=button(T('New shift','Nuovo turno'),'button secondary',()=>{
     const pending=openAlarms();
     history=[];events=[];alarms=pending;
+    faultCountdown=faultInterval;faultCursor=0;
     for(const a of pending){a.start=0;a.baseline=0;}
     for(const n of nodes){n.history=[];n.litres=0;n.wasted=0;n.runningMinutes=0;n.sampled=false;}
     belt.shiftMetres=0;
@@ -1034,6 +1029,7 @@ function industry(stage,{lang}){
   }
   function initialise(){
     stop();serial=0;
+    faultCountdown=faultInterval;faultCursor=0;
     items=[];
     for(const id of defaultLine){
       const index=nodes.findIndex(n=>n.id===id);
@@ -1075,11 +1071,27 @@ function industry(stage,{lang}){
         'Trascina le macchine per disporle sulla linea. Selezionane una per cambiare nome o segnale.'));
     render();
   }
+  function simulateBreakdown(){
+    const line=[...connected()];
+    if(!line.length||line.some(n=>n.fault))return;
+    if(--faultCountdown>0)return;
+    for(let offset=0;offset<line.length;offset++){
+      const index=(faultCursor+offset)%line.length;
+      const n=line[index];
+      if(n.lost)continue;
+      faultCursor=index+1;
+      faultCountdown=faultInterval;
+      setAlarm(n,'fault',true);
+      selected=items.find(m=>nodes[m.node]===n).key;
+      announce(signalName(n)+' · '+alarmNames.fault);
+      return;
+    }
+  }
   function advance(paint=true){
     const row=sequence[(history.length+1)%sequence.length];
     for(let i=0;i<row.length;i++)nodes[i].on=row[i]==='1';
     integrate();
-    if(paint)render();
+    if(paint){simulateBreakdown();render();}
   }
 
   function insert(type,at=items.length){

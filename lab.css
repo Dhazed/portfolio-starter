@@ -124,27 +124,9 @@
 .demo .lab-readout,.demo .idle-value { overflow-wrap:anywhere; }
 .demo .button:disabled { opacity:.45; cursor:default; }
 .demo :is(.button,.idle-preset,.service-button,.signal-switch):focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
-.demo .power-meter { position:relative; height:1rem; background:var(--rail); }
-.power-meter::before,
-.power-meter::after {
-  content:"";
-  position:absolute;
-  inset:0;
-}
-.power-meter::before {
-  background:linear-gradient(to right,var(--ink) var(--active),transparent var(--active)),
-    repeating-linear-gradient(115deg,var(--signal) 0 2px,transparent 2px 6px);
-  clip-path:inset(0 calc(100% - var(--request)) 0 0);
-}
-.power-meter::after {
-  inset:-.4rem auto;
-  left:var(--cap);
-  width:3px;
-  background:var(--signal);
-}
-.demo .energy-device { position:relative; }
-.demo .energy-device::before { content:""; position:absolute; top:0; left:0; width:1.7rem; height:3px; background:#a43516; }
-.demo .energy-device.is-off::before { background:var(--rail); }
+.demo .energy-device { grid-template-columns:minmax(0,1fr); }
+.demo .energy-device :is(.load-spark,.study-load) { max-width:100%; overflow:hidden; }
+.demo .energy-demo .lab-readout { border-block:0; }
 .demo .energy-result {
   background:var(--well); border:0; border-left:3px solid var(--ink); padding:1.15rem 1.35rem;
 }
@@ -330,7 +312,7 @@
 }
 .plant-warning { padding:.65rem 1rem; background:var(--well); border-left:3px solid var(--signal); color:#892a11; font-weight:500; }
 .plant-workbench { display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
-.plant-workbench.with-signals { grid-template-columns:minmax(0,1.4fr) minmax(20rem,1fr); }
+.plant-workbench.with-signals { grid-template-columns:minmax(0,1fr) clamp(18rem,30%,25rem); }
 .plant-fields,.plant-detail,.plant-device,.plant-report { display:grid; gap:.9rem; min-width:0; align-content:start; }
 .plant-fields { grid-template-columns:1fr 1fr auto; align-items:end; }
 .plant-demo .plant-remove { color:var(--signal); }
@@ -357,9 +339,7 @@
 .plant-demo .plant-node .machine-state {
   grid-area:1/2; max-width:5rem; padding:.2rem .32rem; font-size:.72rem; letter-spacing:0;
 }
-.plant-demo .plant-canvas .study-machine { max-width:10rem; }
-.plant-demo .with-signals .plant-canvas { max-height:clamp(26rem,65vh,30rem); }
-.plant-demo .with-signals .plant-canvas:has(> :nth-child(3)) .study-machine { max-width:6.5rem; }
+.plant-demo .plant-canvas .study-machine { max-width:12rem; }
 .plant-demo .plant-canvas:has(> :nth-child(3)) .plant-node { gap:.2rem; padding:.45rem; }
 .plant-demo .plant-canvas:has(> :nth-child(3)) strong { font-size:1rem; }
 @container plant (width > 49rem) {
@@ -419,11 +399,12 @@
 .plant-scope .plant-toolbar span { font:400 .77rem var(--mono); }
 .plant-demo .plant-signals { display:grid; grid-auto-rows:minmax(44px,1fr); gap:0; border:0; padding:0; }
 .plant-scope .plant-signals .signal-switch {
-  min-width:0; width:100%; display:grid; grid-template-columns:1.45rem 30% minmax(0,1fr) 3.4rem;
-  gap:.45rem; text-align:left; align-items:center; padding:.35rem .45rem;
+  min-width:0; width:100%; display:grid; grid-template-columns:1.4rem minmax(0,1fr) 3.4rem;
+  gap:.15rem .45rem; text-align:left; align-items:center; padding:.35rem .45rem;
   color:var(--paper); background:transparent; border:0; border-top:1px solid #ffffff36; border-left:3px solid transparent;
 }
-.plant-scope .signal-switch strong { text-align:right; font:500 .77rem/1.15 var(--mono); }
+.plant-scope .plant-wave { grid-area:2/1/3/-1; }
+.plant-scope .signal-switch strong { grid-area:1/3; text-align:right; font:500 .77rem/1.15 var(--mono); }
 .plant-scope .signal-switch[aria-pressed=true] strong,.plant-scope .signal-switch[aria-pressed=mixed] strong { color:#ff9673; }
 .plant-scope .plant-signals .signal-switch[data-selected=true] { border-left-color:#ff9673; background:#ffffff0d; }
 .plant-scope .signal-switch:hover .plant-tag { text-decoration:underline; }
@@ -467,11 +448,14 @@
     justify-content:safe center; gap:.65rem; padding:.6rem; scroll-snap-type:x proximity; scroll-padding:.6rem;
   }
   .plant-demo .plant-node { padding:.45rem; gap:.2rem; scroll-snap-align:start; }
-  .plant-demo .plant-canvas .study-machine { max-width:7rem; }
+  .plant-demo .plant-canvas .study-machine { max-width:10rem; }
   .plant-demo .plant-node strong { font-size:.95rem; }
   .plant-demo .plant-node .machine-id,.plant-demo .plant-node .machine-state { font-size:.68rem; }
   .plant-scope { padding:.65rem; }
   .plant-scope .plant-signals .signal-switch { gap:.3rem; padding:.2rem .3rem; }
+  .plant-scope .plant-signals .signal-switch { grid-template-columns:1.4rem 30% minmax(0,1fr) 3.4rem; }
+  .plant-scope .signal-switch strong { grid-area:1/4; }
+  .plant-scope .plant-wave { grid-area:1/3; }
   .plant-scope .plant-wave .study-project { height:24px; }
   .plant-targets { font-size:.8rem; }
 }
@@ -529,8 +513,7 @@ html:has(.demo-screen[open]) { overflow:hidden; }
 .demo-console .plant-device { gap:.55rem; }
 .demo-console .plant-recent h4 { margin:0 0 .45rem; }
 .demo-console .plant-journal li { padding:.3rem 0; }
-.demo-console .plant-demo .with-signals .plant-canvas { max-height:none; }
-.demo-console .plant-demo .with-signals .plant-canvas .study-machine { max-height:clamp(3.8rem,9vh,6.5rem); }
+.demo-console .plant-demo .with-signals .plant-canvas .study-machine { max-height:clamp(7.5rem,16vh,10rem); }
 .demo-console .plant-demo .with-signals .plant-node { padding:.3rem; gap:.12rem; }
 .demo-console .plant-scope { padding:.65rem; }
 @media(min-width:900px) {
