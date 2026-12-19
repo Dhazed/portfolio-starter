@@ -694,8 +694,8 @@ function industry(stage,{lang}){
   const resolved={fault:T('Fault cleared','Guasto risolto'),leak:T('Leak fixed','Perdita riparata'),
     lost:T('Signal restored','Segnale ripristinato'),worn:T('Roller replaced','Rullo sostituito'),due:T('Roller serviced','Controllo rullo completato')};
   let items,serial,selected,mode,timer,events,history,alarms;
-  const faultInterval=6;
-  let faultCountdown, faultCursor;
+  const faultInterval=6, leakInterval=12, firstLeak=3;
+  let faultCountdown, faultCursor, leakCountdown, leakCursor;
   const current=()=>items.find(m=>m.key===selected);
   // One signal per source, in the order of the machines on the plan.
   const connected=()=>new Set(items.map(m=>nodes[m.node]).filter(Boolean));
@@ -955,6 +955,7 @@ function industry(stage,{lang}){
     const pending=openAlarms();
     history=[];events=[];alarms=pending;
     faultCountdown=faultInterval;faultCursor=0;
+    leakCountdown=firstLeak;leakCursor=0;
     for(const a of pending){a.start=0;a.baseline=0;}
     for(const n of nodes){n.history=[];n.litres=0;n.wasted=0;n.runningMinutes=0;n.sampled=false;}
     belt.shiftMetres=0;
@@ -1030,6 +1031,7 @@ function industry(stage,{lang}){
   function initialise(){
     stop();serial=0;
     faultCountdown=faultInterval;faultCursor=0;
+    leakCountdown=firstLeak;leakCursor=0;
     items=[];
     for(const id of defaultLine){
       const index=nodes.findIndex(n=>n.id===id);
@@ -1071,9 +1073,26 @@ function industry(stage,{lang}){
         'Trascina le macchine per disporle sulla linea. Selezionane una per cambiare nome o segnale.'));
     render();
   }
+  // Start the leak before sampling so the first orange segment is recorded immediately.
+  function simulateLeak(){
+    const linked=connected();
+    if(washers.some(n=>linked.has(n)&&n.leak))return;
+    if(leakCountdown>1){leakCountdown--;return;}
+    for(let offset=0;offset<washers.length;offset++){
+      const index=(leakCursor+offset)%washers.length;
+      const n=washers[index];
+      if(!linked.has(n)||!signal(n))continue;
+      leakCursor=index+1;
+      leakCountdown=leakInterval;
+      setAlarm(n,'leak',true);
+      selected=items.find(m=>nodes[m.node]===n).key;
+      announce(signalName(n)+' · '+alarmNames.leak+' · +6 L/min');
+      return;
+    }
+  }
   function simulateBreakdown(){
     const line=[...connected()];
-    if(!line.length||line.some(n=>n.fault))return;
+    if(!line.length||line.some(n=>n.fault||n.leak))return;
     if(--faultCountdown>0)return;
     for(let offset=0;offset<line.length;offset++){
       const index=(faultCursor+offset)%line.length;
@@ -1090,6 +1109,7 @@ function industry(stage,{lang}){
   function advance(paint=true){
     const row=sequence[(history.length+1)%sequence.length];
     for(let i=0;i<row.length;i++)nodes[i].on=row[i]==='1';
+    if(paint)simulateLeak();
     integrate();
     if(paint){simulateBreakdown();render();}
   }
