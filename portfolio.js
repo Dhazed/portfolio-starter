@@ -789,7 +789,7 @@
           "I wrote the control software on top of the MultiF24’s existing firmware, adapting C code generated from my MATLAB and Simulink model.",
           "The LEDs on the model I built made each decision by the controller visible."
         ],
-        "architecture": "The MultiF24 board already had its base firmware. I wrote the application logic that evaluates demand and switches loads according to priority.",
+        "architecture": "The MultiF24 board used a 32-bit PIC32 microcontroller from Microchip Technology. I built on the existing firmware to evaluate power demand and switch loads according to priority.",
         "decisions": [
           "The simulation gave me a prediction to check against the behaviour of the board.",
           "An LED for each load made the effect of a priority change visible."
@@ -824,7 +824,7 @@
           "Sulla MultiF24 era già presente il firmware di base. Ho scritto tutto il software di controllo, dal modello in MATLAB e Simulink all’adattamento del codice C generato.",
           "Sul plastico che ho costruito, i LED rendevano visibile ogni decisione del controllore."
         ],
-        "architecture": "La scheda MultiF24 disponeva già del firmware di base. Ho scritto il software applicativo che valuta la potenza richiesta e gestisce i carichi secondo le priorità.",
+        "architecture": "La scheda MultiF24 era basata su un microcontrollore PIC32 a 32 bit di Microchip Technology. Partendo dal firmware esistente, ho scritto la logica che valuta la potenza richiesta e gestisce i carichi in base alle priorità.",
         "decisions": [
           "La simulazione forniva una previsione da confrontare con il comportamento della scheda.",
           "Un LED per ogni carico rendeva visibile l’effetto di un cambio di priorità."

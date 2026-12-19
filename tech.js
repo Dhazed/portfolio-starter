@@ -131,8 +131,8 @@ window.PORTFOLIO_TECH = {
       it: 'Ambiente di modellazione a blocchi usato per simulare il controllo e generare codice C.'
     },
     MultiF24: {
-      en: 'The board that ran the control software in the physical prototype.',
-      it: 'Scheda su cui girava il software di controllo del prototipo fisico.'
+      en: 'A board built around a 32-bit PIC32 microcontroller from Microchip Technology.',
+      it: 'Scheda basata su un microcontrollore PIC32 a 32 bit di Microchip Technology.'
     },
     'Android / iOS': {
       en: 'The two mobile platforms these applications were built to run on.',
