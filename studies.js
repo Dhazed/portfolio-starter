@@ -1182,21 +1182,21 @@
     symbol(s,'gauge',46,110,66,true);
     label(s,131,127,it?'LIMITE':'LIMIT','code');
     label(s,131,171,'3000 W','title');
-    const x=332, scale=0.15;
+    const x=332, scale=0.16;
     label(s,x,107,'3000 W','name');
-    label(s,x+3300*scale,107,'3300 W','name','end');
-    panel(s,x,127,3300*scale,34,'shade');
-    panel(s,x+3000*scale,127,300*scale,34,'accent tint');
-    for(let i=0;i<4;i++)line(s,'M'+(x+452+i*10)+' 160l10-32','accent fine');
-    line(s,'M782 116v57','heavy');
+    label(s,x+3100*scale,107,'3100 W','name','end');
+    panel(s,x,127,3100*scale,34,'shade');
+    panel(s,x+3000*scale,127,100*scale,34,'accent tint');
+    line(s,'M813 160l12-32','accent fine');
+    line(s,'M812 116v57','heavy');
     label(s,x,192,it?'Dopo la regolazione':'After dimming','sub');
-    label(s,x+3300*scale,192,it?'Richiesta':'Demand','sub','end');
+    label(s,x+3100*scale,192,it?'Richiesta':'Demand','sub','end');
     line(s,'M435 208V242M120 242H760','fine');
     const loads=[
-      ['heater',it?'Riscaldatore':'Heater','200 W'],
-      ['appliance',it?'Elettrodomestico':'Appliance','1200 W'],
-      ['monitor','Computer','450 W'],
-      ['bulb',it?'Luci':'Lighting','1150 W']
+      ['heater',it?'Riscaldatore':'Heater','1800 W'],
+      ['appliance',it?'Elettrodomestico':'Appliance','750 W'],
+      ['monitor','Computer','350 W'],
+      ['bulb',it?'Luci':'Lighting','200 → 100 W']
     ];
     loads.forEach(([icon,title,watts],i)=>{
       const x=[120,333,546,760][i];
