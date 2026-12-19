@@ -53,7 +53,7 @@ for (const project of projects) {
     if (project.en.detail || project.it.detail) fail(project.id + ' duplicated narrative');
     continue;
   }
-  for (const lang of ['en','it']) {const d=project[lang].detail;if(!d?.context||!d.steps?.length||!d.value||!d.scope||!d.diagram)fail(project.id+' '+lang+' narrative');}
+  for (const lang of ['en','it']) {const d=project[lang].detail;if(!d?.context||!d.steps?.length||!d.value||Boolean(d.scope)!==Boolean(project.en.detail.scope)||!d.diagram)fail(project.id+' '+lang+' narrative');}
   if (!project.en.decisions || project.en.decisions.length !== project.it.decisions.length) fail(project.id + ' decisions length');
   if (project.en.decisions.some(s => !s) || project.it.decisions.some(s => !s)) fail(project.id + ' empty decision');
 }

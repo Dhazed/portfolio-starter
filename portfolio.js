@@ -176,7 +176,6 @@
             }
           ],
           "value": "When an operator moves a motor on the diagram, the real motor keeps running. The sensor link needs to stay intact even as the layout changes.",
-          "scope": "The diagram and demo use simulated machine states and nodes.",
           "diagram": "The component library supplies machine types. An editable line arranges them; an inspector associates components with nodes. A change in the simulated signal updates the visual state."
         },
         "short": "DVCI",
@@ -221,7 +220,6 @@
             }
           ],
           "value": "Se un operatore sposta un motore sul disegno, il motore reale continua a girare. Il collegamento al sensore deve rimanere valido anche mentre cambia la disposizione sullo schermo.",
-          "scope": "Lo schema e la demo usano nodi e stati macchina simulati.",
           "diagram": "La libreria fornisce i tipi di macchinari. La linea configurabile li dispone; l’inspector associa i componenti ai nodi. Una variazione del segnale simulato modifica lo stato visualizzato."
         },
         "short": "DVCI",
@@ -288,7 +286,6 @@
             }
           ],
           "value": "The decisive question at checkout was simple. If the phone loses signal right now, what still works? That is why the loyalty barcode had to be available on the device.",
-          "scope": "The account stays at this level of detail. It does not include Bluetooth traces, location access or customer data.",
           "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
         },
         "storeNote": "These links open the current Carrefour Italia customer app. My work in 2021–2022 also covered internal apps for store staff.",
@@ -338,7 +335,6 @@
             }
           ],
           "value": "La domanda utile alla cassa era molto concreta. Se il telefono perde la rete proprio adesso, quali funzioni restano disponibili? Da lì è nata la scelta di tenere il codice a barre sul dispositivo.",
-          "scope": "La scheda resta a questo livello di dettaglio. Non include tracce Bluetooth, posizione o dati dei clienti.",
           "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
         },
         "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro risale al 2021–2022 e comprendeva anche le app interne per i punti vendita.",
@@ -396,8 +392,7 @@
               "text": "Try a record that needs the field, then a record that can still be saved without it. Those two cases give a planning conversation a concrete ending."
             }
           ],
-          "value": "A requirement becomes much easier to discuss when the team can show two examples side by side. One explains the change and the other marks its boundary.",
-          "scope": "The field example illustrates my reasoning. It is fictional and contains no Leonardo business rules or internal screens."
+          "value": "A requirement becomes much easier to discuss when the team can show two examples side by side. One explains the change and the other marks its boundary."
         }
       },
       "it": {
@@ -432,8 +427,7 @@
               "text": "Proverei a salvare una pratica per cui il campo è obbligatorio e una per cui rimane facoltativo. A quel punto il team ha due esempi concreti da discutere in revisione."
             }
           ],
-          "value": "Quando il team può mostrare due esempi affiancati, discutere un requisito è più semplice. Un esempio chiarisce cosa cambia, l’altro indica il confine della modifica.",
-          "scope": "L’esempio del campo è inventato per illustrare il ragionamento. Non riproduce regole di Leonardo o schermate interne."
+          "value": "Quando il team può mostrare due esempi affiancati, discutere un requisito è più semplice. Un esempio chiarisce cosa cambia, l’altro indica il confine della modifica."
         }
       }
     },
@@ -491,7 +485,7 @@
             }
           ],
           "value": "An itinerary is easier to model from the perspective of the person building it. Each service in a booking carries its own information.",
-          "scope": "I worked on the early stages of the agency system. The public Carnival site may have changed since then.",
+          "scope": "I worked on the early stages of the agency system.",
           "diagram": "The diagram distinguishes public and partner interfaces from the agency workflow, then illustrates a trip assembled from vouchers, flights, transfers and stays."
         }
       },
@@ -536,7 +530,7 @@
             }
           ],
           "value": "Per modellare un itinerario conviene partire da ciò che serve a chi lo compone. Una prenotazione può includere più servizi e ciascuno porta con sé informazioni diverse.",
-          "scope": "Il mio contributo al gestionale riguarda la fase iniziale. Il sito pubblico di Carnival può essere cambiato da allora.",
+          "scope": "Il mio contributo al gestionale riguarda la fase iniziale.",
           "diagram": "Il diagramma distingue interfacce pubbliche e per i partner dal flusso gestionale, illustrando un viaggio composto da voucher, voli, trasferimenti e soggiorni."
         }
       },
@@ -817,8 +811,7 @@
               "text": "LEDs on the paper appliances let me compare the board’s decisions with the simulation’s predictions."
             }
           ],
-          "value": "A power reading tells you how much the system draws. To decide what to switch off, the controller also needs to know which appliances matter most.",
-          "scope": "The browser demo recreates the decision rule with sample data. The original prototype ran on a physical board."
+          "value": "A power reading tells you how much the system draws. To decide what to switch off, the controller also needs to know which appliances matter most."
         }
       },
       "it": {
@@ -853,8 +846,7 @@
               "text": "I LED sugli elettrodomestici di carta mi permettevano di confrontare le decisioni della scheda con quelle previste dalla simulazione."
             }
           ],
-          "value": "La misura della potenza dice quanto assorbe il sistema. Per scegliere cosa spegnere serve anche sapere quali apparecchi hanno la precedenza.",
-          "scope": "La demo nel browser riproduce la logica di controllo con dati di esempio. Il prototipo originale funzionava su una scheda fisica."
+          "value": "La misura della potenza dice quanto assorbe il sistema. Per scegliere cosa spegnere serve anche sapere quali apparecchi hanno la precedenza."
         }
       }
     },
@@ -915,7 +907,6 @@
             }
           ],
           "value": "Branding and permissions are independent. A doctor and a patient can see the same clinic logo and have access to different functions.",
-          "scope": "The diagram illustrates application roles and message flows using fictional examples.",
           "diagram": "The figure represents the clinic–patient relationship, with messaging, scheduling and prescription workflows connected by the application layer."
         }
       },
@@ -957,7 +948,6 @@
             }
           ],
           "value": "Il marchio della clinica e i permessi di chi usa l’app sono due scelte indipendenti. Un medico e un paziente possono vedere lo stesso logo e avere accesso a funzioni diverse.",
-          "scope": "Lo schema illustra i ruoli e i flussi di comunicazione senza dati dei pazienti.",
           "diagram": "La figura rappresenta la relazione clinica–paziente, con messaggistica, appuntamenti e prescrizioni collegati attraverso il livello applicativo."
         }
       }
@@ -1204,7 +1194,6 @@
             }
           ],
           "value": "Keeping data collection separate from display lets me work on the interface with simulated data. The prototype reads actual hardware on Linux.",
-          "scope": "The project is private and experimental; the repository and internal implementation are not published here.",
           "diagram": "The visual shows hardware and system interfaces feeding a local inventory layer and desktop UI."
         }
       },
@@ -1239,7 +1228,6 @@
             }
           ],
           "value": "Separare la raccolta dei dati dalla loro visualizzazione mi permette di lavorare sull’interfaccia anche con dati simulati. Nel prototipo la lettura effettiva dell’hardware avviene su Linux.",
-          "scope": "Il progetto è privato e sperimentale; repository e implementazione interna non sono pubblicati qui.",
           "diagram": "La figura mostra hardware e interfacce di sistema che alimentano un livello di inventario locale e la UI desktop."
         }
       }
@@ -1439,7 +1427,6 @@
             }
           ],
           "value": "A language-model response is not proof that a circuit is valid or behaves correctly. Generation and validation are separate engineering tasks.",
-          "scope": "This page describes my own version. It does not document the MastroGPT infrastructure.",
           "diagram": "The diagram separates the request, the generated circuit and the check that the circuit still needs."
         }
       },
@@ -1470,7 +1457,6 @@
             }
           ],
           "value": "La risposta di un modello linguistico non dimostra da sola la correttezza o il funzionamento del circuito. Generazione e validazione sono operazioni diverse.",
-          "scope": "Questa scheda descrive la mia versione. Non documenta l’infrastruttura di MastroGPT.",
           "diagram": "La figura separa la richiesta, il circuito generato e la verifica che quel circuito richiede ancora."
         }
       }

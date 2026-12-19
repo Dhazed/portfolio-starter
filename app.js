@@ -520,8 +520,12 @@ function renderProjectPage() {
     const conclusion=el('section','case-perspective');
     const perspective = project.id === 'myca' ? 'case.rethink' : project.id === 'fpga' ? 'case.results' : 'case.value';
     conclusion.append(el('p','index',t(perspective)),el('p','perspective-text',detail.value));
-    const boundary=el('aside','case-boundary');boundary.append(el('p','index',t('case.scope')),el('p','',detail.scope));
-    technicalBody.append(walkthrough, boundary);
+    technicalBody.append(walkthrough);
+    if (detail.scope) {
+      const boundary = el('aside', 'case-boundary');
+      boundary.append(el('p', 'index', t('case.scope')), el('p', '', detail.scope));
+      technicalBody.append(boundary);
+    }
     story.append(conclusion);
   }
   if (project.url) {
