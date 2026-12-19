@@ -24,7 +24,7 @@ const it=lang==='it',say=(a,b)=>it?b:a,node=(tag,text)=>{const n=document.create
 const LIGHT=3;
 const SPARK=100;
 const SPAN=5000;
-const loads=[['Heater','Riscaldatore',1800,'heater'],['Appliance','Elettrodomestico',1200,'appliance'],['Computer','Computer',450,'monitor'],['Lighting','Illuminazione',200,'bulb']];
+const loads=[['Heater','Riscaldatore',200,'heater'],['Appliance','Elettrodomestico',1200,'appliance'],['Computer','Computer',450,'monitor'],['Lighting','Illuminazione',1450,'bulb']];
 const short=[['Heater','Riscaldatore'],['Appliance','Elettrodom.'],['Computer','Computer'],['Lights','Luci']];
 const importance=[4,3,2,1];
 const wobble=[{rate:1.6,amp:.05,phase:.4},{rate:2.4,amp:.07,phase:1.2},{rate:3.1,amp:.055,phase:2.1},{rate:5.2,amp:.1,phase:.7}];

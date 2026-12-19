@@ -767,23 +767,38 @@
       line(screen,'M-69 0h19l10-17 14 29 18-51 16 39h18l10-18 9 18h23','accent heavy energized');
       line(screen,'M-68-42h24m-24 9h12','guide');
     }else{
-      oval(s,0,60,54,13,'shade');
-      oval(s,0,55,54,13,'paper');
-      line(s,'M-16 55l-41-57 50-60 8 7-44 53 39 57Z','shade');
-      ring(s,-50,-2,8,'paper');
-      ring(s,-50,-2,3,'solid');
-      line(s,'M22-24 4 41Q51 56 85 35L59-38Z','accent tint energized');
-      line(s,'M-9-66q13-25 34-4l34 32-37 16Z','paper');
-      oval(s,40,-30,23,9,'shade');
-      ring(s,38,-27,9,'paper');
-      for(let i=-1;i<=1;i++)line(s,'M'+(42+i*10)+'-9l'+(6+i*13)+' 30','accent energized');
+      // Counterbalanced lamp, with the reflector and light sharing the same axis.
+      oval(s,-27,67,48,11,'shade');
+      line(s,'M-75 60v7a48 11 0 0 0 96 0v-7','paper');
+      oval(s,-27,60,48,11,'paper');
+      oval(s,1,60,7,3,'solid');
+      line(s,'M-44 59v-14h14v14q-7 4-14 0Z','shade');
+      line(s,'M-42 48-76-5l11-6 34 52Z','paper');
+      line(s,'M-74-12-9-67l7 9-65 55Z','paper');
+      line(s,'M-61-10-12-52M-60-1-36 37','fine');
+      for(const [x,y] of [[-37,45],[-70,-7],[-6,-62]]){
+        ring(s,x,y,9,'paper');
+        ring(s,x,y,3,'solid');
+      }
+      line(s,'M3-62h17','heavy');
+      const head=svgEl('g',{transform:'translate(25 -58) rotate(-23)'});
+      s.append(head);
+      line(head,'M-31 31-48 109Q0 125 48 109L31 31Z','accent tint energized');
+      line(head,'M-10-11v-10q10-6 20 0v10','shade');
+      line(head,'M-34 31-18-5Q-14-15 0-15T18-5L34 31Z','paper');
+      line(head,'M-19-2Q0-8 19-2M-10 2l-5 15M-3 1l-2 15','fine');
+      oval(head,0,31,34,10,'paper');
+      oval(head,0,31,29,6,'shade');
+      ring(head,0,34,10,'paper');
+      ring(head,0,34,10,'accent tint energized');
+      line(head,'M-15 48l-8 17M0 53v22M15 48l8 17','accent heavy energized');
     }
   }
   function loadFigure(kind) {
     const s=plateSvg('load',240,200);
     pins(s,[[14,14],[226,14],[14,186],[226,186]]);
-    const offset={heater:110,appliance:101,monitor:102,bulb:104};
-    appliance(part(s,120,offset[kind]??100,kind==='bulb'?1.16:1.08),kind);
+    const offset={heater:110,appliance:101,monitor:102,bulb:99};
+    appliance(part(s,120,offset[kind]??100,kind==='bulb'?1.1:1.08),kind);
     return s;
   }
 
@@ -1163,39 +1178,31 @@
 
   function energyAtlas(it=false) {
     const s=drawing('energy');
-    // Same four loads and priority order as the initial example in the lab.
+    // Match the initial dynamic lighting example.
     symbol(s,'gauge',46,110,66,true);
     label(s,131,127,it?'LIMITE':'LIMIT','code');
     label(s,131,171,'3000 W','title');
-    const x=332, scale=0.135;
-    label(s,x,107,'1850 W','name');
-    label(s,x+3650*scale,107,'3650 W','name','end');
-    panel(s,x,127,3650*scale,34,'shade');
-    panel(s,x,127,1850*scale,34,'accent tint');
-    for(let i=0;i<12;i++){
-      line(s,'M'+(x+10+i*20)+' 160l13-32','accent fine');
-    }
-    line(s,'M737 116v57','heavy');
-    label(s,x,192,it?'Dopo il distacco':'After shedding','sub');
-    label(s,x+3650*scale,192,it?'Richiesta':'Demand','sub','end');
+    const x=332, scale=0.15;
+    label(s,x,107,'3000 W','name');
+    label(s,x+3300*scale,107,'3300 W','name','end');
+    panel(s,x,127,3300*scale,34,'shade');
+    panel(s,x+3000*scale,127,300*scale,34,'accent tint');
+    for(let i=0;i<4;i++)line(s,'M'+(x+452+i*10)+' 160l10-32','accent fine');
+    line(s,'M782 116v57','heavy');
+    label(s,x,192,it?'Dopo la regolazione':'After dimming','sub');
+    label(s,x+3300*scale,192,it?'Richiesta':'Demand','sub','end');
     line(s,'M435 208V242M120 242H760','fine');
     const loads=[
-      ['heater',it?'Riscaldatore':'Heater','0 W'],
+      ['heater',it?'Riscaldatore':'Heater','200 W'],
       ['appliance',it?'Elettrodomestico':'Appliance','1200 W'],
       ['monitor','Computer','450 W'],
-      ['bulb',it?'Luci':'Lighting','200 W']
+      ['bulb',it?'Luci':'Lighting','1150 W']
     ];
     loads.forEach(([icon,title,watts],i)=>{
       const x=[120,333,546,760][i];
-      ring(s,x,242,5,i?'solid accent':'solid');
-      if(i) line(s,'M'+x+' 249v58','accent');
-      else {
-        line(s,'M120 247v13m0 29v18M120 289l-20-24');
-        ring(s,120,260,3,'solid');
-        ring(s,120,289,3,'solid');
-      }
+      ring(s,x,242,5,'solid accent');
+      line(s,'M'+x+' 249v45','accent');
       const device=part(s,x,354,.69);
-      if(!i)device.setAttribute('class','is-off');
       appliance(device,icon);
       label(s,x,428,title,'sub','middle');
       label(s,x,465,watts,'name','middle');
