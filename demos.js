@@ -673,7 +673,7 @@ function industry(stage,{lang}){
   box.className='plant-demo';
   const types=[['motor',T('Motor','Motore')],['sensor',T('Sensor','Sensore')],['valve',T('Valve','Valvola')],
     ['washer',T('Washer','Lavatrice')],['belt',T('Conveyor','Nastro')]];
-  const limit=8, windowSize=16, minutes=5, serviceMetres=2500000;
+  const limit=8, windowSize=16, minutes=5, serviceMetres=1600;
   const defaultLine=['M1','N1','S1','V1','W1'];
   // The two motors, sensor and valve follow the simulated cycle.
   const sequence=['1100','1110','1010','1011','1001','0001','0000','1000'];
@@ -690,9 +690,9 @@ function industry(stage,{lang}){
   const km=metres=>dec(metres/1000,2)+' km';
   const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
   const alarmNames={fault:T('Fault','Guasto'),leak:T('Water leak','Perdita d’acqua'),lost:T('Signal lost','Segnale perso'),
-    worn:T('Roller wear','Usura rullo'),due:T('Roller inspection due','Controllo rullo')};
+    worn:T('Worn roller','Rullo usurato'),critical:T('Critical wear','Usura critica'),broken:T('Broken roller','Rullo rotto')};
   const resolved={fault:T('Fault cleared','Guasto risolto'),leak:T('Leak fixed','Perdita riparata'),
-    lost:T('Signal restored','Segnale ripristinato'),worn:T('Roller replaced','Rullo sostituito'),due:T('Roller serviced','Controllo rullo completato')};
+    lost:T('Signal restored','Segnale ripristinato'),worn:T('Roller replaced','Rullo sostituito')};
   let items,serial,selected,mode,timer,events,history,alarms;
   const faultInterval=6, leakInterval=12, firstLeak=3;
   let faultCountdown, faultCursor, leakCountdown, leakCursor;
@@ -700,13 +700,16 @@ function industry(stage,{lang}){
   // One signal per source, in the order of the machines on the plan.
   const connected=()=>new Set(items.map(m=>nodes[m.node]).filter(Boolean));
   const title=m=>m.name||types[m.type][1]+' '+m.key;
-  const signal=n=>n.lost?null:n.on&&!n.fault;
-  const value=n=>n.lost?T('No data','Dati assenti'):n.fault?alarmNames.fault:n.on?'ON':'OFF';
+  const signal=n=>n.lost?null:n.on&&!n.fault&&!n.broken;
+  const rollerState=()=>belt.broken?'broken':belt.critical?'critical':belt.worn?'worn':null;
+  const speed=()=>!signal(belt)?0:belt.critical?8:belt.worn?15:belt.rate;
+  const rollerLabel=()=>belt.broken?T('Broken','Rotto'):belt.critical?T('Critical','Critico'):T('Worn','Usurato');
+  const value=n=>n.lost?T('No data','Dati assenti'):n.fault?alarmNames.fault:n.broken?rollerLabel():n.on?'ON':'OFF';
   const elapsed=()=>history.length*minutes;
   const openAlarms=()=>alarms.filter(a=>a.end===null);
   const flow=n=>(n.on&&!n.fault?n.rate:0)+(n.leak?6:0);
   const water=()=>washers.reduce((sum,n)=>sum+n.litres,0);
-  function setAlarm(n,key,enabled){
+  function setAlarm(n,key,enabled,log=true){
     if(n[key]===enabled)return;
     n[key]=enabled;
     if(enabled)alarms.push({n,key,start:elapsed(),end:null,baseline:n.wasted});
@@ -715,7 +718,22 @@ function industry(stage,{lang}){
       entry.end=elapsed();
       if(key==='leak')entry.litres=n.wasted-entry.baseline;
     }
-    record(enabled?alarmNames[key]:resolved[key],n);
+    if(log)record(enabled?alarmNames[key]:resolved[key],n);
+  }
+  function changeRoller(next){
+    const previous=rollerState();
+    if(previous)setAlarm(belt,previous,false,false);
+    if(next){
+      setAlarm(belt,next,true);
+      if(next==='broken'){
+        selected=items.find(m=>nodes[m.node]===belt)?.key;
+        announce(T('Replace the roller to restart.','Sostituisci il rullo per ripartire.'));
+      }
+    }else{
+      belt.metres=0;
+      record(resolved.worn,belt);
+    }
+    belt.stageMetres=0;
   }
   function toggleAlarm(key){
     const n=nodes[current()?.node];if(!n)return;
@@ -728,13 +746,13 @@ function industry(stage,{lang}){
   function readDevice(n){
     if(n.lost)return value(n);
     if(n.type===3)return flow(n)+' L/min · '+n.litres+' L';
-    if(n.type===4)return (signal(n)?n.rate:0)+' m/min · '+km(belt.shiftMetres);
+    if(n.type===4)return speed()+' m/min · '+km(belt.shiftMetres);
     return n.fault?value(n):deviceStates[n.type][Number(n.on)];
   }
   // One sample integrates five minutes. Missing measurements stay null, never zero.
   function integrate(){
     const linked=connected();
-    const sample={water:0,leaks:0,travel:0};
+    const sample={water:0,leaks:0,travel:0,missed:0};
     for(const n of nodes){
       if(!linked.has(n)){n.history=[];continue;}
       n.sampled=true;
@@ -742,9 +760,13 @@ function industry(stage,{lang}){
       if(n.history.length>=windowSize)n.history.shift();
       if(signal(n))n.runningMinutes+=minutes;
       if(n===belt){
-        sample.travel=n.lost?null:signal(n)?n.rate*minutes:0;
-        n.metres+=sample.travel??0;
-        n.shiftMetres+=sample.travel??0;
+        if(n.lost){sample.travel=null;continue;}
+        sample.travel=speed()*minutes;
+        sample.missed=n.on?n.rate*minutes-sample.travel:0;
+        n.metres+=sample.travel;
+        n.stageMetres+=sample.travel;
+        n.shiftMetres+=sample.travel;
+        n.missed+=sample.missed;
       }else if(n.type===3){
         if(n.lost){sample.water=null;continue;}
         const amount=flow(n)*minutes,wasted=n.leak?6*minutes:0;
@@ -754,7 +776,12 @@ function industry(stage,{lang}){
       }
     }
     history.push(sample);
-    if(linked.has(belt)&&!belt.lost&&belt.metres>=serviceMetres)setAlarm(belt,'due',true);
+    // Accelerated wear: four running intervals at each reduced speed.
+    if(sample.travel>0){
+      if(belt.critical&&belt.stageMetres>=160)changeRoller('broken');
+      else if(belt.worn&&belt.stageMetres>=300)changeRoller('critical');
+      else if(!rollerState()&&belt.metres>=serviceMetres)changeRoller('worn');
+    }
   }
 
   const binding=m=>nodes[m.node]?.id||T('Unbound','Non associato');
@@ -855,9 +882,8 @@ function industry(stage,{lang}){
   const fault=button('','',()=>toggleAlarm('fault'));
   const leak=button('','',()=>toggleAlarm('leak'));
   const wear=button('','',()=>{
-    if(!belt.worn&&!belt.due){toggleAlarm('worn');return;}
-    belt.metres=0;
-    setAlarm(belt,'worn',false);setAlarm(belt,'due',false);
+    if(!rollerState()){changeRoller('worn');announce(alarmNames.worn);render();return;}
+    changeRoller(null);
     announce(T('Roller replaced. Shift distance retained.','Rullo sostituito. Il percorso del turno resta registrato.'));
     render();
   });
@@ -879,8 +905,8 @@ function industry(stage,{lang}){
   function showDevice(m,n){
     tag.textContent=n?.id||'—';
     deviceTitle.textContent=m?title(m):T('Empty line','Linea vuota');
-    status.textContent=n?value(n):T('Unbound','Non associato');
-    status.setAttribute('data-alert',String(Boolean(n&&(n.fault||n.lost))));
+    status.textContent=n===belt&&rollerState()&&!n.lost&&!n.fault?rollerLabel():n?value(n):T('Unbound','Non associato');
+    status.setAttribute('data-alert',String(Boolean(n&&(n.fault||n.lost||(n===belt&&rollerState())))));
     metrics.replaceChildren();
     scenarios.hidden=!n;
     if(!n){
@@ -888,9 +914,9 @@ function industry(stage,{lang}){
       return;
     }
     if(n===belt){
-      metric(T('Speed','Velocità'),n.lost?'—':(signal(n)?n.rate:0)+' m/min');
+      metric(T('Speed','Velocità'),n.lost?'—':speed()+' m/min');
       metric(T('Shift travel','Percorso turno'),km(n.shiftMetres));
-      metric(T('Roller / limit (km)','Rullo / soglia (km)'),dec(n.metres/1000,2)+' / '+serviceMetres/1000);
+      metric(T('Lost travel','Metri persi'),n.missed+' m');
     }else if(n.type===3){
       metric(T('Flow','Portata'),n.lost?'—':flow(n)+' L/min');
       metric(T('Water used','Acqua usata'),n.litres+' L');
@@ -900,14 +926,14 @@ function industry(stage,{lang}){
       metric([T('Running','In marcia'),T('Presence','Presenza'),T('Open time','Tempo di apertura')][n.type],n.runningMinutes+' min');
       metric(T('Faults this shift','Guasti nel turno'),String(alarms.filter(a=>a.n===n&&a.key==='fault').length));
     }
-    fault.disabled=leak.disabled=n.lost;
+    fault.disabled=n.lost||Boolean(n.broken);leak.disabled=n.lost;
     fault.textContent=n.fault?T('Clear fault','Risolvi guasto'):T('Simulate fault','Simula guasto');
     loss.textContent=n.lost?T('Restore signal','Ripristina segnale'):T('Lose signal','Interrompi segnale');
     leak.hidden=n.type!==3;
     leak.textContent=n.leak?T('Fix leak','Ripara perdita'):T('Simulate leak','Simula perdita');
     wear.hidden=n!==belt;wear.disabled=belt.lost;
-    wear.textContent=belt.worn||belt.due?T('Replace roller','Sostituisci rullo'):T('Simulate wear','Simula usura');
-    for(const [b,active] of [[fault,n.fault],[loss,n.lost],[leak,n.leak],[wear,belt.worn||belt.due]]){
+    wear.textContent=rollerState()?T('Replace roller','Sostituisci rullo'):T('Simulate wear','Simula usura');
+    for(const [b,active] of [[fault,n.fault],[loss,n.lost],[leak,n.leak],[wear,Boolean(rollerState())]]){
       b.classList.toggle('resolve',active);
     }
   }
@@ -921,6 +947,7 @@ function industry(stage,{lang}){
       stop();
       if(n.lost)setAlarm(n,'lost',false);
       else if(n.fault)setAlarm(n,'fault',false);
+      else if(n.broken){selected=items.find(m=>m.node===i).key;render();announce(T('Replace the roller to restart.','Sostituisci il rullo per ripartire.'));return;}
       else{
         n.on=!n.on;
         record(T('Signal ','Segnale ')+value(n),n);
@@ -958,7 +985,7 @@ function industry(stage,{lang}){
     leakCountdown=firstLeak;leakCursor=0;
     for(const a of pending){a.start=0;a.baseline=0;}
     for(const n of nodes){n.history=[];n.litres=0;n.wasted=0;n.runningMinutes=0;n.sampled=false;}
-    belt.shiftMetres=0;
+    belt.shiftMetres=0;belt.missed=0;
     record(T('New shift','Nuovo turno'));
     setMode('live');watch.focus?.();
   });
@@ -983,9 +1010,9 @@ function industry(stage,{lang}){
     const gaps=history.filter(h=>h.travel===null||h.water===null).length;
     if(belt.sampled||linked.has(belt))chart(T('Conveyor · N1','Nastro · N1'),km(belt.shiftMetres),[
       [T('Roller odometer','Contachilometri rullo'),km(belt.metres)],
-      [T('Inspection interval','Soglia di controllo'),km(serviceMetres)],
+      [T('Lost travel','Metri persi'),belt.missed+' m'],
       [T('Running time','Tempo in marcia'),belt.runningMinutes+' min']
-    ],recent.map(h=>h.travel===null?null:[h.travel,0]),belt.rate*minutes,'m');
+    ],recent.map(h=>h.travel===null?null:[h.travel+h.missed,h.missed]),belt.rate*minutes,'m');
     const label=used.length===1?signalName(used[0]):T('Washers · W1 / W2','Lavatrici · W1 / W2');
     if(used.length)chart(label,water()+' L',[
       ...used.map(n=>[n.id,n.litres+' L']),
@@ -994,8 +1021,8 @@ function industry(stage,{lang}){
     charts.hidden=!charts.children.length;
     renderIncidents(0);
     reportNote.textContent=T('Shift duration','Durata turno')+' · '+clock(elapsed())+' (hh:mm). '+
-      (charts.hidden?'':T('Bars show the last 16 five-minute intervals. Orange marks leaked water.',
-        'Le barre mostrano gli ultimi 16 intervalli di 5 minuti. L’arancione indica l’acqua dispersa.'))+
+      (charts.hidden?'':T('Bars show the last 16 five-minute intervals. Orange shows lost travel and leaked water.',
+        'Le barre mostrano gli ultimi 16 intervalli di 5 minuti. In arancione i metri persi e i litri dispersi.'))+
       (gaps?T(' Partial totals. Missing intervals ',' Totali parziali. Intervalli senza dati ')+gaps+'.':'');
   }
   function renderIncidents(index){
@@ -1040,8 +1067,8 @@ function industry(stage,{lang}){
     selected=items[0].key;
     history=[];alarms=[];events=[];
     nodes.forEach((n,i)=>Object.assign(n,{on:i===4||i===5||sequence[0][i]==='1',history:[],
-      litres:0,wasted:0,runningMinutes:0,sampled:false,fault:false,lost:false,worn:false,leak:false,due:false}));
-    belt.metres=2498000;belt.shiftMetres=0;
+      litres:0,wasted:0,runningMinutes:0,sampled:false,fault:false,lost:false,worn:false,leak:false,critical:false,broken:false}));
+    belt.metres=0;belt.stageMetres=0;belt.shiftMetres=0;belt.missed=0;
     // A replayable sample shift includes a repaired leak and a stopped roller.
     for(let j=0;j<windowSize;j++){
       if(j===3||j===6)setAlarm(washers[0],'leak',j===3);
@@ -1092,12 +1119,12 @@ function industry(stage,{lang}){
   }
   function simulateBreakdown(){
     const line=[...connected()];
-    if(!line.length||line.some(n=>n.fault||n.leak))return;
+    if(!line.length||line.some(n=>n.fault||n.leak||n.broken))return;
     if(--faultCountdown>0)return;
     for(let offset=0;offset<line.length;offset++){
       const index=(faultCursor+offset)%line.length;
       const n=line[index];
-      if(n.lost)continue;
+      if(n.lost||(n===belt&&rollerState()))continue;
       faultCursor=index+1;
       faultCountdown=faultInterval;
       setAlarm(n,'fault',true);
@@ -1171,8 +1198,13 @@ function industry(stage,{lang}){
       m.position.textContent=slot(i)+'   /   '+(n?.id||'—');
       m.caption.textContent=title(m);
       m.rate.textContent=n?readDevice(n):'—';
-      m.state.textContent=!n?T('Unbound','Non associato'):n.lost||n.fault?value(n):active?'RUN':'STOP';
-      const diagram=[active,n?.fault,n?.lost,n?.worn,n?.leak,n?.due].join('/');
+      m.state.textContent=!n?T('Unbound','Non associato'):n.lost||n.fault||n.broken?value(n):active?'RUN':'STOP';
+      if(n===belt){
+        const factor=active?n.rate/speed():1;
+        b.style.setProperty('--belt-time',1.6*factor+'s');
+        b.style.setProperty('--turn-time',2*factor+'s');
+      }
+      const diagram=[active,n?.fault,n?.lost,n?.worn,n?.leak,n?.critical,n?.broken].join('/');
       if(m.diagram!==diagram){
         m.diagram=diagram;
         if(art)m.picture.replaceChildren(art.machineFigure(types[m.type][0],active,n));

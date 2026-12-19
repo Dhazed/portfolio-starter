@@ -926,7 +926,7 @@
     const hot=running?'accent heavy':'guide dash';
     const g=part(s,120,94,1,9);
     if(kind==='washer')washerDrawing(g,running,device.leak&&!device.lost);
-    else if(kind==='belt')conveyorDrawing(g,running,device.worn&&!device.lost);
+    else if(kind==='belt')conveyorDrawing(g,running,(device.worn||device.critical||device.broken)&&!device.lost);
     else if(kind==='motor')motorDrawing(g,running);
     else if(kind==='sensor'){
       block(g,-85,41,131,18,44);
@@ -959,7 +959,7 @@
     }
     line(s,'M39 186H201','guide');
     if(running)line(s,'M87 186h66m-8-6 8 6-8 6','accent heavy');
-    if(device.fault||device.lost||device.worn||device.leak||device.due){
+    if(device.fault||device.lost||device.worn||device.leak||device.critical||device.broken){
       line(s,'M190 36l14-25 14 25Z','paper accent');
       line(s,'M204 20v7m0 4v.1','accent heavy');
     }

@@ -427,8 +427,8 @@
 .plant-incidents .open { color:var(--signal); }
 .plant-incidents strong { font-weight:500; }
 @media(prefers-reduced-motion:no-preference) {
-  .cycling .spindle { transform-origin:0 0; animation:plant-turn 2s linear infinite; }
-  .cycling .plant-produce { animation:plant-belt 1.6s linear infinite; }
+  .cycling .spindle { transform-origin:0 0; animation:plant-turn var(--turn-time,2s) linear infinite; }
+  .cycling .plant-produce { animation:plant-belt var(--belt-time,1.6s) linear infinite; }
   @keyframes plant-belt { to { transform:translateX(55px); } }
   .cycling .jets,.cycling .feed { stroke-dasharray:6 5; animation:plant-flow .65s linear infinite; }
   .cycling .beam { animation:plant-scan 1.5s ease-in-out infinite alternate; }
