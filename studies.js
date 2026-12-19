@@ -782,9 +782,8 @@
   function loadFigure(kind) {
     const s=plateSvg('load',240,200);
     pins(s,[[14,14],[226,14],[14,186],[226,186]]);
-    appliance(part(s,120,98),kind);
-    line(s,'M38 186H202','guide');
-    line(s,'M38 186H202','accent heavy load-level');
+    const offset={heater:110,appliance:101,monitor:102,bulb:104};
+    appliance(part(s,120,offset[kind]??100,kind==='bulb'?1.16:1.08),kind);
     return s;
   }
 

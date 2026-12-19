@@ -39,19 +39,16 @@ meter.setAttribute('aria-hidden','true');
 panel.append(meter);
 const consoleBox=node('div');consoleBox.className='energy-console';
 const limitBox=node('div');limitBox.className='energy-limit';
-const limitHead=node('div');limitHead.className='energy-limit-head';
 const limitTitle=node('span');limitTitle.className='energy-field-label';
 addGlyph(limitTitle,'gauge');
-limitTitle.append(node('span',say('Power limit','Limite di potenza')));
-const limitOutput=node('output','3000 W');
-limitHead.append(limitTitle,limitOutput);
+limitTitle.append(node('span',say('Adjust limit','Regola il limite')));
 const limitInput=node('input');
 limitInput.setAttribute('type','range');
 limitInput.min='1000';limitInput.max='4500';limitInput.step='100';limitInput.value='3000';
-limitInput.setAttribute('aria-label',say('Power limit','Limite di potenza'));
+limitInput.setAttribute('aria-label',say('Adjust limit','Regola il limite'));
 const scale=node('div');scale.className='energy-scale';
 scale.append(node('span',limitInput.min+' W'),node('span',limitInput.max+' W'));
-limitBox.append(limitHead,limitInput,scale);
+limitBox.append(limitTitle,limitInput,scale);
 const mode=node('select');
 mode.id='energy-response';
 mode.className='energy-mode-select';
@@ -69,7 +66,6 @@ const chart=node('div');chart.className='priority-chart';chart.setAttribute('ari
 const priorityRow=node('div');priorityRow.className='energy-priority-row';
 priorityRow.append(node('p',say('Priority','Priorità')),chart);
 panel.append(consoleBox,priorityRow);
-const limit={input:limitInput,output:limitOutput};
 const loadGrid=node('div');loadGrid.className='energy-load-grid';panel.append(loadGrid);
 const controls=loads.map((load,i)=>{
   const device=node('div');device.className='energy-device';loadGrid.append(device);
@@ -106,7 +102,7 @@ function paint(c){
   ctx.clearRect(0,0,w,h);
   ctx.beginPath();
   ctx.lineWidth=1.25;
-  ctx.strokeStyle=c.delivered>0?'#a43516':'#171717';
+  ctx.strokeStyle=c.delivered>0?'#45433d':'#77746b';
   for(let i=0;i<SPARK;i++){
     const value=c.filled||i<c.head?c.buf[c.filled?(c.head+i)%SPARK:i]:0;
     const x=1+(i/(SPARK-1))*(w-2);
@@ -151,8 +147,8 @@ function update(){
   note.textContent=mode.value==='dim'
     ?say('Lighting power drops on its own when that is enough to stay within the limit.','La potenza delle luci si abbassa da sola, quando basta a restare entro il limite.')
     :say('The least important load disconnects first, until demand is back within the limit.','Si scollega prima il carico meno importante, finché la richiesta rientra nel limite.');
-  const cap=Number(limit.input.value);
-  limit.output.textContent=cap+' W';
+  const cap=Number(limitInput.value);
+  limitInput.setAttribute('aria-valuetext',cap+' W');
   const demand=controls.map(c=>Number(c.input.value));
   controls.forEach((c,i)=>c.output.textContent=demand[i]+' W');
   const total=demand.reduce((a,b)=>a+b,0);
@@ -175,7 +171,6 @@ function update(){
     c.device.classList.toggle('is-off',state==='off');
     c.device.classList.toggle('is-dim',state==='dim');
     c.device.classList.toggle('no-load',demand[i]===0);
-    c.device.style.setProperty('--level',c.delivered/Number(c.input.max));
     c.status.textContent=statusLine(state,c.delivered);
   });
   priorities();
@@ -195,10 +190,10 @@ function update(){
     controls.forEach(c=>{c.buf.fill(trace(c,c.delivered));c.filled=true;c.head=0;paint(c);});
   }
 }
-limit.input.addEventListener('input',update);
+limitInput.addEventListener('input',update);
 mode.addEventListener('change',update);
 controls.forEach(c=>{c.input.addEventListener('input',update);c.priority.addEventListener('change',update);});
-reset.addEventListener('click',()=>{limit.input.value='3000';mode.value='dim';controls.forEach((c,i)=>{c.input.value=String(loads[i][2]);c.priority.value=String(importance[i]);});update();});
+reset.addEventListener('click',()=>{limitInput.value='3000';mode.value='dim';controls.forEach((c,i)=>{c.input.value=String(loads[i][2]);c.priority.value=String(importance[i]);});update();});
 update();
 if(typeof root.requestAnimationFrame==='function'){
   controls.forEach(c=>{c.buf.fill(trace(c,c.delivered));c.filled=true;c.head=0;paint(c);});
