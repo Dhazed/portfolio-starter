@@ -359,7 +359,50 @@ function renderDemo(project, parent) {
   section.setAttribute('aria-label', t('case.demo'));
   const inner = el('div', 'shell');
   const stage = el('div', 'demo-stage');
-  inner.append(el('h2', '', t('case.demo')), stage);
+  const heading = el('div', 'demo-heading');
+  heading.append(el('h2', '', t('case.demo')));
+  inner.append(heading, stage);
+  if (['energy','industry'].includes(project.id)) {
+    section.classList.add('demo-console');
+    const open = el('button', 'demo-expand', lang === 'it' ? 'Schermo intero' : 'Full screen');
+    const dialog = el('dialog', 'demo-screen');
+    const bar = el('div', 'demo-heading');
+    const close = el('button', 'demo-expand', lang === 'it' ? 'Chiudi' : 'Close');
+    open.type = close.type = 'button';
+    open.setAttribute('aria-haspopup','dialog');
+    dialog.setAttribute('aria-label', project[lang].title);
+    bar.append(el('strong','',project[lang].title),close);
+    dialog.append(bar);
+    heading.append(open);
+    inner.append(dialog);
+
+    // Keep the original controls and running simulation when changing views.
+    function fit(){
+      if (!dialog.open) return;
+      const width = Math.min(1440,bar.clientWidth);
+      stage.style.width = width+'px';
+      const available = dialog.clientHeight-bar.offsetHeight-16;
+      const scale = width < 800 ? 1 : Math.max(.8,Math.min(1,available/stage.offsetHeight));
+      stage.style.zoom = String(scale);
+    }
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
+    open.addEventListener('click',()=>{
+      dialog.append(stage);
+      dialog.showModal();
+      dialog.scrollTop=0;
+      fit();
+      observer?.observe(stage);
+      window.addEventListener('resize',fit);
+    });
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('close',()=>{
+      observer?.disconnect();
+      window.removeEventListener('resize',fit);
+      stage.style.width = stage.style.zoom = '';
+      inner.append(stage);
+      open.focus({preventScroll:true});
+    });
+  }
   section.append(inner);
   parent.append(section);
   mount(stage, {lang: lang, project: project});

@@ -28,7 +28,7 @@ const loads=[['Heater','Riscaldatore',1800,'heater'],['Appliance','Elettrodomest
 const short=[['Heater','Riscaldatore'],['Appliance','Elettrodom.'],['Computer','Computer'],['Lights','Luci']];
 const importance=[4,3,2,1];
 const wobble=[{rate:1.6,amp:.05,phase:.4},{rate:2.4,amp:.07,phase:1.2},{rate:3.1,amp:.055,phase:2.1},{rate:5.2,amp:.1,phase:.7}];
-const panel=node('div');panel.className='energy-demo';panel.append(node('p',say('Simplified educational model using synthetic loads; no real devices connected.','Modello didattico semplificato con carichi sintetici; nessun dispositivo reale collegato.')));
+const panel=node('div');panel.className='energy-demo';panel.append(node('p',say('Simulated loads. No connected appliances.','Carichi simulati. Nessun dispositivo connesso.')));
 function slider(label,min,max,value,step,container=panel,glyph){const row=node('label');row.className='energy-control';const input=node('input');input.setAttribute('type','range');input.min=min;input.max=max;input.step=step;input.value=String(value);const output=node('output',value+' W');const title=node('span');title.className='energy-control-label';if(glyph)addGlyph(title,glyph);title.append(node('span',label));row.append(title,input,output);container.append(row);return {input,output};}
 function option(select,value,label){const opt=node('option',label);opt.value=value;select.append(opt);}
 panel.append(node('h3',say('How do you keep the lights on under a lower power limit?', 'Come tenere accese le luci se la potenza disponibile cala?')));
@@ -88,7 +88,8 @@ const controls=loads.map((load,i)=>{
 });
 const result=node('div');result.className='energy-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');
 const reset=node('button',say('Reset experiment','Ripristina esperimento'));reset.type='button';reset.className='button secondary';
-panel.append(result,reset);stage.append(panel);
+const outcome=node('div');outcome.className='energy-outcome';outcome.append(result,reset);
+panel.append(outcome);stage.append(panel);
 function statusLine(state,watts){
   const shown=Math.round(watts);
   if(state==='off')return say('DISCONNECTED / 0 W','SCOLLEGATO / 0 W');
@@ -682,8 +683,8 @@ function industry(stage,{lang}){
     'Washing and conveying vegetables', 'Lavaggio e trasporto degli ortaggi');
   box.className='plant-demo';
   box.append(E('p','demo-disclaimer',T(
-    'DVCI was used in a vegetable packing plant. This example starts 80 minutes into a simulated shift. Each step represents five minutes. All readings and limits are illustrative.',
-    'La linea si ispira a un impianto di imbustamento degli ortaggi in cui è stato usato DVCI. La demo include 80 minuti di esempio. Ogni passo simula 5 minuti. Dati e soglie sono illustrativi.')));
+    'Simulated shift in a vegetable packing plant. Each step covers 5 minutes.',
+    'Turno simulato in un impianto di imbustamento degli ortaggi. Ogni passo vale 5 minuti.')));
   const types=[['motor',T('Motor','Motore')],['sensor',T('Sensor','Sensore')],['valve',T('Valve','Valvola')],
     ['washer',T('Washer','Lavatrice')],['belt',T('Conveyor','Nastro')]];
   const limit=8, windowSize=16, minutes=5, serviceMetres=2500000;

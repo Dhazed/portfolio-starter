@@ -496,3 +496,67 @@
   .plant-meter { font-size:.73rem; }
 }
 
+
+/* Load controller and production line */
+.demo-heading,.energy-outcome { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.demo-console .demo-heading h2 { margin:0; font-size:clamp(1rem,2vw,1.4rem); }
+.demo-expand { flex:none; border:1px solid; padding:.55rem .85rem; min-height:42px; font:500 .9rem var(--display); }
+.demo-expand:hover,.demo-expand:focus-visible { background:var(--ink); color:var(--paper); }
+.demo-screen {
+  position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none;
+  margin:0; padding:0 .75rem; border:0; color:var(--ink); background:var(--paper);
+  overflow:auto; overscroll-behavior:contain;
+}
+html:has(.demo-screen[open]) { overflow:hidden; }
+.demo-screen .demo-heading { position:sticky; top:0; z-index:5; background:var(--paper); padding:.3rem 0; max-width:1440px; margin:auto; }
+.demo-screen .demo-stage { margin:0 auto; }
+.demo-screen .demo-stage > :is(.plant-demo,.energy-demo) { border:none; padding:0; }
+.demo-console .demo-stage :is(.plant-demo,.energy-demo) { gap:.6rem; }
+.demo-console .demo-stage :is(.experiment-question,.energy-demo>h3) { max-width:none; font-size:1.28rem; margin:0; }
+.demo-console .lab-readout { padding-block:.5rem; }
+.demo-console .lab-readout strong { font-size:clamp(1rem,1.8vw,1.5rem); }
+.demo-console .energy-result { flex:1; display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem; padding:.65rem .8rem; }
+.demo-console .energy-result h3 { font:500 1.15rem var(--display); margin:0; }
+.demo-console .energy-result p { font-size:.88rem; margin:0; }
+.demo-console .energy-device { gap:.35rem; padding:.65rem; }
+.demo-console .energy-device .study-load { max-height:clamp(5rem,13vh,9rem); }
+.demo-console .energy-device .energy-control { grid-template-columns:minmax(0,1fr) auto; gap:.2rem; }
+.demo-console .energy-control input { min-width:0; }
+.demo-console .energy-priority-row { padding-top:.45rem; }
+.demo-console .energy-console { gap:.55rem 1.5rem; }
+.demo-console :is(.energy-limit,.energy-manage) { gap:.35rem; }
+.demo-console .energy-demo > p:first-child,.demo-console .plant-demo .demo-disclaimer { font-size:.82rem; margin:0; }
+.demo-console .plant-inspector { padding:.75rem; }
+.demo-console .plant-device { gap:.55rem; }
+.demo-console .plant-recent h4 { margin:0 0 .45rem; }
+.demo-console .plant-journal li { padding:.3rem 0; }
+.demo-console .plant-demo .with-signals .plant-canvas { max-height:none; }
+.demo-console .plant-demo .with-signals .plant-canvas .study-machine { max-height:clamp(3.8rem,9vh,6.5rem); }
+.demo-console .plant-demo .with-signals .plant-node { padding:.3rem; gap:.12rem; }
+.demo-console .plant-scope { padding:.65rem; }
+@media(min-width:900px) {
+  .demo-console .demo-stage > :is(.plant-demo,.energy-demo) { padding:.85rem; }
+  .demo-console .energy-load-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .demo-console .energy-device .energy-control-label .theme-icon { display:none; }
+  .demo-console .energy-control input { min-height:32px; }
+  .demo-console .energy-load-grid .load-spark { height:20px; }
+  .demo-console .demo-screen .demo-stage > :is(.plant-demo,.energy-demo) { padding:0; }
+}
+@media(max-width:899px) {
+  .demo-console .energy-outcome { display:grid; }
+  .demo-console .energy-load-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .demo-console .energy-device .energy-control-label .theme-icon { display:none; }
+  .demo-console .energy-device .energy-control { font-size:.82rem; }
+  .demo-console .energy-device .energy-control output { min-width:0; font-size:.75rem; }
+}
+@media(max-width:540px) {
+  .demo-console .demo-stage > :is(.plant-demo,.energy-demo) { padding:.55rem; }
+  .demo-console .demo-heading h2 { letter-spacing:0; }
+  .demo-console .energy-device { padding:.4rem; }
+  .demo-console .energy-device .energy-control { grid-template-columns:1fr; }
+  .demo-console .energy-device .energy-control output { grid-area:2/1; }
+  .demo-console .energy-device .energy-control input { grid-area:3/1; }
+  .demo-console .energy-priority { flex-wrap:wrap; }
+  .demo-console .energy-device-status { font-size:.7rem; }
+  .demo-console .energy-limit-head { gap:.5rem; flex-wrap:wrap; }
+}
