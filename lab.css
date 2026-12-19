@@ -1,5 +1,8 @@
 /* Controls shared by the interactive studies. */
 .demo { border-bottom:1px solid var(--grid); padding-block:clamp(2rem,4vw,4rem); }
+/* A direct link focuses the full-width section. Mark only its heading. */
+#project-demo:focus-visible { outline:none; }
+#project-demo:focus-visible .demo-heading h2 { box-shadow:-.4rem 0 var(--paper), -.6rem 0 currentColor; }
 .demo h2 { font:500 .84rem var(--mono); letter-spacing:.08em; color:#983414; text-transform:uppercase; }
 .demo-stage { margin-top:1rem; }
 .experiment, .plant-demo, .energy-demo { display:grid; gap:1.35rem; min-width:0; grid-template-columns:minmax(0,1fr); }
