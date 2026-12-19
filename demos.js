@@ -95,14 +95,19 @@ function statusLine(state,watts){
 }
 function paint(c){
   const ctx=c.ctx;if(!ctx)return;
-  const dpr=Math.min(root.devicePixelRatio||1,2);
-  const w=160,h=28,bw=Math.round(w*dpr),bh=Math.round(h*dpr);
-  if(c.spark.width!==bw||c.spark.height!==bh){c.spark.width=bw;c.spark.height=bh;}
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=c.spark.clientWidth,h=c.spark.clientHeight;
+  if(!w||!h)return;
+  const dpr=root.devicePixelRatio||1;
+  const bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+  if(c.spark.width!==bw)c.spark.width=bw;
+  if(c.spark.height!==bh)c.spark.height=bh;
+  ctx.setTransform(bw/w,0,0,bh/h,0,0);
   ctx.clearRect(0,0,w,h);
   ctx.beginPath();
-  ctx.lineWidth=1.25;
-  ctx.strokeStyle=c.delivered>0?'#45433d':'#77746b';
+  ctx.lineWidth=1.5;
+  ctx.lineJoin='round';
+  ctx.lineCap='round';
+  ctx.strokeStyle=c.delivered>0?'#171717':'#969182';
   for(let i=0;i<SPARK;i++){
     const value=c.filled||i<c.head?c.buf[c.filled?(c.head+i)%SPARK:i]:0;
     const x=1+(i/(SPARK-1))*(w-2);
