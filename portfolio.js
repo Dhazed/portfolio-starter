@@ -448,7 +448,7 @@
         "label": "ENTERPRISE / TRAVEL",
         "title": "OTO / Travel systems",
         "summary": "A passenger books a single trip. An agency may need to manage flights, transfers and vouchers for that same booking. At OTO I worked on both sides.",
-        "role": "Senior Full Stack Developer",
+        "role": "Senior Full Stack Developer · Team Lead",
         "challenge": "Support customer-facing and agency-facing travel products with different operational needs.",
         "contribution": [
           "My work on Carnival Italia focused on the customer-facing frontend.",
@@ -493,7 +493,7 @@
         "label": "ENTERPRISE / TURISMO",
         "title": "OTO / Sistemi per il turismo",
         "summary": "Per chi prenota, una crociera è un viaggio solo. Per un’agenzia può includere voli, trasferimenti e voucher. In OTO ho lavorato sia ai siti per i viaggiatori sia agli strumenti per le agenzie.",
-        "role": "Senior Full Stack Developer",
+        "role": "Senior Full Stack Developer · Team Lead",
         "challenge": "Supportare prodotti per clienti e agenzie con esigenze operative differenti.",
         "contribution": [
           "Il frontend di Carnival Italia era la parte del mio lavoro rivolta ai viaggiatori.",

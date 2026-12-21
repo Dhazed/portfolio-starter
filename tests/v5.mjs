@@ -47,3 +47,5 @@ assert.ok(home.includes('href="case-leonardo.html"'));
 assert.ok(!read('app.js').includes('role-engagements'));
 for (const role of sandbox.window.PORTFOLIO_DATA.roles) for (const lang of ['en','it']) assert.ok(!('date' in role[lang]));
 for (const p of sandbox.window.PORTFOLIO_DATA.projects) for (const lang of ['en','it']) assert.doesNotMatch(p[lang].role, /\b(?:19|20)\d{2}\b/);
+
+assert.ok(sandbox.window.PORTFOLIO_DATA.projects.find(p => p.id === 'travel').en.role.includes('Team Lead'));
