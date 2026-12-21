@@ -662,20 +662,26 @@ body[data-page="archive"] .editorial-heading h1{font-size:clamp(2.5rem,5vw,4.15r
 @media (min-width:761px) { .featured-work .feature-case:not(:first-child) { grid-column:auto; display:flex; } }
 @media (max-width:520px) { .featured-steps { gap:0 1rem; } .featured-step { font-size:.78rem; min-height:44px; } }
 /* Fade and turn the heading and each card as a coordinated set. */
+#work.featured-paused .featured-progress { transition:none; }
 #work { --featured-direction:1; }
 #work.featured-backward { --featured-direction:-1; }
-#work.featured-exit :is(#featured-title,#featured-intro) { animation:featured-title-out 180ms ease-in both; }
-#work.featured-exit .feature-case { animation:featured-card-out 180ms ease-in both; }
-#work.featured-enter :is(#featured-title,#featured-intro) { animation:featured-title-in 380ms cubic-bezier(.22,1,.36,1) both; }
-#work.featured-enter .feature-case { animation:featured-card-in 380ms cubic-bezier(.22,1,.36,1) both; }
-#work.featured-enter .feature-case:nth-child(2) { animation-delay:50ms; }
-#work.featured-enter .feature-case:nth-child(3) { animation-delay:100ms; }
-@keyframes featured-title-out { from { opacity:1; transform:none; } to { opacity:0; transform:perspective(900px) rotateX(calc(var(--featured-direction) * -12deg)) translateY(-8px); } }
-@keyframes featured-title-in { from { opacity:0; transform:perspective(900px) rotateX(calc(var(--featured-direction) * 12deg)) translateY(8px); } to { opacity:1; transform:none; } }
-@keyframes featured-card-out { from { opacity:1; transform:none; } to { opacity:0; transform:perspective(1100px) rotateY(calc(var(--featured-direction) * -9deg)) translateY(-5px); } }
-@keyframes featured-card-in { from { opacity:0; transform:perspective(1100px) rotateY(calc(var(--featured-direction) * 9deg)) translateY(9px); } to { opacity:1; transform:none; } }
+#work.featured-exit :is(#featured-title,#featured-intro) { animation:featured-title-out 260ms ease-in both; }
+#work.featured-exit .feature-case { animation:featured-card-out 260ms ease-in both; }
+#work.featured-enter :is(#featured-title,#featured-intro) { animation:featured-title-in 520ms cubic-bezier(.22,1,.36,1) both; }
+#work.featured-enter .feature-case { animation:featured-card-in 520ms cubic-bezier(.22,1,.36,1) both; }
+#work.featured-enter .feature-case:nth-child(2) { animation-delay:60ms; }
+#work.featured-enter .feature-case:nth-child(3) { animation-delay:120ms; }
+@keyframes featured-title-out { from { opacity:1; transform:none; } to { opacity:0; transform:perspective(900px) rotateX(calc(var(--featured-direction) * -16deg)) translateY(-12px); } }
+@keyframes featured-title-in { from { opacity:0; transform:perspective(900px) rotateX(calc(var(--featured-direction) * 16deg)) translateY(12px); } to { opacity:1; transform:none; } }
+@keyframes featured-card-out { from { opacity:1; transform:none; } to { opacity:0; transform:perspective(1100px) rotateY(calc(var(--featured-direction) * -14deg)) translateY(-8px); } }
+@keyframes featured-card-in { from { opacity:0; transform:perspective(1100px) rotateY(calc(var(--featured-direction) * 14deg)) translateY(12px); } to { opacity:1; transform:none; } }
+/* Reduced motion keeps a gentle opacity-only crossfade; no spatial movement.
+   Override the generic animation:none !important reset in styles.css for these
+   specific elements only. The JS still uses the same transition phases. */
+@keyframes featured-fade-out { from { opacity:1; } to { opacity:0; } }
+@keyframes featured-fade-in { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion:reduce) {
   .featured-progress { transition:none; }
-  #work.featured-exit :is(#featured-title,#featured-intro,.feature-case),
-  #work.featured-enter :is(#featured-title,#featured-intro,.feature-case) { animation:none; }
+  #work.featured-exit :is(#featured-title,#featured-intro,.feature-case) { animation:featured-fade-out 260ms linear both !important; }
+  #work.featured-enter :is(#featured-title,#featured-intro,.feature-case) { animation:featured-fade-in 520ms linear both !important; }
 }

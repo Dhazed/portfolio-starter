@@ -188,8 +188,8 @@ const featuredGroups = copy.featuredGroups;
 const featuredGrid = document.querySelector('#featured-work');
 const featuredSection = document.querySelector('#work');
 const FEATURED_INTERVAL = 15000;
-const FEATURED_EXIT = 180;
-const FEATURED_ENTER = 480;
+const FEATURED_EXIT = 260;
+const FEATURED_ENTER = 640;
 const featuredMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let featuredIndex = 0;
 let featuredTimer = null;
@@ -199,6 +199,7 @@ let featuredDeadline = 0;
 let featuredRemaining = FEATURED_INTERVAL;
 let featuredBar = null;
 let featuredPending = null;
+let featuredHovered = false;
 function paintFeaturedProgress() {
   if (!featuredBar) return;
   const remaining = featuredDeadline ? Math.max(0, featuredDeadline - Date.now()) : featuredRemaining;
@@ -215,9 +216,12 @@ function stopFeaturedClock() {
 function scheduleFeatured() {
   if (!featuredGrid) return;
   stopFeaturedClock();
-  // Never replace a project while a keyboard user is interacting with a card.
-  // Hover, theme-button focus and reduced motion do not prevent autoplay.
-  if (featuredPending !== null || document.hidden || featuredGrid.contains(document.activeElement)) return;
+  // Pause without resetting the remaining time while a card is hovered or focused.
+  if (featuredPending !== null || document.hidden || featuredHovered || featuredGrid.contains(document.activeElement)) {
+    featuredSection.classList.add('featured-paused');
+    return;
+  }
+  featuredSection.classList.remove('featured-paused');
   featuredDeadline = Date.now() + featuredRemaining;
   paintFeaturedProgress();
   featuredTicker = setInterval(paintFeaturedProgress, 100);
@@ -287,7 +291,7 @@ function showFeatured(index, announce) {
   stopFeaturedClock();
   clearFeaturedTransition();
   hideTechTip();
-  if (next === featuredIndex || featuredMotion.matches) {
+  if (next === featuredIndex) {
     featuredIndex = next;
     featuredRemaining = FEATURED_INTERVAL;
     renderFeatured(announce);
@@ -324,6 +328,20 @@ function mountFeatured() {
       : (current + (event.key === 'ArrowLeft' ? -1 : 1) + buttons.length) % buttons.length;
     buttons[next].focus();
     showFeatured(next, true);
+  });
+  featuredGrid.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    featuredHovered = true;
+    scheduleFeatured();
+  });
+  featuredGrid.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'touch') return;
+    featuredHovered = false;
+    scheduleFeatured();
+  });
+  featuredGrid.addEventListener('pointercancel', () => {
+    featuredHovered = false;
+    scheduleFeatured();
   });
   featuredGrid.addEventListener('focusin', scheduleFeatured);
   featuredGrid.addEventListener('focusout', () => setTimeout(scheduleFeatured, 0));
