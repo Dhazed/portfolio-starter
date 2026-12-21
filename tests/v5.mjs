@@ -52,7 +52,14 @@ for (const group of featured) {
   for (const id of group.projects) assert.ok(sandbox.window.PORTFOLIO_DATA.projects.some(p => p.id===id));
   for (const lang of ['en','it']) assert.equal(group[lang].length,3);
 }
-for (const id of ['featured-prev','featured-next','featured-pause','featured-steps','featured-title','featured-status']) assert.ok(home.includes('id="'+id+'"'));
+for (const id of ['featured-steps','featured-title','featured-status']) assert.ok(home.includes('id="'+id+'"'));
+for (const id of ['featured-prev','featured-next','featured-pause','featured-counter']) assert.ok(!home.includes('id="'+id+'"'));
+assert.match(read('app.js'), /featured-step-label/);
+assert.match(read('app.js'), /featured-progress/);
+assert.match(read('app.js'), /requestAnimationFrame\(tick\)/);
+assert.match(read('app.js'), /rotateX/);
+assert.match(read('app.js'), /rotateY/);
+assert.match(read('studio.css'), /\.featured-progress\s*\{/);
 assert.match(read('app.js'), /FEATURED_INTERVAL = 15000/);
 for (const file of ['portfolio.js','i18n.js','index.html']) assert.doesNotMatch(read(file), /\b(?:Catania|Palermo|Milan|Milano|Enna)\b/i);
 assert.ok(!read('app.js').includes('role-engagements'));
