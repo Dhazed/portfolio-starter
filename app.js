@@ -183,49 +183,50 @@ function renderSelection(target, section, selection = projects.filter(p => secti
     target.append(card);
   });
 }
-// Featured themes share one clock for the active underline and automatic rotation.
+// Featured themes use a wall-clock deadline, independently of animation or viewport state.
 const featuredGroups = copy.featuredGroups;
 const featuredGrid = document.querySelector('#featured-work');
+const featuredSection = document.querySelector('#work');
 const FEATURED_INTERVAL = 15000;
-let featuredIndex = 0;
+const FEATURED_EXIT = 180;
+const FEATURED_ENTER = 480;
 const featuredMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let featuredVisible = false;
-let featuredHover = false;
-let featuredFrame = null;
-let featuredStartedAt = null;
-let featuredElapsed = 0;
+let featuredIndex = 0;
+let featuredTimer = null;
+let featuredTicker = null;
+let featuredTransition = null;
+let featuredDeadline = 0;
+let featuredRemaining = FEATURED_INTERVAL;
 let featuredBar = null;
-let featuredChanging = false;
-let featuredVersion = 0;
-let featuredAnimations = [];
-function paintFeaturedProgress(elapsed) {
-  if (featuredBar) featuredBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, elapsed / FEATURED_INTERVAL)) + ')';
+let featuredPending = null;
+function paintFeaturedProgress() {
+  if (!featuredBar) return;
+  const remaining = featuredDeadline ? Math.max(0, featuredDeadline - Date.now()) : featuredRemaining;
+  featuredBar.style.width = (100 * (1 - remaining / FEATURED_INTERVAL)).toFixed(2) + '%';
 }
 function stopFeaturedClock() {
-  if (featuredFrame !== null) cancelAnimationFrame(featuredFrame);
-  featuredFrame = null;
-  if (featuredStartedAt !== null) featuredElapsed = Math.min(FEATURED_INTERVAL, featuredElapsed + performance.now() - featuredStartedAt);
-  featuredStartedAt = null;
-  paintFeaturedProgress(featuredElapsed);
+  if (featuredDeadline) featuredRemaining = Math.max(0, featuredDeadline - Date.now());
+  featuredDeadline = 0;
+  clearTimeout(featuredTimer);
+  clearInterval(featuredTicker);
+  featuredTimer = featuredTicker = null;
+  paintFeaturedProgress();
 }
 function scheduleFeatured() {
   if (!featuredGrid) return;
   stopFeaturedClock();
-  if (featuredMotion.matches || featuredChanging || !featuredVisible || document.hidden || featuredHover || featuredGrid.contains(document.activeElement) || (document.querySelector('#featured-controls').contains(document.activeElement) && document.querySelector('#featured-controls').dataset.pointer !== 'true')) return;
-  featuredStartedAt = performance.now();
-  const tick = now => {
-    const elapsed = featuredElapsed + now - featuredStartedAt;
-    paintFeaturedProgress(elapsed);
-    if (elapsed >= FEATURED_INTERVAL) {
-      featuredFrame = null;
-      featuredStartedAt = null;
-      featuredElapsed = FEATURED_INTERVAL;
-      showFeatured(featuredIndex + 1, false);
-    } else {
-      featuredFrame = requestAnimationFrame(tick);
-    }
-  };
-  featuredFrame = requestAnimationFrame(tick);
+  // Never replace a project while a keyboard user is interacting with a card.
+  // Hover, theme-button focus and reduced motion do not prevent autoplay.
+  if (featuredPending !== null || document.hidden || featuredGrid.contains(document.activeElement)) return;
+  featuredDeadline = Date.now() + featuredRemaining;
+  paintFeaturedProgress();
+  featuredTicker = setInterval(paintFeaturedProgress, 100);
+  featuredTimer = setTimeout(() => {
+    stopFeaturedClock();
+    featuredRemaining = 0;
+    paintFeaturedProgress();
+    showFeatured(featuredIndex + 1, false);
+  }, featuredRemaining);
 }
 function updateFeaturedControls() {
   const steps = document.querySelector('#featured-steps');
@@ -244,14 +245,13 @@ function updateFeaturedControls() {
   [...steps.children].forEach((button, index) => {
     const title = featuredGroups[index][lang].slice(0, 2).join(' ').replace(/\.$/, '');
     button.querySelector('.featured-step-label').textContent = title;
-    const label = fill(t('work.carousel.status'), {current:index + 1,total:featuredGroups.length,title});
-    button.setAttribute('aria-label', label);
+    button.setAttribute('aria-label', fill(t('work.carousel.status'), {current:index + 1,total:featuredGroups.length,title}));
     button.setAttribute('aria-pressed', String(index === featuredIndex));
     const bar = button.querySelector('.featured-progress');
-    bar.style.transform = 'scaleX(0)';
+    bar.style.width = '0%';
     if (index === featuredIndex) featuredBar = bar;
   });
-  paintFeaturedProgress(featuredElapsed);
+  paintFeaturedProgress();
 }
 function renderFeatured(announce = false) {
   if (!featuredGrid) return;
@@ -266,76 +266,56 @@ function renderFeatured(announce = false) {
     current: featuredIndex + 1, total: featuredGroups.length, title: line1 + ' ' + line2
   });
 }
-function clearFeaturedAnimations() {
-  featuredAnimations.forEach(animation => animation.cancel());
-  featuredAnimations = [];
+function clearFeaturedTransition() {
+  clearTimeout(featuredTransition);
+  featuredTransition = null;
+  featuredSection.classList.remove('featured-exit','featured-enter','featured-backward');
+  featuredPending = null;
 }
 function refreshFeatured() {
   if (!featuredGrid) return;
-  featuredVersion++;
-  clearFeaturedAnimations();
   stopFeaturedClock();
-  featuredChanging = false;
-  featuredElapsed = 0;
+  clearFeaturedTransition();
+  featuredRemaining = FEATURED_INTERVAL;
   renderFeatured();
   scheduleFeatured();
 }
-function featuredTargets() {
-  return [document.querySelector('#featured-title'), document.querySelector('#featured-intro'), ...featuredGrid.children];
-}
-function animateFeatured(entering, direction) {
-  const neutral = {opacity:1,transform:'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)'};
-  featuredAnimations = featuredTargets().map((node, index) => {
-    const angle = entering ? direction : -direction;
-    const turned = {opacity:0,transform:index < 2
-      ? 'perspective(1000px) rotateX(' + (angle * 8) + 'deg) translateY(' + (angle * 5) + 'px)'
-      : 'perspective(1000px) rotateY(' + (angle * 5) + 'deg) translateY(' + (entering ? 6 : -4) + 'px)'};
-    return node.animate(entering ? [turned, neutral] : [neutral, turned], {
-      duration: entering ? 360 : 160,
-      delay: entering && index >= 2 ? (index - 2) * 45 : 0,
-      easing: entering ? 'cubic-bezier(.22,1,.36,1)' : 'ease-in',
-      fill:'both'
-    });
-  });
-  return Promise.allSettled(featuredAnimations.map(animation => animation.finished));
-}
-async function showFeatured(index, announce) {
+function showFeatured(index, announce) {
   if (!featuredGrid) return;
-  const next = (index + featuredGroups.length) % featuredGroups.length;
-  const direction = index < featuredIndex ? -1 : 1;
-  const version = ++featuredVersion;
-  const wasChanging = featuredChanging;
-  clearFeaturedAnimations();
+  const next = ((index % featuredGroups.length) + featuredGroups.length) % featuredGroups.length;
+  const backward = index < featuredIndex;
   stopFeaturedClock();
-  featuredChanging = true;
+  clearFeaturedTransition();
   hideTechTip();
-  if (next === featuredIndex || featuredMotion.matches || typeof featuredGrid.animate !== 'function') {
+  if (next === featuredIndex || featuredMotion.matches) {
     featuredIndex = next;
-    featuredElapsed = 0;
-    featuredChanging = false;
+    featuredRemaining = FEATURED_INTERVAL;
     renderFeatured(announce);
     scheduleFeatured();
     return;
   }
-  if (!wasChanging) {
-    await animateFeatured(false, direction);
-    if (version !== featuredVersion) return;
-    clearFeaturedAnimations();
-  }
-  featuredIndex = next;
-  featuredElapsed = 0;
-  renderFeatured(announce);
-  await animateFeatured(true, direction);
-  if (version !== featuredVersion) return;
-  clearFeaturedAnimations();
-  featuredChanging = false;
-  scheduleFeatured();
+  featuredPending = next;
+  if (backward) featuredSection.classList.add('featured-backward');
+  // Force the transition to restart on rapid manual selections.
+  void featuredSection.offsetWidth;
+  featuredSection.classList.add('featured-exit');
+  featuredTransition = setTimeout(() => {
+    featuredIndex = next;
+    featuredRemaining = FEATURED_INTERVAL;
+    featuredSection.classList.remove('featured-exit');
+    renderFeatured(announce);
+    featuredSection.classList.add('featured-enter');
+    featuredTransition = setTimeout(() => {
+      clearFeaturedTransition();
+      scheduleFeatured();
+    }, FEATURED_ENTER);
+  }, FEATURED_EXIT);
 }
 function mountFeatured() {
   if (!featuredGrid) return;
   const controls = document.querySelector('#featured-controls');
   controls.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
     const buttons = [...document.querySelector('#featured-steps').children];
     const focused = buttons.indexOf(document.activeElement);
@@ -345,34 +325,11 @@ function mountFeatured() {
     buttons[next].focus();
     showFeatured(next, true);
   });
-  featuredGrid.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'touch') return;
-    featuredHover = true;
-    scheduleFeatured();
-  });
-  featuredGrid.addEventListener('pointerleave', () => { featuredHover = false; scheduleFeatured(); });
-  for (const area of [featuredGrid, controls]) {
-    area.addEventListener('focusin', scheduleFeatured);
-    area.addEventListener('focusout', () => setTimeout(scheduleFeatured, 0));
-  }
-  // Pointer selection should restart autoplay even when the clicked button retains focus.
-  controls.addEventListener('pointerdown', () => {
-    controls.dataset.pointer = 'true';
-  });
-  controls.addEventListener('keydown', () => { delete controls.dataset.pointer; });
-  controls.addEventListener('focusout', () => { delete controls.dataset.pointer; });
+  featuredGrid.addEventListener('focusin', scheduleFeatured);
+  featuredGrid.addEventListener('focusout', () => setTimeout(scheduleFeatured, 0));
   document.addEventListener('visibilitychange', scheduleFeatured);
-  featuredMotion.addEventListener('change', () => {
-    if (featuredMotion.matches) refreshFeatured();
-    else scheduleFeatured();
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      featuredVisible = entries[0].isIntersecting;
-      scheduleFeatured();
-    });
-    observer.observe(controls);
-  } else { featuredVisible = true; scheduleFeatured(); }
+  featuredMotion.addEventListener?.('change', refreshFeatured);
+  scheduleFeatured();
 }
 
 function refreshStudio(){
