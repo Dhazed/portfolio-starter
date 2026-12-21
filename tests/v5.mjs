@@ -43,7 +43,18 @@ console.log('v5 static cases, archive and geometry entry points ok');
 
 assert.ok(!home.includes('class="hero-meta"'));
 assert.ok(home.includes('data-i18n="hero.explain.intro"'));
-assert.ok(home.includes('href="case-leonardo.html"'));
+assert.ok(!home.includes('class="featured-more"'));
+const featured = sandbox.window.PORTFOLIO_DATA.featuredGroups;
+assert.equal(featured.length,5);
+for (const group of featured) {
+  assert.equal(group.projects.length,3);
+  assert.equal(new Set(group.projects).size,3);
+  for (const id of group.projects) assert.ok(sandbox.window.PORTFOLIO_DATA.projects.some(p => p.id===id));
+  for (const lang of ['en','it']) assert.equal(group[lang].length,3);
+}
+for (const id of ['featured-prev','featured-next','featured-pause','featured-steps','featured-title','featured-status']) assert.ok(home.includes('id="'+id+'"'));
+assert.match(read('app.js'), /FEATURED_INTERVAL = 15000/);
+for (const file of ['portfolio.js','i18n.js','index.html']) assert.doesNotMatch(read(file), /\b(?:Catania|Palermo|Milan|Milano|Enna)\b/i);
 assert.ok(!read('app.js').includes('role-engagements'));
 for (const role of sandbox.window.PORTFOLIO_DATA.roles) for (const lang of ['en','it']) assert.ok(!('date' in role[lang]));
 for (const p of sandbox.window.PORTFOLIO_DATA.projects) for (const lang of ['en','it']) assert.doesNotMatch(p[lang].role, /\b(?:19|20)\d{2}\b/);

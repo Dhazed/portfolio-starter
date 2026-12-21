@@ -1482,13 +1482,13 @@
         "title": "Web Architecture & Backend Development",
         "org": "ITS Steve Jobs Academy",
         "description": "I taught server-side JavaScript. My students and I traced HTTP requests through Express middleware and routes to see how the server builds a response.",
-        "workshop": "In Catania and Palermo, each group built a Node.js backend with a REST API. Students implemented the four CRUD operations to create, read, update and delete records."
+        "workshop": "Each group built a Node.js backend with a REST API. Students implemented the four CRUD operations to create, read, update and delete records."
       },
       "it": {
         "title": "Architetture web e sviluppo backend",
         "org": "ITS Steve Jobs Academy",
         "description": "Ho insegnato a sviluppare applicazioni lato server in JavaScript. Con gli studenti abbiamo seguito il percorso di una richiesta HTTP attraverso i middleware e le rotte di Express fino alla risposta del server.",
-        "workshop": "A Catania e a Palermo, ogni gruppo ha sviluppato un backend in Node.js con un’API REST. Gli studenti hanno implementato le quattro operazioni CRUD per creare, leggere, modificare ed eliminare dati."
+        "workshop": "Ogni gruppo ha sviluppato un backend in Node.js con un’API REST. Gli studenti hanno implementato le quattro operazioni CRUD per creare, leggere, modificare ed eliminare dati."
       },
       "teaching": true
     },
@@ -1550,20 +1550,20 @@
     {
       "en": {
         "title": "Senior Full Stack Web Developer",
-        "org": "OTO Travel Technology · Catania",
+        "org": "OTO Travel Technology",
         "description": "Alongside full-stack development, I reviewed code, planned projects and coordinated the team as Scrum Master.",
         "assignments": [
-          "Costa Crociere · Catania",
-          "Welcome Travel Group · Milan"
+          "Costa Crociere",
+          "Welcome Travel Group"
         ]
       },
       "it": {
         "title": "Sviluppatore web full stack senior",
-        "org": "OTO Travel Technology · Catania",
+        "org": "OTO Travel Technology",
         "description": "Accanto allo sviluppo full stack seguivo la revisione del codice, la pianificazione dei progetti e il coordinamento del team come Scrum Master.",
         "assignments": [
-          "Costa Crociere · Catania",
-          "Welcome Travel Group · Milano"
+          "Costa Crociere",
+          "Welcome Travel Group"
         ]
       },
       "project": "travel"
@@ -1571,18 +1571,18 @@
     {
       "en": {
         "title": "Full Stack Developer",
-        "org": "Reply S.p.A. · Milan",
+        "org": "Reply S.p.A.",
         "description": "My first assignment was in risk management at UniCredit Business Integrated Solution, working on the frontend and Java services.",
         "assignments": [
-          "UniCredit Services · Milan"
+          "UniCredit Services"
         ]
       },
       "it": {
         "title": "Sviluppatore full stack",
-        "org": "Reply S.p.A. · Milano",
+        "org": "Reply S.p.A.",
         "description": "Il mio primo incarico riguardava il software per la gestione del rischio di UniCredit Business Integrated Solution. Lavoravo sia sul frontend sia sui servizi Java.",
         "assignments": [
-          "UniCredit Services · Milano"
+          "UniCredit Services"
         ]
       },
       "project": "banking"
@@ -1852,5 +1852,97 @@
     health: ['white label', 'Shadow DOM', 'websockets'],
     travel: ['Costa Crociere', 'Welcome Travel Group']
   };
-  window.PORTFOLIO_DATA = {projects, roles, disciplines, topics};
+  const featuredGroups = [
+    {
+      "id": "practice",
+      "projects": [
+        "identity",
+        "industry",
+        "retail"
+      ],
+      "en": [
+        "Software",
+        "in practice.",
+        "Independent releases, real-time machine data and applications that work even with an unreliable connection."
+      ],
+      "it": [
+        "Software",
+        "sul campo.",
+        "Rilasci indipendenti, dati in tempo reale e applicazioni che funzionano anche con connessioni instabili."
+      ]
+    },
+    {
+      "id": "mobile",
+      "projects": [
+        "health",
+        "retail",
+        "meedox"
+      ],
+      "en": [
+        "Applications",
+        "on the move.",
+        "Mobile experiences for healthcare, shopping and everyday tasks, with native integrations and offline support."
+      ],
+      "it": [
+        "Applicazioni",
+        "in mobilità.",
+        "Esperienze mobile per la sanità, gli acquisti e le attività quotidiane, con integrazioni native e supporto offline."
+      ]
+    },
+    {
+      "id": "leadership",
+      "projects": [
+        "leonardo",
+        "travel",
+        "rtm"
+      ],
+      "en": [
+        "Engineering",
+        "with teams.",
+        "Technical leadership, planning, code reviews and coordination across enterprise and mobile projects."
+      ],
+      "it": [
+        "Ingegneria",
+        "in squadra.",
+        "Leadership tecnica, pianificazione, revisione del codice e coordinamento nei progetti enterprise e mobile."
+      ]
+    },
+    {
+      "id": "systems",
+      "projects": [
+        "myca",
+        "metallens",
+        "concurrent"
+      ],
+      "en": [
+        "Inside",
+        "the systems.",
+        "Infrastructure, hardware discovery and concurrent network services: the layers beneath the interface."
+      ],
+      "it": [
+        "Dentro",
+        "i sistemi.",
+        "Infrastrutture, rilevamento hardware e servizi di rete concorrenti: i livelli sotto l’interfaccia."
+      ]
+    },
+    {
+      "id": "media",
+      "projects": [
+        "psicologia",
+        "rtm",
+        "autocat"
+      ],
+      "en": [
+        "Digital",
+        "media.",
+        "Platforms for learning, live and on-demand video, and automated video processing."
+      ],
+      "it": [
+        "Media",
+        "digitali.",
+        "Piattaforme per la formazione, video in diretta e on demand, ed elaborazione automatica dei contenuti."
+      ]
+    }
+  ];
+  window.PORTFOLIO_DATA = {projects, roles, disciplines, topics, featuredGroups};
 })();

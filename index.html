@@ -90,10 +90,18 @@
     </section>
 
     <section id="work" class="selected-work shell">
-      <header class="editorial-heading"><div><p class="eyebrow"><span data-i18n="work.eyebrow">Selected work</span></p><h2><span data-i18n="work.line1">Software</span><br><em><span data-i18n="work.line2">in practice.</span></em></h2></div><p><span data-i18n="work.intro">These projects show how I handle independent releases, real-time machine data, unreliable connections and technical coordination.</span></p></header>
-      <div id="featured-work" class="featured-work"></div>
-      <aside class="featured-more"><p data-i18n="work.more">I led development of Neostar, a mobile app for paediatric care. Doctors and patients use it to manage appointments, exchange messages and share documents.</p><a class="text-link" href="case-health.html" data-page-link="case-health.html" data-i18n="work.more.link">Explore Neoped / Neostar ↗</a></aside>
-      <aside class="featured-more"><p data-i18n="work.leadership">As Technical Lead and Scrum Master, I coordinated the adaptation of Bit2Win for Leonardo, from technical decisions to planning and reviewing the team’s work.</p><a class="text-link" href="case-leonardo.html" data-page-link="case-leonardo.html" data-i18n="work.leadership.link">Explore Leonardo / Bit2Win ↗</a></aside>
+      <header class="editorial-heading" id="featured-heading"><div><p class="eyebrow"><span data-i18n="work.eyebrow">Selected work</span></p><h2 id="featured-title"><span id="featured-line1">Software</span><br><em id="featured-line2">in practice.</em></h2></div><p id="featured-intro">Independent releases, real-time machine data and applications that work even with an unreliable connection.</p></header>
+      <div class="featured-controls" id="featured-controls" role="group" data-i18n-aria="work.carousel.label" aria-label="Browse featured themes">
+        <span id="featured-counter" class="index">Theme 01 / 05</span>
+        <div class="featured-steps" id="featured-steps"></div>
+        <div class="featured-transport">
+          <button type="button" class="featured-control" id="featured-prev" aria-controls="featured-work" aria-label="Previous theme" data-i18n-aria="work.carousel.previous"><span aria-hidden="true">←</span></button>
+          <button type="button" class="featured-control featured-pause" id="featured-pause" aria-controls="featured-work" aria-label="Pause autoplay"><span aria-hidden="true">Ⅱ</span></button>
+          <button type="button" class="featured-control" id="featured-next" aria-controls="featured-work" aria-label="Next theme" data-i18n-aria="work.carousel.next"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div id="featured-work" class="featured-work" aria-labelledby="featured-title"></div>
+      <p class="visually-hidden" id="featured-status" role="status" aria-live="polite"></p>
     </section>
     <section class="laboratory" id="lab" aria-labelledby="lab-title">
       <div class="shell">
@@ -211,7 +219,7 @@
         <p data-i18n="about.p1">My degree covered digital circuits, signal processing and network simulation. I co-authored a study on FPGA energy efficiency published in Energies.</p>
       </div>
       <div class="credentials qualifications">
-        <article><span class="index" data-i18n="about.edu.index">EDUCATION / L-08</span><h3 data-i18n="about.edu.title">BSc in Computer and Telecommunications Engineering</h3><p data-i18n="about.edu.place">Kore University of Enna, Italy</p></article>
+        <article><span class="index" data-i18n="about.edu.index">EDUCATION / L-08</span><h3 data-i18n="about.edu.title">BSc in Computer and Telecommunications Engineering</h3><p data-i18n="about.edu.place">Kore University</p></article>
         <article><span class="index" data-i18n="about.cert.index">CERTIFICATION</span><h3>SAFe® 5 Scrum Master</h3><p data-i18n="about.cert.text">Agile team facilitation, iteration planning and retrospectives.</p></article>
         <article><span class="index" data-i18n="about.pub.index">PUBLICATION</span><h3>Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays: An Experimental Case Study</h3><p>Energies, 11(4), 739.</p><a class="text-link" href="https://doi.org/10.3390/en11040739" target="_blank" rel="noopener noreferrer"><span data-i18n="about.pub.link">Read the publication</span> <span aria-hidden="true">↗</span></a></article>
       </div>

@@ -151,10 +151,10 @@ function projectDrawing(project) {
   return svg;
 }
 
-function renderSelection(target, section) {
+function renderSelection(target, section, selection = projects.filter(p => sectionFor(p) === section)) {
   target.replaceChildren();
   const research = section === 'research';
-  projects.filter(p => sectionFor(p) === section).forEach(project => {
+  selection.forEach(project => {
     const text = project[lang];
     const card = el('article', (research ? 'research-case' : 'feature-case') + ' feature-' + project.id);
     const figure = el('figure', 'feature-visual');
@@ -183,6 +183,110 @@ function renderSelection(target, section) {
     target.append(card);
   });
 }
+// Featured themes rotate as a group, never one card at a time.
+const featuredGroups = copy.featuredGroups;
+const featuredGrid = document.querySelector('#featured-work');
+const FEATURED_INTERVAL = 15000;
+let featuredIndex = 0;
+let featuredTimer = null;
+const featuredMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let featuredPlaying = !featuredMotion.matches;
+let featuredVisible = false;
+let featuredHover = false;
+function scheduleFeatured() {
+  clearTimeout(featuredTimer);
+  featuredTimer = null;
+  if (!featuredGrid || !featuredPlaying || !featuredVisible || document.hidden || featuredHover || featuredGrid.contains(document.activeElement)) return;
+  featuredTimer = setTimeout(() => changeFeatured(1, false), FEATURED_INTERVAL);
+}
+function updateFeaturedControls() {
+  const pause = document.querySelector('#featured-pause');
+  pause.setAttribute('aria-label', t(featuredPlaying ? 'work.carousel.pause' : 'work.carousel.play'));
+  pause.title = pause.getAttribute('aria-label');
+  pause.firstElementChild.textContent = featuredPlaying ? 'Ⅱ' : '▶';
+  document.querySelector('#featured-counter').textContent = fill(t('work.carousel.counter'), {
+    current: String(featuredIndex + 1).padStart(2, '0'),
+    total: String(featuredGroups.length).padStart(2, '0')
+  });
+  const steps = document.querySelector('#featured-steps');
+  if (!steps.children.length) {
+    featuredGroups.forEach((group, index) => {
+      const button = el('button', 'featured-step', String(index + 1).padStart(2, '0'));
+      button.type = 'button';
+      button.setAttribute('aria-controls', 'featured-work');
+      button.addEventListener('click', () => showFeatured(index, true));
+      steps.append(button);
+    });
+  }
+  [...steps.children].forEach((button, index) => {
+    const title = featuredGroups[index][lang].slice(0, 2).join(' ');
+    const label = fill(t('work.carousel.status'), {current:index + 1,total:featuredGroups.length,title});
+    button.setAttribute('aria-label', label);
+    button.title = title;
+    button.setAttribute('aria-pressed', String(index === featuredIndex));
+  });
+}
+function renderFeatured(announce = false) {
+  if (!featuredGrid) return;
+  const group = featuredGroups[featuredIndex];
+  const [line1, line2, intro] = group[lang];
+  document.querySelector('#featured-line1').textContent = line1;
+  document.querySelector('#featured-line2').textContent = line2;
+  document.querySelector('#featured-intro').textContent = intro;
+  renderSelection(featuredGrid, 'work', group.projects.map(id => projects.find(project => project.id === id)));
+  updateFeaturedControls();
+  if (announce) document.querySelector('#featured-status').textContent = fill(t('work.carousel.status'), {
+    current: featuredIndex + 1, total: featuredGroups.length, title: line1 + ' ' + line2
+  });
+  scheduleFeatured();
+}
+function showFeatured(index, announce) {
+  featuredIndex = (index + featuredGroups.length) % featuredGroups.length;
+  hideTechTip();
+  renderFeatured(announce);
+}
+function changeFeatured(delta, announce) {
+  showFeatured(featuredIndex + delta, announce);
+}
+function mountFeatured() {
+  if (!featuredGrid) return;
+  const controls = document.querySelector('#featured-controls');
+  document.querySelector('#featured-prev').addEventListener('click', () => changeFeatured(-1, true));
+  document.querySelector('#featured-next').addEventListener('click', () => changeFeatured(1, true));
+  document.querySelector('#featured-pause').addEventListener('click', () => {
+    featuredPlaying = !featuredPlaying;
+    updateFeaturedControls();
+    scheduleFeatured();
+  });
+  controls.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    changeFeatured(event.key === 'ArrowLeft' ? -1 : 1, true);
+  });
+  featuredGrid.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    featuredHover = true;
+    scheduleFeatured();
+  });
+  featuredGrid.addEventListener('pointerleave', () => { featuredHover = false; scheduleFeatured(); });
+  featuredGrid.addEventListener('focusin', scheduleFeatured);
+  featuredGrid.addEventListener('focusout', () => setTimeout(scheduleFeatured, 0));
+  document.addEventListener('visibilitychange', scheduleFeatured);
+  featuredMotion.addEventListener('change', event => {
+    if (event.matches) featuredPlaying = false;
+    updateFeaturedControls();
+    scheduleFeatured();
+  });
+  // Only rotate while the heading/controls are visible, to avoid replacing cards while reading further down.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      featuredVisible = entries[0].isIntersecting;
+      scheduleFeatured();
+    });
+    observer.observe(controls);
+  } else { featuredVisible = true; scheduleFeatured(); }
+}
+
 function refreshStudio(){
   document.querySelectorAll('[data-theme-icon]').forEach(node=>{if(studies?.icon)node.replaceChildren(studies.icon(node.getAttribute('data-theme-icon')));});
   document.querySelectorAll('[data-project-link]').forEach(a=>{a.href = projectHref(a.getAttribute('data-project-link'), '#project-demo');});
@@ -754,7 +858,7 @@ function applyAll() {
   if (isArchive) {renderProjects(); return;}
   if (isGeometry) return;
   if (grid) renderProjects();
-  renderSelection(document.querySelector('#featured-work'), 'work');
+  renderFeatured();
   renderSelection(document.querySelector('#research-work'), 'research');
   refreshStudio();
   renderRoles();
@@ -851,4 +955,5 @@ window.addEventListener('hashchange', () => {
 });
 rememberLang();
 applyAll();
+mountFeatured();
 mountHeroPlate();

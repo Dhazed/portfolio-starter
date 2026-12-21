@@ -599,10 +599,7 @@ body[data-page="archive"] .archive-section{padding-block:clamp(2rem,5vw,5rem)}
 .static-case{padding-block:3rem;max-width:80ch}
 .static-case h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.04;margin:1rem 0}
 .static-case h2{font-size:1.65rem;line-height:1.2;margin:2rem 0 .75rem}
-.featured-more{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--grid)}
-.featured-more p{max-width:64ch}
 body[data-page="archive"] .editorial-heading h1{font-size:clamp(2.5rem,5vw,4.15rem);line-height:1}
-@media(max-width:700px){.featured-more{align-items:flex-start;flex-direction:column}}
 
 /* Project drawing system */
 .study-project {
@@ -649,5 +646,17 @@ body[data-page="archive"] .editorial-heading h1{font-size:clamp(2.5rem,5vw,4.15r
 .role-heading .org { margin-bottom:0; }
 .role-details { align-self:start; }
 .model-explanation > p { font-size:.82rem; line-height:1.5; color:var(--ink-quiet); margin:.35rem 0 .6rem; }
-.featured-more + .featured-more { margin-top:.65rem; }
 @media (max-width:760px) { .role { grid-template-columns:minmax(0,1fr); gap:.55rem; } }
+
+/* Featured themes — compact manual navigation, same editorial three-card layout. */
+.featured-controls { display:flex; align-items:center; justify-content:space-between; gap:.6rem 1rem; flex-wrap:wrap; border-top:1px solid var(--ink); padding:.55rem 0 .85rem; }
+.featured-controls .index { margin:0; color:var(--ink-quiet); }
+.featured-steps,.featured-transport { display:flex; align-items:center; gap:.25rem; }
+.featured-steps { margin-left:auto; }
+.featured-control,.featured-step { display:inline-grid; place-items:center; min-width:44px; min-height:44px; padding:.25rem; border:1px solid transparent; background:transparent; color:var(--ink); cursor:pointer; font:500 .85rem/1 var(--mono); }
+.featured-control { border-color:var(--grid); font-size:1.15rem; }
+.featured-step[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:var(--paper); }
+.featured-control:hover,.featured-step:not([aria-pressed="true"]):hover { border-color:var(--orange); color:var(--orange); }
+.featured-control:focus-visible,.featured-step:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+@media (min-width:761px) { .featured-work .feature-case:not(:first-child) { grid-column:auto; display:flex; } }
+@media (max-width:520px) { .featured-controls { gap:.4rem; } .featured-steps { order:3; width:100%; margin-left:0; } .featured-transport { margin-left:auto; } .featured-step { flex:1; } }

@@ -94,7 +94,8 @@ if (!studies.includes('function hero') || !studies.includes('function chordField
 if (!geometry.includes('prefers-reduced-motion') || !geometry.includes('pointermove') || !geometry.includes('is-static')) fail('hero motion');
 if (/geolocation|navigator\.sendBeacon|fetch\(/.test(geometry)) fail('geometry should stay local');
 if (!app.includes('studies.project') || !app.includes('is-filtered') || app.includes('shapes')) fail('selected work rendering');
-if (!html.includes('id="featured-work"') || !html.includes('id="project-grid"') || !html.includes('id="project-search"')) fail('featured and archive markup');
+const archiveHtml = fs.readFileSync(path.join(root, 'archive.html'), 'utf8');
+if (!html.includes('id="featured-work"') || !archiveHtml.includes('id="project-grid"') || !archiveHtml.includes('id="project-search"')) fail('featured and archive markup');
 if (html.includes('case-dialog') || html.includes('<dialog')) fail('case study dialog should be gone');
 
 // Both pages must keep a usable, anonymous navigation before JavaScript runs.
