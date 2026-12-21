@@ -954,6 +954,7 @@
     const nodes = figure || plate;
     const spark = nodes.querySelector('[data-geo="spark"]');
     const sparkCtx = spark ? spark.getContext('2d') : null;
+    const systemNode = nodes.querySelector('[data-geo="system"]');
     const seedNode = nodes.querySelector('[data-geo="seed"]');
     const phaseNode = nodes.querySelector('[data-geo="phase"]');
     const energyNode = nodes.querySelector('[data-geo="energy"]');
@@ -1427,6 +1428,8 @@
 
     function syncLabels() {
       const id = shownModel.id;
+      const modelNumbers = {harmonic:'001', orbital:'002', flow:'003', wave:'004', chaos:'005'};
+      if (systemNode) systemNode.textContent = modelNumbers[id] || '—';
       if (pauseButton) {
         pauseButton.setAttribute('aria-pressed', String(!engaged()));
         pauseButton.textContent = t(engaged() ? 'hero.motion.pause' : 'hero.motion.resume');

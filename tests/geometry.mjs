@@ -224,15 +224,16 @@ Object.assign(sandbox, {document, navigator: {}, performance: {now: () => 10},
   getComputedStyle: () => ({getPropertyValue: () => ''}), requestAnimationFrame: () => 1, cancelAnimationFrame(){}});
 const rect = () => ({width: 400, height: 400, left: 0, top: 0});
 const choices = Object.keys(api.models).map(id => element({'data-geometry-choice': id}));
-const description = element(), caption = element(), hint = element();
+const description = element(), caption = element(), hint = element(), system = element();
 const context = {save(){}, restore(){}, setLineDash(){}, beginPath(){}, moveTo(){}, lineTo(){},
   arc(){}, stroke(){}, fill(){}, setTransform(){}, clearRect(){}};
-const nodes = {'.hero-caption': caption, '.hero-hint': hint, '[data-geometry-description]': description};
+const nodes = {'.hero-caption': caption, '.hero-hint': hint, '[data-geometry-description]': description, '[data-geo="system"]': system};
 const plate = {...element({'data-geometry-model':'harmonic'}), getBoundingClientRect: rect,
   querySelector: key => nodes[key], querySelectorAll: key => key === '[data-geometry-choice]' ? choices : []};
 nodes['canvas.living-canvas'] = {parentNode: plate, getContext: () => context, getBoundingClientRect: rect};
 const session = api.mount(plate);
 const opened = session.getState();
+if (system.textContent !== '001') fail('initial model number');
 if (hint.hidden || opened.userChoice !== 'run' || !opened.engaged || opened.reduced) fail('hero does not start on its own');
 session.setPaused(true);
 if (session.getState().engaged || !hint.hidden) fail('explicit pause');
@@ -247,6 +248,7 @@ for (const button of choices) {
     document.documentElement.lang = lang;
     api.syncLabels();
     const key = id === 'harmonic' ? 'hero.figure' : 'hero.figure.' + id;
+    if (system.textContent !== ({harmonic:'001', orbital:'002', flow:'003', wave:'004', chaos:'005'})[id]) fail('model number ' + id);
     if (description.textContent !== ui[lang]['hero.explain.' + id] || caption.textContent !== ui[lang][key]) fail('caption ' + lang + ' ' + id);
   }
 }
