@@ -570,10 +570,10 @@ function renderProjectPage() {
 function renderRoles() {
   const previous = el('details', 'earlier-roles');
   previous.open = Boolean(timeline.querySelector('.earlier-roles')?.open);
-  const engagements = roles.filter(role => role.engagement);
   const visible = [
-    ...roles.filter(role => role.teaching),
-    ...roles.filter(role => role.current)
+    ...roles.filter(role => role.current),
+    ...roles.filter(role => role.project === 'identity'),
+    ...roles.filter(role => role.teaching)
   ];
   const earlier = roles.filter(role => !visible.includes(role) && !role.engagement);
   previous.append(el('summary', '', fill(t('experience.earlier'), {count: earlier.length})));
@@ -581,13 +581,15 @@ function renderRoles() {
   function roleEntry(role) {
     const text = role[lang];
     const row = el('article', 'role');
-    const details = el('div');
+    const heading = el('div', 'role-heading');
+    const details = el('div', 'role-details');
     if (role.teaching) {
       row.id = 'teaching';
       row.classList.add('teaching');
-      details.append(el('p', 'index teaching-label', t('teaching.label')));
+      heading.append(el('p', 'index teaching-label', t('teaching.label')));
     }
-    details.append(el('h3', '', text.title), el('p', 'org', text.org), el('p', '', text.description));
+    heading.append(el('h3', '', text.title), el('p', 'org', text.org));
+    details.append(el('p', '', text.description));
     if (text.workshop) {
       details.append(el('h4', 'index', t('teaching.course')), el('p', '', text.workshop));
     }
@@ -602,14 +604,7 @@ function renderRoles() {
       link.setAttribute('aria-label', t('case.openWork') + ' · ' + project[lang].title);
       details.append(link);
     }
-    if (role.current && engagements.length) {
-      const group = el('details', 'role-engagements');
-      group.open = Boolean(timeline.querySelector('.role-engagements')?.open);
-      group.append(el('summary', '', fill(t('experience.engagements'), {count: engagements.length})));
-      group.append(...engagements.map(roleEntry));
-      details.append(group);
-    }
-    row.append(el('span', 'role-date', text.date), details);
+    row.append(heading, details);
     return row;
   }
 
@@ -831,7 +826,7 @@ function mountHeroPlate() {
   if (!studies || typeof studies.hero !== 'function') return;
   slot.replaceChildren(studies.hero());
 }
-document.querySelector('#year').textContent = new Date().getFullYear();
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#nav-links');
 const closeMenu = () => {nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');};

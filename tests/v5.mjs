@@ -40,3 +40,10 @@ for (const name of ['energy','industry','myca','fpga']) {
   assert.match(card, /data-i18n="lab\.\w+\.action">[^<]+/);
 }
 console.log('v5 static cases, archive and geometry entry points ok');
+
+assert.ok(!home.includes('class="hero-meta"'));
+assert.ok(home.includes('data-i18n="hero.explain.intro"'));
+assert.ok(home.includes('href="case-leonardo.html"'));
+assert.ok(!read('app.js').includes('role-engagements'));
+for (const role of sandbox.window.PORTFOLIO_DATA.roles) for (const lang of ['en','it']) assert.ok(!('date' in role[lang]));
+for (const p of sandbox.window.PORTFOLIO_DATA.projects) for (const lang of ['en','it']) assert.doesNotMatch(p[lang].role, /\b(?:19|20)\d{2}\b/);

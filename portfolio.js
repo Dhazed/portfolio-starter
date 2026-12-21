@@ -17,14 +17,14 @@
       "visual": "identity",
       "en": {
         "label": "Innovation / Identity",
-        "title": "Infocert / Digital identity",
-        "summary": "As the sole frontend engineer for two teams and roughly 20 projects, I made the technical decisions and wrote the code. I also addressed external audit findings and worked with DevOps to automate releases.",
-        "role": "Front-End Engineer · 2024 – 2026",
+        "title": "InfoCert / Digital identity",
+        "summary": "As the frontend technical lead for two teams and more than 20 projects, I guided architectural decisions, implemented changes, addressed external audit findings and worked with DevOps to automate releases.",
+        "role": "Front-End Engineer",
         "teams": [
           {
             "title": "Innovation / Demo portal",
             "work": [
-              "I rebuilt the frontend of the portal where customers can try Infocert services, from registration to digital signatures.",
+              "I rebuilt the frontend of the portal where customers can try InfoCert services, from registration to digital signatures.",
               "The form builder I developed lets people tailor fields and validation rules to the service they want to demonstrate."
             ]
           },
@@ -67,14 +67,14 @@
       },
       "it": {
         "label": "Innovation / Identity",
-        "title": "Infocert / Identità digitale",
-        "summary": "Ero l’unico ingegnere frontend di due team. Su circa 20 progetti decidevo come far evolvere le applicazioni, scrivevo il codice e risolvevo i problemi segnalati dagli audit esterni. Con DevOps ho automatizzato il rilascio delle librerie.",
-        "role": "Front-End Engineer · 2024 – 2026",
+        "title": "InfoCert / Identità digitale",
+        "summary": "Come responsabile tecnico frontend di due team e oltre 20 progetti, guidavo le scelte architetturali, implementavo le modifiche, risolvevo i rilievi degli audit esterni e automatizzavo i rilasci con DevOps.",
+        "role": "Front-End Engineer",
         "teams": [
           {
             "title": "Innovation / Portale demo",
             "work": [
-              "Ho ricostruito il frontend del portale in cui i clienti possono provare i servizi di Infocert, dalla registrazione alla firma digitale.",
+              "Ho ricostruito il frontend del portale in cui i clienti possono provare i servizi di InfoCert, dalla registrazione alla firma digitale.",
               "Con l’editor di moduli che ho sviluppato, chi configura una demo può adattare campi e regole di validazione al servizio da presentare."
             ]
           },
@@ -142,7 +142,7 @@
         "label": "INDUSTRY 4.0 / REAL-TIME",
         "title": "DVCI / Making machinery configurable",
         "summary": "How do you put a production line on a screen? In the DVCI editor, operators arrange machines, link them to OPC UA nodes and monitor them in real time.",
-        "role": "Front-End Engineer · January – July 2021",
+        "role": "Front-End Engineer",
         "challenge": "Allow industrial users to construct their own machine layouts and monitor physical devices in real time.",
         "contribution": [
           "I designed the Angular frontend and modelled the state of the editor and machines in NgRx.",
@@ -186,7 +186,7 @@
         "label": "INDUSTRY 4.0 / TEMPO REALE",
         "title": "DVCI / Modellare le macchine",
         "summary": "Come si porta una linea di produzione su uno schermo? Nell’editor di DVCI gli operatori dispongono i macchinari, li collegano ai nodi OPC UA e ne seguono lo stato in tempo reale.",
-        "role": "Ingegnere front-end · gennaio – luglio 2021",
+        "role": "Sviluppatore frontend",
         "challenge": "Permettere a utenti industriali di costruire i propri layout macchina e di monitorare i dispositivi fisici in tempo reale.",
         "contribution": [
           "Ho progettato il frontend Angular e organizzato in NgRx lo stato dell’editor e dei macchinari.",
@@ -248,7 +248,7 @@
         "label": "RETAIL / B2C & B2B",
         "title": "Carrefour mobile applications",
         "summary": "I was the sole mobile developer on a team working on Carrefour’s customer app and internal handheld apps. My work ranged from an offline loyalty card to offers triggered by nearby in-store beacons.",
-        "role": "Mobile Application Engineer · September 2021 – March 2022",
+        "role": "Mobile Application Engineer",
         "challenge": "A barcode must appear immediately, an offer depends on where a customer is in the store, and staff need current order data. Each feature has a different dependency.",
         "contribution": [
           "I made the loyalty barcode available on the phone without a connection.",
@@ -288,7 +288,7 @@
           "value": "The decisive question at checkout was simple. If the phone loses signal right now, what still works? That is why the loyalty barcode had to be available on the device.",
           "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
         },
-        "storeNote": "These links open the current Carrefour Italia customer app. My work in 2021–2022 also covered internal apps for store staff.",
+        "storeNote": "These links open the current Carrefour Italia customer app. My work also covered internal apps for store staff.",
         "short": "Carrefour",
         "hook": "A loyalty card that works offline",
         "spot": "I made the loyalty card barcode available offline at checkout. I also worked on offers that appeared when a shopper’s phone came within range of an in-store beacon."
@@ -297,7 +297,7 @@
         "label": "RETAIL / B2C E B2B",
         "title": "Applicazioni mobile Carrefour",
         "summary": "Ero l’unico sviluppatore mobile del team. Seguivo l’app per i clienti e quelle per i palmari del personale, dalla carta fedeltà offline alle offerte di prossimità nei punti vendita.",
-        "role": "Ingegnere applicazioni mobile · settembre 2021 – marzo 2022",
+        "role": "Sviluppatore di applicazioni mobile",
         "challenge": "Alla cassa il codice a barre serve subito. Un’offerta dipende dalla vicinanza a un reparto. Sul palmare del personale, invece, serve lo stato aggiornato dell’ordine.",
         "contribution": [
           "Ho reso il codice a barre della carta fedeltà disponibile sul telefono anche senza connessione.",
@@ -337,7 +337,7 @@
           "value": "La domanda utile alla cassa era molto concreta. Se il telefono perde la rete proprio adesso, quali funzioni restano disponibili? Da lì è nata la scelta di tenere il codice a barre sul dispositivo.",
           "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
         },
-        "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro risale al 2021–2022 e comprendeva anche le app interne per i punti vendita.",
+        "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro comprendeva anche le app interne per i punti vendita.",
         "short": "Carrefour",
         "hook": "La carta fedeltà senza connessione",
         "spot": "Per l’app Carrefour ho reso il codice a barre della carta fedeltà accessibile anche senza rete. Ho lavorato alle offerte che apparivano sul telefono in prossimità dei beacon del negozio."
@@ -448,7 +448,7 @@
         "label": "ENTERPRISE / TRAVEL",
         "title": "OTO / Travel systems",
         "summary": "A passenger books a single trip. An agency may need to manage flights, transfers and vouchers for that same booking. At OTO I worked on both sides.",
-        "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
+        "role": "Senior Full Stack Developer",
         "challenge": "Support customer-facing and agency-facing travel products with different operational needs.",
         "contribution": [
           "My work on Carnival Italia focused on the customer-facing frontend.",
@@ -493,7 +493,7 @@
         "label": "ENTERPRISE / TURISMO",
         "title": "OTO / Sistemi per il turismo",
         "summary": "Per chi prenota, una crociera è un viaggio solo. Per un’agenzia può includere voli, trasferimenti e voucher. In OTO ho lavorato sia ai siti per i viaggiatori sia agli strumenti per le agenzie.",
-        "role": "Senior Full Stack Developer · Team Lead · 2018–2021",
+        "role": "Senior Full Stack Developer",
         "challenge": "Supportare prodotti per clienti e agenzie con esigenze operative differenti.",
         "contribution": [
           "Il frontend di Carnival Italia era la parte del mio lavoro rivolta ai viaggiatori.",
@@ -689,7 +689,7 @@
       ],
       "visual": "hardware",
       "en": {
-        "label": "Energies / 2018",
+        "label": "Energies / FPGA",
         "title": "When does reconfiguring an FPGA save energy?",
         "summary": "Replacing an idle video filter with an empty module saves power. Reconfiguring the chip costs energy too. I measured both effects to find out how long the filter had to stay idle.",
         "role": "Experimental research · Co-author",
@@ -721,11 +721,11 @@
             }
           ],
           "value": "For posterisation, hardware filtering used 96.6% less energy than the software implementation in this experiment. In the separate comparison with static hardware, the model estimated a net gain for idle periods longer than 0.663 ms.",
-          "scope": "These results apply to the experimental setup described in our jointly published study in Energies, 11(4), 739 (2018). See Table 2 and Equation 13."
+          "scope": "These results apply to the experimental setup described in our jointly published study in Energies, 11(4), 739. See Table 2 and Equation 13."
         }
       },
       "it": {
-        "label": "Energies / 2018",
+        "label": "Energies / FPGA",
         "title": "Quando conviene riconfigurare una FPGA?",
         "summary": "Sostituire un filtro video inattivo con un modulo vuoto riduce la potenza assorbita. Anche la riconfigurazione consuma energia. Ho misurato i due effetti per capire quanto dovesse durare la pausa.",
         "role": "Ricerca sperimentale · Coautore",
@@ -757,7 +757,7 @@
             }
           ],
           "value": "Nel test di posterizzazione il filtro hardware ha consumato il 96,6% di energia in meno della versione software. Nel confronto separato con l’hardware statico, il modello ha stimato un vantaggio per pause superiori a 0,663 ms.",
-          "scope": "I risultati valgono per la configurazione sperimentale dello studio che abbiamo pubblicato su Energies, 11(4), 739 (2018). Vedi tabella 2 ed equazione 13."
+          "scope": "I risultati valgono per la configurazione sperimentale dello studio che abbiamo pubblicato su Energies, 11(4), 739. Vedi tabella 2 ed equazione 13."
         }
       },
       "url": "https://doi.org/10.3390/en11040739"
@@ -873,7 +873,7 @@
         "label": "FREELANCE / HEALTHCARE",
         "title": "Neoped / Neostar · Paediatric care",
         "summary": "I led mobile development on Neostar and helped design the Neoped web frontend. Clinics needed distinct branding, while doctors and patients needed different permissions even in the same clinic.",
-        "role": "Mobile Application Engineer · September 2022 – June 2023",
+        "role": "Mobile Application Engineer",
         "challenge": "Support distinct clinical workflows, real-time communication and a white-label mobile experience.",
         "contribution": [
           "I led mobile development and contributed to the web platform’s frontend architecture.",
@@ -914,7 +914,7 @@
         "label": "FREELANCE / SANITÀ",
         "title": "Neoped / Neostar · Pediatria",
         "summary": "Ho guidato lo sviluppo mobile di Neostar e contribuito all’architettura web di Neoped. Ogni clinica aveva il proprio marchio. Nella stessa clinica medici e pazienti avevano permessi diversi.",
-        "role": "Ingegnere applicazioni mobile · settembre 2022 – giugno 2023",
+        "role": "Sviluppatore di applicazioni mobile",
         "challenge": "Supportare flussi clinici distinti, comunicazione in tempo reale e un'esperienza mobile white-label.",
         "contribution": [
           "Ho guidato lo sviluppo mobile e contribuito all’architettura frontend della piattaforma web.",
@@ -968,7 +968,7 @@
         "label": "ENTERPRISE / BANKING",
         "title": "Reply / UniCredit risk management",
         "summary": "My first full-stack assignment at Reply took me from the Angular interfaces used for risk management to the Java services behind them at UniCredit.",
-        "role": "Full Stack Developer · 2017–2018",
+        "role": "Full Stack Developer",
         "contribution": [
           "I built frontend screens with Angular 2, HTML5 and CSS3.",
           "I also worked on the Java services, following a request from the interface into the backend."
@@ -979,7 +979,7 @@
         "label": "ENTERPRISE / BANCARIO",
         "title": "Reply / Gestione del rischio per UniCredit",
         "summary": "Nel mio primo incarico full stack in Reply ho lavorato sulle interfacce Angular per la gestione del rischio di UniCredit e sui servizi Java che le alimentavano.",
-        "role": "Full Stack Developer · 2017–2018",
+        "role": "Full Stack Developer",
         "contribution": [
           "Ho sviluppato le schermate in Angular 2, HTML5 e CSS3.",
           "Sul backend ho lavorato con Java EE, Spring e Spring Boot, seguendo il percorso delle richieste dall’interfaccia ai servizi."
@@ -1133,8 +1133,8 @@
       "en": {
         "label": "CONSULTING / HEALTH & FITNESS",
         "title": "C.A.M.I. / Digital services",
-        "summary": "In 2020 the Centro Attività Motoria Integrata worked on digitising its services.",
-        "role": "Technical Director · April – December 2020",
+        "summary": "The Centro Attività Motoria Integrata worked on digitising its services.",
+        "role": "Technical Director",
         "contribution": [
           "As technical director I was responsible for the project’s technology decisions."
         ],
@@ -1143,8 +1143,8 @@
       "it": {
         "label": "CONSULENZA / SALUTE E FITNESS",
         "title": "C.A.M.I. / Servizi digitali",
-        "summary": "Nel 2020 il Centro Attività Motoria Integrata ha avviato un progetto per digitalizzare i propri servizi.",
-        "role": "Direttore tecnico · aprile – dicembre 2020",
+        "summary": "Il Centro Attività Motoria Integrata ha avviato un progetto per digitalizzare i propri servizi.",
+        "role": "Direttore tecnico",
         "contribution": [
           "Come direttore tecnico ero il referente per le scelte tecnologiche del progetto."
         ],
@@ -1251,7 +1251,7 @@
         "label": "PERSONAL PROJECT / VIDEO",
         "title": "AUTOCaT / Scene changes",
         "summary": "A scene change can mark a useful place to cut a video. My app uses FFmpeg to detect those points and split the footage into clips.",
-        "role": "Creator · January 2023",
+        "role": "Creator",
         "challenge": "Automate the repetitive task of splitting a video into segments using scene-change detection.",
         "contribution": [
           "I built the project in my spare time, including the Angular frontend, two generations of the backend and the Debian hosting environment."
@@ -1287,7 +1287,7 @@
         "label": "PROGETTO PERSONALE / VIDEO",
         "title": "AUTOCaT / Cambi di scena",
         "summary": "Un cambio di scena può indicare dove tagliare un video. In AUTOCaT uso FFmpeg per individuare questi punti e dividere il filmato in clip.",
-        "role": "Autore · gennaio 2023",
+        "role": "Autore",
         "challenge": "Automatizzare il compito ripetitivo di dividere un video in segmenti usando il rilevamento dei cambi scena.",
         "contribution": [
           "Il progetto è nato nel tempo libero. Mi sono occupato del frontend Angular, delle due versioni del backend e del server Debian."
@@ -1467,28 +1467,24 @@
       "project": "identity",
       "engagement": true,
       "en": {
-        "date": "2024 – 2026",
         "title": "Front-End Engineer",
-        "org": "Infocert · Innovation / Identity",
-        "description": "I was the sole frontend engineer across roughly 20 projects. I set the direction for both teams and carried out the work, from revising application architecture to resolving security audit findings."
+        "org": "InfoCert · Innovation / Identity",
+        "description": "I was the frontend technical lead for two teams and more than 20 projects, combining architectural decisions and implementation, from application migrations to resolving security audit findings."
       },
       "it": {
-        "date": "2024 – 2026",
         "title": "Front-End Engineer",
-        "org": "Infocert · Innovation / Identity",
-        "description": "Ero l’unico referente frontend per circa 20 progetti. Indicavo ai due team quali interventi realizzare e li seguivo in prima persona, dalla revisione dell’architettura alla risoluzione dei rilievi di sicurezza."
+        "org": "InfoCert · Innovation / Identity",
+        "description": "Come responsabile tecnico frontend di due team e oltre 20 progetti, univo scelte architetturali e sviluppo, dalle migrazioni applicative alla risoluzione dei rilievi di sicurezza."
       }
     },
     {
       "en": {
-        "date": "May 2024 – Aug 2024",
         "title": "Web Architecture & Backend Development",
         "org": "ITS Steve Jobs Academy",
         "description": "I taught server-side JavaScript. My students and I traced HTTP requests through Express middleware and routes to see how the server builds a response.",
         "workshop": "In Catania and Palermo, each group built a Node.js backend with a REST API. Students implemented the four CRUD operations to create, read, update and delete records."
       },
       "it": {
-        "date": "mag 2024 – ago 2024",
         "title": "Architetture web e sviluppo backend",
         "org": "ITS Steve Jobs Academy",
         "description": "Ho insegnato a sviluppare applicazioni lato server in JavaScript. Con gli studenti abbiamo seguito il percorso di una richiesta HTTP attraverso i middleware e le rotte di Express fino alla risposta del server.",
@@ -1498,14 +1494,12 @@
     },
     {
       "en": {
-        "date": "Sep 2022 – Jun 2023",
         "title": "Mobile Application Engineer",
         "org": "Neoped / Neostar",
         "description": "I led mobile development for Neostar and contributed to the frontend architecture of Neoped on the web."
       },
       "it": {
-        "date": "set 2022 – giu 2023",
-        "title": "Ingegnere applicazioni mobile",
+        "title": "Sviluppatore di applicazioni mobile",
         "org": "Neoped / Neostar",
         "description": "La mia responsabilità principale era lo sviluppo mobile di Neostar. Sul versante web ho contribuito all’architettura frontend di Neoped."
       },
@@ -1514,14 +1508,12 @@
     },
     {
       "en": {
-        "date": "Sep 2021 – Mar 2022",
         "title": "Mobile Application Engineer",
         "org": "Carrefour · B2C & B2B",
         "description": "As the team’s only mobile developer, I worked on the customer app and store handhelds, including offline loyalty cards, beacon-triggered offers and order lookup."
       },
       "it": {
-        "date": "set 2021 – mar 2022",
-        "title": "Ingegnere applicazioni mobile",
+        "title": "Sviluppatore di applicazioni mobile",
         "org": "Carrefour · B2C e B2B",
         "description": "Unico sviluppatore mobile del team, seguivo l’app per i clienti e i palmari dei negozi. Ho lavorato alla carta offline, alle offerte di prossimità con beacon e alla consultazione degli ordini."
       },
@@ -1531,28 +1523,24 @@
     {
       "current": true,
       "en": {
-        "date": "Feb 2021 – Present",
         "title": "Freelance IT Engineer",
         "org": "Independent consulting",
-        "description": "I led the mobile teams for RTM Play and Psicologia.io, coordinated technical work on Bit2Win for Leonardo and managed applications and servers at MYCA."
+        "description": "As Technical Lead and Scrum Master, I coordinated the adaptation of Bit2Win for Leonardo. I led the mobile teams for RTM Play and Psicologia.io and managed application development and infrastructure at MYCA."
       },
       "it": {
-        "date": "feb 2021 – in corso",
         "title": "Ingegnere informatico freelance",
         "org": "Consulenza indipendente",
-        "description": "Ho coordinato i team mobile di RTM Play e Psicologia.io e guidato il lavoro tecnico su Bit2Win per Leonardo. Per MYCA ho gestito sia lo sviluppo delle applicazioni sia i server."
+        "description": "Come Tech Lead e Scrum Master ho coordinato l’adattamento di Bit2Win per Leonardo. Ho guidato i team mobile di RTM Play e Psicologia.io e gestito lo sviluppo applicativo e l’infrastruttura di MYCA."
       }
     },
     {
       "en": {
-        "date": "Jan 2021 – Jul 2021",
         "title": "Front-End Engineer",
         "org": "DVCI / Industry 4.0 project",
         "description": "My remit covered the industrial dashboard’s frontend architecture, from the production line editor to live monitoring."
       },
       "it": {
-        "date": "gen 2021 – lug 2021",
-        "title": "Ingegnere front-end",
+        "title": "Sviluppatore frontend",
         "org": "Progetto DVCI / Industry 4.0",
         "description": "Il mio compito era progettare il frontend della dashboard industriale, dall’editor delle linee di produzione al monitoraggio in tempo reale."
       },
@@ -1561,44 +1549,40 @@
     },
     {
       "en": {
-        "date": "Oct 2018 – Feb 2021",
         "title": "Senior Full Stack Web Developer",
         "org": "OTO Travel Technology · Catania",
         "description": "Alongside full-stack development, I reviewed code, planned projects and coordinated the team as Scrum Master.",
         "assignments": [
-          "Costa Crociere · Catania · Oct 2018 – Oct 2019",
-          "Welcome Travel Group · Milan · Jan 2019 – Jan 2020"
+          "Costa Crociere · Catania",
+          "Welcome Travel Group · Milan"
         ]
       },
       "it": {
-        "date": "ott 2018 – feb 2021",
         "title": "Sviluppatore web full stack senior",
         "org": "OTO Travel Technology · Catania",
         "description": "Accanto allo sviluppo full stack seguivo la revisione del codice, la pianificazione dei progetti e il coordinamento del team come Scrum Master.",
         "assignments": [
-          "Costa Crociere · Catania · ott 2018 – ott 2019",
-          "Welcome Travel Group · Milano · gen 2019 – gen 2020"
+          "Costa Crociere · Catania",
+          "Welcome Travel Group · Milano"
         ]
       },
       "project": "travel"
     },
     {
       "en": {
-        "date": "Oct 2017 – Oct 2018",
         "title": "Full Stack Developer",
         "org": "Reply S.p.A. · Milan",
         "description": "My first assignment was in risk management at UniCredit Business Integrated Solution, working on the frontend and Java services.",
         "assignments": [
-          "UniCredit Services · Milan · Oct 2017 – Oct 2018"
+          "UniCredit Services · Milan"
         ]
       },
       "it": {
-        "date": "ott 2017 – ott 2018",
         "title": "Sviluppatore full stack",
         "org": "Reply S.p.A. · Milano",
         "description": "Il mio primo incarico riguardava il software per la gestione del rischio di UniCredit Business Integrated Solution. Lavoravo sia sul frontend sia sui servizi Java.",
         "assignments": [
-          "UniCredit Services · Milano · ott 2017 – ott 2018"
+          "UniCredit Services · Milano"
         ]
       },
       "project": "banking"

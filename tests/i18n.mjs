@@ -62,10 +62,10 @@ const published = JSON.stringify(sandbox.window.PORTFOLIO_COPY);
   if (published.includes(phrase)) fail('internal phrase: ' + phrase);
 });
 for (const [index, role] of roles.entries()) {
-  for (const field of ['date', 'title', 'org', 'description']) {
+  for (const field of ['title', 'org', 'description']) {
     if (!role.en[field] || !role.it[field]) fail('role ' + index + ' ' + field);
   }
-  if (role.en.date.includes('*') || role.it.date.includes('*')) fail('role ' + index + ' date marker');
+  if ('date' in role.en || 'date' in role.it) fail('private role date ' + index);
 }
 
 const expected = ['parametric', 'signal', 'field', 'recursive', 'clock'];
@@ -89,7 +89,7 @@ const htmlDiscipline = html.includes('id="discipline-board"') && !html.includes(
 if (!htmlDiscipline) fail('expertise markup');
 if (html.includes('class="stats"') || html.includes('sin θ') || html.includes('class="plate"')) fail('legacy hero plate or kpi strip');
 if (!html.includes('living-canvas') || !html.includes('geometry.js') || !html.includes('data-geometry-description')) fail('living geometry mount and explanation');
-if (ui.en['hero.meta.place'] !== 'Full Remote' || /italy|italia/i.test(ui.en['hero.meta.place'] + ui.it['hero.meta.place'])) fail('positioning location');
+if (html.includes('class="hero-meta"') || 'hero.meta.place' in ui.en || 'hero.meta.place' in ui.it) fail('obsolete hero metadata');
 if (!studies.includes('function hero') || !studies.includes('function chordField')) fail('missing hero study');
 if (!geometry.includes('prefers-reduced-motion') || !geometry.includes('pointermove') || !geometry.includes('is-static')) fail('hero motion');
 if (/geolocation|navigator\.sendBeacon|fetch\(/.test(geometry)) fail('geometry should stay local');
