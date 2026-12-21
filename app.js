@@ -352,7 +352,7 @@ function mountFeatured() {
 
 function refreshStudio(){
   document.querySelectorAll('[data-theme-icon]').forEach(node=>{if(studies?.icon)node.replaceChildren(studies.icon(node.getAttribute('data-theme-icon')));});
-  document.querySelectorAll('[data-project-link]').forEach(a=>{a.href = projectHref(a.getAttribute('data-project-link'), '#project-demo');});
+  document.querySelectorAll('[data-project-link]').forEach(a=>{a.href = projectHref(a.getAttribute('data-project-link'));});
 
 }
 function caseBlock(label, body) {

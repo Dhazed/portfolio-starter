@@ -34,7 +34,8 @@ const entries = [...lab.matchAll(/<a class="lab-entry"[^]*?<\/a>/g)].map(m=>m[0]
 assert.equal(entries.length,4);
 for (const name of ['energy','industry','myca','fpga']) {
   const card = entries.find(entry=>entry.includes('data-project-link="'+name+'"'));
-  assert.ok(card?.includes('href="case-'+name+'.html#project-demo"'), name+' demo link');
+  assert.ok(card?.includes('href="case-'+name+'.html"'), name+' case link');
+  assert.ok(!card.includes('#project-demo'), name+' must open the case from the top');
   assert.match(card, /<svg class="lab-diagram"[^>]+aria-hidden="true"/);
   assert.match(card, /<h3 data-i18n="lab\.\w+\.question">[^<]+/);
   assert.match(card, /data-i18n="lab\.\w+\.action">[^<]+/);
@@ -74,3 +75,5 @@ const experience = new Function('roles', roleSelection + 'return {visible, earli
 assert.ok(experience.visible[0].teaching);
 assert.ok(![...experience.visible, ...experience.earlier].some(role => role.project === 'identity'));
 assert.ok(sandbox.window.PORTFOLIO_DATA.projects.some(project => project.id === 'identity'));
+
+assert.ok(read('app.js').includes("projectHref(a.getAttribute('data-project-link'))"));
