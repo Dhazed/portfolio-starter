@@ -67,3 +67,10 @@ for (const role of sandbox.window.PORTFOLIO_DATA.roles) for (const lang of ['en'
 for (const p of sandbox.window.PORTFOLIO_DATA.projects) for (const lang of ['en','it']) assert.doesNotMatch(p[lang].role, /\b(?:19|20)\d{2}\b/);
 
 assert.ok(sandbox.window.PORTFOLIO_DATA.projects.find(p => p.id === 'travel').en.role.includes('Team Lead'));
+
+// Teaching is first; InfoCert remains a case study, not a timeline entry.
+const roleSelection = read('app.js').match(/const visible = \[[\s\S]*?const earlier = [^;]+;/)[0];
+const experience = new Function('roles', roleSelection + 'return {visible, earlier};')(sandbox.window.PORTFOLIO_DATA.roles);
+assert.ok(experience.visible[0].teaching);
+assert.ok(![...experience.visible, ...experience.earlier].some(role => role.project === 'identity'));
+assert.ok(sandbox.window.PORTFOLIO_DATA.projects.some(project => project.id === 'identity'));

@@ -738,11 +738,10 @@ function renderRoles() {
   const previous = el('details', 'earlier-roles');
   previous.open = Boolean(timeline.querySelector('.earlier-roles')?.open);
   const visible = [
-    ...roles.filter(role => role.current),
-    ...roles.filter(role => role.project === 'identity'),
-    ...roles.filter(role => role.teaching)
+    ...roles.filter(role => role.teaching),
+    ...roles.filter(role => role.current)
   ];
-  const earlier = roles.filter(role => !visible.includes(role) && !role.engagement);
+  const earlier = roles.filter(role => !visible.includes(role) && !role.engagement && role.project !== 'identity');
   previous.append(el('summary', '', fill(t('experience.earlier'), {count: earlier.length})));
 
   function roleEntry(role) {
