@@ -2038,12 +2038,12 @@
       "en": [
         "Software",
         "in practice.",
-        "Independent releases, real-time machine data and applications that work even with an unreliable connection."
+        "When I design an interface, I think about what could go wrong. At checkout, for instance, shoppers still need their loyalty card when the signal drops."
       ],
       "it": [
         "Software",
         "sul campo.",
-        "Rilasci indipendenti, dati in tempo reale e applicazioni che funzionano anche con connessioni instabili."
+        "Quando progetto un’interfaccia penso anche a cosa può andare storto. Alla cassa, per esempio, la carta fedeltà deve funzionare anche senza rete."
       ]
     },
     {
@@ -2054,14 +2054,14 @@
         "meedox"
       ],
       "en": [
-        "Applications",
-        "on the move.",
-        "Mobile experiences for healthcare, shopping and everyday tasks, with native integrations and offline support."
+        "Mobile",
+        "development.",
+        "I’ve built apps that help people manage medical appointments, shop for groceries and check how many tablets they have left."
       ],
       "it": [
-        "Applicazioni",
-        "in mobilità.",
-        "Esperienze mobile per la sanità, gli acquisti e le attività quotidiane, con integrazioni native e supporto offline."
+        "Sviluppo",
+        "mobile.",
+        "Ho sviluppato app per gestire gli appuntamenti in clinica, fare la spesa e controllare quante compresse restano in casa."
       ]
     },
     {
@@ -2072,14 +2072,14 @@
         "identity"
       ],
       "en": [
-        "Engineering",
-        "with teams.",
-        "Technical leadership, planning, code reviews and coordination across enterprise and mobile projects."
+        "Technical",
+        "leadership.",
+        "I work with the team to decide what to tackle first. During code reviews, I ask developers to show what changes for the people using the product."
       ],
       "it": [
-        "Ingegneria",
-        "in squadra.",
-        "Leadership tecnica, pianificazione, revisione del codice e coordinamento nei progetti enterprise e mobile."
+        "Leadership",
+        "tecnica.",
+        "Scelgo le priorità insieme al team. Durante la revisione del codice chiedo di mostrare cosa cambia per chi usa il prodotto."
       ]
     },
     {
@@ -2092,12 +2092,12 @@
       "en": [
         "Inside",
         "the systems.",
-        "Infrastructure, hardware discovery and concurrent network services: the layers beneath the interface."
+        "How do you inspect a computer if its operating system won’t start? I built MetalLens to run hardware diagnostics from a USB drive."
       ],
       "it": [
         "Dentro",
         "i sistemi.",
-        "Infrastrutture, rilevamento hardware e servizi di rete concorrenti: i livelli sotto l’interfaccia."
+        "Come si controlla un computer se il sistema operativo non parte? Con MetalLens ho portato gli strumenti di diagnostica hardware su una chiavetta USB."
       ]
     },
     {
@@ -2110,12 +2110,12 @@
       "en": [
         "Digital",
         "media.",
-        "Platforms for learning, live and on-demand video, and automated video processing."
+        "I’ve built apps for live classes and TV replays. In AUTOCaT, I use scene changes to split a video into clips automatically."
       ],
       "it": [
         "Media",
         "digitali.",
-        "Piattaforme per la formazione, video in diretta e on demand, ed elaborazione automatica dei contenuti."
+        "Ho sviluppato app per seguire lezioni in diretta e rivedere programmi TV. Con AUTOCaT divido automaticamente i video in clip a ogni cambio di scena."
       ]
     }
   ];
