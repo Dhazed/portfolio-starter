@@ -276,7 +276,7 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    const brief = ['banking','meedox','cami','psicologia','rtm'].includes(project.id);
+    const brief = ['banking','meedox','cami'].includes(project.id);
     const expectedHeadings = brief
       ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
       : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];

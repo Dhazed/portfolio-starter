@@ -6,7 +6,8 @@
       "id": "identity",
       "category": [
         "featured",
-        "enterprise"
+        "enterprise",
+        "freelance"
       ],
       "tags": [
         "Frontend architecture",
@@ -16,7 +17,7 @@
       ],
       "visual": "identity",
       "en": {
-        "label": "Innovation / Identity",
+        "label": "Enterprise & freelance / Innovation · Identity",
         "title": "InfoCert / Digital identity",
         "summary": "As the frontend technical lead for two teams and more than 20 projects, I guided architectural decisions, implemented changes, addressed external audit findings and worked with DevOps to automate releases.",
         "role": "Front-End Engineer",
@@ -66,7 +67,7 @@
         "spot": "I worked with the DevOps team to automate releases of shared frontend libraries. We could publish a fix once and each team could choose when to update its applications."
       },
       "it": {
-        "label": "Innovation / Identity",
+        "label": "Enterprise e freelance / Innovation · Identity",
         "title": "InfoCert / Identità digitale",
         "summary": "Come responsabile tecnico frontend di due team e oltre 20 progetti, guidavo le scelte architetturali, implementavo le modifiche, risolvevo i rilievi degli audit esterni e automatizzavo i rilasci con DevOps.",
         "role": "Front-End Engineer",
@@ -357,7 +358,8 @@
         "React",
         "Python",
         "Docker",
-        "Scrum"
+        "Scrum",
+        "Agile"
       ],
       "visual": "network",
       "en": {
@@ -441,7 +443,8 @@
         "PHP",
         "MySQL",
         "MariaDB",
-        "Scrum"
+        "Scrum",
+        "Agile"
       ],
       "visual": "travel",
       "en": {
@@ -1053,26 +1056,74 @@
       "en": {
         "label": "FREELANCE / MEDIA",
         "title": "RTM Play / Live and on demand",
-        "summary": "Radio Trasmissioni Modica broadcasts live and on demand. I led the RTM Play team and developed the web and mobile clients.",
-        "role": "Project Manager · Team Lead · Web & Mobile Developer",
+        "summary": "I carried out most of the web and mobile development for RTM Play, a platform for live TV, event replays and interviews.",
+        "role": "Freelance · Web & Mobile Developer",
         "contribution": [
-          "I combined project management and team coordination with hands-on development for both the website and the mobile app.",
-          "I built the client with Vue, Vite, Ionic 6 and Capacitor.",
-          "For streaming, I worked with the api.video SDK and bunny.net alongside a Laravel 9 and MySQL backend."
+          "Built the web and mobile clients with Vue, Vite, Ionic 6 and Capacitor.",
+          "Integrated video playback and streaming with the api.video SDK and bunny.net, alongside a Laravel 9 and MySQL backend.",
+          "Implemented the interfaces for navigating the live broadcast and on-demand content."
         ],
-        "brief": "Viewers can tune in to the live broadcast or pick an event, interview or programme to watch on demand."
+        "challenge": "Bring live broadcasts and recorded programmes together in a web and mobile experience.",
+        "architecture": "A shared Vue client for web and mobile, connected to the application backend and video services.",
+        "decisions": [
+          "Keep live playback and on-demand browsing distinct while sharing the client architecture.",
+          "Use dedicated video services for streaming rather than treating video as an ordinary static asset."
+        ],
+        "detail": {
+          "context": "RTM Play lets viewers follow a broadcast as it happens or return later to watch events, interviews and programmes. The two viewing modes serve different needs.",
+          "diagram": "The drawing follows the video signal from its source through streaming services to the web and mobile client.",
+          "steps": [
+            {
+              "title": "Live broadcast",
+              "text": "The live player is the entry point for viewers who want to tune in immediately."
+            },
+            {
+              "title": "Replay catalogue",
+              "text": "Recorded programmes and interviews can be browsed and selected independently of the live schedule."
+            },
+            {
+              "title": "Video integration",
+              "text": "The client connects content navigation with video playback through the streaming services."
+            }
+          ],
+          "value": "One product brings the immediacy of live television and the flexibility of an on-demand catalogue to the browser and the phone."
+        }
       },
       "it": {
         "label": "FREELANCE / MEDIA",
         "title": "RTM Play / Dirette e repliche",
-        "summary": "Le dirette e le repliche di Radio Trasmissioni Modica si possono seguire dal web e dal telefono. Per RTM Play ho coordinato il team e sviluppato entrambe le versioni.",
-        "role": "Project Manager · Team Lead · Sviluppatore web e mobile",
+        "summary": "Per RTM Play ho realizzato la gran parte dello sviluppo web e mobile di una piattaforma per dirette TV, repliche di eventi e interviste.",
+        "role": "Freelance · Sviluppatore web e mobile",
         "contribution": [
-          "Alla pianificazione del progetto e al coordinamento del team affiancavo lo sviluppo del sito e dell’app.",
-          "Il client che ho sviluppato usava Vue, Vite, Ionic 6 e Capacitor.",
-          "Per integrare lo streaming ho lavorato con l’SDK di api.video e con bunny.net. Il backend usava Laravel 9 e MySQL."
+          "Ho sviluppato i client web e mobile con Vue, Vite, Ionic 6 e Capacitor.",
+          "Ho integrato player e streaming video con l’SDK di api.video e bunny.net. Il backend utilizzava Laravel 9 e MySQL.",
+          "Ho realizzato le interfacce per navigare tra la diretta e i contenuti on demand."
         ],
-        "brief": "Chi apre l’app può seguire la diretta oppure scegliere un evento, un’intervista o una trasmissione da rivedere."
+        "challenge": "Riunire dirette e programmi registrati in un’esperienza accessibile dal web e dal telefono.",
+        "architecture": "Un client Vue condiviso tra web e mobile, collegato al backend applicativo e ai servizi video.",
+        "decisions": [
+          "Distinguere la visione in diretta dalla navigazione on demand, mantenendo una base applicativa condivisa.",
+          "Affidare lo streaming a servizi video dedicati, invece di trattare i filmati come semplici risorse statiche."
+        ],
+        "detail": {
+          "context": "RTM Play permette di seguire una trasmissione mentre va in onda oppure tornare in seguito per rivedere eventi, interviste e programmi. Sono due modi diversi di fruire dei contenuti.",
+          "diagram": "La figura segue il segnale video dalla sorgente, attraverso i servizi di streaming, fino al client web e mobile.",
+          "steps": [
+            {
+              "title": "La diretta",
+              "text": "Il player live è il punto di accesso per chi vuole collegarsi subito alla trasmissione."
+            },
+            {
+              "title": "Il catalogo delle repliche",
+              "text": "I programmi registrati e le interviste si possono consultare e selezionare indipendentemente dal palinsesto."
+            },
+            {
+              "title": "L’integrazione video",
+              "text": "Il client collega la navigazione dei contenuti alla riproduzione tramite i servizi di streaming."
+            }
+          ],
+          "value": "Un unico prodotto porta l’immediatezza della televisione in diretta e la libertà dei contenuti on demand nel browser e sul telefono."
+        }
       },
       "stores": {
         "ios": "https://apps.apple.com/it/app/rtm-play/id6479198606",
@@ -1101,25 +1152,78 @@
       "en": {
         "label": "FREELANCE / PROFESSIONAL EDUCATION",
         "title": "Psicologia.io / Seminars and lessons",
-        "summary": "I led the mobile team for Psicologia.io. The app let psychologists attend seminars and replay recorded lessons on their phones.",
-        "role": "Project Manager · Team Lead · Mobile Developer",
+        "summary": "I carried out most of the mobile development for Psicologia.io, bringing professional training, live seminars and recorded video lessons to iOS and Android.",
+        "role": "Freelance · Mobile Developer",
         "contribution": [
-          "I managed the project and developed the client with Vue, Vite, Ionic 6 and Capacitor.",
-          "I integrated the Drupal API for content and Apple Pay and Google Pay for payments. The backend used Laravel 9 and MySQL."
+          "Developed the mobile client with Vue, Vite, Ionic 6 and Capacitor.",
+          "Integrated the Drupal API to display courses and training content.",
+          "Worked on video players and streaming for the consumption of recorded lessons and access to live events.",
+          "Integrated Apple Pay and Google Pay into the purchase flow; the backend used Laravel 9 and MySQL."
         ],
-        "brief": "Someone attending a live seminar and someone catching up on a recording use the same catalogue. The app brought together training material from Drupal and the payment options available on each mobile platform."
+        "challenge": "Bring the training experience of the web platform to mobile, from finding a course to watching a lesson.",
+        "architecture": "An Ionic client connected to Drupal for content, a Laravel and MySQL backend, video playback and native payment services.",
+        "decisions": [
+          "Use the web platform’s content as the basis for the mobile experience.",
+          "Distinguish scheduled live events from recorded lessons available on demand."
+        ],
+        "detail": {
+          "context": "Psicologia.io offers professional education in psychology through courses, seminars, conferences, live webinars and recorded lessons. The app brings the same training experience to mobile devices.",
+          "diagram": "The drawing shows the app at the centre, connecting payment services and the content API.",
+          "steps": [
+            {
+              "title": "Discover a course",
+              "text": "The catalogue brings together different training formats, with the information needed to choose a course."
+            },
+            {
+              "title": "Access training",
+              "text": "Live seminars are tied to scheduled events; recorded lessons can be watched at a convenient time from the user’s media library."
+            },
+            {
+              "title": "Watch the lesson",
+              "text": "My work on player integration and video streaming connects course content with the actual viewing experience on a phone."
+            }
+          ],
+          "value": "The app accompanies the user from choosing a training course to consuming its video content, instead of simply presenting a catalogue."
+        }
       },
       "it": {
         "label": "FREELANCE / FORMAZIONE PROFESSIONALE",
         "title": "Psicologia.io / Seminari e lezioni",
-        "summary": "Per Psicologia.io guidavo il team mobile. L’app permetteva agli psicologi di seguire seminari e rivedere lezioni registrate dal telefono.",
-        "role": "Project Manager · Team Lead · Sviluppatore mobile",
+        "summary": "Per Psicologia.io ho realizzato la gran parte dello sviluppo mobile, portando formazione professionale, seminari in diretta e videolezioni registrate su iOS e Android.",
+        "role": "Freelance · Sviluppatore mobile",
         "contribution": [
-          "Alla gestione del progetto affiancavo lo sviluppo del client con Vue, Vite, Ionic 6 e Capacitor.",
-          "Per i contenuti ho integrato le API di Drupal, per i pagamenti Apple Pay e Google Pay. Il backend usava Laravel 9 e MySQL."
+          "Ho sviluppato il client mobile con Vue, Vite, Ionic 6 e Capacitor.",
+          "Ho integrato le API di Drupal per consultare corsi e contenuti formativi.",
+          "Ho lavorato sul player e sullo streaming video per la fruizione delle lezioni registrate e l’accesso agli eventi in diretta.",
+          "Ho integrato Apple Pay e Google Pay nel flusso di acquisto; il backend utilizzava Laravel 9 e MySQL."
         ],
-        "brief": "Chi segue un seminario in diretta e chi recupera una registrazione consulta lo stesso catalogo. Nell’app convivevano i contenuti formativi di Drupal e i sistemi di pagamento delle due piattaforme mobile."
-      }
+        "challenge": "Trasferire sul telefono l’esperienza formativa del portale, dalla ricerca di un corso alla visione della lezione.",
+        "architecture": "Un client Ionic collegato a Drupal per i contenuti, a un backend Laravel e MySQL, alla riproduzione video e ai servizi di pagamento nativi.",
+        "decisions": [
+          "Usare i contenuti del portale come base per l’esperienza mobile.",
+          "Distinguere gli appuntamenti in diretta dalle lezioni registrate fruibili on demand."
+        ],
+        "detail": {
+          "context": "Psicologia.io offre formazione professionale in psicologia attraverso corsi, seminari, convegni, webinar in diretta e lezioni registrate. L’app porta la stessa esperienza formativa sui dispositivi mobili.",
+          "diagram": "La figura mostra l’app al centro, collegata ai servizi di pagamento e alle API dei contenuti.",
+          "steps": [
+            {
+              "title": "Scegliere un corso",
+              "text": "Il catalogo riunisce diversi formati formativi, con le informazioni necessarie per orientarsi nella scelta."
+            },
+            {
+              "title": "Accedere alla formazione",
+              "text": "I seminari in diretta seguono un calendario; le registrazioni sono consultabili dalla propria mediateca quando si preferisce."
+            },
+            {
+              "title": "Seguire la lezione",
+              "text": "Il lavoro sul player e sullo streaming collega i contenuti del corso alla visione effettiva dei video sul telefono."
+            }
+          ],
+          "value": "L’app accompagna l’utente dalla scelta del percorso formativo alla fruizione dei video, senza limitarsi a presentare un catalogo."
+        }
+      },
+      "url": "https://www.psicologia.io/"
     },
     {
       "id": "cami",
@@ -1402,62 +1506,62 @@
       "visual": "ai",
       "en": {
         "label": "APPLIED AI / R&D",
-        "title": "circuitGPT / A.I. circuit generation",
-        "summary": "circuitGPT is my own version for generating circuits with a language model. I rebuilt it without the MastroGPT infrastructure.",
+        "title": "CircuitGPT / A.I. circuit generation",
+        "summary": "CircuitGPT is a personal experiment in generating circuits with a language model, based on the MastroGPT project.",
         "role": "Personal project",
-        "challenge": "Generate circuits with a language model, without the MastroGPT infrastructure.",
+        "challenge": "Explore how a language model can turn a circuit request into a proposed design.",
         "contribution": [
-          "I rebuilt the experiment as circuitGPT, keeping the aim of generating circuits and leaving out the MastroGPT infrastructure."
+          "Developed my own version of the circuit-generation experiment."
         ],
-        "architecture": "A personal rebuild for A.I. circuit generation. It does not use the MastroGPT infrastructure.",
+        "architecture": "A standalone experiment focused on the request, the model and the resulting circuit.",
         "decisions": [
-          "Start again from the circuit-generation aim, without the MastroGPT infrastructure.",
-          "Treat a generated circuit as a proposal. Checking that it behaves correctly is a separate step."
+          "Keep the experiment focused on circuit generation.",
+          "Treat the output as a proposal to be checked, not as a verified design."
         ],
         "detail": {
-          "context": "circuitGPT is my own version of the circuit-generation experiment. I rebuilt it without the MastroGPT infrastructure.",
+          "context": "The experiment investigates how a textual request can become a circuit proposal.",
           "steps": [
             {
-              "title": "A separate version",
-              "text": "circuitGPT follows the same question, generating circuits with a language model, and does not run on the MastroGPT infrastructure."
+              "title": "From request to circuit",
+              "text": "A language model interprets the request and produces a proposed circuit."
             },
             {
               "title": "Generation and verification",
-              "text": "The useful output is a circuit proposal. Generation and verification stay separate: a model response does not show that the circuit behaves correctly."
+              "text": "The proposed design still needs engineering checks before it can be considered correct."
             }
           ],
-          "value": "A language-model response is not proof that a circuit is valid or behaves correctly. Generation and validation are separate engineering tasks.",
-          "diagram": "The diagram separates the request, the generated circuit and the check that the circuit still needs."
+          "value": "Generating an answer and demonstrating that a circuit works are two distinct engineering tasks.",
+          "diagram": "The figure separates the request, the generated circuit and its subsequent verification."
         }
       },
       "it": {
         "label": "AI APPLICATA / R&S",
-        "title": "circuitGPT / Generazione A.I. di circuiti",
-        "summary": "circuitGPT è la mia versione per generare circuiti con un modello linguistico. L’ho rifatta senza l’infrastruttura di MastroGPT.",
+        "title": "CircuitGPT / Generazione A.I. di circuiti",
+        "summary": "CircuitGPT è un esperimento personale sulla generazione di circuiti con un modello linguistico, sviluppato basandomi su MastroGPT.",
         "role": "Progetto personale",
-        "challenge": "Generare circuiti con un modello linguistico, senza l’infrastruttura di MastroGPT.",
+        "challenge": "Esplorare come un modello linguistico possa trasformare una richiesta in una proposta di circuito.",
         "contribution": [
-          "Ho rifatto l’esperimento come circuitGPT: stesso obiettivo, la generazione di circuiti, senza l’infrastruttura di MastroGPT."
+          "Ho sviluppato una mia versione dell’esperimento di generazione dei circuiti."
         ],
-        "architecture": "Una versione personale per la generazione A.I. di circuiti. Non usa l’infrastruttura di MastroGPT.",
+        "architecture": "Un esperimento autonomo, incentrato sulla richiesta, sul modello e sul circuito risultante.",
         "decisions": [
-          "Ripartire dall’obiettivo, la generazione di circuiti, senza l’infrastruttura di MastroGPT.",
-          "Considerare il circuito generato come una proposta. Verificare che si comporti correttamente è un passo distinto."
+          "Concentrare l’esperimento sulla generazione del circuito.",
+          "Trattare il risultato come una proposta da verificare, non come un progetto già validato."
         ],
         "detail": {
-          "context": "circuitGPT è la mia versione dell’esperimento sulla generazione di circuiti. L’ho rifatta senza l’infrastruttura di MastroGPT.",
+          "context": "L’esperimento esplora il passaggio da una richiesta testuale a una proposta di circuito.",
           "steps": [
             {
-              "title": "Una versione a parte",
-              "text": "circuitGPT insegue la stessa domanda, generare circuiti con un modello linguistico, e non poggia sull’infrastruttura di MastroGPT."
+              "title": "Dalla richiesta al circuito",
+              "text": "Il modello linguistico interpreta la richiesta e propone un circuito."
             },
             {
               "title": "Generazione e verifica",
-              "text": "Il risultato utile è una proposta di circuito. Generazione e verifica restano distinte: la risposta di un modello non dimostra che il circuito si comporti correttamente."
+              "text": "La proposta richiede ancora verifiche ingegneristiche prima di poter essere considerata corretta."
             }
           ],
-          "value": "La risposta di un modello linguistico non dimostra da sola la correttezza o il funzionamento del circuito. Generazione e validazione sono operazioni diverse.",
-          "diagram": "La figura separa la richiesta, il circuito generato e la verifica che quel circuito richiede ancora."
+          "value": "Generare una risposta e dimostrare che un circuito funziona sono due operazioni ingegneristiche distinte.",
+          "diagram": "La figura separa la richiesta, il circuito generato e la successiva verifica."
         }
       }
     }
@@ -1525,12 +1629,12 @@
       "en": {
         "title": "Freelance IT Engineer",
         "org": "Independent consulting",
-        "description": "As Technical Lead and Scrum Master, I coordinated the adaptation of Bit2Win for Leonardo. I led the mobile teams for RTM Play and Psicologia.io and managed application development and infrastructure at MYCA."
+        "description": "As Technical Lead and Scrum Master, I coordinated the adaptation of Bit2Win for Leonardo. I carried out most of the development for RTM Play and Psicologia.io and managed applications and infrastructure at MYCA."
       },
       "it": {
         "title": "Ingegnere informatico freelance",
         "org": "Consulenza indipendente",
-        "description": "Come Tech Lead e Scrum Master ho coordinato l’adattamento di Bit2Win per Leonardo. Ho guidato i team mobile di RTM Play e Psicologia.io e gestito lo sviluppo applicativo e l’infrastruttura di MYCA."
+        "description": "Come Tech Lead e Scrum Master ho coordinato l’adattamento di Bit2Win per Leonardo. Ho realizzato la gran parte dello sviluppo di RTM Play e Psicologia.io e gestito le applicazioni e l’infrastruttura di MYCA."
       }
     },
     {
@@ -1773,6 +1877,7 @@
         "figure": "FIG. 05  /  RECURSIVE STRUCTURES",
         "technologies": [
           "Scrum",
+          "Agile",
           "SAFe",
           "Jira",
           "Confluence",
@@ -1788,6 +1893,7 @@
         "figure": "FIG. 05  /  STRUTTURE RICORSIVE",
         "technologies": [
           "Scrum",
+          "Agile",
           "SAFe",
           "Jira",
           "Confluence",
@@ -1894,7 +2000,7 @@
       "projects": [
         "leonardo",
         "travel",
-        "rtm"
+        "identity"
       ],
       "en": [
         "Engineering",

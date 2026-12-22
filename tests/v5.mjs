@@ -77,3 +77,22 @@ assert.ok(![...experience.visible, ...experience.earlier].some(role => role.proj
 assert.ok(sandbox.window.PORTFOLIO_DATA.projects.some(project => project.id === 'identity'));
 
 assert.ok(read('app.js').includes("projectHref(a.getAttribute('data-project-link'))"));
+
+// Freelance work, detailed media cases and the CircuitGPT naming convention.
+const projectData = sandbox.window.PORTFOLIO_DATA.projects;
+for (const id of ['rtm','psicologia']) {
+  const p = projectData.find(p=>p.id===id);
+  assert.ok(p.category.includes('freelance') && !p.category.includes('enterprise'));
+  for (const lang of ['en','it']) {
+    assert.ok(!p[lang].role.includes('Team Lead'));
+    assert.ok(p[lang].detail.steps.length>=3);
+  }
+}
+const identity = projectData.find(p=>p.id==='identity');
+assert.ok(identity.category.includes('enterprise') && identity.category.includes('freelance'));
+for (const p of projectData.filter(p=>p.tags.includes('Scrum'))) assert.ok(p.tags.includes('Agile'));
+const ai = projectData.find(p=>p.id==='ai');
+for (const lang of ['en','it']) {
+  assert.ok(ai[lang].title.startsWith('CircuitGPT'));
+  assert.equal((JSON.stringify(ai[lang]).match(/MastroGPT/g)||[]).length,1);
+}

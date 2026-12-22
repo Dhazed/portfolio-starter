@@ -37,3 +37,5 @@ if (!css.includes('.tech-token.is-hot') || !css.includes('var(--orange)') || !cs
 }
 if (failed) process.exit(1);
 console.log('tech: ' + names.size + ' tokens have a short explanation');
+
+if (!tech.entries.Agile?.en || !tech.entries.Agile?.it) throw Error('Agile tooltip missing');

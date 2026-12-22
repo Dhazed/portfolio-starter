@@ -72,6 +72,13 @@ const searchIndex = new Map(projects.map(p => {
     topics: normalizeSearch(searchableText(copy.topics[p.id]))
   }];
 }));
+function summaryTags(tags) {
+  const selected = tags.slice(0, 4);
+  for (const tag of ['Scrum', 'Agile']) {
+    if (tags.includes(tag) && !selected.includes(tag)) selected.push(tag);
+  }
+  return selected;
+}
 function renderProjects() {
   hideTechTip();
   const filter=document.querySelector('.filter.active')?.dataset.filter||'all';
@@ -102,7 +109,7 @@ function renderProjects() {
     if (related.length && !card.hidden) {
       body.append(el('p','topic-match', t('archive.topic') + ' · ' + related.join(' ')));
     }
-    const role=el('div','archive-role');role.append(el('p','project-meta',text.role),techLine(tags.slice(0,4),'·','archive-tech'));
+    const role=el('div','archive-role');role.append(el('p','project-meta',text.role),techLine(summaryTags(tags),'·','archive-tech'));
     const arrow = el('span', 'archive-arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     card.append(el('span','index',String(i+1).padStart(2,'0')),body,role,arrow);grid.append(card);
@@ -174,7 +181,7 @@ function renderSelection(target, section, selection = projects.filter(p => secti
       note.append(el('p', 'index', t(key)), el('p', '', t(key + '.note')));
       content.append(note);
     } else {
-      content.append(techLine((text.tags || project.tags).slice(0, 4), '·', 'feature-tech'));
+      content.append(techLine(summaryTags(text.tags || project.tags), '·', 'feature-tech'));
     }
     const actions = projectActions(project);
     if (project.stores) actions.append(storeLinks(project));

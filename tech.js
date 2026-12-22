@@ -326,6 +326,10 @@ window.PORTFOLIO_TECH = {
       en: 'A CRM platform whose records these mobile apps consumed.',
       it: 'Una piattaforma CRM i cui dati alimentavano queste app mobili.'
     },
+    Agile: {
+      en: 'An approach to software development based on incremental delivery, feedback and adapting to change.',
+      it: 'Un approccio allo sviluppo basato su consegne incrementali, feedback e adattamento al cambiamento.'
+    },
     Scrum: {
       en: 'A way of planning work in short iterations, from a shared backlog.',
       it: 'Un modo di pianificare il lavoro in iterazioni brevi, da un backlog condiviso.'
