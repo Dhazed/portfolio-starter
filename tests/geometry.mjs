@@ -151,5 +151,120 @@ once.step(0.5);
 if (Math.abs(aged.items[0].age - once.items[0].age) > 1e-12) fail('impulse age depends on frame size');
 if (api.resolveCurves(today, 36) < 18 || api.resolveCurves(today, 36) > 28) fail('adaptive curve clamp');
 
+
+/* Check the actual reference renderer rather than only the legacy seeded math. */
+function recordHarmonic(overrides = {}) {
+  const strokes = [], fills = [];
+  let points = [], arcs = [];
+  const ctx = {
+    save(){}, restore(){}, setLineDash(){},
+    beginPath(){points=[];arcs=[];},
+    moveTo(x,y){points.push([x,y]);}, lineTo(x,y){points.push([x,y]);},
+    arc(x,y,r){arcs.push([x,y,r]);},
+    stroke(){strokes.push({color:this.strokeStyle,width:this.lineWidth,points:points.slice(),arcs:arcs.slice()});},
+    fill(){fills.push({color:this.fillStyle,arcs:arcs.slice()});}
+  };
+  api.models.harmonic.draw(ctx,{width:500,height:400,spec:today,previous:null,blend:1,motion:0,
+    samples:110,energy:0,presence:0,pointerActive:false,pointerX:250,pointerY:200,
+    impulses:[],theme:{signal:'#ce4c29',ink:'#171717',graphite:'#85847E'},...overrides});
+  return {strokes,fills};
+}
+const ref = recordHarmonic();
+if(ref.strokes.length!==25)fail('reference: guide plus 24 contours');
+if(ref.strokes.slice(1).filter(s=>s.color==='#ce4c29').length!==2)fail('reference: two orange contours');
+if(ref.strokes[10].width!==1.15||ref.strokes[20].width!==0.65)fail('reference: accent weights');
+if(ref.strokes[0].arcs[0][2]!==400*0.37*1.12)fail('reference: guide radius');
+if(ref.fills[0].arcs[0].join(',')!=='250,200,2.7')fail('reference: orange central anchor');
+for(let i=0;i<24;i++){
+  const p=ref.strokes[i+1].points;
+  if(p.length!==301||p.some(x=>x.some(v=>!Number.isFinite(v))))fail('reference: contour samples '+i);
+  if(Math.hypot(p[0][0]-p[300][0],p[0][1]-p[300][1])>1e-8)fail('reference: closed contour '+i);
+  const expected=400*0.37*(.25+i*.027+.12*Math.sin(i*.16+today.phase0)+.07*Math.cos(-i*.12-today.phase0*.6));
+  if(Math.abs(p[0][0]-250-expected)>1e-8)fail('reference: exact supplied formula '+i);
+}
+const moved=recordHarmonic({energy:1,presence:1,pointerActive:true,pointerX:290,pointerY:190});
+if(JSON.stringify(moved.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: pointer deformation');
+const ripple=recordHarmonic({impulses:[{on:true,x:290,y:190,age:.4,amp:1}]});
+if(JSON.stringify(ripple.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: click deformation');
+const animated=recordHarmonic({motion:2});
+if(JSON.stringify(animated.strokes[10].points)===JSON.stringify(ref.strokes[10].points))fail('reference: time evolution');
+
+// All five readouts are populated by the actual draw routine.
+for (const id of ['harmonic','orbital','flow','wave','chaos']) {
+  const mock = {save(){},restore(){},setLineDash(){},beginPath(){},moveTo(){},lineTo(){},arc(){},stroke(){},fill(){}};
+  const base = {width:500,height:400,spec:api.specForModel(id,'2026-12-08'),previous:null,blend:1,motion:0,scroll:0,samples:110,energy:0,presence:0,pointerActive:true,pointerX:290,pointerY:190,impulses:[],theme:{signal:'#ce4c29',ink:'#171717',graphite:'#85847E'}};
+  const idle={},hot={},animated={};
+  api.models[id].draw(mock,{...base,mathReadout:idle});
+  api.models[id].draw(mock,{...base,energy:1,presence:1,impulses:[{on:true,x:290,y:190,age:.4,amp:1}],mathReadout:hot});
+  api.models[id].draw(mock,{...base,motion:2,mathReadout:animated});
+  if(idle.id!==id||!idle.equations.length||!idle.parameters.length)fail(id+' missing live math');
+  if(idle.peak!==0||!(hot.peak>0)||hot.peak>hot.cap+1e-8||hot.rings!==1||hot.ringRadius<=0)fail(id+' invalid perturbation readout');
+  if(JSON.stringify(idle.parameters)===JSON.stringify(animated.parameters))fail(id+' stale animated parameters');
+  if(hot.parameters.some(p=>typeof p[1]==='number'&&!Number.isFinite(p[1])))fail(id+' nonfinite parameter');
+}
+
+// Exercise the mounted figure, including model changes while motion is reduced.
+vm.runInNewContext(fs.readFileSync(path.join(root, 'i18n.js'), 'utf8'), sandbox);
+const win = sandbox.window;
+const {ui} = win.PORTFOLIO_COPY;
+function element(attrs = {}) {
+  return {
+    listeners: {}, classList: {toggle(){}, remove(){}},
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    removeEventListener(type) { delete this.listeners[type]; },
+    getAttribute(key) { return attrs[key]; },
+    setAttribute(key, value) { attrs[key] = String(value); }
+  };
+}
+const reduced = {...element(), matches: true};
+const coarse = {...element(), matches: false};
+const document = {...element(), documentElement: {lang: 'it'}};
+Object.assign(win, element(), {document, innerHeight: 800, matchMedia: q => q.includes('reduced-motion') ? reduced : coarse});
+Object.assign(sandbox, {document, navigator: {}, performance: {now: () => 10},
+  getComputedStyle: () => ({getPropertyValue: () => ''}), requestAnimationFrame: () => 1, cancelAnimationFrame(){}});
+const rect = () => ({width: 400, height: 400, left: 0, top: 0});
+const choices = Object.keys(api.models).map(id => element({'data-geometry-choice': id}));
+const description = element(), caption = element(), hint = element(), system = element();
+const context = {save(){}, restore(){}, setLineDash(){}, beginPath(){}, moveTo(){}, lineTo(){},
+  arc(){}, stroke(){}, fill(){}, setTransform(){}, clearRect(){}};
+const nodes = {'.hero-caption': caption, '.hero-hint': hint, '[data-geometry-description]': description, '[data-geo="system"]': system};
+const plate = {...element({'data-geometry-model':'harmonic'}), getBoundingClientRect: rect,
+  querySelector: key => nodes[key], querySelectorAll: key => key === '[data-geometry-choice]' ? choices : []};
+nodes['canvas.living-canvas'] = {parentNode: plate, getContext: () => context, getBoundingClientRect: rect};
+const session = api.mount(plate);
+const opened = session.getState();
+if (system.textContent !== '001') fail('initial model number');
+if (hint.hidden || opened.userChoice !== 'run' || !opened.engaged || opened.reduced) fail('hero does not start on its own');
+session.setPaused(true);
+if (session.getState().engaged || !hint.hidden) fail('explicit pause');
+session.setPaused(false);
+if (!session.getState().engaged || hint.hidden) fail('explicit resume');
+for (const button of choices) {
+  const id = button.getAttribute('data-geometry-choice');
+  button.listeners.click();
+  if (plate.getAttribute('data-geometry-model') !== id || button.getAttribute('aria-pressed') !== 'true'
+      || choices.filter(b => b.getAttribute('aria-pressed') === 'true').length !== 1) fail('model selection ' + id);
+  for (const lang of ['en', 'it']) {
+    document.documentElement.lang = lang;
+    api.syncLabels();
+    const key = id === 'harmonic' ? 'hero.figure' : 'hero.figure.' + id;
+    if (system.textContent !== ({harmonic:'001', orbital:'002', flow:'003', wave:'004', chaos:'005'})[id]) fail('model number ' + id);
+    if (description.textContent !== ui[lang]['hero.explain.' + id] || caption.textContent !== ui[lang][key]) fail('caption ' + lang + ' ' + id);
+  }
+}
+reduced.matches = false;
+reduced.listeners.change();
+if (hint.hidden || hint.textContent !== ui.it['hero.hint']) fail('pointer hint');
+coarse.matches = true;
+coarse.listeners.change();
+if (hint.hidden || hint.textContent !== ui.it['hero.hintTouch']) fail('touch hint');
+const tap = {pointerType:'touch', button:0, clientX:120, clientY:180};
+plate.listeners.pointerdown(tap);
+plate.listeners.pointerup(tap);
+if (session.getState().state !== 'perturbed') fail('touch impulse');
+session.reset();
+if (session.getState().state !== 'running') fail('interaction reset');
+session.destroy();
+
 if (failed) process.exit(1);
 console.log('geometry ok: ' + seen.size + ' daily fields, blend and damping stable');

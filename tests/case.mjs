@@ -17,11 +17,7 @@ if (indexHtml.includes('<dialog') || indexHtml.includes('case-dialog')) fail('ho
 if (!projectHtml.includes('data-page="project"') || !projectHtml.includes('demos.js')) fail('project page shell');
 if (!appSource.includes('function projectHref') || !appSource.includes('function renderProjectPage') || !appSource.includes('function renderDemo')) fail('case page renderer');
 if (/showModal|openCase|case-dialog/.test(appSource)) fail('modal case studies are still wired');
-if (!demoSource.includes('PORTFOLIO_DEMOS = {}')) fail('demo registry should stay empty');
-['identity', 'industry', 'retail', 'autocat', 'health', 'ai'].forEach((id) => {
-  if (!demoSource.includes(id)) fail('demo slot is not reserved for ' + id);
-});
-if (/function\s+\w+Demo|PORTFOLIO_DEMOS\.\w+\s*=/.test(demoSource)) fail('a demonstration is implemented');
+if (!demoSource.includes('PORTFOLIO_DEMOS')) fail('expected interactive studies');
 if (/dialog|\.tags\b|\.no-scroll/.test(cssSource)) fail('dialog or badge styles remain');
 
 function matches(node, sel) {
@@ -96,14 +92,39 @@ class El {
     }
   }
   getAttribute(key) {return Object.prototype.hasOwnProperty.call(this.attrs, key) ? this.attrs[key] : null;}
-  append(...nodes) {this.children.push(...nodes);}
-  prepend(...nodes) {this.children.unshift(...nodes);}
-  replaceChildren(...nodes) {this.children = nodes;}
+  removeAttribute(key) {delete this.attrs[key];}
+  append(...nodes) {
+    // append() moves an existing node when the discipline panel changes position.
+    for (const node of nodes) {
+      if (node && typeof node === 'object') {
+        const previous = node.parentElement;
+        if (previous) previous.children = previous.children.filter(child => child !== node);
+        node.parentElement = this;
+      }
+      this.children.push(node);
+    }
+  }
+  prepend(...nodes) {
+    nodes.forEach((node) => {if (node && typeof node === 'object') node.parentElement = this;});
+    this.children.unshift(...nodes);
+  }
+  replaceChildren(...nodes) {
+    this.children.forEach((node) => {if (node && typeof node === 'object') node.parentElement = null;});
+    this.children = [];
+    this.append(...nodes);
+  }
   addEventListener(type, fn) {(this.listeners[type] ||= []).push(fn);}
   removeEventListener() {}
   focus() {}
   contains(node) {return node === this || this.children.some((child) => child.contains?.(node));}
-  closest() {return null;}
+  closest(selector) {
+    let current = this;
+    while (current) {
+      if (matches(current, selector)) return current;
+      current = current.parentElement || null;
+    }
+    return null;
+  }
   querySelector(sel) {return this.querySelectorAll(sel)[0] || null;}
   querySelectorAll(sel) {
     const found = [];
@@ -150,24 +171,38 @@ function makeDocument(page) {
     hero.className = 'hero';
     const plate = new El('div');
     plate.className = 'hero-plate';
-    hero.append(plate);
+    const identity = new El('p');
+    identity.id = 'hero-identity';
+    hero.append(identity, plate);
     const filters = ['all', 'enterprise', 'mobile', 'personal'].map((name) => {
       const button = new El('button');
       button.className = name === 'all' ? 'filter active' : 'filter';
       button.setAttribute('data-filter', name);
       return button;
     });
+    const featured = new El('div');
+    featured.id = 'featured-work';
+    const research = new El('div');
+    research.id = 'research-work';
     const grid = new El('div');
     grid.id = 'project-grid';
+    const expand = new El('button');
+    expand.id = 'archive-toggle';
+    expand.scrollIntoView = () => {};
+    const search = new El('input');
+    search.id = 'project-search';
+    const count = new El('span');
+    count.id = 'archive-count';
     const board = new El('div');
     board.id = 'discipline-board';
     const timeline = new El('div');
     timeline.id = 'timeline';
     const contact = new El('div');
     contact.id = 'contact-links';
-    const empty = new El('p');
-    empty.id = 'contact-empty';
-    main.append(hero, ...filters, grid, board, timeline, contact, empty);
+    const panel = new El('section');
+    panel.id = 'contact';
+    panel.append(contact);
+    main.append(hero, featured, research, ...filters, search, count, grid, expand, board, timeline, panel);
   }
   html.append(head, body);
   const document = {
@@ -212,7 +247,7 @@ function boot(href, page, beforeApp) {
     removeEventListener() {}
   };
   sandbox.window = sandbox;
-  for (const file of ['profile.js', 'i18n.js', 'studies.js', 'demos.js']) {
+  for (const file of ['profile.js', 'portfolio.js', 'i18n.js', 'studies.js', 'demos.js', 'tech.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, {filename: file});
   }
   if (beforeApp) beforeApp(sandbox);
@@ -225,10 +260,8 @@ function click(node) {
 }
 
 const copy = boot('http://localhost/project.html?id=identity', 'project').sandbox.PORTFOLIO_COPY;
-const headings = {
-  en: ['The challenge', 'My contribution', 'Technical architecture', 'Engineering decisions', 'Related work'],
-  it: ['La sfida', 'Il mio contributo', 'Architettura tecnica', 'Decisioni di ingegneria', 'Lavori collegati']
-};
+const headings = Object.fromEntries(['en','it'].map(lang=>[lang,['case.challenge','case.contribution','case.architecture','case.decisions','case.related'].map(k=>copy.ui[lang][k])]));
+const demoIds=['energy','myca','industry','fpga'];
 
 for (const project of copy.projects) {
   for (const lang of ['en', 'it']) {
@@ -243,32 +276,72 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    if (h2.join('|') !== headings[lang].join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
+    const brief = ['banking','meedox','autocat','concurrent','ai'].includes(project.id);
+    const expectedHeadings = brief
+      ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
+      : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
+    if (project.id === 'identity') {
+      const titles = lang === 'it' ? ['Innovation / Portale demo', 'Identity / SPID e identità digitale'] : ['Innovation / Demo portal', 'Identity / SPID and digital identity'];
+      expectedHeadings.splice(demoIds.includes(project.id) ? 1 : 0, 2, ...titles);
+    }
+    if (h2.join('|') !== expectedHeadings.join('|')) fail(project.id + ' ' + lang + ' sections ' + h2.join('|'));
     if (article && !article.classList.contains(index % 2 === 0 ? 'tone-dark' : 'tone-light')) fail(project.id + ' tone');
     const figure = document.querySelector('figure');
     if (!figure || !figure.querySelector('.study')) fail(project.id + ' visual');
     if (figure && index % 2 === 0 && !figure.classList.contains('on-dark')) fail(project.id + ' dark plate');
     if (figure && index % 2 === 1 && figure.classList.contains('on-dark')) fail(project.id + ' light plate');
     if (figure && project.visual === 'mobile' && !figure.classList.contains('is-portrait')) fail('portrait plate');
-    if (text(document.querySelector('figcaption')) !== copy.ui[lang]['project.conceptual']) fail(project.id + ' conceptual label');
-    if (document.querySelector('#project-demo')) fail(project.id + ' demo should not render');
+    const image = figure.querySelector('.study');
+    if (image.getAttribute('role') !== 'img' || !image.getAttribute('aria-label') || image.getAttribute('aria-hidden') === 'true') fail('project image semantics');
+    const zoom = figure.querySelector('.diagram-zoom');
+    const frame = document.getElementById(zoom.getAttribute('aria-controls'));
+    click(zoom);
+    if (!figure.classList.contains('is-zoomed') || frame.getAttribute('tabindex') !== '0') fail('diagram keyboard access');
+    frame.scrollLeft = 120;
+    figure.listeners.keydown[0]({key:'Escape'});
+    if (frame.scrollLeft !== 0 || zoom.getAttribute('aria-pressed') !== 'false' || frame.getAttribute('tabindex') !== null) fail('diagram reset');
+    if (project.id === 'industry' && ![lang === 'it' ? 'Sensore' : 'Sensor',lang === 'it' ? 'S1 · Presenza' : 'S1 · Presence','OPC UA'].every(part=>text(image).includes(part))) fail('DVCI signal');
+    if (project.id === 'retail' && ![lang === 'it' ? 'Carta offline' : 'Offline card','WebView','Cordova','Beacon'].every(part=>text(image).includes(part))) fail('Carrefour layers');
+    if (figure.querySelector('figcaption')) fail(project.id + ' redundant diagram caption');
+    if (Boolean(document.querySelector('#project-demo')) !== (demoIds.includes(project.id))) fail(project.id + ' ' + lang + ' demo mounting');
     if (!document.title.startsWith(project[lang].title + ' |')) fail(project.id + ' metadata ' + document.title);
     if (document.querySelector('meta').getAttribute('content') !== project[lang].summary) fail(project.id + ' description');
     const back = document.querySelector('a.case-back');
-    const expectedBack = lang === 'it' ? 'index.html?lang=it#work' : 'index.html#work';
+    const origin = project.category.includes('featured') ? 'work' : project.category.includes('research') ? 'research' : 'archive';
+    const expectedBack = origin === 'archive' ? 'archive.html' + (lang === 'it' ? '?lang=it' : '') : (lang === 'it' ? 'index.html?lang=it#' : 'index.html#') + origin;
     if (!back || back.href !== expectedBack) fail(project.id + ' back link ' + back?.href);
     const prev = copy.projects[(index - 1 + copy.projects.length) % copy.projects.length];
     const next = copy.projects[(index + 1) % copy.projects.length];
     const pager = document.querySelector('.case-pager').querySelectorAll('a');
-    const prefix = 'project.html' + (lang === 'it' ? '?lang=it' : '') + '#';
-    if (pager.length !== 2 || pager[0].href !== prefix + prev.id || pager[1].href !== prefix + next.id) {
+    const projectUrl = id => 'case-' + id + '.html' + (lang === 'it' ? '?lang=it' : '');
+    const details = document.querySelector('details.case-technical');
+    if (brief) {
+      if (details || document.querySelector('.case-narrative-shell') || !text(article).includes(project[lang].brief)) fail(project.id + ' brief');
+    } else if (!details || details.open || !details.querySelector('.case-walkthrough') || details.querySelectorAll('.case-block').length !== 2) fail(project.id + ' technical disclosure');
+    if (demoIds.includes(project.id)) {
+      const kids = [...article.children];
+      const demoAt = kids.findIndex((child) => child.querySelector('#project-demo'));
+      const narrativeAt = kids.findIndex((child) => child.querySelector('.case-narrative'));
+      if (demoAt < 0 || narrativeAt < 0 || narrativeAt > demoAt) fail(project.id + ' demo position');
+      const jump = new URL(document.querySelector('.case-demo-link').href, href);
+      if (jump.searchParams.get('id') !== project.id || jump.hash !== '#project-demo') fail('demo anchor');
+    }
+    if (pager.length !== 2 || pager[0].href !== projectUrl(prev.id) || pager[1].href !== projectUrl(next.id)) {
       fail(project.id + ' pager ' + pager.map((link) => link.href).join(' '));
     }
     const related = document.querySelector('.case-related').querySelectorAll('a').map((link) => link.href);
-    if (!related.length || related.some((link) => link.endsWith('#' + project.id))) fail(project.id + ' related');
+    if (!related.length || related.some((link) => link === projectUrl(project.id))) fail(project.id + ' related');
     if (document.querySelector('.tags')) fail(project.id + ' badges');
+    if (!brief && (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || Boolean(document.querySelector('.case-perspective')) !== Boolean(project[lang].detail.value))) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
-    if (!project.tags.every((tag) => text(document.querySelector('.case-stack')).includes(tag))) fail(project.id + ' stack');
+    const tags = project[lang].tags || project.tags || [];
+    const stack = document.querySelector('.case-stack');
+    if (!tags.length) { if (stack) fail(project.id + ' empty stack'); }
+    else {
+      if (!stack || !tags.every((tag) => text(stack).includes(tag))) fail(project.id + ' stack');
+      const stackTokens = stack.querySelectorAll('.tech-token');
+      if (stackTokens.length !== tags.length || stackTokens.some((token, i) => token.textContent !== tags[i] || !token.getAttribute('data-tip'))) fail(project.id + ' ' + lang + ' tech tips');
+    }
   }
 }
 
@@ -280,40 +353,215 @@ const switched = boot('http://localhost/project.html?id=retail', 'project');
 click(switched.document.querySelector('[data-set-lang="it"]'));
 if (switched.location.search !== '?id=retail&lang=it') fail('language drop ' + switched.location.search);
 if (text(switched.document.querySelector('h1')) !== 'Applicazioni mobile Carrefour') fail('language render');
-if (switched.document.querySelector('#project-demo')) fail('language switch mounted a demo');
+if (switched.document.querySelector('#project-demo')) fail('retail case should not mount a demo');
 click(switched.document.querySelector('[data-set-lang="en"]'));
 if (switched.location.search !== '?id=retail') fail('english url ' + switched.location.search);
 if (text(switched.document.querySelector('h1')) !== 'Carrefour mobile applications') fail('english render');
 const homeLink = switched.document.querySelector('[data-home="#work"]');
 if (homeLink.href !== 'index.html#work') fail('home link ' + homeLink.href);
 
-const mounted = boot('http://localhost/project.html?id=identity', 'project', (sandbox) => {
-  sandbox.PORTFOLIO_DEMOS.identity = (stage) => stage.append(sandbox.document.createElement('p'));
+const mounted = boot('http://localhost/project.html?id=energy', 'project', (sandbox) => {
+  sandbox.PORTFOLIO_DEMOS.energy = (stage) => stage.append(sandbox.document.createElement('p'));
 });
 if (!mounted.document.querySelector('#project-demo')) fail('demo slot did not mount a registered study');
 
 const hashed = boot('http://localhost/project.html#health', 'project');
-if (text(hashed.document.querySelector('h1')) !== 'Pediatric clinic management') fail('hash url');
+if (text(hashed.document.querySelector('h1')) !== 'Neoped / Neostar · Paediatric care') fail('hash url');
 click(hashed.document.querySelector('[data-set-lang="it"]'));
 if (hashed.location.hash !== '#health' || hashed.location.search !== '?lang=it') fail('hash language ' + hashed.location.href);
-if (text(hashed.document.querySelector('h1')) !== 'Gestione di clinica pediatrica') fail('hash language render');
+if (text(hashed.document.querySelector('h1')) !== 'Neoped / Neostar · Pediatria') fail('hash language render');
+
+const legacy = boot('http://localhost/project.html?lang=it#industry', 'project');
+const target = new URL(legacy.document.querySelector('.case-demo-link').href, legacy.location);
+if (target.hash !== '#industry/project-demo' || target.searchParams.get('lang') !== 'it') fail('legacy demo link ' + target.href);
+const deepLink = boot(target.href, 'project');
+if (!deepLink.document.querySelector('#project-demo')) fail('demo deep link');
+deepLink.document.querySelector('.case-technical').open = true;
+click(deepLink.document.querySelector('[data-set-lang="en"]'));
+if (!deepLink.document.querySelector('.case-technical').open) fail('technical disclosure reset');
 
 const home = boot('http://localhost/index.html', 'home');
+const alias = boot('http://localhost/index.html', 'home', sandbox => {
+  sandbox.PORTFOLIO_PROFILE = {name: 'YOUR NAME'};
+});
+const aliasIdentity = alias.document.querySelector('#hero-identity');
+if (!aliasIdentity.hidden || text(aliasIdentity) !== '') fail('profile fallback');
+const named = boot('http://localhost/index.html', 'home', sandbox => {
+  sandbox.PORTFOLIO_PROFILE = {name: 'Example', email: 'test@example.com'};
+});
+if (text(named.document.querySelector('#hero-identity')) !== 'Example') fail('public name');
+if (named.document.querySelector('#contact-links').querySelector('.primary').href !== 'mailto:test@example.com') fail('primary contact');
+if (!home.document.querySelector('#contact').hidden || named.document.querySelector('#contact').hidden) fail('conditional contact panel');
+const homeSections = ['featured-work','research-work'].map(id => home.document.getElementById(id));
+const previews = homeSections.flatMap(section => section.querySelectorAll('a')).filter(a => a.href.endsWith('#project-demo'));
+for (const lang of ['en', 'it']) {
+  const page = boot('http://localhost/index.html?lang=' + lang, 'home');
+  for (const [section, ids] of [['featured-work', ['identity','industry','retail']], ['research-work', ['fpga','energy']]]) {
+    const cards = page.document.getElementById(section).querySelectorAll('article');
+    if (cards.length !== ids.length) fail(section + ' length');
+    ids.forEach((id, i) => {
+      const project = copy.projects.find(p => p.id === id);
+      if (text(cards[i].querySelector('h3')) !== project[lang].title) fail('selection ' + id);
+      const record = project[lang];
+      const featured = section === 'featured-work';
+      const summary = text(cards[i].querySelector('.feature-summary'));
+      if (summary !== record.spot) fail('selection text ' + id);
+      if (featured) {
+        const title = cards[i].querySelector('a.feature-title');
+        if (title?.href !== cards[i].querySelector('a.feature-link').href) fail('heading destination ' + id);
+        if (id === 'retail' && !/beacon/i.test(summary)) fail('in-store offers ' + lang);
+      }
+      if (cards[i].querySelector('a').href !== 'case-' + id + '.html' + (lang === 'it' ? '?lang=it' : '')) fail('case URL ' + id);
+    });
+  }
+  const researchLinks = page.document.getElementById('research-work').querySelectorAll('a');
+  if (!researchLinks.some(a => a.href === 'https://doi.org/10.3390/en11040739')) fail('paper link');
+  if (!researchLinks.some(a => a.href.includes('case-energy.html') && a.href.endsWith('#project-demo'))) fail('energy demo');
+  for (const [id, key] of [['myca', 'case.rethink'], ['fpga', 'case.results']]) {
+    const study = boot('http://localhost/project.html?lang=' + lang + '#' + id, 'project');
+    if (!text(study.document.querySelector('.case-perspective')).includes(copy.ui[lang][key])) fail('perspective ' + id);
+  }
+}
+if (previews.map(a => a.href).sort().join(' ') !== demoIds.filter(id=>id!=='myca').map(id => 'case-' + id + '.html#project-demo').sort().join(' ')) fail('featured demo links');
 const links = home.document.querySelectorAll('a.project-button');
 const ids = copy.projects.map((project) => project.id);
-if (links.map((link) => link.href).join(' ') !== ids.map((id) => 'project.html#' + id).join(' ')) fail('home case links');
+const visibleRows = () => home.document.querySelectorAll('article.project').filter(row => !row.hidden);
+const expand = home.document.querySelector('#archive-toggle');
+const count = home.document.querySelector('#archive-count');
+if (visibleRows().length !== 6 || visibleRows().some(row => /featured|research/.test(row.dataset.categories))) fail('archive preview');
+if (text(count) !== '06 / ' + ids.length || expand.hidden) fail('archive count');
+click(expand);
+if (visibleRows().length !== ids.length || expand.getAttribute('aria-expanded') !== 'true') fail('full archive');
+click(expand);
+if (visibleRows().length !== 6 || expand.getAttribute('aria-expanded') !== 'false') fail('collapse archive');
+const search = home.document.querySelector('#project-search');
+function searchFor(query) {
+  search.value = query;
+  search.listeners.input[0]();
+}
+for (const [term, id] of [['Angular', 'identity'], ['TypeScript', 'retail'], ['OCR','identity'],
+  ['OIDC','identity'], ['CSP','identity'], ['shadow dom','health'], ['beacons','retail'],
+  ['prossimita', 'retail'], ['ngrx sensore','industry'], ['Costa Crociere','travel']]) {
+  searchFor(term);
+  if (!visibleRows().some(row => row.dataset.id === id)) fail('missing search result ' + term);
+}
+searchFor('simulink');
+if (visibleRows().length !== 1 || visibleRows()[0].dataset.id !== 'energy') fail('research search');
+searchFor('MYCA');
+if (!visibleRows().some(row => row.dataset.id === 'myca') || !expand.hidden) fail('search outside preview');
+searchFor('zz-no-match');
+if (visibleRows().length || !expand.hidden) fail('no results');
+searchFor('');
+if (visibleRows().length !== 6 || expand.hidden) fail('clear search');
+if (links.map((link) => link.href).sort().join(' ') !== ids.map((id) => 'case-' + id + '.html').sort().join(' ')) fail('home case links');
 if (home.document.querySelector('dialog') || home.document.querySelector('.tags')) fail('home modal or badges');
 const enterprise = home.document.querySelector('[data-filter="enterprise"]');
 click(enterprise);
 const hidden = home.document.querySelectorAll('article.project').filter((card) => card.hidden).map((card) => card.dataset.id);
-if (hidden.join(' ') !== 'autocat ai') fail('enterprise filter ' + hidden.join(' '));
+if (!expand.hidden || hidden.sort().join(' ') !== copy.projects.filter(p => !p.category.includes('enterprise')).map(p=>p.id).sort().join(' ')) fail('enterprise filter ' + hidden.join(' '));
 if (!home.document.querySelector('#project-grid').classList.contains('is-filtered')) fail('filtered layout');
 click(home.document.querySelector('[data-set-lang="it"]'));
 const italianLink = home.document.querySelector('a.project-button');
-if (italianLink.href !== 'project.html?lang=it#identity') fail('italian home link ' + italianLink.href);
+if (italianLink.href !== 'case-' + home.document.querySelector('article.project').dataset.id + '.html?lang=it') fail('italian home link ' + italianLink.href);
 const expertiseHref = home.document.querySelector('#discipline-board').querySelector('.text-link')?.href || '';
-if (expertiseHref !== 'project.html?lang=it#identity') fail('expertise project link ' + expertiseHref);
-if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).length !== 0) fail('home demos are not empty');
+if (expertiseHref !== 'case-identity.html?lang=it') fail('expertise project link ' + expertiseHref);
+if (Object.keys(home.sandbox.PORTFOLIO_DEMOS).sort().join(' ') !== demoIds.slice().sort().join(' ')) fail('home demos are not empty');
 
+const tipped = boot('http://localhost/project.html?id=industry', 'project');
+const stack = tipped.document.querySelector('.case-stack');
+const token = stack.querySelector('.tech-token');
+if (token.textContent !== 'Angular' || !/component framework/i.test(token.getAttribute('data-tip'))) fail('tech tip copy');
+(stack.listeners.focus || []).forEach((fn) => fn({}));
+const tip = tipped.document.getElementById('tech-tip');
+if (!token.classList.contains('is-hot') || !tip || tip.hidden || !tip.classList.contains('is-open') || tip.textContent !== token.getAttribute('data-tip')) fail('tech focus tip');
+if (stack.getAttribute('aria-describedby') !== 'tech-tip') fail('tech line description');
+(stack.listeners.keydown || []).forEach((fn) => fn({key: 'ArrowRight', preventDefault() {}}));
+const second = stack.querySelectorAll('.tech-token')[1];
+if (second.textContent !== 'NgRx' || !second.classList.contains('is-hot') || token.classList.contains('is-hot')) fail('tech arrow');
+(stack.listeners.mouseout || []).forEach((fn) => fn({target: second, relatedTarget: null}));
+if (second.classList.contains('is-hot') || !tip.hidden) fail('tech hover end');
+const italianTip = boot('http://localhost/project.html?id=industry&lang=it', 'project');
+const italianToken = italianTip.document.querySelector('.case-stack').querySelector('.tech-token');
+if (!/framework a componenti/i.test(italianToken.getAttribute('data-tip'))) fail('italian tech tip');
+const practice = boot('http://localhost/index.html?lang=it', 'home');
+const board = practice.document.querySelector('#discipline-board');
+const leadership = practice.document.getElementById('discipline-tab-leadership');
+(board.listeners.click || []).forEach((fn) => fn({target: leadership}));
+const review = practice.document.querySelectorAll('.tech-token').find((node) => node.textContent === 'Revisione del codice');
+if (!review || !/integrazione/i.test(review.getAttribute('data-tip'))) fail('italian code-review alias');
+
+const stores = {
+  retail: ['https://apps.apple.com/it/app/carrefour-italia/id1496016087', 'https://play.google.com/store/apps/details?id=it.carrefour.mycarrefour&hl=it'],
+  meedox: ['https://play.google.com/store/apps/details?id=com.meedox.caregivers&hl=it'],
+  rtm: ['https://apps.apple.com/it/app/rtm-play/id6479198606', 'https://play.google.com/store/apps/details?id=com.brandificio.rtmplay']
+};
+function checkStores(root, expected) {
+  const links = root.querySelectorAll('a.store-link');
+  if (links.length !== expected.length || links.some(a => !expected.includes(a.href) || a.target !== '_blank' || !a.rel.includes('noopener'))) fail('store destinations');
+  if (new Set(links.map(a => a.href)).size !== expected.length) fail('duplicate store link');
+}
+for (const lang of ['en', 'it']) {
+  const {document} = boot('http://localhost/index.html?lang=' + lang, 'home');
+  const board = document.getElementById('discipline-board');
+  const target = document.getElementById('discipline-tab-mobile');
+  board.listeners.click.forEach(fn => fn({target}));
+  checkStores(board, []);
+  checkStores(document.querySelector('.feature-retail'), stores.retail);
+  if (board.querySelectorAll('a.text-link').length !== 5) fail('mobile case links');
+  for (const [id, urls] of Object.entries({...stores, psicologia: [], health: []})) {
+    const page = boot('http://localhost/project.html?lang=' + lang + '#' + id, 'project');
+    const intro = page.document.querySelector('.case-intro');
+    checkStores(intro, urls);
+    if (['retail','meedox'].includes(id) && !intro.querySelector('.store-note')) fail('missing version note ' + id);
+    if (id === 'meedox') {
+      const body = text(page.document.querySelector('article.case')).toLowerCase();
+      for (const term of ['ionic','capacitor','push',lang === 'it' ? 'armadietto' : 'medicine cabinet']) {
+        if (!body.includes(term)) fail('Meedox feature ' + term);
+      }
+    }
+  }
+  const teaching = document.querySelectorAll('#teaching');
+  if (teaching.length !== 1 || !['Catania','Palermo','REST','CRUD','Node.js'].every(word => text(teaching[0]).includes(word))) fail('teaching entry');
+  const timeline = document.getElementById('timeline');
+  const earlier = timeline.querySelector('details.earlier-roles');
+  const top = timeline.children.filter(child => child.classList.contains('role'));
+  if (!earlier || earlier.open || top.length !== 2 || top[0] !== teaching[0]) fail('timeline selection');
+  if (earlier.querySelectorAll('article.role').length !== 2) fail('previous roles');
+  const consulting = top[1];
+  const engagements = consulting.querySelector('details.role-engagements');
+  if (!engagements || engagements.open || engagements.querySelectorAll('article.role').length !== 4) fail('consulting engagements');
+  if (!text(consulting).includes(copy.roles.find(r=>r.current)[lang].title) || !text(consulting).includes('Infocert')) fail('current work');
+  const orgs = [...timeline.querySelectorAll('p.org')].map(node => text(node));
+  for (const role of copy.roles) {
+    if (orgs.filter(org => org === role[lang].org).length !== 1) fail('missing or duplicate employer ' + role[lang].org);
+  }
+  earlier.open = true;
+  const other = lang === 'it' ? 'en' : 'it';
+  click(document.querySelector('[data-set-lang="'+other+'"]'));
+  if (!timeline.querySelector('details.earlier-roles').open) fail('previous roles collapsed on language change');
+  click(document.querySelector('[data-set-lang="'+lang+'"]'));
+  if (!['Infocert','UniCredit Services','Costa Crociere','Welcome Travel Group'].every(name => text(timeline).includes(name))) fail('assignments');
+  const archiveSearch = document.getElementById('project-search');
+  for (const term of ['SPID', 'audit', 'rebrand', 'DevOps', lang === 'it' ? 'sicurezza' : 'security']) {
+    archiveSearch.value = term;
+    archiveSearch.listeners.input[0]();
+    const found = document.querySelectorAll('article.project').some(row => !row.hidden && row.dataset.id === 'identity');
+    if (!found) fail('Infocert search ' + lang + ' ' + term);
+  }
+  const identity = copy.projects.filter(p => p[lang].title.includes('InfoCert'));
+  if (identity.length !== 1 || identity[0].id !== 'identity') fail('Infocert case');
+  const study = boot('http://localhost/project.html?lang=' + lang + '#identity', 'project');
+  const story = text(study.document.querySelector('.case'));
+  const scope = lang === 'it' ? ['4–5', 'circa 20'] : ['four or five', 'about 20'];
+  for (const phrase of [...scope, 'Innovation', 'Identity', 'SPID', 'IdP', 'QR', 'callback', 'WebSocket', 'polling', 'rebrand', 'audit', 'DevOps']) {
+    if (!story.includes(phrase)) fail('Infocert scope ' + phrase + ' ' + lang);
+  }
+  const captions = lang === 'it' ? ['Audit esterni', 'Librerie condivise'] : ['External audits','Shared libraries'];
+  if (!captions.every(label => text(study.document.querySelector('.study')).includes(label))) fail('responsibility diagram ' + lang);
+  if (identity[0].tags.join('|') !== 'Frontend architecture|Application security|Dependency management|Release automation') fail('Infocert responsibilities');
+  if (/Angular|GitLab|Kubernetes|OIDC|OTP/i.test(JSON.stringify(identity[0]))) fail('Infocert implementation details');
+  const job = copy.roles.find(r => r.project === 'identity')[lang];
+  if ('date' in job || !scope.every(part => job.description.includes(part))) fail('Infocert timeline');
+}
 if (failed) process.exit(1);
-console.log('case ok: 6 projects, both languages, demo slot empty');
+console.log('case ok: archive, bilingual case studies, technical details and four interactive models');

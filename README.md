@@ -1,29 +1,42 @@
-# Personal engineering portfolio
+# Independent Engineer — Software, Systems & Applied Research
 
-Starter v1 — English, responsive, dependency-free HTML/CSS/JavaScript. Based on the supplied five-page CV. No framework, tracking, cookies, external fonts or external JS needed. The illustrations are original conceptual SVG diagrams, not client screenshots. Nothing is deployed.
+An English-first portfolio with an Italian translation, written in HTML, CSS and JavaScript. No build step, framework or backend is required. The pages request Space Grotesk, Inter and IBM Plex Mono from Google Fonts and include local font fallbacks.
 
-## Run locally
+## Local preview
 
-1. Extract the ZIP and open the `portfolio-starter` folder in Cursor.
-2. Open `index.html` in a browser, or use Cursor's terminal:
+From the repository root, run `python3 -m http.server 5173` (or `py -m http.server 5173` on Windows).
 
-   ```sh
-   python3 -m http.server 5173
-   ```
+- [English home](http://localhost:5173/index.html?lang=en)
+- [Italian research section](http://localhost:5173/index.html?lang=it#research)
+- [Infocert](http://localhost:5173/project.html?lang=it#identity)
+- [Teaching](http://localhost:5173/index.html?lang=it#teaching)
+- [MYCA](http://localhost:5173/project.html#myca)
+- [FPGA experiment](http://localhost:5173/project.html?lang=it#fpga)
+- [Embedded control demo](http://localhost:5173/project.html?lang=it#energy/project-demo)
 
-   On Windows, use `py -m http.server 5173` if `python3` is unavailable. Open http://localhost:5173.
-3. Edit `profile.js` with your actual public name, email, LinkedIn, GitHub and CV path. Missing contact values are intentionally hidden. Do not invent URLs.
-4. Review the case studies and experience timeline in `app.js`; copy, hero and other sections are in `index.html`; theme and layout are in `styles.css`.
+The language switch remembers the choice in local storage when available. Project links use dedicated `case-<id>.html` pages with crawlable English fallback content and social title/description. Legacy `project.html#id` and `project.html?id=id` links still work. Run `node scripts/generate-cases.mjs` after editing `portfolio.js` or `project.html`.
 
-## Before publishing
+## Content and layout
 
-- Replace YOUR NAME. Confirm that freelance work remains ongoing and update the latest role after June 2026, if applicable. Remove the internal confirmation note from `app.js` after checking.
-- Confirm authorization to use company/project names, project descriptions and any actual screenshots. Never upload internal screenshots, client data, access tokens or source code. The latest company is intentionally generic because its name was not provided.
-- Add a sanitized CV PDF if desired (remove non-public information such as certification ID), and update `profile.js`.
-- Check the AUTOCaT and MastroGPT links, confirm English claims, verify current certification status and add only verified metrics/results. Project links come from the supplied CV and were not checked online.
-- Test navigation, filters, keyboard focus, mobile layouts and contact links. Set canonical URL, social preview and metadata after deciding the final domain.
-- Publish the static files to a static hosting provider (e.g. GitHub Pages, Netlify, Cloudflare Pages or Vercel); no backend is needed. A custom domain and analytics are optional.
+- `i18n.js` contains UI translations; `portfolio.js` contains 18 bilingual project records, professional history, disciplines and search topics. Edit the English and Italian text together. The HTML includes English fallback copy. Use a short `brief` with contributions for concise assignments and a full `detail` narrative for longer studies.
+- `index.html` and `project.html` share navigation, profile settings and styles. Keep the menu destinations in sync. The default profile is intentionally anonymous. Leave the optional fields in `profile.js` empty to keep the contact section hidden. The publication link is public.
+- `app.js` renders the three featured professional cases, two applied research studies, searchable archive and dedicated case pages. The dedicated `archive.html` shows all 18 projects and supports search and filters. The homepage retains an archive entry link. The home hero hosts all five mathematical models.
+- Teaching is a single timeline entry linked from the hero. The optional `stores` field on a project lists verified iOS and/or Android links for the mobile discipline, featured cards and case pages. Omit an unavailable platform. Use a bilingual `storeNote` when the current product differs from the period described.
+- `styles.css` and `studio.css` define the responsive layout. Technology hints live in `tech.js`. They support hover, touch and keyboard navigation with arrow keys and Escape.
+- `geometry.js` powers Living Geometry. `studies.js` supplies original conceptual diagrams. `demos.js` uses sample data for the energy, industrial layout, server dependencies and FPGA models. Keep client material private.
 
-## AI workflow
+The [FPGA study in Energies](https://doi.org/10.3390/en11040739) compares hardware with software for video filtering and separately evaluates partial reconfiguration against static hardware. Keep the baselines and experimental conditions with each result.
 
-`AGENTS.md` is the project brief; `AI-PROMPTS.md` contains copy/paste prompts for Cursor, Claude and ChatGPT. Use Git and make small commits. Review each diff before accepting it. No framework migration unless you decide it is worthwhile.
+## Public profile
+
+The default `profile.js` remains anonymous. Only populate the optional `name`, `email`, `linkedin` and `cv` fields when ready to publish. Empty contact fields hide contact links.
+
+## Checks
+
+Run all seven dependency-free checks with Node.js from the repository root.
+
+```sh
+for test in tests/*.mjs; do node "$test" || exit 1; done
+```
+
+The tests cover translations, navigation, case rendering, search and filters, illustrated plates, geometry, interactions and technology hints. They use model tests and a lightweight simulated DOM. For visual QA, check both languages at phone, tablet and desktop widths, including the expanded menu, keyboard focus, reduced motion and demo links.

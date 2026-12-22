@@ -3,28 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Software engineer and technical lead working across frontend architecture, enterprise platforms and mobile engineering.">
-  <meta name="theme-color" content="#EFEEE8">
-  <title>Software Engineer & Technical Lead | Portfolio</title>
+  <meta name="description" content="Digital identity at InfoCert, mobile apps for Carrefour, backend teaching at Steve Jobs Academy and applied research on FPGAs.">
+  <meta name="theme-color" content="#EEE7D4">
+  <title>Independent Engineer — Software, Systems &amp; Applied Research</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css?v=featured-fix-3">
   <script src="profile.js" defer></script>
-  <script src="i18n.js" defer></script>
+  <script src="portfolio.js?v=home-copy-1" defer></script>
+  <script src="i18n.js?v=home-copy-1" defer></script>
   <script src="studies.js" defer></script>
   <script src="demos.js" defer></script>
-  <script src="geometry.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="geometry.js?v=model-2" defer></script>
+  <script src="tech.js" defer></script>
+  <script src="app.js?v=lab-links-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="header"><div class="shell nav">
-    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 3.5H3.5V8M16 3.5H20.5V8M20.5 16V20.5H16M3.5 16V20.5H8" fill="none" stroke="currentColor" stroke-width="1.25"/><rect x="10.25" y="10.25" width="3.5" height="3.5" fill="var(--orange)"/></svg></span><span data-name>YOUR NAME</span></a>
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 3.5H3.5V8M16 3.5H20.5V8M20.5 16V20.5H16M3.5 16V20.5H8" fill="none" stroke="currentColor" stroke-width="1.25"/><rect x="10.25" y="10.25" width="3.5" height="3.5" fill="var(--orange)"/></svg></span><span data-name>ENGINEERING / PORTFOLIO</span></a>
     <div class="nav-actions">
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" type="button"><span data-i18n="nav.menu">Menu</span> <span aria-hidden="true">+</span></button>
-      <nav id="nav-links" data-i18n-aria="nav.label" aria-label="Main navigation"><a href="#work" data-i18n="nav.work">Work</a><a href="#expertise" data-i18n="nav.expertise">Expertise</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#about" data-i18n="nav.about">About</a><a class="nav-contact" href="#contact"><span data-i18n="cta.contact">Get in touch</span> <span aria-hidden="true">↗</span></a></nav>
+      <nav id="nav-links" data-i18n-aria="nav.label" aria-label="Main navigation">
+        <a href="#work" data-i18n="nav.work">Projects</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#lab" data-i18n="nav.lab">Lab</a>
+        <a href="#expertise" data-i18n="nav.profile">Profile</a>
+        <a href="index.html#contact" data-home="#contact" data-contact-nav hidden data-i18n="nav.contact">Contact ↗</a>
+      </nav>
       <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
         <button type="button" class="lang-opt" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
         <button type="button" class="lang-opt" data-set-lang="it" lang="it" aria-pressed="false" aria-label="Italiano">IT</button>
@@ -32,78 +41,185 @@
     </div>
   </div></header>
   <main id="main">
-    <section class="hero" id="home">
+    <section class="hero shell" id="home">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span data-i18n="hero.eyebrow">SOFTWARE ENGINEER / TECHNICAL LEAD</span></p>
-        <div class="hero-title">
-          <h1>
-            <span class="hero-line"><span data-i18n="hero.line1">Software.</span></span>
-            <span class="hero-line"><span data-i18n="hero.line2">Systems.</span></span>
-            <span class="hero-line hero-line-signal"><span data-i18n="hero.line3">People.</span></span>
-          </h1>
-        </div>
-        <p class="hero-description" data-i18n="hero.description">I build scalable digital platforms, enterprise applications and cross-platform mobile experiences — combining hands-on engineering, architectural thinking and technical leadership.</p>
-        <div class="actions"><a class="button primary" href="#work"><span data-i18n="cta.work">Explore my work</span> <span aria-hidden="true">↘</span></a><a class="button secondary" href="#contact"><span data-i18n="cta.contact">Get in touch</span> <span aria-hidden="true">↗</span></a></div>
-        <p class="hero-meta"><span data-i18n="hero.meta.place">Full Remote</span> <span class="meta-rule" aria-hidden="true"></span> <span data-i18n="hero.meta.scope">Working across web, mobile & enterprise</span></p>
+        <p class="hero-identity" id="hero-identity" hidden></p>
+        <p class="eyebrow"><span class="rule"></span><span data-i18n="hero.eyebrow">Software Engineer / Architecture &amp; Technical Leadership</span></p>
+        <h1 class="studio-headline"><span data-i18n="hero.line1">From first</span><br><span data-i18n="hero.line2">principles to</span><br><em><span data-i18n="hero.line3">working systems.</span></em></h1>
+        <p class="hero-description" data-i18n="hero.description">I start by understanding how things work, then turn that understanding into systems that solve real problems.</p>
+
+        <div class="actions"><a href="#work" class="button primary"><span data-i18n="cta.work">Explore projects</span> <span aria-hidden="true">↘</span></a><a href="#research" class="button secondary"><span data-i18n="cta.research">Applied research</span> <span aria-hidden="true">↘</span></a></div>
       </div>
       <figure class="hero-figure">
         <div class="hero-plate" data-geometry-model="harmonic">
           <canvas class="living-canvas" aria-hidden="true"></canvas>
         </div>
         <p class="visually-hidden" data-geo="live" aria-live="polite"></p>
-        <figcaption>
+        <figcaption class="living-explanation">
           <div class="hero-telemetry" aria-hidden="true">
             <p class="telemetry-row">
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.system">System</span> <span class="telemetry-value" data-geo="system">001</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.system">Model</span> <span class="telemetry-value" data-geo="system">001</span></span>
               <span class="telemetry-item"><span data-i18n="hero.telemetry.seed">Seed</span> <span class="telemetry-value" data-geo="seed">------</span></span>
               <span class="telemetry-item"><span data-i18n="hero.telemetry.phase">Phase</span> <span class="telemetry-value" data-geo="phase">0.00</span></span>
               <span class="telemetry-item"><span data-i18n="hero.telemetry.energy">Energy</span> <span class="telemetry-value" data-geo="energy">0.00</span></span>
-              <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
             </p>
             <p class="telemetry-row">
-              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Reduced motion</span></span>
+              <span class="telemetry-item"><span data-i18n="hero.telemetry.state">State</span> <span class="telemetry-value" data-geo="state">Running</span></span>
               <span class="telemetry-item"><span data-i18n="hero.telemetry.input">Input</span> <span class="telemetry-value" data-geo="input">Idle</span></span>
+              <canvas class="telemetry-spark" data-geo="spark" width="88" height="18" aria-hidden="true"></canvas>
             </p>
           </div>
-          <div class="hero-models" role="group" data-i18n-aria="hero.model.label" aria-label="Geometry">
+          <div class="model-explanation">
+            <h2 data-i18n="hero.explain.title">Mathematical models in motion</h2>
+            <p data-i18n="hero.explain.intro">I’m fascinated by how a few simple rules can produce complex behaviour. These five models show how.</p>
+          </div>
+          <div class="hero-models" role="group" data-i18n-aria="hero.model.label" aria-label="Choose a mathematical model">
             <button type="button" class="model-choice" data-geometry-choice="harmonic" aria-pressed="true" data-i18n="hero.model.harmonic">Harmonic</button>
             <button type="button" class="model-choice" data-geometry-choice="orbital" aria-pressed="false" data-i18n="hero.model.orbital">Orbital</button>
             <button type="button" class="model-choice" data-geometry-choice="flow" aria-pressed="false" data-i18n="hero.model.flow">Flow</button>
             <button type="button" class="model-choice" data-geometry-choice="wave" aria-pressed="false" data-i18n="hero.model.wave">Wave</button>
             <button type="button" class="model-choice" data-geometry-choice="chaos" aria-pressed="false" data-i18n="hero.model.chaos">Chaos</button>
           </div>
-          <div class="hero-footnote">
-            <span class="hero-caption" data-i18n="hero.figure">FIG. 01  /  HARMONIC FIELD</span>
-            <div class="hero-controls">
-              <p class="hero-hint" data-i18n="hero.hint" hidden>Move to interact · Click to perturb</p>
-              <button type="button" class="hero-control" data-geometry-action="pause" data-i18n-aria="hero.activateLabel" aria-pressed="false" aria-label="Activate animation">
-                <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.75v8.5L12.25 8z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/></svg>
-                <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" hidden><path d="M5.5 3.75v8.5M10.5 3.75v8.5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
-              </button>
-              <button type="button" class="hero-control" data-geometry-action="reset" data-i18n-aria="hero.resetLabel" aria-label="Reset interaction">
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 3.25a4.75 4.75 0 1 0 3.2 1.35" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M11.1 2.15v2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter"/></svg>
-                <span class="visually-hidden" data-i18n="hero.reset">Reset</span>
-              </button>
-            </div>
+          <div class="hero-footnote" aria-live="polite" aria-atomic="true">
+            <span class="hero-caption" data-i18n="hero.figure">WHEN RHYTHMS COMBINE</span>
+            <p class="model-description" data-geometry-description data-i18n="hero.explain.harmonic">Two simple oscillations combine to create these shapes. Changing how they line up changes the pattern, much like when different sounds are combined.</p>
           </div>
+          <p class="hero-hint" data-i18n="hero.hint" hidden>Move the pointer to bend the lines · Click to send a ripple</p>
         </figcaption>
       </figure>
     </section>
-    <section class="section work" id="work">
+
+    <section id="work" class="selected-work shell">
+      <header class="editorial-heading" id="featured-heading"><div><p class="eyebrow"><span data-i18n="work.eyebrow">Selected work</span></p><h2 id="featured-title"><span id="featured-line1">Software</span><br><em id="featured-line2">in practice.</em></h2></div><p id="featured-intro">When I design an interface, I think about what could go wrong. At checkout, for instance, shoppers still need their loyalty card when the signal drops.</p></header>
+      <div class="featured-controls" id="featured-controls" role="group" data-i18n-aria="work.carousel.label" aria-label="Browse featured themes">
+        <div class="featured-steps" id="featured-steps"></div>
+      </div>
+      <div id="featured-work" class="featured-work" aria-labelledby="featured-title"></div>
+      <p class="visually-hidden" id="featured-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="laboratory" id="lab" aria-labelledby="lab-title">
       <div class="shell">
-        <div class="section-head"><div><p class="eyebrow" data-i18n="work.eyebrow">01 / SELECTED WORK</p><h2><span data-i18n="work.line1">Complex problems.</span><br><span data-i18n="work.line2">Practical solutions.</span></h2></div><p data-i18n="work.intro">Selected projects across digital identity, industrial systems, retail, healthcare and applied AI. Each case study focuses on my contribution and the technical challenges.</p></div>
-        <div class="filters" data-i18n-aria="filters.label" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true" data-i18n="filters.all">All work</button><button type="button" class="filter" data-filter="enterprise" aria-pressed="false" data-i18n="filters.enterprise">Enterprise</button><button type="button" class="filter" data-filter="mobile" aria-pressed="false" data-i18n="filters.mobile">Mobile</button><button type="button" class="filter" data-filter="personal" aria-pressed="false" data-i18n="filters.personal">Personal & AI</button></div>
-        <div id="project-grid" class="work-stage"></div>
-        <noscript><p>Enable JavaScript to view the interactive case studies. / Attiva JavaScript per vedere i case study interattivi.</p></noscript>
+        <header class="editorial-heading">
+          <div>
+            <p class="eyebrow" data-i18n="lab.label">Engineering lab</p>
+            <h2 id="lab-title" data-i18n="lab.title">Experiment with systems.</h2>
+          </div>
+          <p data-i18n="lab.intro">Explore four simulations with sample data. Change a setting and see how the system responds.</p>
+        </header>
+        <div class="lab-entries">
+          <a class="lab-entry" data-project-link="energy" href="case-energy.html">
+            <span class="lab-label"><span aria-hidden="true">01 /</span> <span data-i18n="lab.energy">Load priorities</span></span>
+            <svg class="lab-diagram" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
+              <path class="faint" d="M8 11v95h155M8 76h155"/>
+              <path d="M25 106V33h38v73M109 106V69h38v37"/>
+              <path class="signal" d="M25 46V33h38v13Z" fill="currentColor" fill-opacity=".26"/>
+              <path class="signal" d="M2 46h163" stroke-dasharray="4 4"/>
+              <path d="M72 85h27m-6-6 6 6-6 6"/>
+              <text x="44" y="24">3650 W</text><text x="128" y="62">1850 W</text>
+              <text class="signal" x="131" y="38">3 kW</text>
+            </svg>
+            <h3 data-i18n="lab.energy.question">Which outlet switches off first?</h3>
+            <p data-i18n="lab.energy.text">Four appliances share a 3 kW supply. Change their priorities to keep the lights on.</p>
+            <span class="lab-link"><span data-i18n="lab.energy.action">Explore the project</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="lab-entry" data-project-link="industry" href="case-industry.html">
+            <span class="lab-label"><span aria-hidden="true">02 /</span> <span data-i18n="lab.industry">Industrial layout</span></span>
+            <svg class="lab-diagram" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
+              <rect class="faint" x="6" y="16" width="56" height="50" stroke-dasharray="4 4"/>
+              <path d="M73 41h24m-7-7 7 7-7 7M7 79h154"/>
+              <rect x="106" y="16" width="56" height="50" rx="3"/>
+              <g class="signal">
+                <path d="M119 32h19a9 9 0 0 1 0 18h-19zM125 32v18m6-18v18m16-9h9M134 66v34H61"/>
+                <circle cx="61" cy="100" r="3" fill="currentColor"/>
+              </g>
+              <rect x="7" y="89" width="45" height="22" rx="2"/><text x="29" y="105">M1</text>
+            </svg>
+            <h3 data-i18n="lab.industry.question">Can you spot a water leak?</h3>
+            <p data-i18n="lab.industry.text">Simulate a leak on the vegetable washing line. Check the water loss and conveyor travel in the shift report.</p>
+            <span class="lab-link"><span data-i18n="lab.industry.action">Explore the project</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="lab-entry" data-project-link="myca" href="case-myca.html">
+            <span class="lab-label"><span aria-hidden="true">03 /</span> <span data-i18n="lab.infrastructure">Service dependencies</span></span>
+            <svg class="lab-diagram" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
+              <rect x="4" y="8" width="70" height="28" rx="2"/><text x="39" y="27">NGINX</text>
+              <path d="M74 22h15m-4-4 4 4-4 4"/>
+              <rect x="94" y="8" width="70" height="28" rx="2"/><text x="129" y="27">Strapi</text>
+              <path class="signal" d="M129 36v13m0 18v12m-5-26 10 10m0-10-10 10"/>
+              <g class="signal"><ellipse cx="129" cy="85" rx="22" ry="6"/><path d="M107 85v17a22 6 0 0 0 44 0V85"/></g>
+              <path class="faint" d="M4 57h77" stroke-dasharray="4 4"/>
+              <path d="M4 96h26m-5-5 5 5-5 5M37 84h34v24H37zM37 84l17 13 17-13"/>
+            </svg>
+            <h3 data-i18n="lab.infrastructure.question">What stays online?</h3>
+            <p data-i18n="lab.infrastructure.text">Stop MongoDB, then NGINX. Check which web requests fail and whether mail still arrives.</p>
+            <span class="lab-link"><span data-i18n="lab.infrastructure.action">Explore the project</span> <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="lab-entry" data-project-link="fpga" href="case-fpga.html">
+            <span class="lab-label"><span aria-hidden="true">04 /</span> <span data-i18n="lab.fpga">FPGA energy model</span></span>
+            <svg class="lab-diagram" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
+              <path class="faint" d="M5 93h158M42 20v84m83-84v84" stroke-dasharray="3 4"/>
+              <path d="M4 78h8V30h30v48h83V30h29v48h10"/>
+              <path class="signal" d="M42 78h83M48 53h71m-6-6 6 6-6 6M54 47l-6 6 6 6"/>
+              <text class="signal" x="83" y="38">Δt</text>
+              <text x="83" y="108">0 – 2 ms</text>
+            </svg>
+            <h3 data-i18n="lab.fpga.question">When does reconfiguration pay off?</h3>
+            <p data-i18n="lab.fpga.text">Compare CPU and FPGA video processing, try three filters and find the break-even point during a pause.</p>
+            <span class="lab-link"><span data-i18n="lab.fpga.action">Explore the project</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
       </div>
     </section>
-    <section class="section shell" id="expertise"><div class="section-head"><div><p class="eyebrow" data-i18n="expertise.eyebrow">02 / EXPERTISE</p><h2><span data-i18n="expertise.line1">From architecture</span><br><span data-i18n="expertise.line2">to delivery.</span></h2></div><p data-i18n="expertise.intro">My core focus is frontend and mobile engineering, backed by practical experience across the full software lifecycle.</p></div>
-      <div id="discipline-board" class="discipline-board"></div>
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="shell">
+        <header class="editorial-heading">
+          <div>
+            <p class="eyebrow" data-i18n="research.label">Applied research</p>
+            <h2 id="research-title" data-i18n="research.title">From model to measurement.</h2>
+          </div>
+          <p data-i18n="research.intro">I measured how much energy video filters use on an FPGA and built a prototype to study how a household can stay within a power limit.</p>
+        </header>
+        <div id="research-work" class="research-work"></div>
+      </div>
     </section>
-    <section class="section shell" id="experience"><div class="section-head"><div><p class="eyebrow" data-i18n="experience.eyebrow">03 / EXPERIENCE</p><h2><span data-i18n="experience.line1">A career built</span><br><span data-i18n="experience.line2">across domains.</span></h2></div><p data-i18n="experience.intro">Enterprise engineering, freelance consultancy and teaching, with a foundation in computer and telecommunications engineering.</p></div><div id="timeline" class="timeline"></div></section>
-    <section class="section shell about" id="about"><div><p class="eyebrow" data-i18n="about.eyebrow">04 / ABOUT & RESEARCH</p><h2><span data-i18n="about.line1">Curiosity is part</span><br><span data-i18n="about.line2">of the engineering.</span></h2><p data-i18n="about.p1">I started with computer and telecommunications engineering, then moved into building software products for real-world environments. My work spans digital identity, industrial systems, travel technology, retail and healthcare.</p><p data-i18n="about.p2">I enjoy turning complex requirements into maintainable software, connecting technical decisions to user needs and helping teams deliver together.</p></div><div class="credentials"><article><span class="index" data-i18n="about.edu.index">EDUCATION / 2013–2017</span><h3 data-i18n="about.edu.title">BSc in Computer and Telecommunications Engineering</h3><p data-i18n="about.edu.place">Kore University of Enna, Italy</p></article><article><span class="index" data-i18n="about.cert.index">CERTIFICATION / 2023</span><h3>SAFe® 5 Scrum Master</h3><p data-i18n="about.cert.text">Certification obtained in 2023.</p></article><article><span class="index" data-i18n="about.pub.index">PUBLICATION / 2018</span><h3>Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays</h3><p>Energies, 11(4), 739.</p><a class="text-link" href="https://doi.org/10.3390/en11040739" target="_blank" rel="noopener noreferrer"><span data-i18n="about.pub.link">Read the publication</span> <span aria-hidden="true">↗</span></a></article></div></section>
-    <section class="section shell" id="contact"><div class="contact-panel"><p class="eyebrow" data-i18n="contact.eyebrow">05 / CONTACT</p><h2><span data-i18n="contact.line1">Let's build something</span><br><span class="accent" data-i18n="contact.line2">that matters.</span></h2><p data-i18n="contact.text">Interested in discussing technical roles, challenging projects or engineering collaboration?</p><div id="contact-links" class="actions"></div><p id="contact-empty" class="muted" data-i18n="contact.empty">Contact details will be added before publication.</p></div></section>
+    <section class="shell archive-invite" id="archive"><div><h2 data-i18n="archive.title">Project archive.</h2><p data-i18n="archive.intro">Search by client, technology or topic across all 18 projects.</p></div><a class="button secondary" href="archive.html" data-page-link="archive.html" data-i18n="archive.open">Browse all projects ↗</a></section>
+    <section class="section shell practice" id="expertise"><header class="editorial-heading"><div><h2><span data-i18n="expertise.line1">Technical expertise.</span></h2></div><p><span data-i18n="expertise.intro">I design frontend architecture and build iOS and Android apps. I also develop APIs and configure the servers that host them.</span></p></header><div id="discipline-board" class="discipline-board"></div></section>
+    <section class="section shell" id="experience" aria-labelledby="experience-title">
+      <header class="editorial-heading">
+        <div>
+
+          <h2 id="experience-title"><span data-i18n="experience.line1">Experience</span><br><span data-i18n="experience.line2">&amp; teaching.</span></h2>
+        </div>
+        <p><span data-i18n="experience.intro">I started out building banking software. Since then, I’ve led development teams and taught backend development at ITS Steve Jobs Academy.</span></p>
+      </header>
+      <div id="timeline" class="timeline"></div>
+    </section>
+    <section class="method-strip" aria-labelledby="principles-title">
+      <div class="shell">
+        <h2 class="eyebrow" id="principles-title" data-i18n="method.label">How I work</h2>
+        <ol>
+          <li><span class="index">01</span><span class="method-icon" data-theme-icon="search" aria-hidden="true"></span><strong data-i18n="method.1">Start with the user</strong><span data-i18n="method.1.text">I trace the steps a person takes to complete a task and look for points where they could get stuck.</span></li>
+          <li><span class="index">02</span><span class="method-icon" data-theme-icon="gear" aria-hidden="true"></span><strong data-i18n="method.2">Don’t reinvent the wheel</strong><span data-i18n="method.2.text">Unless it’s square. I check what already works before building my own solution.</span></li>
+          <li><span class="index">03</span><span class="method-icon" data-theme-icon="layers" aria-hidden="true"></span><strong data-i18n="method.3">Build a model</strong><span data-i18n="method.3.text">I identify the variables that affect the outcome and use simulations to see what happens when they change.</span></li>
+          <li><span class="index">04</span><span class="method-icon" data-theme-icon="check" aria-hidden="true"></span><strong data-i18n="method.4">Test assumptions</strong><span data-i18n="method.4.text">I compare predictions with measurements. When they differ, I revisit the assumptions behind the model.</span></li>
+          <li><span class="index">05</span><span class="method-icon" data-theme-icon="code" aria-hidden="true"></span><strong data-i18n="method.5">Trace the data</strong><span data-i18n="method.5.text">To understand a reading on an industrial dashboard, I trace it back to the sensor that produced it.</span></li>
+          <li><span class="index">06</span><span class="method-icon" data-theme-icon="users" aria-hidden="true"></span><strong data-i18n="method.6">Delegate clearly</strong><span data-i18n="method.6.text">When I delegate a task, we agree on the expected outcome and when to review progress together.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section shell about" id="about" aria-labelledby="education-title">
+      <div>
+
+        <h2 id="education-title"><span data-i18n="about.line1">Education &amp;</span><br><span data-i18n="about.line2">credentials.</span></h2>
+        <p data-i18n="about.p1">My degree covered digital circuits, signal processing and network simulation. I co-authored a study on FPGA energy efficiency published in Energies.</p>
+      </div>
+      <div class="credentials qualifications">
+        <article><span class="index" data-i18n="about.edu.index">EDUCATION / L-08</span><h3 data-i18n="about.edu.title">BSc in Computer and Telecommunications Engineering</h3><p data-i18n="about.edu.place">Kore University</p></article>
+        <article><span class="index" data-i18n="about.cert.index">CERTIFICATION</span><h3>SAFe® 5 Scrum Master</h3><p data-i18n="about.cert.text">Agile team facilitation, iteration planning and retrospectives.</p></article>
+        <article><span class="index" data-i18n="about.pub.index">PUBLICATION</span><h3>Energy Efficiency Evaluation of Dynamic Partial Reconfiguration in Field Programmable Gate Arrays: An Experimental Case Study</h3><p>Energies, 11(4), 739.</p><a class="text-link" href="https://doi.org/10.3390/en11040739" target="_blank" rel="noopener noreferrer"><span data-i18n="about.pub.link">Read the publication</span> <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="section shell" id="contact" hidden><div class="contact-panel"><p class="eyebrow" data-i18n="contact.eyebrow">08 / Contact</p><h2><span data-i18n="contact.line1">Discuss a</span><br><span class="accent" data-i18n="contact.line2">technical project.</span></h2><p data-i18n="contact.text">For software engineering roles, development and technical consulting.</p><div id="contact-links" class="actions"></div></div></section>
   </main>
-  <footer class="shell footer"><span>© <span id="year">2026</span> <span data-name>YOUR NAME</span></span><span data-i18n="footer.tagline">Designed around engineering, not decoration.</span><a href="#home"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a></footer>
+  <footer class="shell footer"><span>© <span data-name>ENGINEERING / PORTFOLIO</span></span><span data-i18n="footer.tagline">Software, systems &amp; applied research</span><a href="#home"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>

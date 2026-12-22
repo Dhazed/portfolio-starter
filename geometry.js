@@ -24,6 +24,7 @@
     rotDepthSpan: 0.03
   };
   const FORCE = { push: 0.16, bend: 0.04, wave: 0.15, speed: 560 };
+  const SPARK = 48;
 
   function resolveMotion(systemReduced, userChoice) {
     const choice = userChoice === 'run' || userChoice === 'pause' ? userChoice : null;
@@ -31,7 +32,6 @@
     const mode = choice === 'pause' ? 'paused' : (engaged ? 'running' : 'reduced');
     return { engaged, mode };
   }
-  const SPARK = 48;
   const PAIRS = [
     [4, 8], [4, 6], [5, 3], [5, 8], [4, 3], [5, 2], [4, 8], [5, 6]
   ];
@@ -231,6 +231,24 @@
     deform(frame, field.cx + field.unit * r * Math.cos(angle) * field.aspect, field.cy + field.unit * r * Math.sin(angle));
   }
 
+  // Readouts are taken from the same frame and variables used to draw.
+  function captureMath(frame, id, equations, parameters) {
+    if (!frame.mathReadout) return;
+    const cap = field.unit * 0.15;
+    const active = (frame.impulses || []).filter(item => item.on);
+    const latest = active.reduce((a,b) => !a || b.age < a.age ? b : a, null);
+    Object.assign(frame.mathReadout, {
+      id, equations, parameters,
+      push: field.hot ? Math.min(field.push, cap) : 0,
+      sigma: field.sigma, cap,
+      pointerX: frame.pointerX - field.cx, pointerY: frame.pointerY - field.cy,
+      rings: active.length, ringRadius: latest ? latest.age * field.unit * 0.62 : null,
+      ringWidth: field.unit * 0.14,
+      ringAmplitude: latest ? Math.exp(-latest.age * 0.38) * latest.amp * Math.min(field.unit * FORCE.wave, cap) : 0,
+      peak: 0
+    });
+  }
+  function mathNumber(v) { return Number.isFinite(v) ? v.toFixed(2) : '—'; }
   function deform(frame, x, y) {
     let ox = x;
     let oy = y;
@@ -263,6 +281,7 @@
     const dx = ox - x;
     const dy = oy - y;
     const moved = Math.hypot(dx, dy);
+    if (frame.mathReadout) frame.mathReadout.peak = Math.max(frame.mathReadout.peak, Math.min(moved, cap));
     if (moved > cap) {
       out.x = x + (dx / moved) * cap;
       out.y = y + (dy / moved) * cap;
@@ -339,46 +358,72 @@
     ctx.fill();
   }
 
+  // Reference visual: 24 evenly spaced, phase-shifted contours combining
+  // fifth and third harmonics. The shared animation/interaction lifecycle
+  // remains unchanged, including pause, reduced motion and crossfades.
+  function harmonicReferenceRadius(index, theta, phase) {
+    return 0.25 + index * 0.027
+      + 0.12 * Math.sin(theta * 5 + index * 0.16 + phase)
+      + 0.07 * Math.cos(theta * 3 - index * 0.12 - phase * 0.6);
+  }
+
   const harmonic = {
     id: 'harmonic',
     family: 'hero',
     createSpec,
     radius,
+    referenceRadius: harmonicReferenceRadius,
     draw(ctx, frame) {
-      prepareField(frame);
-      const curves = resolveCurves(frame.spec, frame.maxCurves || frame.spec.curveCount);
-      const samples = Math.max(48, Math.min(frame.samples || 110, 120));
-      const orbit = field.unit * (frame.spec.rOuter + 0.06);
-      drawAxes(ctx, frame);
+      const s = Math.min(frame.width, frame.height) * 0.37;
+      const cx = frame.width * 0.5;
+      const cy = frame.height * 0.5;
+      const seedPhase = mix(frame.blend, frame.previous, frame.spec.phase0,
+        frame.previous ? frame.previous.phase0 : frame.spec.phase0);
+      // One shared phase offset preserves the daily seed without changing
+      // the reference curve family or its silhouette.
+      const t = (frame.motion * 0.6 + seedPhase) % (10 * Math.PI);
+      const samples = frame.samples < 100 ? 180 : 300;
+      field.unit = s;
+      field.cx = cx;
+      field.cy = cy;
+      field.sigma = s * Math.sqrt(0.14);
+      field.hot = frame.energy > 0.001 && frame.presence > 0.001 && frame.pointerActive;
+      field.push = frame.energy * frame.presence * 26;
+      captureMath(frame, 'harmonic', [
+        'rᵢ/s = 0.25 + 0.027i',
+        '+ 0.12 sin(5θ + 0.16i + φ)',
+        '+ 0.07 cos(3θ − 0.12i − 0.6φ)',
+        'qᵢ = rᵢ (cos θ, sin θ)'
+      ], [['φ', t, 'rad'], ['s', s, 'px'], ['i', '0…23', '']]);
       ctx.save();
-      ctx.strokeStyle = frame.theme.graphite;
-      ctx.lineWidth = 0.55;
+      ctx.strokeStyle = '#c8c6bd';
+      ctx.lineWidth = 0.5;
       ctx.setLineDash([2, 5]);
       ctx.beginPath();
-      ctx.arc(field.cx, field.cy, orbit, 0, Math.PI * 2);
+      ctx.arc(cx, cy, s * 1.12, 0, Math.PI * 2);
+      ctx.moveTo(cx - s * 1.25, cy);
+      ctx.lineTo(cx + s * 1.25, cy);
+      ctx.moveTo(cx, cy - s * 1.2);
+      ctx.lineTo(cx, cy + s * 1.2);
       ctx.stroke();
       ctx.restore();
+      ctx.setLineDash([]);
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
-      ctx.strokeStyle = frame.theme.ink;
-      ctx.lineWidth = frame.width < 420 ? 0.4 : 0.5;
-      ctx.__accentPass = false;
-      trace(ctx, frame, curves, samples, -1);
-      const inner = [0.04, 0.2, 0.42, 0.66, 0.9];
-      const shift = frame.spec.phase2 * 0.22;
-      for (let i = 0; i < inner.length; i += 1) {
-        const accent = i === 2;
+      for (let i = 0; i < 24; i += 1) {
         ctx.beginPath();
-        ctx.strokeStyle = accent ? frame.theme.signal : frame.theme.ink;
-        ctx.lineWidth = accent ? 0.95 : 0.55;
-        for (let s = 0; s <= samples; s += 1) {
-          place(frame, (s / samples) * Math.PI * 2 + shift, inner[i], 1);
-          if (s === 0) ctx.moveTo(out.x, out.y);
+        for (let j = 0; j <= samples; j += 1) {
+          const theta = j / samples * Math.PI * 2;
+          const r = s * harmonicReferenceRadius(i, theta, t);
+          deform(frame, cx + r * Math.cos(theta), cy + r * Math.sin(theta));
+          if (j === 0) ctx.moveTo(out.x, out.y);
           else ctx.lineTo(out.x, out.y);
         }
+        ctx.strokeStyle = i === 9 || i === 19 ? frame.theme.signal : 'rgba(23,23,23,.64)';
+        ctx.lineWidth = i === 9 ? 1.15 : 0.65;
         ctx.stroke();
       }
-      drawDot(ctx, field.cx, field.cy, 1.7, frame.theme.ink);
+      drawDot(ctx, cx, cy, 2.7, frame.theme.signal);
     }
   };
 
@@ -420,6 +465,14 @@
         const ox = Math.cos(spec.phase0 + i * 2.05) * field.unit * 0.1;
         const oy = Math.sin(spec.phase0 * 0.65 + i * 1.65) * field.unit * 0.08;
         orbits.push({ major, minor, rot, ox, oy, accent: i === spec.accent });
+      }
+      if (frame.mathReadout) {
+        const orbit = orbits.find(o => o.accent) || orbits[0];
+        const angle = spec.phase0 + frame.motion * spec.rateB * 0.45 + orbits.indexOf(orbit) * 2.15;
+        captureMath(frame, 'orbital', [
+          'q(θ) = o + R(α) (a cos θ, b sin θ)',
+          'θ(t) = φ₀ + 0.45 ωt + 2.15i'
+        ], [['a', orbit.major, 'px'], ['b', orbit.minor, 'px'], ['α', orbit.rot, 'rad'], ['θ', angle % (2*Math.PI), 'rad']]);
       }
       for (let i = 0; i < orbits.length; i += 1) {
         const orbit = orbits[i];
@@ -543,6 +596,18 @@
             nearest = line;
           }
         }
+      }
+      if (frame.mathReadout) {
+        const c1x = -0.3 + 0.07 * Math.sin(frame.motion * spec.rateA + spec.phase0);
+        const c1y = 0.18 * Math.cos(spec.phase0);
+        const c2x = 0.28 + 0.05 * Math.cos(frame.motion * spec.rateB);
+        const gain = frame.energy > 0.02 && frame.pointerActive ? 0.22 * frame.energy : 0;
+        captureMath(frame, 'flow', [
+          'G(q,c) = J(q−c) / (‖q−c‖² + 0.06)',
+          'v = 0.18G(q,c₁) − 0.15G(q,c₂)',
+          '+ (0.11 cos(φ₀ + f qᵧ), 0.08 sin(g qₓ − φ₀))',
+          '+ κ G(q,p) ; dq/dℓ = v/‖v‖'
+        ], [['c₁', '('+mathNumber(c1x)+', '+mathNumber(c1y)+')',''], ['c₂', '('+mathNumber(c2x)+', −0.16)',''], ['φ₀', spec.phase0, 'rad'], ['f', spec.freq, ''], ['g', spec.freqB, ''], ['κ', gain, '']]);
       }
       const limitX = field.unit * 0.84;
       const limitY = field.unit * 0.76;
@@ -679,16 +744,13 @@
       const f1y = field.cy - ay * field.unit * spec.gap + shift * py;
       const f2x = field.cx + ax * field.unit * spec.gap - shift * px;
       const f2y = field.cy + ay * field.unit * spec.gap - shift * py;
-      const f3x = field.cx + px * field.unit * spec.gap * 0.82 + ax * field.unit * 0.06;
-      const f3y = field.cy + py * field.unit * spec.gap * 0.82 + ay * field.unit * 0.06;
       const lambda = field.unit * spec.waveK * 0.2 * (1 + 0.035 * Math.sin(frame.motion * spec.rateB + spec.phase0));
       drawAxes(ctx, frame);
       ctx.save();
       ctx.strokeStyle = frame.theme.graphite;
       ctx.lineWidth = 0.5;
       ctx.setLineDash([2, 4.5]);
-      [f1x, f2x, f3x].forEach((sx, index) => {
-        const sy = index === 0 ? f1y : (index === 1 ? f2y : f3y);
+      [[f1x, f1y], [f2x, f2y]].forEach(([sx, sy]) => {
         for (let ring = 1; ring <= 2; ring += 1) {
           ctx.beginPath();
           ctx.arc(sx, sy, lambda * ring * 0.95, 0, Math.PI * 2);
@@ -696,15 +758,16 @@
         }
       });
       ctx.restore();
+      captureMath(frame, 'wave', [
+        '|‖q−f₁‖ − ‖q−f₂‖| = |m| λ',
+        'a = |m|λ/2 ; b = √(c²−a²)',
+        'x = ±a cosh u ; y = b sinh u'
+      ], [['λ', lambda, 'px'], ['c', Math.hypot(f2x - f1x, f2y - f1y) / 2, 'px'], ['α', axis, 'rad']]);
       const half = (spec.curveCount - 1) / 2;
       for (let order = -half; order <= half; order += 1) {
         drawFringe(ctx, frame, f1x, f1y, f2x, f2y, order, lambda, order === 0);
       }
-      for (let order = -2; order <= 2; order += 1) {
-        if (order === 0) continue;
-        drawFringe(ctx, frame, f2x, f2y, f3x, f3y, order, lambda * 0.92, false);
-      }
-      const foci = [[f1x, f1y], [f2x, f2y], [f3x, f3y]];
+      const foci = [[f1x, f1y], [f2x, f2y]];
       let hot = -1;
       if (frame.energy > 0.15 && frame.pointerActive) {
         let best = Infinity;
@@ -799,6 +862,11 @@
       const cp = Math.cos(pitch);
       const sp = Math.sin(pitch);
       const scale = field.unit * 0.026;
+      captureMath(frame, 'chaos', [
+        'ẋ = σ(y − x)',
+        'ẏ = x(ρ − z) − y + ε',
+        'ż = xy − βz'
+      ], [['σ', spec.sigma, ''], ['ρ', spec.rho, ''], ['β', spec.beta, ''], ['ε', nudge, ''], ['yaw', yaw, 'rad'], ['pitch', pitch, 'rad']]);
       const pts = new Array(steps * 2);
       for (let i = 0; i < steps; i += 1) {
         lorenzStep(spec, state, dt, nudge);
@@ -861,41 +929,6 @@
     return (ui[lang] && ui[lang][key]) || (ui.en && ui.en[key]) || key;
   }
 
-  let dictLang = '';
-  let dict = null;
-  function dictionary() {
-    const lang = root.document && root.document.documentElement && root.document.documentElement.lang === 'it' ? 'it' : 'en';
-    if (dict && dictLang === lang) return dict;
-    dictLang = lang;
-    dict = {
-      hint: t('hero.hint'),
-      hintTouch: t('hero.hintTouch'),
-      activateLabel: t('hero.activateLabel'),
-      pauseLabel: t('hero.pauseLabel'),
-      resetLabel: t('hero.resetLabel'),
-      running: t('hero.state.running'),
-      perturbed: t('hero.state.perturbed'),
-      recovering: t('hero.state.recovering'),
-      paused: t('hero.state.paused'),
-      reduced: t('hero.state.reduced'),
-      idle: t('hero.input.idle'),
-      pointer: t('hero.input.pointer'),
-      touch: t('hero.input.touch'),
-      impulse: t('hero.input.impulse'),
-      harmonic: t('hero.model.harmonic'),
-      orbital: t('hero.model.orbital'),
-      flow: t('hero.model.flow'),
-      wave: t('hero.model.wave'),
-      chaos: t('hero.model.chaos'),
-      figureHarmonic: t('hero.figure'),
-      figureOrbital: t('hero.figure.orbital'),
-      figureFlow: t('hero.figure.flow'),
-      figureWave: t('hero.figure.wave'),
-      figureChaos: t('hero.figure.chaos')
-    };
-    return dict;
-  }
-
   let active = null;
 
   function mount(plate, options) {
@@ -921,6 +954,7 @@
     const nodes = figure || plate;
     const spark = nodes.querySelector('[data-geo="spark"]');
     const sparkCtx = spark ? spark.getContext('2d') : null;
+    const systemNode = nodes.querySelector('[data-geo="system"]');
     const seedNode = nodes.querySelector('[data-geo="seed"]');
     const phaseNode = nodes.querySelector('[data-geo="phase"]');
     const energyNode = nodes.querySelector('[data-geo="energy"]');
@@ -928,17 +962,15 @@
     const inputNode = nodes.querySelector('[data-geo="input"]');
     const liveNode = nodes.querySelector('[data-geo="live"]');
     const hintNode = nodes.querySelector('.hero-hint');
-    const pauseBtn = nodes.querySelector('[data-geometry-action="pause"]');
-    const resetBtn = nodes.querySelector('[data-geometry-action="reset"]');
-    const playIcon = pauseBtn ? pauseBtn.querySelector('.icon-play') : null;
-    const pauseIcon = pauseBtn ? pauseBtn.querySelector('.icon-pause') : null;
     const caption = nodes.querySelector('.hero-caption');
+    const explanation = nodes.querySelector('[data-geometry-description]');
     const choiceButtons = nodes.querySelectorAll('[data-geometry-choice]');
+    const pauseButton = nodes.querySelector('[data-geometry-pause]');
 
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarseMedia = window.matchMedia('(pointer: coarse)');
     let systemReduced = reducedMedia.matches;
-    let userChoice = null;
+    let userChoice = 'run';
     let dead = false;
     let onScreen = true;
     let pageVisible = !document.hidden;
@@ -962,15 +994,15 @@
     const theme = { ink: '#171717', signal: '#CE4C29', graphite: '#85847E' };
     const view = { width: 0, height: 0, dpr: 1 };
     const quality = { maxCurves: 28, samples: 110, dprCap: 2 };
-    const sparkBuf = new Float32Array(SPARK);
-    let sparkHead = 0;
-    let sparkFilled = false;
-    let sparkDpr = 1;
     let todayKey = '';
     let spec = null;
     let previous = null;
     let blend = 1;
     let nextSpecCheck = 0;
+    const sparkBuf = new Float32Array(SPARK);
+    let sparkHead = 0;
+    let sparkFilled = false;
+    let sparkDpr = 1;
     let lastPublish = 0;
     let announced = '';
     const shown = { seed: '', phase: '', energy: '', state: '', input: '' };
@@ -1145,10 +1177,20 @@
       if (!spec) return;
       if (!force && nowMs - lastPublish < 125) return;
       lastPublish = nowMs;
-      const words = dictionary();
       const state = currentState();
       const input = currentInput(nowMs);
       const motion = motionAt(nowMs);
+      const words = {
+        running: t('hero.state.running'),
+        perturbed: t('hero.state.perturbed'),
+        recovering: t('hero.state.recovering'),
+        paused: t('hero.state.paused'),
+        reduced: t('hero.state.reduced'),
+        idle: t('hero.input.idle'),
+        pointer: t('hero.input.pointer'),
+        touch: t('hero.input.touch'),
+        impulse: t('hero.input.impulse')
+      };
       const next = {
         seed: seedText(),
         phase: phaseText(motion),
@@ -1290,7 +1332,6 @@
       pointer.x = x;
       pointer.y = y;
       start();
-      publish(performance.now(), true);
     }
 
     function onMove(event) {
@@ -1349,7 +1390,6 @@
       trackingTouch = false;
       pointer.inside = false;
       if (tap) spawn(point.x, point.y);
-      else publish(performance.now(), true);
     }
 
     function onLeave() {
@@ -1363,6 +1403,7 @@
       if (hold === !engaged()) return;
       const now = performance.now() / 1000;
       if (hold) {
+        stop();
         frozenMotion = now - clockOffset;
         userChoice = 'pause';
       } else {
@@ -1386,32 +1427,19 @@
     }
 
     function syncLabels() {
-      dictLang = '';
-      const words = dictionary();
-      const on = engaged();
+      const id = shownModel.id;
+      const modelNumbers = {harmonic:'001', orbital:'002', flow:'003', wave:'004', chaos:'005'};
+      if (systemNode) systemNode.textContent = modelNumbers[id] || '—';
+      if (pauseButton) {
+        pauseButton.setAttribute('aria-pressed', String(!engaged()));
+        pauseButton.textContent = t(engaged() ? 'hero.motion.pause' : 'hero.motion.resume');
+      }
       if (hintNode) {
-        hintNode.hidden = !on;
-        if (on) hintNode.textContent = coarseMedia.matches ? words.hintTouch : words.hint;
+        hintNode.hidden = !engaged();
+        hintNode.textContent = t(coarseMedia.matches ? 'hero.hintTouch' : 'hero.hint');
       }
-      if (pauseBtn) {
-        pauseBtn.setAttribute('aria-pressed', String(on));
-        pauseBtn.setAttribute('aria-label', on ? words.pauseLabel : words.activateLabel);
-        if (playIcon) {
-          if (on) playIcon.setAttribute('hidden', '');
-          else playIcon.removeAttribute('hidden');
-        }
-        if (pauseIcon) {
-          if (on) pauseIcon.removeAttribute('hidden');
-          else pauseIcon.setAttribute('hidden', '');
-        }
-      }
-      if (resetBtn) resetBtn.setAttribute('aria-label', words.resetLabel);
-      const figureKey = shownModel.id === 'orbital' ? words.figureOrbital
-        : shownModel.id === 'flow' ? words.figureFlow
-          : shownModel.id === 'wave' ? words.figureWave
-            : shownModel.id === 'chaos' ? words.figureChaos
-              : words.figureHarmonic;
-      if (caption) caption.textContent = figureKey;
+      if (caption) caption.textContent = t(id === 'harmonic' ? 'hero.figure' : 'hero.figure.' + id);
+      if (explanation) explanation.textContent = t(`hero.explain.${id}`);
       if (choiceButtons && choiceButtons.length) {
         for (let i = 0; i < choiceButtons.length; i += 1) {
           const button = choiceButtons[i];
@@ -1419,8 +1447,6 @@
           button.setAttribute('aria-pressed', String(selected));
         }
       }
-      shown.state = '';
-      shown.input = '';
       publish(performance.now(), true);
     }
 
@@ -1435,7 +1461,6 @@
         readScroll();
         fitCanvas();
         render();
-        if (!raf) publish(performance.now(), true);
       });
     }
 
@@ -1469,11 +1494,12 @@
           paused: policy().mode === 'paused',
           reduced: policy().mode === 'reduced',
           state: currentState(),
-          curves: spec ? resolveCurves(spec, quality.maxCurves) : 0
+          curves: spec ? (shownModel.id === 'harmonic' ? 24 : specForModel(shownModel.id, todayKey).curveCount) : 0
         };
       }
     };
 
+    if (pauseButton) listen(pauseButton, 'click', () => setPaused(engaged()));
     listen(plate, 'pointermove', onMove);
     listen(plate, 'pointerdown', onDown);
     listen(plate, 'pointerup', onUp);
@@ -1505,8 +1531,6 @@
       });
     }
     if (coarseMedia.addEventListener) listen(coarseMedia, 'change', syncLabels);
-    if (pauseBtn) listen(pauseBtn, 'click', () => setPaused(engaged()));
-    if (resetBtn) listen(resetBtn, 'click', resetInteraction);
     if (choiceButtons && choiceButtons.length) {
       for (let i = 0; i < choiceButtons.length; i += 1) {
         const button = choiceButtons[i];
@@ -1553,13 +1577,13 @@
     if (!engaged()) frozenMotion = canonicalNoon(new Date());
     render();
     syncLabels();
+    publish(performance.now(), true);
     start();
     active = apiSession;
     return apiSession;
   }
 
   function syncLabels() {
-    dictLang = '';
     if (active) active.syncLabels();
   }
 
