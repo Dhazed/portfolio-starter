@@ -422,6 +422,22 @@ window.PORTFOLIO_TECH = {
       en: 'A WordPress shop: catalog, cart and orders on top of the site.',
       it: 'Un negozio WordPress: catalogo, carrello e ordini sopra al sito.'
     },
+    'Network infrastructure': {
+      en: 'Routers, cabling and network configuration that connect devices and services.',
+      it: 'Router, cablaggi e configurazione di rete che collegano dispositivi e servizi.'
+    },
+    'Video streaming': {
+      en: 'Delivery of live or recorded video over a network without downloading the full file first.',
+      it: 'Trasmissione di video in diretta o registrati su una rete, senza scaricare prima l’intero file.'
+    },
+    'OBS Studio': {
+      en: 'Software for composing audio and video sources, recording and live streaming.',
+      it: 'Software per comporre sorgenti audio e video, registrare e trasmettere in streaming.'
+    },
+    'AV integration': {
+      en: 'Connecting cameras, microphones, capture interfaces and control software into one system.',
+      it: 'Integrazione di videocamere, microfoni, interfacce di acquisizione e software di regia.'
+    },
     WordPress: {
       en: 'A PHP system for publishing a site and editing its content.',
       it: 'Un sistema PHP per pubblicare un sito e modificarne i contenuti.'

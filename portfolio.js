@@ -1231,28 +1231,95 @@
         "freelance"
       ],
       "tags": [
+        "WordPress",
+        "Network infrastructure",
+        "Video streaming",
+        "OBS Studio",
+        "AV integration",
         "Service digitization"
       ],
       "visual": "network",
       "en": {
         "label": "CONSULTING / HEALTH & FITNESS",
-        "title": "C.A.M.I. / Digital services",
-        "summary": "The Centro Attività Motoria Integrata worked on digitising its services.",
+        "title": "C.A.M.I. / A connected fitness centre",
+        "summary": "As technical director, I selected the equipment and oversaw installation of the network, digital services and audiovisual systems for a multifunctional fitness centre.",
         "role": "Technical Director",
         "contribution": [
-          "As technical director I was responsible for the project’s technology decisions."
+          "Selected routers, computers, monitors, cameras, cabling, wireless microphones, audio interfaces and video capture hardware; oversaw installation and configured the internal network and software.",
+          "Set up the WordPress platform with booking plugins for classes and reservations, staff management, social media connections and online payments.",
+          "Configured the control room for local and external class streaming, videoconferencing and recording with OBS, cameras, wireless and condenser microphones, audio and video interfaces.",
+          "Reused displays from old laptops to build auxiliary monitors."
         ],
-        "brief": "C.A.M.I. a.s.d. brings together physical activity and health services."
+        "challenge": "Connect the physical spaces, online services and audiovisual production in one working ecosystem.",
+        "architecture": "An internal network connects the workstations and audiovisual equipment. WordPress handles online services, while the control room manages audio and video capture, recording and streaming.",
+        "decisions": [
+          "Select equipment according to the services it must support, not as isolated purchases.",
+          "Reuse existing hardware where practical, including laptop displays for auxiliary monitoring."
+        ],
+        "detail": {
+          "context": "The Centro Attività Motoria Integrata combines physical activity and health services. The challenge was to make the facility work as a connected environment: from class reservations and payments to broadcasting activities from its rooms.",
+          "diagram": "The diagram represents three connected areas: audiovisual capture, the network and control room, and digital services for users.",
+          "steps": [
+            {
+              "title": "Equipment and installation",
+              "text": "I selected the hardware for the facility and followed its installation, from network cabling to the workstations, screens and audiovisual devices."
+            },
+            {
+              "title": "Digital services",
+              "text": "WordPress brought together class booking, reservations, staff management, online payments and links to social channels."
+            },
+            {
+              "title": "Live production and conferencing",
+              "text": "Cameras and wireless microphones supported class streaming; condenser microphones and audio interfaces supported videoconferences. OBS handled audiovisual production and recording, with local and external streaming."
+            },
+            {
+              "title": "Practical reuse",
+              "text": "I assembled auxiliary displays using screens recovered from old laptops, giving existing equipment a new use."
+            }
+          ],
+          "value": "My role connected technology selection, physical installation and software configuration to the everyday services the centre needed."
+        }
       },
       "it": {
         "label": "CONSULENZA / SALUTE E FITNESS",
-        "title": "C.A.M.I. / Servizi digitali",
-        "summary": "Il Centro Attività Motoria Integrata ha avviato un progetto per digitalizzare i propri servizi.",
+        "title": "C.A.M.I. / Una palestra connessa",
+        "summary": "Come direttore tecnico ho selezionato le apparecchiature e seguito l’installazione della rete, dei servizi digitali e dei sistemi audiovisivi di una palestra multifunzionale.",
         "role": "Direttore tecnico",
         "contribution": [
-          "Come direttore tecnico ero il referente per le scelte tecnologiche del progetto."
+          "Ho selezionato router, PC, monitor, videocamere, cablaggi, radiomicrofoni, schede audio e di acquisizione video; ho seguito l’installazione e configurato la rete interna e i software.",
+          "Ho configurato la piattaforma WordPress con plugin per la prenotazione dei corsi, la gestione del personale, il collegamento ai social e i pagamenti online.",
+          "Ho configurato la regia per lo streaming locale ed esterno dei corsi, le videoconferenze e la registrazione, con OBS, videocamere, radiomicrofoni, microfoni a condensatore e interfacce audio/video.",
+          "Ho recuperato schermi da vecchi portatili per realizzare monitor di servizio."
         ],
-        "brief": "C.A.M.I. a.s.d. riunisce attività dedicate al movimento e alla salute."
+        "challenge": "Collegare spazi fisici, servizi online e produzione audiovisiva in un unico ecosistema funzionante.",
+        "architecture": "La rete interna collega le postazioni informatiche e le apparecchiature audiovisive. WordPress gestisce i servizi online, mentre la regia si occupa di acquisizione audio e video, registrazione e streaming.",
+        "decisions": [
+          "Scegliere le apparecchiature in funzione dei servizi da realizzare, non come acquisti isolati.",
+          "Riutilizzare l’hardware disponibile dove possibile, recuperando anche schermi per i monitor di servizio."
+        ],
+        "detail": {
+          "context": "Il Centro Attività Motoria Integrata riunisce attività dedicate al movimento e alla salute. L’obiettivo era rendere la struttura un ambiente connesso, dalle prenotazioni e dai pagamenti alla trasmissione delle attività svolte nelle sale.",
+          "diagram": "La figura rappresenta tre aree collegate: l’acquisizione audiovisiva, la rete e la regia, i servizi digitali per gli utenti.",
+          "steps": [
+            {
+              "title": "Apparecchiature e installazione",
+              "text": "Ho selezionato l’hardware per la struttura e seguito l’installazione, dal cablaggio della rete alle postazioni, agli schermi e ai dispositivi audiovisivi."
+            },
+            {
+              "title": "Servizi digitali",
+              "text": "La piattaforma WordPress riuniva prenotazioni dei corsi, gestione del personale, pagamenti online e collegamenti ai canali social."
+            },
+            {
+              "title": "Regia e videoconferenze",
+              "text": "Videocamere e radiomicrofoni servivano per lo streaming dei corsi; microfoni a condensatore e schede audio per le videoconferenze. Con OBS ho gestito la produzione audiovisiva e la registrazione, oltre allo streaming locale ed esterno."
+            },
+            {
+              "title": "Riutilizzo dell’hardware",
+              "text": "Ho assemblato monitor di servizio recuperando i pannelli di vecchi portatili, dando una nuova funzione a componenti già disponibili."
+            }
+          ],
+          "value": "Il mio ruolo ha collegato scelta delle tecnologie, installazione fisica e configurazione software alle esigenze quotidiane della struttura."
+        }
       }
     },
     {

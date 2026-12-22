@@ -1641,7 +1641,7 @@
     const map={
       banking:it?['Applicazione','Servizi','Oracle']:['Application','Services','Oracle'],
       psicologia:it?['Pagamenti','App mobile','Contenuti']:['Payments','Mobile app','Content API'],
-      cami:it?['Attività','Coordinamento','Flusso digitale']:['Activity','Coordination','Digital workflow'],
+      cami:it?['Audio e video','Rete e regia','Servizi web']:['Audio & video','Network & control','Web services'],
       concurrent:it?['Client','Server socket','Sincronizzazione']:['Clients','Socket server','Synchronization']
     };
     const labels=map[id];
@@ -1677,15 +1677,27 @@
         for(let j=0;j<5;j++)line(page,'M-42 '+(j*16-10)+'h'+(j===4?54:88));
       }
     }else if(id==='cami'){
-      display(part(s,155,238,1.16),'activity');
-      const group=part(s,440,246);
-      for(const [x,y] of [[-54,-19],[54,-19],[0,17]]){
-        oval(group,x,y+47,49,17,'shade');
-        line(group,'M'+(x-37)+' '+(y+44)+'v-32q0-44 37-44t37 44v32a37 12 0 0 1-74 0Z','paper');
-        ring(group,x,y-46,26,'paper');
-        if(!x)ring(group,x,y-46,26,'accent tint');
-      }
-      handset(part(s,725,229,1.15),'clipboard');
+      const cam=part(s,155,201,.95,9);
+      block(cam,-82,-47,104,75,27);
+      block(cam,-63,-65,48,18,14,'shade');
+      panel(cam,-66,-30,65,41,'shade');
+      line(cam,'M40-29H72V13H40Z','paper');
+      oval(cam,72,-8,14,24,'shade');
+      oval(cam,72,-8,9,16,'paper accent');
+      line(cam,'M-22 4v45l-39 60m39-60 39 60m-39-60v69','heavy');
+      const mic=part(s,155,321,.7);
+      block(mic,-16,-42,32,72,8,'shade');
+      panel(mic,-18,-47,36,36,'paper',8);
+      line(mic,'M0 30v28m-28 0h56','heavy');
+      display(part(s,440,209,1.08),'play');
+      const router=part(s,440,322,.9);
+      block(router,-72,-12,144,36,13);
+      line(router,'M-59-12v-38m118 38v-38','heavy');
+      for(let j=0;j<5;j++)ring(router,-45+j*22,5,3,'solid accent');
+      display(part(s,725,211,1.04),'clipboard');
+      handset(part(s,748,306,.63),'clipboard');
+      label(s,440,378,'OBS / LAN','code','middle');
+      label(s,725,378,'WORDPRESS','code','middle');
     }else{
       display(part(s,145,179,.8),'chat');
       display(part(s,166,291,.8),'chat');

@@ -102,3 +102,11 @@ for (const lang of ['en','it']) assert.match(metal[lang].summary,/USB/);
 assert.ok(!/data-i18n="hero\.figure">FIG\./.test(home));
 assert.ok(!/"hero\.figure(?:\.\w+)?": "FIG\./.test(read('i18n.js')));
 assert.ok(!read('studies.js').includes('USB · Future goal'));
+
+const camiCase = sandbox.window.PORTFOLIO_DATA.projects.find(p=>p.id==='cami');
+for (const lang of ['en','it']) {
+  assert.ok(camiCase[lang].detail.steps.length === 4);
+  assert.match(camiCase[lang].architecture,/WordPress/);
+  assert.match(camiCase[lang].contribution.join(' '),/OBS/);
+}
+assert.ok(camiCase.tags.includes('OBS Studio'));
