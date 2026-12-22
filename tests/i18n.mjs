@@ -32,8 +32,17 @@ for (const match of (app + '\n' + geometry).matchAll(/\bt\(\s*'([^']+)'/g)) used
 for (const key of used) if (!(key in ui.en)) fail('missing dictionary key ' + key);
 for(const mode of ['harmonic','orbital','flow','wave','chaos'])for(const lang of ['en','it'])if(!ui[lang]['hero.explain.'+mode])fail('missing model explanation '+mode+' '+lang);
 
-const fields = ['label', 'title', 'summary', 'role'];
+const fields = ['label', 'title', 'archive', 'summary', 'role'];
+const onHome = new Set(sandbox.window.PORTFOLIO_COPY.featuredGroups.flatMap(group => group.projects));
 for (const project of projects) {
+  for (const lang of ['en','it']) {
+    const copy = project[lang];
+    const passages = [copy.archive, copy.summary];
+    if (onHome.has(project.id) || project.category.includes('research')) passages.push(copy.spot);
+    if (passages.some(s => !s?.trim()) || new Set(passages).size !== passages.length) {
+      fail(project.id + ' ' + lang + ' missing or repeated introduction');
+    }
+  }
   const specific = project.en.brief ? ['brief'] : project.en.teams ? ['architecture'] : ['challenge', 'architecture'];
   for (const field of [...fields, ...specific]) {
     if (!project.en[field] || !project.it[field]) fail(project.id + ' ' + field);
@@ -53,7 +62,14 @@ for (const project of projects) {
     if (project.en.detail || project.it.detail) fail(project.id + ' duplicated narrative');
     continue;
   }
-  for (const lang of ['en','it']) {const d=project[lang].detail;if(!d?.context||!d.steps?.length||!d.value||Boolean(d.scope)!==Boolean(project.en.detail.scope)||!d.diagram)fail(project.id+' '+lang+' narrative');}
+  for (const lang of ['en','it']) {
+    const d = project[lang].detail;
+    if (!d?.context || !d.steps?.length || !d.diagram ||
+        d.steps.some(s => !s.title || !s.text) ||
+        ['scope','value'].some(key => (key in d) !== (key in project.en.detail) || (key in d && !d[key]?.trim()))) {
+      fail(project.id + ' ' + lang + ' narrative');
+    }
+  }
   if (!project.en.decisions || project.en.decisions.length !== project.it.decisions.length) fail(project.id + ' decisions length');
   if (project.en.decisions.some(s => !s) || project.it.decisions.some(s => !s)) fail(project.id + ' empty decision');
 }

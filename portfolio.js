@@ -19,98 +19,100 @@
       "en": {
         "label": "Enterprise & freelance / Innovation · Identity",
         "title": "InfoCert / Digital identity",
-        "summary": "As the frontend technical lead for two teams and more than 20 projects, I guided architectural decisions, implemented changes, addressed external audit findings and worked with DevOps to automate releases.",
+        "archive": "Sign-in, SPID registration and a portal for trying out InfoCert’s digital identity services.",
+        "summary": "As frontend lead for two teams, I worked mainly on four or five projects. I contributed to about 20 in total, including shared libraries, the localisation and translation project and the applications that used them.",
         "role": "Front-End Engineer",
         "teams": [
           {
             "title": "Innovation / Demo portal",
             "work": [
-              "I rebuilt the frontend of the portal where customers can try InfoCert services, from registration to digital signatures.",
-              "The form builder I developed lets people tailor fields and validation rules to the service they want to demonstrate."
+              "I rebuilt the frontend of the portal where customers try InfoCert services, from registration to digital signatures.",
+              "I built a form editor so the person preparing a demo could choose the fields and validation rules for each service."
             ]
           },
           {
             "title": "Identity / SPID and digital identity",
             "work": [
-              "My remit included the web frontend for SPID, Italy’s public digital identity system, and other identity services, including passwordless sign-in.",
-              "During the rebrand I made colours, logos, copy and tooltips configurable so the same product could carry each customer’s visual identity."
+              "I proposed the design for the new step and built the component that displayed a QR code on the desktop. Scanning it opened a web widget on the phone. Another team built that widget to capture and validate the documents.",
+              "Back on the desktop, I handled the callback with the verification result so the user could continue in the same browser window.",
+              "I also built passwordless sign-in screens. During the rebrand I made logos, colours, text and tooltips configurable for each customer."
             ]
           }
         ],
-        "architecture": "Some applications needed a new frontend architecture. Others needed targeted upgrades. I chose where to start in each project and coordinated the work with backend engineers.",
+        "architecture": "On other features, backend engineers and I worked out how the application would receive updates. We chose WebSockets or polling to suit the feature and took our proposal to the team.",
         "decisions": [
-          "When an application needed a single function, I weighed the cost of maintaining it against the cost of adopting another library.",
-          "For shared code, DevOps and I chose versioned packages so each application could specify the release it needed."
+          "I checked which framework versions the libraries supported before upgrading an application. I decided whether a targeted fix was enough or the frontend needed a broader change.",
+          "When we used just one function from an unmaintained library, I weighed rewriting it against adding another dependency."
         ],
         "detail": {
-          "context": "To resolve some external audit findings, I started with the compiled code delivered to the browser and traced the behaviour back to its source. When a library was no longer maintained, I replaced it or rewrote the function the application needed.",
-          "diagram": "The two teams appear above the responsibilities I held across both.",
+          "context": "I worked on sign-in through InfoCert’s identity provider (IdP) and the full registration process for SPID, Italy’s public digital identity system. The tricky part was adding document capture by phone to a largely fixed sequence of desktop screens.",
+          "diagram": "The Innovation and Identity teams shared three areas of frontend work. I handled architecture, audit findings and releases across both.",
           "steps": [
             {
-              "title": "From finding to fix",
-              "text": "Fixes involved both application code and browser security policies. The right change depended on which component produced the behaviour flagged by the audit."
+              "title": "Checking the start scripts",
+              "text": "I checked dependency versions and changed the project’s start scripts when necessary."
             },
             {
-              "title": "Upgrading applications",
-              "text": "The projects started on different framework versions. I planned migrations around the libraries each application used and their compatibility."
+              "title": "Following up on security audits",
+              "text": "For some findings I started with the compiled code the browser received. I traced it to the library involved and checked whether the fix belonged in the code or in the browser security policy."
             },
             {
-              "title": "Publishing shared libraries",
-              "text": "DevOps and I set up a dedicated repository for shared libraries and automated publication of new releases."
+              "title": "Releasing shared libraries",
+              "text": "I worked with DevOps to set up a dedicated repository and automate package releases. Each application could pick up the version with the fix on its own release schedule."
             }
           ],
-          "value": "When several applications use the same library, fixing it is only part of the job. Each maintainer needs to know which release contains the change and have a way to adopt it.",
-          "scope": "I directed and implemented the frontend work. I collaborated directly with backend engineers on service integration and with DevOps on package distribution."
+          "value": "For some of the applications using our libraries, all I had to go on was an issue and a repository link. It was up to me to figure out how the project was built, get it running again after a long break and decide what to upgrade."
         },
         "short": "Digital identity",
-        "hook": "How one fix reaches several applications",
-        "spot": "I worked with the DevOps team to automate releases of shared frontend libraries. We could publish a fix once and each team could choose when to update its applications."
+        "hook": "From desktop to phone and back",
+        "spot": "You start registering for SPID on your computer, scan a QR code and photograph your ID on your phone. I built the component that lets you continue on your computer."
       },
       "it": {
         "label": "Enterprise e freelance / Innovation · Identity",
         "title": "InfoCert / Identità digitale",
-        "summary": "Come responsabile tecnico frontend di due team e oltre 20 progetti, guidavo le scelte architetturali, implementavo le modifiche, risolvevo i rilievi degli audit esterni e automatizzavo i rilasci con DevOps.",
+        "archive": "Accesso ai servizi di identità digitale, registrazione SPID e portale demo di InfoCert.",
+        "summary": "Ero il referente frontend di due team e seguivo con continuità 4–5 progetti. Contando anche le librerie condivise, il progetto di localizzazione e traduzione e gli interventi sulle altre applicazioni, ho lavorato a circa 20 progetti in tutto.",
         "role": "Front-End Engineer",
         "teams": [
           {
             "title": "Innovation / Portale demo",
             "work": [
-              "Ho ricostruito il frontend del portale in cui i clienti possono provare i servizi di InfoCert, dalla registrazione alla firma digitale.",
-              "Con l’editor di moduli che ho sviluppato, chi configura una demo può adattare campi e regole di validazione al servizio da presentare."
+              "Ho ricostruito il frontend del portale in cui i clienti provano i servizi di InfoCert, dalla registrazione alla firma digitale.",
+              "Con l’editor che ho sviluppato, chi prepara una demo sceglie i campi del modulo e le regole di validazione."
             ]
           },
           {
             "title": "Identity / SPID e identità digitale",
             "work": [
-              "Per SPID e i servizi di identità digitale ero responsabile del frontend web, comprese le interfacce di accesso senza password.",
-              "Durante il rebranding ho reso configurabili colori, loghi, testi e suggerimenti. Lo stesso prodotto poteva così adottare l’identità visiva di clienti diversi."
+              "Ho proposto il design del nuovo passaggio, poi ho sviluppato e integrato il componente che mostrava il codice QR sul desktop. Inquadrando il codice si apriva sul telefono il widget web di un altro team per acquisire e validare i documenti.",
+              "Sul desktop ho gestito la callback con l’esito della verifica, così la persona poteva proseguire dalla schermata che aveva lasciato aperta.",
+              "Ho sviluppato anche le schermate di accesso senza password. Durante il rebranding ho reso configurabili loghi, colori, testi e suggerimenti per ciascun cliente."
             ]
           }
         ],
-        "architecture": "Alcune applicazioni richiedevano una revisione dell’intera architettura frontend. Altre avevano bisogno di aggiornamenti mirati. Per ciascun progetto stabilivo con quali componenti iniziare e coordinavo gli interventi con il backend.",
+        "architecture": "Su altre funzionalità lavoravo direttamente con gli sviluppatori backend. Progettavamo insieme lo scambio di dati, con WebSocket o polling a seconda del caso, e presentavamo la proposta al team.",
         "decisions": [
-          "Se di una libreria serviva una sola funzione, il costo di mantenere quel codice entrava nel confronto con una dipendenza alternativa.",
-          "Per il codice condiviso ho scelto con DevOps di distribuire pacchetti versionati, così ogni progetto poteva indicare la versione da usare."
+          "Prima di aggiornare un’applicazione controllavo quali versioni del framework supportavano le sue librerie. Decidevo se bastava una modifica mirata o se conveniva rivedere il frontend.",
+          "Se una dipendenza non era più mantenuta e usavamo una sola funzione, valutavo se riscriverla o adottare un altro pacchetto."
         ],
         "detail": {
-          "context": "Per risolvere alcuni rilievi degli audit esterni partivo dal codice compilato che il browser riceveva. Da lì risalivo alla libreria responsabile. Quando il pacchetto non era più mantenuto, lo sostituivo oppure riscrivevo la funzione che serviva all’applicazione.",
-          "diagram": "In alto i due team, in basso le responsabilità che seguivo per entrambi.",
+          "context": "Seguivo l’accesso tramite l’identity provider (IdP) di InfoCert e l’intera registrazione SPID. La sequenza delle schermate era piuttosto rigida. Dovevo trovare il modo di acquisire i documenti dal telefono senza far perdere all’utente il punto a cui era arrivato sul computer.",
+          "diagram": "I due team, Innovation e Identity, con le attività che seguivo per entrambi, dall’architettura frontend agli audit e ai rilasci.",
           "steps": [
             {
-              "title": "Dal rilievo alla correzione",
-              "text": "Le correzioni riguardavano sia il codice sia le regole di sicurezza del browser. La scelta dipendeva dal componente che generava il comportamento segnalato."
+              "title": "Verificare l’avvio",
+              "text": "Controllavo le versioni delle dipendenze e, quando serviva, modificavo gli script con cui si avviava il progetto."
             },
             {
-              "title": "Aggiornare le applicazioni",
-              "text": "I progetti partivano da versioni diverse del framework. Per pianificare le migrazioni tenevo conto delle librerie usate da ciascuna applicazione e della loro compatibilità."
+              "title": "Risolvere i rilievi degli audit",
+              "text": "Per alcuni rilievi di sicurezza partivo dal codice compilato che riceveva il browser. Risalivo alla libreria coinvolta e verificavo se intervenire sul codice o sulle regole di sicurezza del browser."
             },
             {
               "title": "Distribuire le librerie",
-              "text": "Con DevOps ho creato un repository dedicato alle librerie condivise e configurato la pubblicazione automatica delle nuove versioni."
+              "text": "Con DevOps ho creato un repository dedicato e automatizzato la pubblicazione delle librerie. Ogni team poteva scegliere quando adottare la versione con la correzione."
             }
           ],
-          "value": "Se più applicazioni usano una libreria, correggerla è solo una parte del lavoro. Chi gestisce ogni applicazione deve anche sapere quale versione contiene la modifica e poterla adottare.",
-          "scope": "La direzione tecnica e l’implementazione del frontend erano affidate a me. Per l’integrazione dei servizi lavoravo direttamente con il backend, per la distribuzione dei pacchetti con DevOps."
+          "value": "Per alcune applicazioni che usavano le nostre librerie ricevevo solo un’issue e il link al repository. Stava a me capire com’era fatto il progetto, rimetterlo in funzione anche dopo una lunga pausa e decidere cosa aggiornare."
         },
         "tags": [
           "Architettura frontend",
@@ -119,8 +121,8 @@
           "Automazione rilasci"
         ],
         "short": "Identità digitale",
-        "hook": "Una correzione per più applicazioni",
-        "spot": "Con il team DevOps ho automatizzato il rilascio delle librerie frontend condivise. Bastava pubblicare la correzione una volta e ogni team poteva decidere quando aggiornare le proprie applicazioni."
+        "hook": "Dal computer al telefono e ritorno",
+        "spot": "Cominci la registrazione SPID al computer, inquadri il QR con il telefono e fotografi il documento. Ho sviluppato il componente che permette di riprendere la procedura sul computer."
       }
     },
     {
@@ -142,22 +144,22 @@
       "en": {
         "label": "INDUSTRY 4.0 / REAL-TIME",
         "title": "DVCI / Making machinery configurable",
-        "summary": "How do you put a production line on a screen? In the DVCI editor, operators arrange machines, link them to OPC UA nodes and monitor them in real time.",
+        "archive": "A production line editor with live machine data from OPC UA nodes.",
+        "summary": "In the DVCI editor, operators could recreate a production line by dragging machines into place. I kept the layout and live machine data separate in NgRx.",
         "role": "Front-End Engineer",
-        "challenge": "Allow industrial users to construct their own machine layouts and monitor physical devices in real time.",
+        "challenge": "While someone edited the diagram, status indicators and alerts still had to reflect what was happening on the factory floor.",
         "contribution": [
           "I designed the Angular frontend and modelled the state of the editor and machines in NgRx.",
           "Operators build a line by dragging the components I developed into place and configuring their properties.",
           "The links between components and nodes drive status indicators, alerts and reports."
         ],
-        "architecture": "Angular, NgRx, Nebular and Tailwind CSS; integrated with a NestJS, Redis, MongoDB and AWS-backed platform.",
+        "architecture": "The Angular frontend received data from a platform built with NestJS, Redis, MongoDB and AWS. I used Nebular and Tailwind CSS for the interface.",
         "decisions": [
-          "Configurable layouts represent physical machinery as reusable visual components.",
-          "Machine state, alerts and reporting are integrated with the frontend; OPC UA connects the platform to physical machinery.",
-          "An editor separates configuration from operational monitoring."
+          "I made machine templates reusable so operators could configure each instance on the line.",
+          "Permissions determined who could edit the layout and who could only monitor the plant."
         ],
         "detail": {
-          "context": "Two factories can use the same machines in different arrangements. DVCI let operators recreate their own production lines on screen.",
+          "context": "Two factories can use the same machines in different arrangements. I built the editor so both could start from the same set of components.",
           "steps": [
             {
               "title": "From physical equipment to visual components",
@@ -169,39 +171,39 @@
             },
             {
               "title": "Configuration and live state",
-              "text": "I kept layout data separate from live machine readings in NgRx. User permissions determined who could edit a layout or monitor the line."
+              "text": "A sensor update changed the component’s status without changing its position or orientation."
             },
             {
               "title": "Operational analysis",
-              "text": "I built reporting charts with configurable data sources. At a vegetable packing plant, operators could track conveyor roller travel and washer water use. Reports highlighted faults, leaks and wear."
+              "text": "I built charts with configurable data sources, such as a washing machine’s water consumption."
             }
           ],
-          "value": "When an operator moves a motor on the diagram, the real motor keeps running. The sensor link needs to stay intact even as the layout changes.",
+          "value": "When an operator moves a motor on the diagram, the real motor keeps turning. Its sensor has to stay connected while the layout changes.",
           "diagram": "The component library supplies machine types. An editable line arranges them; an inspector associates components with nodes. A change in the simulated signal updates the visual state."
         },
         "short": "DVCI",
         "hook": "Move a motor, keep the signal",
-        "spot": "I used Angular and NgRx to keep the layout separate from live data. Operators could move a motor on the diagram while it stayed connected to the same OPC UA node."
+        "spot": "At a vegetable packing plant, the charts I built tracked water use in the washing machines and the distance covered by conveyor rollers."
       },
       "it": {
         "label": "INDUSTRY 4.0 / TEMPO REALE",
         "title": "DVCI / Modellare le macchine",
-        "summary": "Come si porta una linea di produzione su uno schermo? Nell’editor di DVCI gli operatori dispongono i macchinari, li collegano ai nodi OPC UA e ne seguono lo stato in tempo reale.",
+        "archive": "Editor per disegnare una linea di produzione e monitorare i macchinari in tempo reale tramite OPC UA.",
+        "summary": "Nell’editor di DVCI gli operatori potevano ricostruire una linea di produzione trascinando i macchinari sullo schermo. In NgRx ho tenuto separati il disegno della linea e i dati in tempo reale.",
         "role": "Sviluppatore frontend",
-        "challenge": "Permettere a utenti industriali di costruire i propri layout macchina e di monitorare i dispositivi fisici in tempo reale.",
+        "challenge": "Durante una modifica allo schema, gli indicatori di stato e gli avvisi dovevano continuare a riflettere ciò che accadeva nell’impianto.",
         "contribution": [
           "Ho progettato il frontend Angular e organizzato in NgRx lo stato dell’editor e dei macchinari.",
           "Per comporre una linea, l’operatore trascina i componenti che ho sviluppato e ne configura le proprietà.",
           "Il collegamento fra componenti e nodi alimenta gli indicatori di stato, gli avvisi e i report."
         ],
-        "architecture": "Angular, NgRx, Nebular e Tailwind CSS; integrazione con una piattaforma basata su NestJS, Redis, MongoDB e AWS.",
+        "architecture": "Il frontend Angular riceveva i dati da una piattaforma basata su NestJS, Redis, MongoDB e AWS. Per l’interfaccia ho usato Nebular e Tailwind CSS.",
         "decisions": [
-          "Layout configurabili rappresentano macchinari fisici come componenti visuali riutilizzabili.",
-          "Stato macchina, notifiche e report sono integrati nel frontend; OPC UA collega la piattaforma ai macchinari.",
-          "Un editor separa la configurazione dal monitoraggio operativo."
+          "Ho reso riutilizzabili i modelli delle macchine. Gli operatori potevano configurare ogni istanza sulla linea.",
+          "I permessi stabilivano chi poteva modificare lo schema e chi poteva solo monitorare l’impianto."
         ],
         "detail": {
-          "context": "Due stabilimenti possono usare gli stessi tipi di macchine e disporle in modo diverso. Con DVCI gli operatori potevano ricostruire sullo schermo la propria linea di produzione.",
+          "context": "Due stabilimenti possono usare gli stessi macchinari e disporli in modo diverso. Ho sviluppato un editor che permetteva a ciascuno di partire dagli stessi componenti.",
           "steps": [
             {
               "title": "Dai macchinari ai componenti visuali",
@@ -213,11 +215,11 @@
             },
             {
               "title": "Configurazione e stato live",
-              "text": "In NgRx tenevo distinti i dati che descrivevano la linea e quelli che arrivavano dai macchinari. Le modalità di modifica e monitoraggio dipendevano dai permessi dell’utente."
+              "text": "All’arrivo di un nuovo dato dal sensore si aggiornava lo stato del componente. Posizione e orientamento restavano quelli scelti dall’operatore."
             },
             {
               "title": "Analisi operativa",
-              "text": "Ho sviluppato grafici con sorgenti dati configurabili. In un impianto di imbustamento degli ortaggi si potevano consultare i chilometri percorsi dai rulli dei nastri e il consumo d’acqua delle lavatrici. I report evidenziavano guasti, perdite e usura."
+              "text": "Ho sviluppato grafici per i quali si poteva scegliere la sorgente dei dati, per esempio il consumo d’acqua di una lavatrice industriale."
             }
           ],
           "value": "Se un operatore sposta un motore sul disegno, il motore reale continua a girare. Il collegamento al sensore deve rimanere valido anche mentre cambia la disposizione sullo schermo.",
@@ -225,7 +227,7 @@
         },
         "short": "DVCI",
         "hook": "Spostare un motore senza perdere il segnale",
-        "spot": "Con Angular e NgRx ho separato la disposizione dei macchinari dai dati in tempo reale. Gli operatori potevano spostare un motore sullo schema mantenendo il collegamento al suo nodo OPC UA."
+        "spot": "In un impianto di confezionamento degli ortaggi, i grafici che ho sviluppato mostravano quanta acqua consumavano le lavatrici e quanti chilometri percorrevano i rulli dei nastri."
       }
     },
     {
@@ -248,100 +250,76 @@
       "en": {
         "label": "RETAIL / B2C & B2B",
         "title": "Carrefour mobile applications",
-        "summary": "I was the sole mobile developer on a team working on Carrefour’s customer app and internal handheld apps. My work ranged from an offline loyalty card to offers triggered by nearby in-store beacons.",
+        "archive": "Shopping and loyalty features for customers, plus order tracking on store handhelds.",
+        "summary": "For several months I was the team’s only mobile developer. I worked on Carrefour’s customer app and the apps that staff used on handhelds in stores.",
         "role": "Mobile Application Engineer",
-        "challenge": "A barcode must appear immediately, an offer depends on where a customer is in the store, and staff need current order data. Each feature has a different dependency.",
+        "challenge": "The online shop ran inside a WebView. Some actions on the page needed access to features on the phone.",
         "contribution": [
-          "I made the loyalty barcode available on the phone without a connection.",
-          "I worked on the proximity feature that showed offers when shoppers approached a beacon in the store.",
-          "I built the Cordova messaging bridge between the shopping WebView and the native app, including permission handling.",
-          "I integrated Salesforce REST services for order lookup and tracking on staff handhelds."
+          "I stored the loyalty barcode on the phone and worked on offers triggered by nearby beacons.",
+          "I built the Cordova messaging bridge between the shopping pages and the app.",
+          "I integrated Salesforce REST services so staff could look up orders and track their status on handhelds."
         ],
-        "architecture": "Angular 8, Ionic 4, Cordova, Salesforce and REST API integrations for iOS and Android.",
+        "architecture": "The customer app used Angular 8, Ionic 4 and Cordova on iOS and Android. The online shop kept its own web pages.",
         "decisions": [
-          "The barcode needs to remain available even if the phone cannot reach the server.",
-          "Embedded web pages communicate with native code when they need device features."
+          "Storing the card locally meant the app could display it without contacting the server.",
+          "The app handled permissions when a web page requested a device feature."
         ],
         "detail": {
-          "context": "A customer in the checkout queue needs the loyalty card immediately. A member of staff looking up an order on a handheld needs current data. Both may be dealing with poor reception.",
+          "context": "A shopper at the till still needs the loyalty card when the phone loses reception. A member of staff looking up an order needs its latest status.",
           "steps": [
             {
-              "title": "Two operating contexts",
-              "text": "I worked with two types of devices, customer phones for shopping and loyalty cards and store handhelds for orders."
+              "title": "In the aisles",
+              "text": "The phone detected a nearby beacon. Proximity to that department determined which offer the app could show."
             },
             {
-              "title": "Offers in the aisles",
-              "text": "When a phone detected a nearby beacon, the app could show a relevant offer. That behaviour did not depend on whether the phone could reach the network."
-            },
-            {
-              "title": "The native–web boundary",
-              "text": "Shopping pages opened inside a WebView. The Cordova bridge exchanged messages with the native side of the app."
-            },
-            {
-              "title": "Permission lifecycle",
-              "text": "Camera and GPS access required handling denied permissions and the return from system settings. I tested how permissions behaved on iOS and Android."
-            },
-            {
-              "title": "Offline behavior and service integration",
-              "text": "The phone could display the barcode offline. For order tracking I integrated Salesforce REST services."
+              "title": "In the online shop",
+              "text": "Messages between the WebView and the app let the shopping pages use native features."
             }
           ],
-          "value": "The decisive question at checkout was simple. If the phone loses signal right now, what still works? That is why the loyalty barcode had to be available on the device.",
-          "diagram": "The figure traces the shared hybrid UI through the Cordova bridge into Android and iOS, separating shared application behavior from platform-specific permissions and hardware capabilities."
+          "value": "I also tested a less direct route on iOS and Android. What happens if someone denies camera or location access, grants it later in Settings and returns to the app?",
+          "diagram": "The diagram shows the offline card, beacons and shopping WebView alongside the Cordova bridge to iOS and Android."
         },
-        "storeNote": "These links open the current Carrefour Italia customer app. My work also covered internal apps for store staff.",
+        "storeNote": "These links open the current Carrefour Italia app for customers.",
         "short": "Carrefour",
         "hook": "A loyalty card that works offline",
-        "spot": "I made the loyalty card barcode available offline at checkout. I also worked on offers that appeared when a shopper’s phone came within range of an in-store beacon."
+        "spot": "I worked on in-store offers. When a shopper’s phone picked up a department’s beacon, the app could show a relevant offer while they were still in the aisle."
       },
       "it": {
         "label": "RETAIL / B2C E B2B",
         "title": "Applicazioni mobile Carrefour",
-        "summary": "Ero l’unico sviluppatore mobile del team. Seguivo l’app per i clienti e quelle per i palmari del personale, dalla carta fedeltà offline alle offerte di prossimità nei punti vendita.",
+        "archive": "Carta fedeltà e spesa online per i clienti, ricerca degli ordini sui palmari del personale.",
+        "summary": "Per alcuni mesi sono stato l’unico sviluppatore mobile del team. Seguivo sia l’app dei clienti Carrefour sia le applicazioni sui palmari del personale.",
         "role": "Sviluppatore di applicazioni mobile",
-        "challenge": "Alla cassa il codice a barre serve subito. Un’offerta dipende dalla vicinanza a un reparto. Sul palmare del personale, invece, serve lo stato aggiornato dell’ordine.",
+        "challenge": "La spesa online si apriva dentro l’app in una WebView. Alcune azioni richiedevano l’accesso alle funzioni del telefono.",
         "contribution": [
-          "Ho reso il codice a barre della carta fedeltà disponibile sul telefono anche senza connessione.",
-          "Ho lavorato alla funzione che mostrava le offerte quando il cliente si avvicinava a un beacon del punto vendita.",
-          "Per la spesa online ho sviluppato il canale di messaggistica Cordova tra WebView e app nativa e gestito i permessi del dispositivo.",
-          "Sui palmari del personale ho integrato i servizi REST di Salesforce per la ricerca e il monitoraggio degli ordini."
+          "Ho salvato sul telefono il codice a barre della carta fedeltà e lavorato alle offerte di prossimità con i beacon.",
+          "Ho sviluppato il canale di comunicazione tra le pagine della spesa e l’app tramite Cordova.",
+          "Sui palmari ho integrato i servizi REST di Salesforce per cercare gli ordini e seguirne lo stato."
         ],
-        "architecture": "Angular 8, Ionic 4, Cordova, Salesforce e integrazioni REST API per iOS e Android.",
+        "architecture": "L’app per i clienti usava Angular 8, Ionic 4 e Cordova su iOS e Android. Il negozio online manteneva le sue pagine web.",
         "decisions": [
-          "Il codice a barre deve essere disponibile anche quando il telefono non riesce a contattare il server.",
-          "Le pagine web integrate comunicano con il codice nativo quando serve una funzione del dispositivo."
+          "Per mostrare la carta alla cassa ho evitato di far dipendere la schermata da una nuova richiesta al server.",
+          "Quando una pagina web richiedeva una funzione del dispositivo, l’app gestiva la richiesta di autorizzazione."
         ],
         "detail": {
-          "context": "Una persona in fila alla cassa deve mostrare subito la carta. Un addetto che cerca un ordine sul palmare ha bisogno di dati aggiornati. La connessione in negozio può essere debole in entrambi i casi.",
+          "context": "Alla cassa, se il telefono perde la rete la carta fedeltà deve comparire lo stesso. Sul palmare di un addetto serve invece l’ultimo stato dell’ordine.",
           "steps": [
             {
-              "title": "Due contesti operativi",
-              "text": "Seguivo due tipi di dispositivi, gli smartphone dei clienti per la spesa e la carta fedeltà e i palmari del personale per gli ordini."
+              "title": "Tra gli scaffali",
+              "text": "Il telefono rilevava un beacon nelle vicinanze. Era la vicinanza al reparto a determinare quale offerta mostrare."
             },
             {
-              "title": "Offerte tra gli scaffali",
-              "text": "Quando il telefono rilevava un beacon nelle vicinanze, l’app poteva mostrare un’offerta pertinente. Quel comportamento non dipendeva dalla connessione di rete."
-            },
-            {
-              "title": "Il confine nativo–web",
-              "text": "Le pagine della spesa si aprivano nella WebView. Il collegamento con Cordova permetteva di scambiare messaggi con la parte nativa dell’app."
-            },
-            {
-              "title": "Ciclo di vita dei permessi",
-              "text": "Per fotocamera e GPS occorreva gestire anche un rifiuto del permesso e il ritorno dalle impostazioni. Ho verificato il comportamento su iOS e Android."
-            },
-            {
-              "title": "Offline e integrazione dei servizi",
-              "text": "Alla cassa il telefono poteva mostrare il codice a barre offline. Per gli ordini ho integrato i servizi REST di Salesforce."
+              "title": "Nel negozio online",
+              "text": "I messaggi tra WebView e app permettevano di usare le funzioni native durante la spesa."
             }
           ],
-          "value": "La domanda utile alla cassa era molto concreta. Se il telefono perde la rete proprio adesso, quali funzioni restano disponibili? Da lì è nata la scelta di tenere il codice a barre sul dispositivo.",
-          "diagram": "La figura segue la UI ibrida attraverso il bridge Cordova verso Android e iOS, distinguendo comportamento applicativo, permessi e funzionalità hardware."
+          "value": "Cosa succede se una persona nega l’accesso alla fotocamera e poi cambia idea? Su iOS e Android ho verificato anche il ritorno nell’app dopo aver modificato i permessi di fotocamera e GPS nelle impostazioni.",
+          "diagram": "La figura mostra la carta offline, i beacon e la WebView per la spesa online. Cordova collega le pagine web alle funzioni di iOS e Android."
         },
-        "storeNote": "I link portano all’app Carrefour Italia per i clienti. Il mio lavoro comprendeva anche le app interne per i punti vendita.",
+        "storeNote": "I link aprono la versione attuale dell’app Carrefour Italia per i clienti.",
         "short": "Carrefour",
         "hook": "La carta fedeltà senza connessione",
-        "spot": "Per l’app Carrefour ho reso il codice a barre della carta fedeltà accessibile anche senza rete. Ho lavorato alle offerte che apparivano sul telefono in prossimità dei beacon del negozio."
+        "spot": "Ho lavorato alle offerte di prossimità. Se il telefono rilevava il beacon di un reparto, l’app poteva mostrare un’offerta mentre il cliente era ancora tra gli scaffali."
       },
       "stores": {
         "ios": "https://apps.apple.com/it/app/carrefour-italia/id1496016087",
@@ -365,20 +343,20 @@
       "en": {
         "label": "ENTERPRISE / CONSULTING",
         "title": "Leonardo / Bit2Win",
-        "summary": "At Leonardo, I worked with a team adapting Bit2Win, a platform already in use. As Technical Lead I coordinated the changes. As Scrum Master I helped the team plan the work and review it against the original request.",
+        "archive": "Changes to the existing Bit2Win platform for Leonardo.",
+        "summary": "I coordinated changes to Bit2Win for Leonardo. I led the technical work and helped the team plan and review each change.",
         "role": "Technical Lead · Scrum Master",
         "contribution": [
-          "I coordinated the technical work needed to adapt Bit2Win to Leonardo’s requirements.",
-          "I facilitated planning and reviews with the team, bringing the discussion back to what the request was meant to achieve."
+          "I worked with developers to identify changes to the interface and services.",
+          "During planning we agreed on what to demonstrate in the review to check the original request."
         ],
-        "challenge": "A request for a change describes what someone needs to do. On an existing platform, the team also has to understand which behaviours should stay the same.",
-        "architecture": "The platform had a React frontend and a Python backend. Docker provided the environment for running the components. My role spanned the technical work and its coordination.",
+        "challenge": "A request might apply to only one type of record. We needed to know which other records went through the same code.",
+        "architecture": "The React frontend and Python services ran in Docker.",
         "decisions": [
-          "I look at an existing feature from the user’s point of view before deciding where a change belongs.",
-          "In a review I want to see the new behaviour alongside an example of something that must continue working."
+          "I used a concrete example to check the same rule in both the interface and the service."
         ],
         "detail": {
-          "context": "The two roles asked different questions about the same request. As Technical Lead I needed to understand what the change touched. In planning I needed to help the team describe a piece of work it could review together.",
+          "context": "Bit2Win was already in use. Before discussing a change with the team, I wanted to understand how people used the feature.",
           "diagram": "Read the diagram from the existing platform through the client’s request to a change the team can review.",
           "steps": [
             {
@@ -391,29 +369,30 @@
             },
             {
               "title": "Review two cases",
-              "text": "Try a record that needs the field, then a record that can still be saved without it. Those two cases give a planning conversation a concrete ending."
+              "text": "I would try saving a record that requires the field and another where it stays optional."
             }
           ],
-          "value": "A requirement becomes much easier to discuss when the team can show two examples side by side. One explains the change and the other marks its boundary."
-        }
+          "value": "If a field becomes mandatory, my first question is what happens when I reopen a record I saved yesterday."
+        },
+        "spot": "In a review I ask the team to show me two cases. One demonstrates the change for the user. The other shows what still needs to work as before."
       },
       "it": {
         "label": "ENTERPRISE / CONSULENZA",
         "title": "Leonardo / Bit2Win",
-        "summary": "Per Leonardo ho seguito l’adattamento di Bit2Win, una piattaforma già in uso. Come Tech Lead coordinavo le modifiche tecniche. Come Scrum Master affiancavo il team nella pianificazione e nella revisione del lavoro.",
+        "archive": "Adattamento della piattaforma Bit2Win ai requisiti di Leonardo.",
+        "summary": "Per Leonardo ho coordinato le modifiche a Bit2Win. Seguivo sia le scelte tecniche sia la pianificazione e la revisione del lavoro con il team.",
         "role": "Tech Lead · Scrum Master",
         "contribution": [
-          "Ho coordinato gli interventi tecnici per adattare Bit2Win ai requisiti di Leonardo.",
-          "Ho facilitato la pianificazione e la revisione del lavoro con il team, tenendo come riferimento la richiesta iniziale."
+          "Con gli sviluppatori individuavo le modifiche da fare nell’interfaccia e nei servizi.",
+          "In fase di pianificazione concordavamo cosa mostrare in revisione per verificare la richiesta."
         ],
-        "challenge": "Una richiesta di modifica descrive ciò che una persona deve poter fare. Su una piattaforma esistente occorre anche capire quali comportamenti devono rimanere invariati.",
-        "architecture": "La piattaforma aveva un frontend React e un backend Python. I componenti giravano in un ambiente Docker. Il mio incarico univa guida tecnica e coordinamento del lavoro.",
+        "challenge": "Una richiesta poteva riguardare un solo tipo di pratica. Dovevamo capire quali altre pratiche passavano dallo stesso codice.",
+        "architecture": "Il frontend era in React, i servizi in Python. I componenti giravano in Docker.",
         "decisions": [
-          "Prima di decidere dove intervenire, cerco di capire come si usa la funzione esistente.",
-          "In una revisione voglio vedere sia il comportamento nuovo sia un esempio di ciò che deve continuare a funzionare."
+          "Per discutere una regola partivo da un esempio su cui potessimo verificare sia l’interfaccia sia il servizio."
         ],
         "detail": {
-          "context": "I due ruoli mi portavano a leggere la stessa richiesta da due angolazioni. Come Tech Lead dovevo capirne le implicazioni tecniche. Nella pianificazione aiutavo il team a definire una parte di lavoro che potessimo verificare insieme.",
+          "context": "Bit2Win era già in uso. Prima di discutere una modifica con il team cercavo di capire come le persone usassero quella funzione.",
           "diagram": "Da sinistra a destra, la piattaforma di partenza, il requisito del cliente e la modifica che il team può verificare.",
           "steps": [
             {
@@ -426,11 +405,12 @@
             },
             {
               "title": "Verificare due casi",
-              "text": "Proverei a salvare una pratica per cui il campo è obbligatorio e una per cui rimane facoltativo. A quel punto il team ha due esempi concreti da discutere in revisione."
+              "text": "Proverei a salvare una pratica per cui il campo è obbligatorio e una per cui rimane facoltativo."
             }
           ],
-          "value": "Quando il team può mostrare due esempi affiancati, discutere un requisito è più semplice. Un esempio chiarisce cosa cambia, l’altro indica il confine della modifica."
-        }
+          "value": "Se un campo diventa obbligatorio, la prima cosa che chiedo è cosa succede quando riapro una pratica salvata ieri."
+        },
+        "spot": "In revisione chiedo al team di mostrarmi due casi. Uno fa vedere cosa cambia per chi usa il prodotto, l’altro cosa deve continuare a funzionare come prima."
       }
     },
     {
@@ -450,92 +430,64 @@
       "en": {
         "label": "ENTERPRISE / TRAVEL",
         "title": "OTO / Travel systems",
+        "archive": "Cruise booking websites for travellers and portals for travel agencies.",
         "summary": "A passenger books a single trip. An agency may need to manage flights, transfers and vouchers for that same booking. At OTO I worked on both sides.",
         "role": "Senior Full Stack Developer · Team Lead",
-        "challenge": "Support customer-facing and agency-facing travel products with different operational needs.",
+        "challenge": "A flight, a coach transfer and a voucher each need different details. I started work on a tool to bring them together in a single itinerary for travel agents.",
         "contribution": [
-          "My work on Carnival Italia focused on the customer-facing frontend.",
-          "For CostaExtra and Welcome Travel Group I maintained existing portals and added features.",
-          "I started development of an internal system for organising the services in each itinerary."
+          "I maintained the existing portals and added features.",
+          "I led the team, reviewed code and handled releases."
         ],
-        "architecture": "Angular, PHP and relational databases; project coordination, DevOps and code review.",
+        "architecture": "I worked on AngularJS and Angular 9 frontends, PHP middleware and MySQL and MariaDB databases.",
         "decisions": [
-          "Maintain existing systems while introducing features.",
-          "Model travel services and itineraries for agency operations."
+          "For the agency tool I separated information about the itinerary from the details each service needed."
         ],
         "detail": {
-          "context": "A public site presents the trip to the traveller. An agency portal also needs to let staff work with the individual services. My role at OTO covered both needs.",
+          "context": "I worked on the customer-facing frontend for Carnival Italia and the agency portals for CostaExtra and Welcome Travel Group.",
           "steps": [
             {
-              "title": "Carnival Italy",
-              "text": "I developed customer-facing pages for the Italian Carnival website."
+              "title": "For travellers",
+              "text": "The public pages presented the cruise to people choosing a trip."
             },
             {
-              "title": "CostaExtra",
-              "text": "New portal features had to fit the tasks that travel agents already performed every day."
-            },
-            {
-              "title": "Welcome Travel Group",
-              "text": "My consulting work through OTO covered portal maintenance and new features."
-            },
-            {
-              "title": "Internal agency CMS",
-              "text": "A flight, a bus transfer and a voucher need different information. The system I started building had to bring them together in one itinerary."
-            },
-            {
-              "title": "Engineering and coordination",
-              "text": "I coordinated the team and code reviews. Development covered AngularJS, Angular 9, PHP middleware, MySQL and MariaDB."
+              "title": "For agents",
+              "text": "When adding features to CostaExtra we had to account for the tasks agents already carried out on the portal."
             }
           ],
-          "value": "An itinerary is easier to model from the perspective of the person building it. Each service in a booking carries its own information.",
-          "scope": "I worked on the early stages of the agency system.",
           "diagram": "The diagram distinguishes public and partner interfaces from the agency workflow, then illustrates a trip assembled from vouchers, flights, transfers and stays."
-        }
+        },
+        "spot": "At OTO I led the team and reviewed code for Carnival Italia’s website and the portals travel agencies used every day."
       },
       "it": {
         "label": "ENTERPRISE / TURISMO",
         "title": "OTO / Sistemi per il turismo",
+        "archive": "Siti per chi prenota una crociera e portali per le agenzie di viaggio.",
         "summary": "Per chi prenota, una crociera è un viaggio solo. Per un’agenzia può includere voli, trasferimenti e voucher. In OTO ho lavorato sia ai siti per i viaggiatori sia agli strumenti per le agenzie.",
         "role": "Senior Full Stack Developer · Team Lead",
-        "challenge": "Supportare prodotti per clienti e agenzie con esigenze operative differenti.",
+        "challenge": "Un volo, un trasferimento in bus e un voucher richiedono dati diversi. Ho iniziato a sviluppare un gestionale per riunirli nello stesso itinerario.",
         "contribution": [
-          "Il frontend di Carnival Italia era la parte del mio lavoro rivolta ai viaggiatori.",
-          "Per CostaExtra e Welcome Travel Group seguivo la manutenzione e lo sviluppo di nuove funzioni.",
-          "Ho avviato lo sviluppo di un gestionale interno per organizzare i servizi di ciascun itinerario."
+          "Sui portali esistenti alternavo manutenzione e sviluppo di nuove funzioni.",
+          "Coordinavo il team, rivedevo il codice e seguivo i rilasci."
         ],
-        "architecture": "Angular, PHP e database relazionali; coordinamento, DevOps e code review.",
+        "architecture": "Lavoravo sul frontend in AngularJS e Angular 9, sul middleware in PHP e sui database MySQL e MariaDB.",
         "decisions": [
-          "Mantenere sistemi esistenti introducendo funzionalità.",
-          "Modellare servizi e itinerari per le agenzie."
+          "Per il gestionale distinguevo i dati comuni all’itinerario da quelli richiesti da ogni singolo servizio."
         ],
         "detail": {
-          "context": "Un sito pubblico presenta il viaggio al cliente. Il portale di un’agenzia deve anche consentire a chi lo organizza di lavorare sui singoli servizi. Il mio lavoro in OTO copriva entrambe le esigenze.",
+          "context": "Per Carnival Italia seguivo il frontend rivolto ai viaggiatori. Per CostaExtra e Welcome Travel Group lavoravo sui portali delle agenzie.",
           "steps": [
             {
-              "title": "Carnival Italia",
-              "text": "Per il sito italiano di Carnival seguivo lo sviluppo delle pagine rivolte ai viaggiatori."
+              "title": "Sito per i viaggiatori",
+              "text": "Le pagine pubbliche presentavano la crociera a chi stava scegliendo il viaggio."
             },
             {
-              "title": "CostaExtra",
-              "text": "Le nuove funzioni del portale dovevano inserirsi nelle operazioni che le agenzie svolgevano già ogni giorno."
-            },
-            {
-              "title": "Welcome Travel Group",
-              "text": "La manutenzione del portale e lo sviluppo di nuove funzioni facevano parte della consulenza svolta tramite OTO."
-            },
-            {
-              "title": "Gestionale interno per agenzie",
-              "text": "Un volo, un trasferimento in bus e un voucher richiedono dati diversi. Il gestionale che ho iniziato a sviluppare doveva riunirli nello stesso itinerario."
-            },
-            {
-              "title": "Ingegneria e coordinamento",
-              "text": "Coordinavo il team e le revisioni del codice. Lo sviluppo comprendeva AngularJS e Angular 9, middleware PHP e database MySQL e MariaDB."
+              "title": "Portali per le agenzie",
+              "text": "Quando aggiungevamo una funzione a CostaExtra dovevamo tenere conto delle operazioni che gli agenti svolgevano già sul portale."
             }
           ],
-          "value": "Per modellare un itinerario conviene partire da ciò che serve a chi lo compone. Una prenotazione può includere più servizi e ciascuno porta con sé informazioni diverse.",
-          "scope": "Il mio contributo al gestionale riguarda la fase iniziale.",
           "diagram": "Il diagramma distingue interfacce pubbliche e per i partner dal flusso gestionale, illustrando un viaggio composto da voucher, voli, trasferimenti e soggiorni."
-        }
+        },
+        "spot": "In OTO coordinavo il team e facevo le revisioni del codice. Lavoravamo sia alle pagine di Carnival Italia sia ai portali usati dalle agenzie."
       },
       "url": "https://www.crocierecarnival.it/"
     },
@@ -570,22 +522,21 @@
       "en": {
         "label": "STARTUP / SYSTEM ENGINEERING",
         "title": "MYCA / Running an agency’s infrastructure",
-        "summary": "As CTO at MYCA, I managed the applications, server and email on a limited budget. This diagram also includes WordPress and WooCommerce from my separate personal VPS.",
+        "archive": "Web applications, Debian hosting and email for My Creative Agency.",
+        "summary": "As CTO at MYCA I led the development team and ran the agency’s server. If an application stopped responding, I was also the one opening the logs to find out where the request had stalled.",
         "role": "CTO · Full-stack development, infrastructure and team leadership",
-        "challenge": "Keep web and mail services running on a limited budget while retaining control over releases and maintenance.",
+        "challenge": "The agency’s budget had to cover both its web applications and its email. I ran both on the same server.",
         "contribution": [
-          "I configured the Debian server from the shell, including users, SSH access and the firewall.",
-          "My application work covered full-stack development, team coordination and releases.",
-          "I also ran the agency’s email service, from mailboxes to message signing."
+          "I built server-rendered Angular applications and custom Strapi APIs.",
+          "I looked after releases and managed the agency’s mailboxes."
         ],
-        "architecture": "At MYCA I used Angular SSR, custom Strapi APIs, MongoDB and Git hooks. On my own VPS, NGINX also serves PHP applications through PHP-FPM, with MariaDB for WordPress and WooCommerce. AUTOCaT and its dedicated Strapi backend run there too.",
+        "architecture": "NGINX served static files or forwarded requests to Node.js. The agency’s applications used MongoDB.",
         "decisions": [
-          "Running Debian myself gave me control over costs and a way to learn how the services interacted.",
-          "NGINX handled domains. PM2 and systemd managed application processes.",
-          "Separating delivery, mailbox access and message signing made it easier to trace a fault."
+          "I managed users and permissions on Debian and assigned a virtual host to each domain.",
+          "I kept mail delivery, mailbox access and message signing in separate services."
         ],
         "detail": {
-          "context": "I wanted to be able to trace a request from a domain name to the process serving it. I configured the server from the command line and took responsibility for both the application code and its operation after release.",
+          "context": "I set up Debian from the command line, from SSH access to the services that needed to start when the server booted.",
           "steps": [
             {
               "title": "Linux foundation and access",
@@ -593,53 +544,52 @@
             },
             {
               "title": "Virtual hosts, routing and HTTPS",
-              "text": "Each domain had a virtual host. NGINX served static files or forwarded requests to Node.js. I also managed TLS certificates and HTTPS redirects."
+              "text": "I managed TLS certificates and HTTPS redirects for the domains configured in NGINX."
             },
             {
               "title": "PHP and e-commerce runtime",
               "text": "On my own VPS I connected NGINX to PHP-FPM and MariaDB to run WordPress and WooCommerce."
             },
             {
-              "title": "JavaScript applications and process lifecycle",
-              "text": "MYCA used server-rendered Angular, custom Strapi APIs and MongoDB. PM2 managed Node.js processes and systemd handled startup."
+              "title": "Node.js processes",
+              "text": "PM2 managed the application processes and systemd started them at boot."
             },
             {
               "title": "Mail infrastructure and domain identity",
               "text": "At MYCA each mailbox belonged to a Linux user. Postfix handled delivery, Dovecot provided mailbox access and OpenDKIM signed outgoing messages."
             },
             {
-              "title": "Deployment and troubleshooting",
+              "title": "Releases and diagnostics",
               "text": "I used the shell and Git hooks for releases. When an application stopped responding, I traced requests through server and service logs."
             },
             {
-              "title": "Reproduction on an independent VPS",
+              "title": "Personal server",
               "text": "My Debian VPS on OVHcloud hosts websites, an online shop and JavaScript applications including AUTOCaT and its Strapi backend."
             }
           ],
           "value": "Today I’d compare a VPS with managed services, including AWS. I’d count the time spent on updates, diagnostics and maintenance alongside the hosting bill, evaluating email and application hosting separately.",
-          "scope": "The diagram combines two distinct environments, MYCA’s server and my personal OVHcloud VPS.",
-          "diagram": "Follow web traffic through NGINX to Angular, Strapi or WordPress. Postfix, Dovecot and OpenDKIM handle email separately."
-        }
+          "diagram": "The diagram combines two setups. I managed applications and email for MYCA. WordPress, WooCommerce and AUTOCaT run on my own VPS."
+        },
+        "spot": "I ran email for MYCA alongside the web applications. A missing message could mean a delivery problem or a problem accessing the mailbox."
       },
       "it": {
         "label": "STARTUP / INGEGNERIA DEI SISTEMI",
         "title": "MYCA / L’infrastruttura di un’agenzia",
-        "summary": "Come CTO di MYCA gestivo applicazioni, server e posta con un budget limitato. Lo schema comprende anche WordPress e WooCommerce, che ho configurato separatamente sulla mia VPS personale.",
+        "archive": "Applicazioni web, server Debian e posta elettronica di My Creative Agency.",
+        "summary": "Come CTO di MYCA coordinavo lo sviluppo e gestivo il server dell’agenzia. Quando un’applicazione non rispondeva, seguivo la richiesta nei log di NGINX e dell’applicazione per capire dove si fosse fermata.",
         "role": "CTO · Sviluppo full stack, infrastruttura e guida del team",
-        "challenge": "Far convivere servizi web e posta con un budget limitato, mantenendo il controllo sui rilasci e sulla manutenzione.",
+        "challenge": "Il budget dell’agenzia doveva coprire sia le applicazioni web sia la posta. Gestivo entrambe sullo stesso server.",
         "contribution": [
-          "La configurazione del server Debian partiva dalla shell, con utenti, accessi SSH e firewall.",
-          "Per le applicazioni seguivo lo sviluppo full stack, il coordinamento del team e i rilasci.",
-          "Anche la posta dell’agenzia era sotto la mia responsabilità, dalle caselle alla firma dei messaggi."
+          "Ho sviluppato applicazioni Angular con rendering lato server e API personalizzate in Strapi.",
+          "Seguivo i rilasci e gestivo le caselle di posta dell’agenzia."
         ],
-        "architecture": "Per MYCA ho usato Angular SSR, API Strapi personalizzate, MongoDB e Git hook. Sulla mia VPS, NGINX serve anche applicazioni PHP tramite PHP-FPM e MariaDB per WordPress e WooCommerce. Qui girano anche AUTOCaT e il suo backend Strapi dedicato.",
+        "architecture": "NGINX serviva i file statici o inoltrava le richieste a Node.js. Le applicazioni dell’agenzia usavano MongoDB.",
         "decisions": [
-          "Gestire Debian in autonomia mi permetteva di controllare i costi e capire come interagivano i servizi.",
-          "NGINX gestiva i domini. PM2 e systemd si occupavano dei processi applicativi.",
-          "Tenere separati consegna, accesso alle caselle e firma della posta aiutava a individuare l’origine di un problema."
+          "Su Debian gestivo direttamente utenti e permessi. A ogni dominio assegnavo un virtual host.",
+          "Per la posta tenevo distinti i servizi di consegna, accesso alle caselle e firma."
         ],
         "detail": {
-          "context": "Dovevo poter seguire una richiesta dal dominio fino al processo che la serviva. Ho configurato il server da riga di comando e mi sono occupato sia del codice sia di quello che succedeva dopo il rilascio.",
+          "context": "Ho configurato Debian da riga di comando, dagli accessi SSH ai servizi che dovevano ripartire all’avvio del server.",
           "steps": [
             {
               "title": "Fondamenti Linux e accessi",
@@ -647,33 +597,33 @@
             },
             {
               "title": "Virtual host, instradamento e HTTPS",
-              "text": "Ogni dominio aveva un virtual host. NGINX serviva i file statici o inoltrava le richieste a Node.js. Gestivo anche i certificati TLS e i reindirizzamenti verso HTTPS."
+              "text": "Gestivo i certificati TLS e i reindirizzamenti verso HTTPS per i domini configurati in NGINX."
             },
             {
               "title": "Runtime PHP ed e-commerce",
               "text": "Sulla mia VPS ho collegato NGINX a PHP-FPM e MariaDB per eseguire WordPress e WooCommerce."
             },
             {
-              "title": "Applicazioni JavaScript e ciclo di vita dei processi",
-              "text": "Per MYCA usavo Angular con rendering lato server, API personalizzate in Strapi e MongoDB. PM2 gestiva i processi Node.js e systemd il loro avvio."
+              "title": "Processi Node.js",
+              "text": "PM2 gestiva i processi delle applicazioni e systemd ne curava l’avvio."
             },
             {
               "title": "Infrastruttura email e identità del dominio",
               "text": "In MYCA le caselle erano associate agli utenti Linux. Postfix gestiva la consegna, Dovecot l’accesso e OpenDKIM la firma dei messaggi."
             },
             {
-              "title": "Deployment e troubleshooting",
+              "title": "Rilasci e diagnosi",
               "text": "Per i rilasci usavo la shell e i Git hook. Quando un’applicazione non rispondeva, seguivo la richiesta nei log del server e dei singoli servizi."
             },
             {
-              "title": "Replica su una VPS indipendente",
+              "title": "Server personale",
               "text": "Sulla mia VPS Debian in OVHcloud convivono siti, un negozio online e applicazioni JavaScript, tra cui AUTOCaT con il suo backend Strapi."
             }
           ],
           "value": "Oggi confronterei il costo di una VPS con quello dei servizi gestiti, anche su AWS. Nel conto metterei le ore dedicate ad aggiornamenti, diagnosi e manutenzione, valutando separatamente la posta e le applicazioni.",
-          "scope": "Il diagramma riunisce due ambienti distinti, quello di MYCA e la mia VPS personale su OVHcloud.",
-          "diagram": "Segui le richieste web da NGINX ad Angular, Strapi o WordPress. Postfix, Dovecot e OpenDKIM gestiscono la posta su un percorso separato."
-        }
+          "diagram": "Il diagramma mostra due ambienti. Per MYCA gestivo le applicazioni e la posta. WordPress, WooCommerce e AUTOCaT girano sulla mia VPS personale."
+        },
+        "spot": "In MYCA gestivo anche la posta. Se un messaggio non arrivava, dovevo distinguere un problema di consegna da uno di accesso alla casella."
       }
     },
     {
@@ -694,9 +644,10 @@
       "en": {
         "label": "Energies / FPGA",
         "title": "When does reconfiguring an FPGA save energy?",
+        "archive": "Energy measurements for three video filters and a study of partial reconfiguration on ZedBoard.",
         "summary": "Replacing an idle video filter with an empty module saves power. Reconfiguring the chip costs energy too. I measured both effects to find out how long the filter had to stay idle.",
         "role": "Experimental research · Co-author",
-        "challenge": "Estimate the break-even time for partial reconfiguration and distinguish that saving from the benefit of moving work from a processor to dedicated hardware.",
+        "challenge": "Separate the energy saved by hardware acceleration from the savings due to reconfiguration during idle periods.",
         "contribution": [
           "I built the experiment on a ZedBoard and ran three video filters in both software and hardware.",
           "The power measurements let me estimate the minimum idle time needed to recover the energy cost of reconfiguration."
@@ -723,16 +674,18 @@
               "text": "The variable is the length of the idle period. Reconfiguration pays off once the energy saved during that interval exceeds the cost of switching configurations."
             }
           ],
-          "value": "For posterisation, hardware filtering used 96.6% less energy than the software implementation in this experiment. In the separate comparison with static hardware, the model estimated a net gain for idle periods longer than 0.663 ms.",
+          "value": "In our test, the FPGA posterisation filter used 96.6% less energy than the software version. The model predicted a saving over static hardware for idle periods longer than 0.663 ms.",
           "scope": "These results apply to the experimental setup described in our jointly published study in Energies, 11(4), 739. See Table 2 and Equation 13."
-        }
+        },
+        "spot": "How long must a video filter sit idle to make it worth removing it from the FPGA and loading it again?"
       },
       "it": {
         "label": "Energies / FPGA",
         "title": "Quando conviene riconfigurare una FPGA?",
+        "archive": "Misure di consumo su tre filtri video e studio della riconfigurazione parziale su ZedBoard.",
         "summary": "Sostituire un filtro video inattivo con un modulo vuoto riduce la potenza assorbita. Anche la riconfigurazione consuma energia. Ho misurato i due effetti per capire quanto dovesse durare la pausa.",
         "role": "Ricerca sperimentale · Coautore",
-        "challenge": "Calcolare quanto deve durare l’inattività perché la riconfigurazione convenga e distinguere questo vantaggio da quello di eseguire il filtro su hardware dedicato.",
+        "challenge": "Separare il risparmio dovuto all’accelerazione hardware da quello che si ottiene riconfigurando la FPGA durante le pause.",
         "contribution": [
           "Su ZedBoard ho realizzato il sistema sperimentale e provato tre filtri video sia in software sia in hardware.",
           "Dalle misure di potenza ho ricavato la durata minima della pausa necessaria per recuperare il costo della riconfigurazione."
@@ -759,9 +712,10 @@
               "text": "La variabile è la durata della pausa. La riconfigurazione conviene quando l’energia risparmiata durante l’inattività supera quella spesa per cambiare configurazione."
             }
           ],
-          "value": "Nel test di posterizzazione il filtro hardware ha consumato il 96,6% di energia in meno della versione software. Nel confronto separato con l’hardware statico, il modello ha stimato un vantaggio per pause superiori a 0,663 ms.",
+          "value": "Nel nostro test il filtro di posterizzazione su FPGA ha consumato il 96,6% di energia in meno della versione software. Rispetto all’hardware statico, il modello prevede un risparmio per pause superiori a 0,663 ms.",
           "scope": "I risultati valgono per la configurazione sperimentale dello studio che abbiamo pubblicato su Energies, 11(4), 739. Vedi tabella 2 ed equazione 13."
-        }
+        },
+        "spot": "Quanto deve durare la pausa tra due elaborazioni perché valga la pena di rimuovere un filtro dalla FPGA e poi ricaricarlo?"
       },
       "url": "https://doi.org/10.3390/en11040739"
     },
@@ -785,20 +739,21 @@
       "en": {
         "label": "University project / Embedded control",
         "title": "Which appliance should switch off first?",
-        "summary": "When the model house exceeded its power limit, LEDs on paper appliances switched off. Their order depended on the priorities set in the model.",
+        "archive": "A controller that keeps household power demand within a limit using appliance priorities.",
+        "summary": "Each paper appliance in my model house had an LED. The order in which the lights went out told me whether the board followed the priorities I’d set in Simulink.",
         "role": "Embedded software · University prototype",
         "challenge": "Keep demand within a power limit while respecting the priorities assigned to the appliances.",
         "contribution": [
-          "I wrote the control software on top of the MultiF24’s existing firmware, adapting C code generated from my MATLAB and Simulink model.",
-          "The LEDs on the model I built made each decision by the controller visible."
+          "I wrote the control logic in MATLAB and Simulink and adapted the generated C code to the existing MultiF24 firmware.",
+          "I built the model house to compare the board’s behaviour with the simulation."
         ],
-        "architecture": "The MultiF24 board used a 32-bit PIC32 microcontroller from Microchip Technology. I built on the existing firmware to evaluate power demand and switch loads according to priority.",
+        "architecture": "The MultiF24 board used a 32-bit Microchip PIC32 microcontroller.",
         "decisions": [
           "The simulation gave me a prediction to check against the behaviour of the board.",
           "An LED for each load made the effect of a priority change visible."
         ],
         "detail": {
-          "context": "The interesting part was taking a rule from a simulation and watching it switch a light on the model. Two appliances could draw the same power but have very different priorities.",
+          "context": "Two appliances can draw the same power and have very different priorities. I wanted to change those priorities and see the effect immediately.",
           "diagram": "The controller compares a power limit with demand. Orange marks indicate intervention, and each outlet reports modeled connected power.",
           "steps": [
             {
@@ -807,33 +762,34 @@
             },
             {
               "title": "Run the controller",
-              "text": "The MultiF24 already had base firmware. I adapted the generated C code to run the controller on the board."
+              "text": "When demand exceeded the limit, the controller used the priorities to choose which load to disconnect."
             },
             {
               "title": "Watch the lights",
-              "text": "LEDs on the paper appliances let me compare the board’s decisions with the simulation’s predictions."
+              "text": "I compared the switch-off order on the model house with the simulation’s predictions."
             }
-          ],
-          "value": "A power reading tells you how much the system draws. To decide what to switch off, the controller also needs to know which appliances matter most."
-        }
+          ]
+        },
+        "spot": "I built a model house to test the controller. I could change an appliance’s priority and see which light went out first."
       },
       "it": {
         "label": "Università / Sistemi embedded",
         "title": "Quale elettrodomestico spegnere per primo?",
-        "summary": "Quando la casa in miniatura superava il limite di potenza, sugli elettrodomestici di carta si spegnevano i LED. L’ordine dipendeva dalle priorità impostate nel modello.",
+        "archive": "Un controllore per limitare la potenza assorbita in casa rispettando le priorità degli elettrodomestici.",
+        "summary": "Sul plastico, ogni elettrodomestico di carta aveva un LED. Guardando in che ordine si spegnevano le luci, verificavo se la scheda seguiva le priorità impostate in Simulink.",
         "role": "Sviluppo software embedded · Prototipo universitario",
         "challenge": "Mantenere la potenza richiesta entro un limite rispettando le priorità assegnate agli elettrodomestici.",
         "contribution": [
-          "Sulla MultiF24 era già presente il firmware di base. Ho scritto tutto il software di controllo, dal modello in MATLAB e Simulink all’adattamento del codice C generato.",
-          "Sul plastico che ho costruito, i LED rendevano visibile ogni decisione del controllore."
+          "Ho scritto la logica di controllo in MATLAB e Simulink e adattato il codice C generato al firmware già presente sulla MultiF24.",
+          "Ho costruito il plastico per confrontare il comportamento della scheda con la simulazione."
         ],
-        "architecture": "La scheda MultiF24 era basata su un microcontrollore PIC32 a 32 bit di Microchip Technology. Partendo dal firmware esistente, ho scritto la logica che valuta la potenza richiesta e gestisce i carichi in base alle priorità.",
+        "architecture": "La scheda MultiF24 usava un microcontrollore PIC32 a 32 bit di Microchip Technology.",
         "decisions": [
           "La simulazione forniva una previsione da confrontare con il comportamento della scheda.",
           "Un LED per ogni carico rendeva visibile l’effetto di un cambio di priorità."
         ],
         "detail": {
-          "context": "La parte più interessante era passare da una regola in una simulazione a una luce che si spegneva sul plastico. A parità di potenza, due elettrodomestici potevano avere priorità molto diverse.",
+          "context": "A parità di potenza, due apparecchi potevano avere priorità molto diverse. Volevo vedere cosa cambiava invertendo le priorità e lasciando invariato il consumo.",
           "diagram": "Il controller confronta il limite di potenza con la domanda. I segni arancioni indicano l’intervento e ogni presa mostra la potenza connessa nel modello.",
           "steps": [
             {
@@ -842,15 +798,15 @@
             },
             {
               "title": "Eseguire il controllo sulla scheda",
-              "text": "La MultiF24 aveva già un firmware di base. Per eseguire la logica di controllo sulla scheda ho adattato il codice C generato dal modello."
+              "text": "Quando la richiesta superava la soglia, il controllore sceglieva quale carico scollegare in base alle priorità."
             },
             {
               "title": "Osservare le luci",
-              "text": "I LED sugli elettrodomestici di carta mi permettevano di confrontare le decisioni della scheda con quelle previste dalla simulazione."
+              "text": "Confrontavo l’ordine di spegnimento osservato sul plastico con quello previsto dalla simulazione."
             }
-          ],
-          "value": "La misura della potenza dice quanto assorbe il sistema. Per scegliere cosa spegnere serve anche sapere quali apparecchi hanno la precedenza."
-        }
+          ]
+        },
+        "spot": "Per provare il controllore ho costruito una casa in miniatura. Bastava cambiare la priorità di un elettrodomestico e osservare quale luce si spegneva per prima."
       }
     },
     {
@@ -875,84 +831,74 @@
       "en": {
         "label": "FREELANCE / HEALTHCARE",
         "title": "Neoped / Neostar · Paediatric care",
-        "summary": "I led mobile development on Neostar and helped design the Neoped web frontend. Clinics needed distinct branding, while doctors and patients needed different permissions even in the same clinic.",
+        "archive": "Neoped for running a paediatric practice on the web and Neostar for doctors and patients on iOS and Android.",
+        "summary": "I led development of Neostar, the mobile app for doctors and patients, and helped design the frontend of Neoped, the web application for paediatric practices.",
         "role": "Mobile Application Engineer",
-        "challenge": "Support distinct clinical workflows, real-time communication and a white-label mobile experience.",
+        "challenge": "Appointments, messages and prescriptions needed to stay up to date while doctors and patients used the app.",
         "contribution": [
-          "I led mobile development and contributed to the web platform’s frontend architecture.",
-          "My work on the app covered chat with attachments, scheduling, prescriptions and notifications.",
-          "To support multiple clients I customised Ionic components through Shadow DOM and prepared builds with different themes."
+          "I worked on chat attachments, appointment scheduling, prescriptions and push notifications.",
+          "I customised Ionic components through the Shadow DOM to adapt the interface for different practices."
         ],
-        "architecture": "Angular, Ionic, Capacitor, NgRx and Tailwind CSS. All API traffic used WebSocket. The backend used NestJS microservices, Redis, MySQL and MongoDB.",
+        "architecture": "Neostar used Angular, Ionic and Capacitor. All API calls to the NestJS microservices went over WebSockets. The backend used Redis, MySQL and MongoDB.",
         "decisions": [
-          "Clinical workflows are separated with role-based views and multi-build white-label theming.",
-          "Chat, appointments, prescriptions and notifications use a WebSocket API for real-time communication.",
-          "Ionic components were customized with Shadow DOM techniques."
+          "I used NgRx to keep data flowing in one direction as the screens updated.",
+          "I built a separate version for each clinic and applied permissions according to the signed-in user’s role."
         ],
         "detail": {
-          "context": "A prescription, a message and an appointment involve the same people but have different timing and access rules. The app needed to reflect those differences for doctors and patients.",
+          "context": "I built a branded version of the app for each clinic. Within a clinic, a person’s role determined which screens and actions they could access.",
           "steps": [
             {
-              "title": "Clinical workflows",
-              "text": "Doctors and patients could exchange messages and attachments. The calendar accounted for availability and notifications covered updates and appointments."
+              "title": "Appointments",
+              "text": "The calendar used the practice’s available time slots. A notification reminded the patient about the visit."
             },
             {
-              "title": "Real-time communication",
-              "text": "The APIs used WebSocket, including for chat. I managed the Angular application’s state with NgRx."
+              "title": "Chat",
+              "text": "Doctors and patients could attach images and PDF documents to their messages."
             },
             {
-              "title": "White-label builds",
-              "text": "Each customer build carried its own theme. The user’s role determined which screens and actions were available."
-            },
-            {
-              "title": "Cross-platform delivery",
-              "text": "I customised the internals of Ionic components through Shadow DOM for use on both iOS and Android."
+              "title": "Prescriptions",
+              "text": "Doctors could create and send an electronic prescription directly from the app."
             }
           ],
-          "value": "Branding and permissions are independent. A doctor and a patient can see the same clinic logo and have access to different functions.",
           "diagram": "The figure represents the clinic–patient relationship, with messaging, scheduling and prescription workflows connected by the application layer."
-        }
+        },
+        "spot": "Paediatricians could send prescriptions from their phones. In the same app patients could book an appointment and message the practice."
       },
       "it": {
         "label": "FREELANCE / SANITÀ",
         "title": "Neoped / Neostar · Pediatria",
-        "summary": "Ho guidato lo sviluppo mobile di Neostar e contribuito all’architettura web di Neoped. Ogni clinica aveva il proprio marchio. Nella stessa clinica medici e pazienti avevano permessi diversi.",
+        "archive": "Neoped per la gestione dello studio pediatrico sul web, Neostar per medici e pazienti su iOS e Android.",
+        "summary": "Ho guidato lo sviluppo di Neostar, l’app per medici e pazienti, e contribuito all’architettura frontend di Neoped, il gestionale web degli studi pediatrici.",
         "role": "Sviluppatore di applicazioni mobile",
-        "challenge": "Supportare flussi clinici distinti, comunicazione in tempo reale e un'esperienza mobile white-label.",
+        "challenge": "Le disponibilità in agenda, i messaggi e le prescrizioni dovevano rimanere aggiornati mentre il medico e il paziente usavano l’app.",
         "contribution": [
-          "Ho guidato lo sviluppo mobile e contribuito all’architettura frontend della piattaforma web.",
-          "Il lavoro sull’app comprendeva chat con allegati, agenda, prescrizioni e notifiche.",
-          "Per adattare l’app a più clienti ho personalizzato i componenti Ionic tramite Shadow DOM e preparato build con temi diversi."
+          "Ho lavorato alla chat con allegati, al calendario delle visite, alle prescrizioni e alle notifiche push.",
+          "Per adattare l’interfaccia ai diversi studi ho personalizzato i componenti Ionic tramite Shadow DOM."
         ],
-        "architecture": "Angular, Ionic, Capacitor, NgRx e Tailwind CSS. Tutte le chiamate API passavano da WebSocket. Il backend usava microservizi NestJS, Redis, MySQL e MongoDB.",
+        "architecture": "Neostar usava Angular, Ionic e Capacitor. Le chiamate alle API dei microservizi NestJS passavano tutte da WebSocket. Il backend usava Redis, MySQL e MongoDB.",
         "decisions": [
-          "I flussi clinici sono separati con viste per ruolo e theming white-label multi-build.",
-          "Chat, appuntamenti, prescrizioni e notifiche usano un’API WebSocket per la comunicazione in tempo reale.",
-          "I componenti Ionic sono stati personalizzati con tecniche Shadow DOM."
+          "Con NgRx ho mantenuto un flusso di dati unidirezionale per aggiornare le schermate.",
+          "Preparavo una build per ciascuna clinica e gestivo i permessi in base al ruolo di chi accedeva."
         ],
         "detail": {
-          "context": "Una prescrizione, un messaggio e un appuntamento coinvolgono le stesse persone, ma hanno tempi e regole di accesso diversi. L’app doveva rispettare queste differenze per medici e pazienti.",
+          "context": "Per ogni clinica preparavo una versione dell’app con il suo marchio. Il ruolo di medico o paziente determinava quali schermate e funzioni erano disponibili.",
           "steps": [
             {
-              "title": "Flussi clinici",
-              "text": "Medici e pazienti potevano scambiarsi messaggi e allegati. L’agenda teneva conto delle disponibilità e le notifiche segnalavano aggiornamenti e appuntamenti."
+              "title": "Appuntamenti",
+              "text": "Il calendario teneva conto delle disponibilità dello studio. Una notifica avvisava il paziente della visita."
             },
             {
-              "title": "Comunicazione in tempo reale",
-              "text": "Le API usavano WebSocket anche per la chat. Con NgRx gestivo lo stato dell’applicazione Angular."
+              "title": "Chat",
+              "text": "Medico e paziente potevano allegare immagini e documenti PDF ai messaggi."
             },
             {
-              "title": "Build white-label",
-              "text": "Le build dedicate ai clienti cambiavano il tema grafico. Il ruolo della persona determinava invece quali viste e azioni fossero disponibili."
-            },
-            {
-              "title": "Sviluppo cross-platform",
-              "text": "Per riutilizzare i componenti Ionic su iOS e Android ho personalizzato l’aspetto degli elementi interni tramite Shadow DOM."
+              "title": "Prescrizioni",
+              "text": "Il medico poteva preparare la prescrizione elettronica e inviarla direttamente dall’app."
             }
           ],
-          "value": "Il marchio della clinica e i permessi di chi usa l’app sono due scelte indipendenti. Un medico e un paziente possono vedere lo stesso logo e avere accesso a funzioni diverse.",
           "diagram": "La figura rappresenta la relazione clinica–paziente, con messaggistica, appuntamenti e prescrizioni collegati attraverso il livello applicativo."
-        }
+        },
+        "spot": "Con Neostar un pediatra poteva inviare una prescrizione dal telefono. Nella stessa app i pazienti potevano prenotare una visita e scambiare messaggi con lo studio."
       }
     },
     {
@@ -970,24 +916,26 @@
       "en": {
         "label": "ENTERPRISE / BANKING",
         "title": "Reply / UniCredit risk management",
-        "summary": "My first full-stack assignment at Reply took me from the Angular interfaces used for risk management to the Java services behind them at UniCredit.",
+        "archive": "Web interfaces and backend services for banking risk management.",
+        "summary": "On my first assignment at Reply, I worked on UniCredit’s risk management screens and the Java services that supplied their data.",
         "role": "Full Stack Developer",
         "contribution": [
-          "I built frontend screens with Angular 2, HTML5 and CSS3.",
-          "I also worked on the Java services, following a request from the interface into the backend."
+          "I built screens with Angular 2, HTML5 and CSS3.",
+          "On the backend I followed requests through to services built with Java EE, Spring and Spring Boot."
         ],
-        "brief": "The application used Angular 2, Java EE, Spring and Spring Boot alongside two proprietary frameworks, XFrame and XFrame2. It ran on WebSphere with an Oracle database."
+        "brief": "The application used the proprietary XFrame and XFrame2 frameworks, WebSphere as its application server and Oracle as its database."
       },
       "it": {
         "label": "ENTERPRISE / BANCARIO",
         "title": "Reply / Gestione del rischio per UniCredit",
-        "summary": "Nel mio primo incarico full stack in Reply ho lavorato sulle interfacce Angular per la gestione del rischio di UniCredit e sui servizi Java che le alimentavano.",
+        "archive": "Interfacce e servizi per la gestione del rischio in ambito bancario.",
+        "summary": "Nel mio primo incarico in Reply lavoravo sia sulle schermate per la gestione del rischio di UniCredit sia sui servizi Java che fornivano i dati.",
         "role": "Full Stack Developer",
         "contribution": [
-          "Ho sviluppato le schermate in Angular 2, HTML5 e CSS3.",
-          "Sul backend ho lavorato con Java EE, Spring e Spring Boot, seguendo il percorso delle richieste dall’interfaccia ai servizi."
+          "Ho sviluppato le interfacce in Angular 2, HTML5 e CSS3.",
+          "Sul backend seguivo le richieste fino ai servizi realizzati con Java EE, Spring e Spring Boot."
         ],
-        "brief": "L’applicazione affiancava a Java EE e Spring i framework proprietari XFrame e XFrame2. Il server applicativo era WebSphere e il database Oracle."
+        "brief": "L’applicazione usava i framework proprietari XFrame e XFrame2, WebSphere come server applicativo e Oracle come database."
       }
     },
     {
@@ -1010,26 +958,30 @@
       "en": {
         "label": "FREELANCE / DIGITAL HEALTH",
         "title": "Meedox / Medication reminders",
-        "summary": "How many tablets are left in the medicine cabinet? When is the next dose due? I built the Meedox screens for checking supplies and following a treatment schedule on a phone.",
+        "archive": "Medicine supplies, treatment schedules and reminders for family members.",
+        "summary": "How many tablets are left? In Meedox, caregivers can open a family member’s profile to check supplies and see which doses are due today.",
         "role": "Mobile & Frontend Developer",
         "contribution": [
           "I built the medicine cabinet and treatment screens in Ionic and used Capacitor to connect reminders to the phone’s native push notifications.",
           "My web and mobile frontend work used Angular and React, with NgRx and Redux for state management and Tailwind CSS for styling."
         ],
-        "brief": "Caregivers can switch to a family member’s profile, find a document in their history and review the day’s treatment schedule. The medicine cabinet shows supplies on hand. The calendar lists medicines and scheduled times.",
-        "storeNote": "Google Play shows the current app. This case describes my work on an earlier version."
+        "brief": "The calendar showed when to take each medicine. A family member’s documents were available in their profile history.",
+        "storeNote": "Google Play shows the current app. This case describes my work on an earlier version.",
+        "spot": "I connected medication reminders to push notifications. The app also let people check how many tablets they had left at home."
       },
       "it": {
         "label": "FREELANCE / SANITÀ DIGITALE",
         "title": "Meedox / Farmaci e promemoria",
-        "summary": "Quante compresse restano nell’armadietto? Quando è prevista la prossima dose? Per Meedox ho sviluppato le schermate che permettono di controllare le scorte e seguire le terapie dal telefono.",
+        "archive": "Armadietto dei medicinali, calendario delle terapie e promemoria per più profili familiari.",
+        "summary": "Quante compresse restano nell’armadietto? Con Meedox si può aprire il profilo di un familiare e controllare le scorte e le dosi previste per oggi.",
         "role": "Sviluppatore mobile e frontend",
         "contribution": [
           "Le schermate dell’armadietto e delle terapie erano realizzate in Ionic. Con Capacitor ho collegato i promemoria alle notifiche push del telefono.",
           "Sul frontend web e mobile lavoravo con Angular e React. Per lo stato delle interfacce usavo NgRx e Redux, per lo stile Tailwind CSS."
         ],
-        "brief": "Chi si prende cura di un familiare può consultare il suo profilo, ritrovare un documento nello storico e controllare le terapie del giorno. L’armadietto mostra le scorte disponibili. Il calendario riunisce i farmaci e gli orari delle assunzioni.",
-        "storeNote": "Google Play mostra l’app attuale. Il mio contributo riguarda una versione precedente."
+        "brief": "Nel calendario si potevano consultare gli orari dei farmaci. Lo storico del profilo raccoglieva anche i documenti del familiare.",
+        "storeNote": "Google Play mostra l’app attuale. Il mio contributo riguarda una versione precedente.",
+        "spot": "Ho collegato i promemoria delle terapie alle notifiche del telefono. Dall’app si poteva anche controllare quante compresse restavano in casa."
       },
       "stores": {
         "android": "https://play.google.com/store/apps/details?id=com.meedox.caregivers&hl=it"
@@ -1056,74 +1008,72 @@
       "en": {
         "label": "FREELANCE / MEDIA",
         "title": "RTM Play / Live and on demand",
-        "summary": "I carried out most of the web and mobile development for RTM Play, a platform for live TV, event replays and interviews.",
+        "archive": "Live TV, event replays and interviews on the web, iOS and Android.",
+        "summary": "The website and app share a Vue codebase. I integrated api.video and bunny.net so viewers could watch live broadcasts and play back recordings.",
         "role": "Freelance · Web & Mobile Developer",
         "contribution": [
-          "Built the web and mobile clients with Vue, Vite, Ionic 6 and Capacitor.",
-          "Integrated video playback and streaming with the api.video SDK and bunny.net, alongside a Laravel 9 and MySQL backend.",
-          "Implemented the interfaces for navigating the live broadcast and on-demand content."
+          "I built the live and catalogue screens and connected programme selection to playback.",
+          "I brought the Vue client to iOS and Android using Ionic 6 and Capacitor."
         ],
-        "challenge": "Bring live broadcasts and recorded programmes together in a web and mobile experience.",
-        "architecture": "A shared Vue client for web and mobile, connected to the application backend and video services.",
+        "challenge": "People opening the app halfway through a broadcast needed immediate access to the live stream. Past events and interviews needed a catalogue independent of the schedule.",
+        "architecture": "The Vue client used Vite. The backend ran on Laravel 9 and MySQL.",
         "decisions": [
-          "Keep live playback and on-demand browsing distinct while sharing the client architecture.",
-          "Use dedicated video services for streaming rather than treating video as an ordinary static asset."
+          "I shared the client code across platforms and used dedicated services for video delivery."
         ],
         "detail": {
-          "context": "RTM Play lets viewers follow a broadcast as it happens or return later to watch events, interviews and programmes. The two viewing modes serve different needs.",
+          "context": "I handled most of the web and mobile development for RTM Play, from programme selection to the video player.",
           "diagram": "The drawing follows the video signal from its source through streaming services to the web and mobile client.",
           "steps": [
             {
-              "title": "Live broadcast",
-              "text": "The live player is the entry point for viewers who want to tune in immediately."
+              "title": "Live",
+              "text": "The player connects to the current broadcast."
             },
             {
-              "title": "Replay catalogue",
-              "text": "Recorded programmes and interviews can be browsed and selected independently of the live schedule."
+              "title": "Archive",
+              "text": "Viewers select a past event or interview from the catalogue."
             },
             {
-              "title": "Video integration",
-              "text": "The client connects content navigation with video playback through the streaming services."
+              "title": "Playback",
+              "text": "I connected the player to the video services using the api.video SDK and bunny.net."
             }
-          ],
-          "value": "One product brings the immediacy of live television and the flexibility of an on-demand catalogue to the browser and the phone."
-        }
+          ]
+        },
+        "spot": "Someone tuning in to RTM Play wants the live broadcast straight away. Someone looking for last week’s interview needs the archive."
       },
       "it": {
         "label": "FREELANCE / MEDIA",
         "title": "RTM Play / Dirette e repliche",
-        "summary": "Per RTM Play ho realizzato la gran parte dello sviluppo web e mobile di una piattaforma per dirette TV, repliche di eventi e interviste.",
+        "archive": "TV in diretta, repliche di eventi e interviste su web, iOS e Android.",
+        "summary": "Ho usato lo stesso codice Vue per il sito e per l’app. Ho integrato il player con api.video e bunny.net per trasmettere le dirette e riprodurre le registrazioni.",
         "role": "Freelance · Sviluppatore web e mobile",
         "contribution": [
-          "Ho sviluppato i client web e mobile con Vue, Vite, Ionic 6 e Capacitor.",
-          "Ho integrato player e streaming video con l’SDK di api.video e bunny.net. Il backend utilizzava Laravel 9 e MySQL.",
-          "Ho realizzato le interfacce per navigare tra la diretta e i contenuti on demand."
+          "Ho costruito le schermate della diretta e del catalogo, compreso il passaggio dalla scelta di un programma alla riproduzione.",
+          "Ho portato il client Vue su iOS e Android con Ionic 6 e Capacitor."
         ],
-        "challenge": "Riunire dirette e programmi registrati in un’esperienza accessibile dal web e dal telefono.",
-        "architecture": "Un client Vue condiviso tra web e mobile, collegato al backend applicativo e ai servizi video.",
+        "challenge": "La diretta doveva essere subito accessibile anche a chi apriva l’app a trasmissione iniziata. Per eventi e interviste già trasmessi serviva un catalogo indipendente dal palinsesto.",
+        "architecture": "Il client Vue usava Vite. Il backend era in Laravel 9 con MySQL.",
         "decisions": [
-          "Distinguere la visione in diretta dalla navigazione on demand, mantenendo una base applicativa condivisa.",
-          "Affidare lo streaming a servizi video dedicati, invece di trattare i filmati come semplici risorse statiche."
+          "Ho mantenuto in comune il codice per il browser e l’app e affidato la distribuzione video a servizi dedicati."
         ],
         "detail": {
-          "context": "RTM Play permette di seguire una trasmissione mentre va in onda oppure tornare in seguito per rivedere eventi, interviste e programmi. Sono due modi diversi di fruire dei contenuti.",
+          "context": "Ho seguito gran parte dello sviluppo web e mobile di RTM Play, dalle schermate per scegliere un programma al player video.",
           "diagram": "La figura segue il segnale video dalla sorgente, attraverso i servizi di streaming, fino al client web e mobile.",
           "steps": [
             {
-              "title": "La diretta",
-              "text": "Il player live è il punto di accesso per chi vuole collegarsi subito alla trasmissione."
+              "title": "In diretta",
+              "text": "Il player si collega alla trasmissione in corso."
             },
             {
-              "title": "Il catalogo delle repliche",
-              "text": "I programmi registrati e le interviste si possono consultare e selezionare indipendentemente dal palinsesto."
+              "title": "In archivio",
+              "text": "Il catalogo permette di scegliere un evento o un’intervista già trasmessi."
             },
             {
-              "title": "L’integrazione video",
-              "text": "Il client collega la navigazione dei contenuti alla riproduzione tramite i servizi di streaming."
+              "title": "Riproduzione",
+              "text": "Ho collegato il player ai servizi video tramite l’SDK di api.video e bunny.net."
             }
-          ],
-          "value": "Un unico prodotto porta l’immediatezza della televisione in diretta e la libertà dei contenuti on demand nel browser e sul telefono."
-        }
+          ]
+        },
+        "spot": "Per chi apre RTM Play durante una trasmissione conta arrivare subito alla diretta. Chi ha perso un’intervista deve poterla ritrovare in archivio."
       },
       "stores": {
         "ios": "https://apps.apple.com/it/app/rtm-play/id6479198606",
@@ -1152,76 +1102,72 @@
       "en": {
         "label": "FREELANCE / PROFESSIONAL EDUCATION",
         "title": "Psicologia.io / Seminars and lessons",
-        "summary": "I carried out most of the mobile development for Psicologia.io, bringing professional training, live seminars and recorded video lessons to iOS and Android.",
+        "archive": "A professional training app for psychologists with course purchases, webinars and recorded lessons.",
+        "summary": "I connected the app to Psicologia.io’s Drupal course catalogue. Students can pay with Apple Pay or Google Pay and watch lessons on their phones.",
         "role": "Freelance · Mobile Developer",
         "contribution": [
-          "Developed the mobile client with Vue, Vite, Ionic 6 and Capacitor.",
-          "Integrated the Drupal API to display courses and training content.",
-          "Worked on video players and streaming for the consumption of recorded lessons and access to live events.",
-          "Integrated Apple Pay and Google Pay into the purchase flow; the backend used Laravel 9 and MySQL."
+          "I built the course screens with Vue and Ionic and integrated payments on both platforms.",
+          "I worked on the player for recorded lessons and live events."
         ],
-        "challenge": "Bring the training experience of the web platform to mobile, from finding a course to watching a lesson.",
-        "architecture": "An Ionic client connected to Drupal for content, a Laravel and MySQL backend, video playback and native payment services.",
+        "challenge": "To join a seminar, participants need to know when to tune in. To return to a recording, they need to find it in their library.",
+        "architecture": "The app used Vue, Vite, Ionic 6 and Capacitor. The backend ran on Laravel 9 and MySQL.",
         "decisions": [
-          "Use the web platform’s content as the basis for the mobile experience.",
-          "Distinguish scheduled live events from recorded lessons available on demand."
+          "I used Drupal’s APIs to pull courses from the portal’s existing catalogue."
         ],
         "detail": {
-          "context": "Psicologia.io offers professional education in psychology through courses, seminars, conferences, live webinars and recorded lessons. The app brings the same training experience to mobile devices.",
+          "context": "I handled most of the iOS and Android development. The courses already existed on the website, and people needed to be able to browse them in the app.",
           "diagram": "The drawing shows the app at the centre, connecting payment services and the content API.",
           "steps": [
             {
-              "title": "Discover a course",
-              "text": "The catalogue brings together different training formats, with the information needed to choose a course."
+              "title": "Catalogue",
+              "text": "The portal supplies course and seminar details."
             },
             {
-              "title": "Access training",
-              "text": "Live seminars are tied to scheduled events; recorded lessons can be watched at a convenient time from the user’s media library."
+              "title": "Purchase",
+              "text": "The app opens Apple Pay or Google Pay at checkout."
             },
             {
-              "title": "Watch the lesson",
-              "text": "My work on player integration and video streaming connects course content with the actual viewing experience on a phone."
+              "title": "Lessons",
+              "text": "Viewers join webinars at the scheduled time. Recordings stay available in their library."
             }
-          ],
-          "value": "The app accompanies the user from choosing a training course to consuming its video content, instead of simply presenting a catalogue."
-        }
+          ]
+        },
+        "spot": "I worked on the iOS and Android player for both live webinars and recorded lessons in the course library."
       },
       "it": {
         "label": "FREELANCE / FORMAZIONE PROFESSIONALE",
         "title": "Psicologia.io / Seminari e lezioni",
-        "summary": "Per Psicologia.io ho realizzato la gran parte dello sviluppo mobile, portando formazione professionale, seminari in diretta e videolezioni registrate su iOS e Android.",
+        "archive": "App per la formazione professionale in psicologia, con acquisti da mobile, webinar e videolezioni.",
+        "summary": "Ho collegato l’app al catalogo dei corsi di Psicologia.io su Drupal. Dal telefono si può scegliere un corso, pagarlo con Apple Pay o Google Pay e seguire le lezioni.",
         "role": "Freelance · Sviluppatore mobile",
         "contribution": [
-          "Ho sviluppato il client mobile con Vue, Vite, Ionic 6 e Capacitor.",
-          "Ho integrato le API di Drupal per consultare corsi e contenuti formativi.",
-          "Ho lavorato sul player e sullo streaming video per la fruizione delle lezioni registrate e l’accesso agli eventi in diretta.",
-          "Ho integrato Apple Pay e Google Pay nel flusso di acquisto; il backend utilizzava Laravel 9 e MySQL."
+          "Ho sviluppato le schermate del catalogo in Vue e Ionic e integrato i pagamenti su entrambe le piattaforme.",
+          "Ho lavorato sul player per le lezioni registrate e gli eventi in diretta."
         ],
-        "challenge": "Trasferire sul telefono l’esperienza formativa del portale, dalla ricerca di un corso alla visione della lezione.",
-        "architecture": "Un client Ionic collegato a Drupal per i contenuti, a un backend Laravel e MySQL, alla riproduzione video e ai servizi di pagamento nativi.",
+        "challenge": "Per partecipare a un seminario bisogna sapere quando collegarsi. Per riprendere una lezione registrata serve ritrovarla nella propria mediateca.",
+        "architecture": "L’app usava Vue, Vite, Ionic 6 e Capacitor. Il backend era in Laravel 9 con MySQL.",
         "decisions": [
-          "Usare i contenuti del portale come base per l’esperienza mobile.",
-          "Distinguere gli appuntamenti in diretta dalle lezioni registrate fruibili on demand."
+          "Ho usato le API di Drupal per attingere allo stesso catalogo del portale."
         ],
         "detail": {
-          "context": "Psicologia.io offre formazione professionale in psicologia attraverso corsi, seminari, convegni, webinar in diretta e lezioni registrate. L’app porta la stessa esperienza formativa sui dispositivi mobili.",
+          "context": "Ho seguito gran parte dello sviluppo mobile su iOS e Android. I corsi erano già pubblicati sul portale e dovevano essere consultabili anche dall’app.",
           "diagram": "La figura mostra l’app al centro, collegata ai servizi di pagamento e alle API dei contenuti.",
           "steps": [
             {
-              "title": "Scegliere un corso",
-              "text": "Il catalogo riunisce diversi formati formativi, con le informazioni necessarie per orientarsi nella scelta."
+              "title": "Catalogo",
+              "text": "Il portale fornisce i dati sui corsi e sui seminari."
             },
             {
-              "title": "Accedere alla formazione",
-              "text": "I seminari in diretta seguono un calendario; le registrazioni sono consultabili dalla propria mediateca quando si preferisce."
+              "title": "Acquisto",
+              "text": "L’app apre il pagamento con Apple Pay o Google Pay."
             },
             {
-              "title": "Seguire la lezione",
-              "text": "Il lavoro sul player e sullo streaming collega i contenuti del corso alla visione effettiva dei video sul telefono."
+              "title": "Lezioni",
+              "text": "Per un webinar si entra all’ora prevista. Una lezione registrata resta disponibile nella mediateca."
             }
-          ],
-          "value": "L’app accompagna l’utente dalla scelta del percorso formativo alla fruizione dei video, senza limitarsi a presentare un catalogo."
-        }
+          ]
+        },
+        "spot": "Un webinar si segue in diretta, una videolezione si ritrova nella mediateca. Ho lavorato sul player per entrambi i formati, su iOS e Android."
       },
       "url": "https://www.psicologia.io/"
     },
@@ -1242,83 +1188,77 @@
       "en": {
         "label": "CONSULTING / HEALTH & FITNESS",
         "title": "C.A.M.I. / A connected fitness centre",
-        "summary": "As technical director, I selected the equipment and oversaw installation of the network, digital services and audiovisual systems for a multifunctional fitness centre.",
+        "archive": "Networking, online bookings and audiovisual production for a fitness centre.",
+        "summary": "I turned old laptop screens into monitors for the gym. I also set up OBS in the control room to record and stream classes.",
         "role": "Technical Director",
         "contribution": [
-          "Selected routers, computers, monitors, cameras, cabling, wireless microphones, audio interfaces and video capture hardware; oversaw installation and configured the internal network and software.",
-          "Set up the WordPress platform with booking plugins for classes and reservations, staff management, social media connections and online payments.",
-          "Configured the control room for local and external class streaming, videoconferencing and recording with OBS, cameras, wireless and condenser microphones, audio and video interfaces.",
-          "Reused displays from old laptops to build auxiliary monitors."
+          "I chose the equipment and set up the local network, workstations and OBS in the control room.",
+          "I configured WordPress for bookings, payments, staff management and social media integration."
         ],
-        "challenge": "Connect the physical spaces, online services and audiovisual production in one working ecosystem.",
+        "challenge": "From the control room we needed to record a class, relay it to another room or stream it online.",
         "architecture": "An internal network connects the workstations and audiovisual equipment. WordPress handles online services, while the control room manages audio and video capture, recording and streaming.",
         "decisions": [
-          "Select equipment according to the services it must support, not as isolated purchases.",
-          "Reuse existing hardware where practical, including laptop displays for auxiliary monitoring."
+          "I chose wireless microphones so instructors could move around during classes and condenser microphones for video calls."
         ],
         "detail": {
-          "context": "The Centro Attività Motoria Integrata combines physical activity and health services. The challenge was to make the facility work as a connected environment: from class reservations and payments to broadcasting activities from its rooms.",
+          "context": "As technical director of Centro Attività Motoria Integrata, I oversaw the network and equipment installation in the exercise rooms and ran the gym’s online services.",
           "diagram": "The diagram represents three connected areas: audiovisual capture, the network and control room, and digital services for users.",
           "steps": [
             {
-              "title": "Equipment and installation",
-              "text": "I selected the hardware for the facility and followed its installation, from network cabling to the workstations, screens and audiovisual devices."
+              "title": "Network",
+              "text": "I oversaw cabling and the installation of routers, computers and monitors."
             },
             {
-              "title": "Digital services",
-              "text": "WordPress brought together class booking, reservations, staff management, online payments and links to social channels."
+              "title": "Bookings",
+              "text": "WordPress plugins handled class registrations and payments on the gym’s website."
             },
             {
-              "title": "Live production and conferencing",
-              "text": "Cameras and wireless microphones supported class streaming; condenser microphones and audio interfaces supported videoconferences. OBS handled audiovisual production and recording, with local and external streaming."
+              "title": "Capture",
+              "text": "Cameras and microphones fed into the control room through video capture cards and audio interfaces."
             },
             {
-              "title": "Practical reuse",
-              "text": "I assembled auxiliary displays using screens recovered from old laptops, giving existing equipment a new use."
+              "title": "Broadcast",
+              "text": "I used OBS for recording, local streaming and online broadcasts."
             }
-          ],
-          "value": "My role connected technology selection, physical installation and software configuration to the everyday services the centre needed."
+          ]
         }
       },
       "it": {
         "label": "CONSULENZA / SALUTE E FITNESS",
         "title": "C.A.M.I. / Una palestra connessa",
-        "summary": "Come direttore tecnico ho selezionato le apparecchiature e seguito l’installazione della rete, dei servizi digitali e dei sistemi audiovisivi di una palestra multifunzionale.",
+        "archive": "Rete, prenotazioni online e regia audiovisiva per il Centro Attività Motoria Integrata.",
+        "summary": "Per i monitor di servizio della palestra ho recuperato gli schermi di vecchi portatili. Ho anche configurato la regia con OBS per registrare e trasmettere i corsi.",
         "role": "Direttore tecnico",
         "contribution": [
-          "Ho selezionato router, PC, monitor, videocamere, cablaggi, radiomicrofoni, schede audio e di acquisizione video; ho seguito l’installazione e configurato la rete interna e i software.",
-          "Ho configurato la piattaforma WordPress con plugin per la prenotazione dei corsi, la gestione del personale, il collegamento ai social e i pagamenti online.",
-          "Ho configurato la regia per lo streaming locale ed esterno dei corsi, le videoconferenze e la registrazione, con OBS, videocamere, radiomicrofoni, microfoni a condensatore e interfacce audio/video.",
-          "Ho recuperato schermi da vecchi portatili per realizzare monitor di servizio."
+          "Ho scelto le apparecchiature e configurato la rete interna, le postazioni e la regia con OBS.",
+          "Ho configurato WordPress per prenotazioni, pagamenti, gestione del personale e collegamenti ai social."
         ],
-        "challenge": "Collegare spazi fisici, servizi online e produzione audiovisiva in un unico ecosistema funzionante.",
+        "challenge": "Dalla regia dovevamo poter registrare un corso, trasmetterlo in un’altra sala o mandarlo in diretta online.",
         "architecture": "La rete interna collega le postazioni informatiche e le apparecchiature audiovisive. WordPress gestisce i servizi online, mentre la regia si occupa di acquisizione audio e video, registrazione e streaming.",
         "decisions": [
-          "Scegliere le apparecchiature in funzione dei servizi da realizzare, non come acquisti isolati.",
-          "Riutilizzare l’hardware disponibile dove possibile, recuperando anche schermi per i monitor di servizio."
+          "Per i corsi ho scelto radiomicrofoni che lasciassero libero di muoversi chi insegnava. Per le videoconferenze ho usato microfoni a condensatore."
         ],
         "detail": {
-          "context": "Il Centro Attività Motoria Integrata riunisce attività dedicate al movimento e alla salute. L’obiettivo era rendere la struttura un ambiente connesso, dalle prenotazioni e dai pagamenti alla trasmissione delle attività svolte nelle sale.",
+          "context": "Come direttore tecnico del Centro Attività Motoria Integrata ho seguito l’installazione della rete e delle attrezzature nelle sale. Mi occupavo anche dei servizi online della palestra.",
           "diagram": "La figura rappresenta tre aree collegate: l’acquisizione audiovisiva, la rete e la regia, i servizi digitali per gli utenti.",
           "steps": [
             {
-              "title": "Apparecchiature e installazione",
-              "text": "Ho selezionato l’hardware per la struttura e seguito l’installazione, dal cablaggio della rete alle postazioni, agli schermi e ai dispositivi audiovisivi."
+              "title": "Rete",
+              "text": "Ho seguito la posa dei cavi e l’installazione di router, computer e monitor."
             },
             {
-              "title": "Servizi digitali",
-              "text": "La piattaforma WordPress riuniva prenotazioni dei corsi, gestione del personale, pagamenti online e collegamenti ai canali social."
+              "title": "Prenotazioni",
+              "text": "Sul sito della palestra i plugin di WordPress gestivano l’iscrizione ai corsi e il pagamento."
             },
             {
-              "title": "Regia e videoconferenze",
-              "text": "Videocamere e radiomicrofoni servivano per lo streaming dei corsi; microfoni a condensatore e schede audio per le videoconferenze. Con OBS ho gestito la produzione audiovisiva e la registrazione, oltre allo streaming locale ed esterno."
+              "title": "Acquisizione",
+              "text": "Videocamere e microfoni arrivavano alla regia tramite schede di acquisizione video e interfacce audio."
             },
             {
-              "title": "Riutilizzo dell’hardware",
-              "text": "Ho assemblato monitor di servizio recuperando i pannelli di vecchi portatili, dando una nuova funzione a componenti già disponibili."
+              "title": "Trasmissione",
+              "text": "Con OBS gestivo la registrazione e le dirette sulla rete locale e online."
             }
-          ],
-          "value": "Il mio ruolo ha collegato scelta delle tecnologie, installazione fisica e configurazione software alle esigenze quotidiane della struttura."
+          ]
         }
       }
     },
@@ -1337,72 +1277,64 @@
       "en": {
         "label": "INDEPENDENT / PROTOTYPE",
         "title": "MetalLens / Hardware inventory",
-        "summary": "MetalLens is an independent hardware inventory and diagnostics prototype that can boot from a Linux USB drive, without relying on the installed operating system.",
+        "archive": "A Linux prototype that identifies computer hardware without starting the installed operating system.",
+        "summary": "I wrote the Rust code that collects hardware information on Linux. Tauri passes the results to the React interface. The prototype boots from a USB drive.",
         "role": "Independent project · Prototype",
-        "challenge": "Explore hardware information independently of a conventional installed operating system.",
+        "challenge": "I wanted to work on the interface on Windows before I had implemented hardware detection there.",
         "contribution": [
-          "I built the Linux inventory component in Rust and connected it to the React interface through Tauri.",
-          "I made the diagnostic environment bootable from USB."
+          "I put together a bootable Linux environment and connected the hardware reader to the desktop interface."
         ],
-        "architecture": "Rust, Tauri and React running in a bootable Linux USB environment.",
+        "architecture": "The native code reads system information. The interface displays the results without sending commands to the devices.",
         "decisions": [
-          "Separate hardware access from the interface.",
-          "Boot from USB to inspect hardware independently of the installed operating system."
+          "I kept data collection separate from display so I could work on the interface with simulated data."
         ],
         "detail": {
-          "context": "MetalLens starts from a USB drive and provides a Linux environment for hardware inventory and diagnostics, independent of the operating system installed on the machine.",
+          "context": "I wanted to inspect a computer even when I couldn’t use the operating system installed on its drive.",
           "steps": [
             {
-              "title": "Hardware access",
-              "text": "The Linux inventory work reads system information from /proc, /sys and a limited set of commands. It is read-only inspection, not direct control of hardware."
+              "title": "Reading the system",
+              "text": "The module reads /proc, /sys and the output of a few system commands."
             },
             {
-              "title": "Application boundary",
-              "text": "Rust handles system-facing operations while React exposes the results. Tauri connects the desktop interface to the native implementation."
-            },
-            {
-              "title": "Booting from USB",
-              "text": "The Linux inventory runs on actual hardware and can be accessed by booting from USB. Windows behavior remains simulated."
+              "title": "Displaying the results",
+              "text": "Tauri makes that data available to the React components."
             }
           ],
-          "value": "Keeping data collection separate from display lets me work on the interface with simulated data. The prototype reads actual hardware on Linux.",
+          "value": "On Linux, MetalLens reports the hardware in the machine it’s running on. On Windows, the prototype still uses simulated data.",
           "diagram": "The visual shows hardware and system interfaces feeding a local inventory layer and desktop UI."
-        }
+        },
+        "spot": "How do you check the hardware in a PC when its operating system won’t start? MetalLens boots from a USB drive."
       },
       "it": {
         "label": "INDIPENDENTE / PROTOTIPO",
         "title": "MetalLens / Inventario hardware",
-        "summary": "MetalLens è un prototipo indipendente per inventario e diagnostica hardware, già avviabile da una chiavetta USB Linux, senza dipendere dal sistema operativo installato.",
+        "archive": "Prototipo Linux per identificare i componenti di un computer senza avviare il sistema installato.",
+        "summary": "Ho scritto in Rust il modulo che raccoglie i dati hardware su Linux. Tauri li passa all’interfaccia React. Il prototipo si avvia da una chiavetta USB.",
         "role": "Progetto indipendente · Prototipo",
-        "challenge": "Esplorare le informazioni hardware indipendentemente da un sistema operativo convenzionale installato.",
+        "challenge": "L’interfaccia doveva funzionare anche durante lo sviluppo su Windows, dove la lettura dei dati hardware era ancora da implementare.",
         "contribution": [
-          "Con Rust ho realizzato la parte che raccoglie i dati su Linux. Tauri la collega all’interfaccia React.",
-          "Ho reso l’ambiente diagnostico avviabile da USB."
+          "Ho preparato un ambiente Linux avviabile e collegato il modulo di lettura all’interfaccia desktop."
         ],
-        "architecture": "Rust, Tauri e React in un ambiente Linux avviabile da USB.",
+        "architecture": "Il codice nativo raccoglie le informazioni in sola lettura. L’interfaccia visualizza i risultati senza inviare comandi ai dispositivi.",
         "decisions": [
-          "Separare accesso hardware e interfaccia.",
-          "Avviare da USB per ispezionare l’hardware indipendentemente dal sistema operativo installato."
+          "Ho separato la raccolta dei dati dalla visualizzazione per poter lavorare sull’interfaccia anche con dati simulati."
         ],
         "detail": {
-          "context": "MetalLens si avvia da una chiavetta USB e mette a disposizione un ambiente Linux per inventario e diagnostica hardware, indipendente dal sistema operativo presente sulla macchina.",
+          "context": "Volevo poter esaminare un computer anche quando il sistema installato sul disco non era utilizzabile.",
           "steps": [
             {
-              "title": "Accesso hardware",
-              "text": "L’inventario Linux legge informazioni da /proc, /sys e da un insieme limitato di comandi. Si tratta di ispezione in sola lettura, non controllo diretto."
+              "title": "Lettura",
+              "text": "Il modulo consulta /proc e /sys e legge l’output di alcuni comandi di sistema."
             },
             {
-              "title": "Confine applicativo",
-              "text": "Rust gestisce le operazioni vicine al sistema, React presenta i risultati e Tauri collega la UI desktop all’implementazione nativa."
-            },
-            {
-              "title": "Avvio da USB",
-              "text": "L’inventario Linux legge l’hardware reale ed è accessibile avviando il sistema da USB. Il comportamento su Windows rimane simulato."
+              "title": "Visualizzazione",
+              "text": "Tauri rende i dati disponibili ai componenti React."
             }
           ],
-          "value": "Separare la raccolta dei dati dalla loro visualizzazione mi permette di lavorare sull’interfaccia anche con dati simulati. Nel prototipo la lettura effettiva dell’hardware avviene su Linux.",
+          "value": "Su Linux l’inventario descrive i componenti della macchina su cui avvio MetalLens. Su Windows, per ora, i dati sono simulati.",
           "diagram": "La figura mostra hardware e interfacce di sistema che alimentano un livello di inventario locale e la UI desktop."
-        }
+        },
+        "spot": "Come controlli l’hardware di un PC se il sistema operativo non si avvia? Con MetalLens puoi partire da una chiavetta USB."
       }
     },
     {
@@ -1423,74 +1355,32 @@
       "en": {
         "label": "PERSONAL PROJECT / VIDEO",
         "title": "AUTOCaT / Scene changes",
-        "summary": "A scene change can mark a useful place to cut a video. My app uses FFmpeg to detect those points and split the footage into clips.",
+        "archive": "A web app that splits videos into clips by detecting scene changes.",
+        "summary": "I use FFmpeg to detect scene changes and split the video into clips. Two different shots can still belong to the same sequence.",
         "role": "Creator",
-        "challenge": "Automate the repetitive task of splitting a video into segments using scene-change detection.",
         "contribution": [
-          "I built the project in my spare time, including the Angular frontend, two generations of the backend and the Debian hosting environment."
+          "I built the Angular 15 interface and integrated scene detection.",
+          "I wrote the first backend in Python with Tornado. For the second version I switched to Node.js, Express and Strapi with MySQL.",
+          "I run the app on my Debian VPS at OVHcloud using NGINX, PM2 and Git hooks."
         ],
-        "architecture": "Angular 15, FFmpeg, MySQL and Python or Node.js backend depending on version. AUTOCaT and its dedicated Strapi backend run on my self-managed Debian VPS at OVHcloud.",
-        "decisions": [
-          "Cuts follow scene-change detection, in place of splitting the video by hand.",
-          "The backend was first Python and Tornado, then Node.js, Express and Strapi.",
-          "Processing runs through FFmpeg and MySQL, on a server with Debian, NGINX, PM2 and Git hooks."
-        ],
-        "detail": {
-          "context": "This spare-time project started with a practical question. How much editing can software handle when the video itself provides clues about scene changes?",
-          "steps": [
-            {
-              "title": "Processing pipeline",
-              "text": "FFmpeg detects scene changes. The application uses those points to split the video."
-            },
-            {
-              "title": "Backend evolution",
-              "text": "The first version used Python and Tornado. For the second I moved to Node.js, Express and Strapi."
-            },
-            {
-              "title": "Deployment",
-              "text": "The Angular 15 frontend and Strapi backend run on my Debian VPS with NGINX, PM2 and Git hooks."
-            }
-          ],
-          "value": "A scene change suggests a cut. Deciding where a meaningful sequence begins and ends is still an editorial choice.",
-          "scope": "The two backend stacks represent successive versions of the same application.",
-          "diagram": "The frame strip represents sequential input; candidate transitions correspond to cut positions along the timeline."
-        }
+        "spot": "I built two versions of AUTOCaT, first with a Python backend and later with Node.js. I used FFmpeg to find the cuts in both.",
+        "brief": "I started AUTOCaT in my spare time to automate the first pass through a video. Deciding which clips belong together is still an editing decision.",
+        "diagram": "The frame strip represents sequential input; candidate transitions correspond to cut positions along the timeline."
       },
       "it": {
         "label": "PROGETTO PERSONALE / VIDEO",
         "title": "AUTOCaT / Cambi di scena",
-        "summary": "Un cambio di scena può indicare dove tagliare un video. In AUTOCaT uso FFmpeg per individuare questi punti e dividere il filmato in clip.",
+        "archive": "Applicazione web che divide un filmato in clip rilevando i cambi di scena.",
+        "summary": "Uso FFmpeg per individuare i cambi di scena e dividere il video in clip. Due inquadrature diverse, però, possono far parte della stessa sequenza.",
         "role": "Autore",
-        "challenge": "Automatizzare il compito ripetitivo di dividere un video in segmenti usando il rilevamento dei cambi scena.",
         "contribution": [
-          "Il progetto è nato nel tempo libero. Mi sono occupato del frontend Angular, delle due versioni del backend e del server Debian."
+          "Ho sviluppato l’interfaccia in Angular 15 e integrato il rilevamento dei cambi di scena.",
+          "Per il primo backend ho usato Python e Tornado. Per il secondo sono passato a Node.js, Express e Strapi con MySQL.",
+          "Gestisco l’app sulla mia VPS Debian in OVHcloud con NGINX, PM2 e Git hook."
         ],
-        "architecture": "Angular 15, FFmpeg, MySQL e backend Python o Node.js a seconda della versione. AUTOCaT e il suo backend Strapi dedicato girano sulla mia VPS Debian OVHcloud autogestita.",
-        "decisions": [
-          "I tagli seguono il rilevamento dei cambi scena, al posto della suddivisione manuale del video.",
-          "Il backend è stato prima Python e Tornado, poi Node.js, Express e Strapi.",
-          "L’elaborazione passa da FFmpeg e MySQL, su un server con Debian, NGINX, PM2 e Git hook."
-        ],
-        "detail": {
-          "context": "Il progetto è nato nel tempo libero da una domanda pratica. Quanta parte del lavoro di taglio si può affidare al software se il video contiene già indizi sui cambi di scena?",
-          "steps": [
-            {
-              "title": "Pipeline di elaborazione",
-              "text": "FFmpeg individua i cambi di scena. L’applicazione usa quei punti per suddividere il filmato."
-            },
-            {
-              "title": "Evoluzione backend",
-              "text": "La prima versione usava Python e Tornado. Per la seconda sono passato a Node.js, Express e Strapi."
-            },
-            {
-              "title": "Deployment",
-              "text": "Il frontend Angular 15 e il backend Strapi girano sulla mia VPS Debian con NGINX, PM2 e Git hook."
-            }
-          ],
-          "value": "Un cambio di scena indica un punto di taglio possibile. La scelta di dove inizia e finisce una sequenza significativa resta una decisione di montaggio.",
-          "scope": "Le due architetture backend corrispondono a versioni successive della stessa applicazione.",
-          "diagram": "La sequenza di fotogrammi rappresenta l’input; i cambi di scena candidati corrispondono ai punti di taglio sulla timeline."
-        }
+        "spot": "Ho sviluppato due versioni di AUTOCaT. Per il primo backend ho scelto Python, per il secondo Node.js. In entrambi i casi ho usato FFmpeg per individuare i tagli.",
+        "brief": "Ho iniziato AUTOCaT nel tempo libero per automatizzare la prima suddivisione di un filmato. Decidere quali clip tenere insieme resta una scelta di montaggio.",
+        "diagram": "La sequenza di fotogrammi rappresenta l’input; i cambi di scena candidati corrispondono ai punti di taglio sulla timeline."
       }
     },
     {
@@ -1508,130 +1398,63 @@
       "en": {
         "label": "ACADEMIC / OPERATING SYSTEMS",
         "title": "Mercury / Concurrent chat",
-        "summary": "What happens when several users send messages at once? I built a text chat in C to explore how threads share resources.",
+        "archive": "A text chat client and server written in C for an operating systems course.",
+        "summary": "When two messages arrive at once, which operations can run in parallel? I wrote Mercury in C to work through that question.",
         "role": "University project",
-        "challenge": "Explore concurrent network communication.",
         "contribution": [
-          "I used sockets for client–server messaging and semaphores to coordinate access to shared resources."
+          "I used sockets to exchange messages between clients and the server.",
+          "I used semaphores to control when a thread had to wait for another to release a shared resource."
         ],
-        "architecture": "C, client/server sockets and synchronization primitives.",
-        "decisions": [
-          "Coordinate concurrent execution."
-        ],
-        "detail": {
-          "context": "An operating systems course project focused on implementing a textual chat using C.",
-          "steps": [
-            {
-              "title": "Network communication",
-              "text": "The exercise used a client/server socket architecture for exchanging messages."
-            },
-            {
-              "title": "Concurrency",
-              "text": "Threads and semaphores were used to work with concurrent execution and synchronization."
-            }
-          ],
-          "value": "Two clients can send messages at the same instant. The exercise was to decide when threads could run in parallel and when one had to wait for another.",
-          "scope": "Original source code and exact protocol specifications are unavailable.",
-          "diagram": "The visual illustrates clients connected to a server and coordinated execution."
-        }
+        "spot": "For my operating systems course I wrote a text chat in C, with several clients connecting to one server.",
+        "brief": "I built Mercury for an operating systems course. I no longer have the original source code or the exact protocol specification.",
+        "diagram": "The visual illustrates clients connected to a server and coordinated execution."
       },
       "it": {
         "label": "UNIVERSITÀ / SISTEMI OPERATIVI",
         "title": "Mercury / Chat concorrente",
-        "summary": "Cosa succede quando più utenti scrivono nello stesso momento? Una chat testuale in C è stata il mio banco di prova per la sincronizzazione tra thread.",
+        "archive": "Chat testuale client/server in C per il corso di sistemi operativi.",
+        "summary": "Quando due messaggi arrivavano insieme, quali operazioni potevano procedere in parallelo? È il problema che ho affrontato scrivendo Mercury in C.",
         "role": "Progetto universitario",
-        "challenge": "Esplorare la comunicazione di rete concorrente.",
         "contribution": [
-          "Per scambiare messaggi tra client e server ho usato i socket. I semafori regolavano l’accesso dei thread alle risorse condivise."
+          "Ho usato i socket per lo scambio di messaggi tra client e server.",
+          "Ho usato i semafori per decidere quando un thread doveva aspettare che un altro liberasse una risorsa condivisa."
         ],
-        "architecture": "C, socket client/server e primitive di sincronizzazione.",
-        "decisions": [
-          "Coordinare l’esecuzione concorrente."
-        ],
-        "detail": {
-          "context": "Progetto universitario del corso di sistemi operativi dedicato all’implementazione di una chat testuale in C.",
-          "steps": [
-            {
-              "title": "Comunicazione di rete",
-              "text": "L’esercizio utilizzava un’architettura client/server basata su socket per lo scambio dei messaggi."
-            },
-            {
-              "title": "Concorrenza",
-              "text": "Thread e semafori erano utilizzati per lavorare con esecuzione concorrente e sincronizzazione."
-            }
-          ],
-          "value": "Due client possono inviare messaggi nello stesso istante. Il punto dell’esercizio era decidere quando i thread potevano procedere in parallelo e quando uno doveva aspettare l’altro.",
-          "scope": "Non sono disponibili sorgenti originali o specifiche esatte del protocollo.",
-          "diagram": "La figura illustra client collegati a un server ed esecuzione coordinata."
-        }
+        "spot": "Per il corso di sistemi operativi ho scritto una chat in C in cui più client si collegavano allo stesso server.",
+        "brief": "Era un progetto universitario del corso di sistemi operativi. Non ho più i sorgenti originali né le specifiche esatte del protocollo.",
+        "diagram": "La figura illustra client collegati a un server ed esecuzione coordinata."
       }
     },
     {
       "id": "ai",
       "category": [
-        "personal"
+        "personal",
+        "independent"
       ],
       "tags": [],
       "visual": "ai",
       "en": {
         "label": "APPLIED AI / R&D",
-        "title": "CircuitGPT / A.I. circuit generation",
-        "summary": "CircuitGPT is a personal experiment in generating circuits with a language model, based on the MastroGPT project.",
+        "title": "CircuitGPT / Circuits from text",
+        "archive": "A personal project that turns a written description into a proposed circuit.",
+        "summary": "I describe the circuit I need in plain language and the language model suggests a design. I still have to check whether it works.",
         "role": "Personal project",
-        "challenge": "Explore how a language model can turn a circuit request into a proposed design.",
         "contribution": [
-          "Developed my own version of the circuit-generation experiment."
+          "I took the circuit generation part of that work and built my own version as a personal project."
         ],
-        "architecture": "A standalone experiment focused on the request, the model and the resulting circuit.",
-        "decisions": [
-          "Keep the experiment focused on circuit generation.",
-          "Treat the output as a proposal to be checked, not as a verified design."
-        ],
-        "detail": {
-          "context": "The experiment investigates how a textual request can become a circuit proposal.",
-          "steps": [
-            {
-              "title": "From request to circuit",
-              "text": "A language model interprets the request and produces a proposed circuit."
-            },
-            {
-              "title": "Generation and verification",
-              "text": "The proposed design still needs engineering checks before it can be considered correct."
-            }
-          ],
-          "value": "Generating an answer and demonstrating that a circuit works are two distinct engineering tasks.",
-          "diagram": "The figure separates the request, the generated circuit and its subsequent verification."
-        }
+        "brief": "My starting point was MastroGPT, where I worked as a tester and developer.",
+        "diagram": "The figure separates the request, the generated circuit and its subsequent verification."
       },
       "it": {
         "label": "AI APPLICATA / R&S",
-        "title": "CircuitGPT / Generazione A.I. di circuiti",
-        "summary": "CircuitGPT è un esperimento personale sulla generazione di circuiti con un modello linguistico, sviluppato basandomi su MastroGPT.",
+        "title": "CircuitGPT / Circuiti da una descrizione",
+        "archive": "Progetto personale che traduce una descrizione a parole in una proposta di circuito.",
+        "summary": "Descrivo a parole il circuito che mi serve e il modello linguistico ne propone una versione. Resta da verificare se funziona.",
         "role": "Progetto personale",
-        "challenge": "Esplorare come un modello linguistico possa trasformare una richiesta in una proposta di circuito.",
         "contribution": [
-          "Ho sviluppato una mia versione dell’esperimento di generazione dei circuiti."
+          "Ho ripreso la parte dedicata alla generazione di circuiti e ne ho fatto un progetto personale, CircuitGPT."
         ],
-        "architecture": "Un esperimento autonomo, incentrato sulla richiesta, sul modello e sul circuito risultante.",
-        "decisions": [
-          "Concentrare l’esperimento sulla generazione del circuito.",
-          "Trattare il risultato come una proposta da verificare, non come un progetto già validato."
-        ],
-        "detail": {
-          "context": "L’esperimento esplora il passaggio da una richiesta testuale a una proposta di circuito.",
-          "steps": [
-            {
-              "title": "Dalla richiesta al circuito",
-              "text": "Il modello linguistico interpreta la richiesta e propone un circuito."
-            },
-            {
-              "title": "Generazione e verifica",
-              "text": "La proposta richiede ancora verifiche ingegneristiche prima di poter essere considerata corretta."
-            }
-          ],
-          "value": "Generare una risposta e dimostrare che un circuito funziona sono due operazioni ingegneristiche distinte.",
-          "diagram": "La figura separa la richiesta, il circuito generato e la successiva verifica."
-        }
+        "brief": "Il punto di partenza è stato MastroGPT, a cui ho collaborato come tester e sviluppatore.",
+        "diagram": "La figura separa la richiesta, il circuito generato e la successiva verifica."
       }
     }
   ];
@@ -1642,12 +1465,12 @@
       "en": {
         "title": "Front-End Engineer",
         "org": "InfoCert · Innovation / Identity",
-        "description": "I was the frontend technical lead for two teams and more than 20 projects, combining architectural decisions and implementation, from application migrations to resolving security audit findings."
+        "description": "As frontend lead for two teams, I worked mainly on four or five projects. The total came to about 20 including shared libraries, localisation and changes to other applications."
       },
       "it": {
         "title": "Front-End Engineer",
         "org": "InfoCert · Innovation / Identity",
-        "description": "Come responsabile tecnico frontend di due team e oltre 20 progetti, univo scelte architetturali e sviluppo, dalle migrazioni applicative alla risoluzione dei rilievi di sicurezza."
+        "description": "Come referente frontend di due team seguivo soprattutto 4–5 progetti. Contando anche le librerie, la localizzazione e gli interventi sulle altre applicazioni, ho lavorato a circa 20 progetti in tutto."
       }
     },
     {
@@ -1683,12 +1506,12 @@
       "en": {
         "title": "Mobile Application Engineer",
         "org": "Carrefour · B2C & B2B",
-        "description": "As the team’s only mobile developer, I worked on the customer app and store handhelds, including offline loyalty cards, beacon-triggered offers and order lookup."
+        "description": "For several months I worked on the loyalty card and offers in the customer app, as well as order lookup on store handhelds."
       },
       "it": {
         "title": "Sviluppatore di applicazioni mobile",
         "org": "Carrefour · B2C e B2B",
-        "description": "Unico sviluppatore mobile del team, seguivo l’app per i clienti e i palmari dei negozi. Ho lavorato alla carta offline, alle offerte di prossimità con beacon e alla consultazione degli ordini."
+        "description": "Per alcuni mesi ho seguito la carta fedeltà e le offerte nell’app per i clienti, oltre alla ricerca degli ordini sui palmari dei negozi."
       },
       "project": "retail",
       "engagement": true
@@ -2056,12 +1879,12 @@
       "en": [
         "Mobile",
         "development.",
-        "I’ve built apps that help people manage medical appointments, shop for groceries and check how many tablets they have left."
+        "A doctor and a patient open the same app. What can each of them do? In Neostar that question came up even when booking an appointment."
       ],
       "it": [
         "Sviluppo",
         "mobile.",
-        "Ho sviluppato app per gestire gli appuntamenti in clinica, fare la spesa e controllare quante compresse restano in casa."
+        "Un medico e un paziente aprono la stessa app. Quali funzioni vede ciascuno? In Neostar dovevo tenerne conto anche per una semplice prenotazione."
       ]
     },
     {
@@ -2092,12 +1915,12 @@
       "en": [
         "Inside",
         "the systems.",
-        "How do you inspect a computer if its operating system won’t start? I built MetalLens to run hardware diagnostics from a USB drive."
+        "To understand how a system works, I follow one piece of data through it. That could be a web request, a chat message or a hardware reading."
       ],
       "it": [
         "Dentro",
         "i sistemi.",
-        "Come si controlla un computer se il sistema operativo non parte? Con MetalLens ho portato gli strumenti di diagnostica hardware su una chiavetta USB."
+        "Per capire come funziona un sistema seguo il percorso di un singolo dato, che sia una richiesta web, un messaggio in chat o la lettura di un componente hardware."
       ]
     },
     {
@@ -2110,12 +1933,12 @@
       "en": [
         "Digital",
         "media.",
-        "I’ve built apps for live classes and TV replays. In AUTOCaT, I use scene changes to split a video into clips automatically."
+        "I worked on video playback for RTM Play and Psicologia.io. In my spare time I built AUTOCaT to automate part of the editing process."
       ],
       "it": [
         "Media",
         "digitali.",
-        "Ho sviluppato app per seguire lezioni in diretta e rivedere programmi TV. Con AUTOCaT divido automaticamente i video in clip a ogni cambio di scena."
+        "Per RTM Play e Psicologia.io mi sono occupato di come si guarda un video. Nel tempo libero ho provato ad automatizzare una parte del montaggio con AUTOCaT."
       ]
     }
   ];

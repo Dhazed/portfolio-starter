@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How do you put a production line on a screen? In the DVCI editor, operators arrange machines, link them to OPC UA nodes and monitor them in real time.">
+  <meta name="description" content="In the DVCI editor, operators could recreate a production line by dragging machines into place. I kept the layout and live machine data separate in NgRx.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="DVCI / Making machinery configurable — Independent Engineer">
-  <meta property="og:description" content="How do you put a production line on a screen? In the DVCI editor, operators arrange machines, link them to OPC UA nodes and monitor them in real time.">
+  <meta property="og:description" content="In the DVCI editor, operators could recreate a production line by dragging machines into place. I kept the layout and live machine data separate in NgRx.">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#EEE7D4">
   <title>DVCI / Making machinery configurable — Independent Engineer</title>
@@ -45,7 +45,7 @@
     </div>
   </div></header>
   <main id="main">
-    <article class="shell static-case"><p class="eyebrow">INDUSTRY 4.0 / REAL-TIME</p><h1>DVCI / Making machinery configurable</h1><p class="case-lead">How do you put a production line on a screen? In the DVCI editor, operators arrange machines, link them to OPC UA nodes and monitor them in real time.</p><p>Front-End Engineer</p><h2>Context</h2><p>Two factories can use the same machines in different arrangements. DVCI let operators recreate their own production lines on screen.</p><h2>Contribution</h2><ul><li>I designed the Angular frontend and modelled the state of the editor and machines in NgRx.</li><li>Operators build a line by dragging the components I developed into place and configuring their properties.</li><li>The links between components and nodes drive status indicators, alerts and reports.</li></ul><h2>Architecture</h2><p>Angular, NgRx, Nebular and Tailwind CSS; integrated with a NestJS, Redis, MongoDB and AWS-backed platform.</p><p><a class="text-link" href="archive.html">All projects</a></p></article>
+    <article class="shell static-case"><p class="eyebrow">INDUSTRY 4.0 / REAL-TIME</p><h1>DVCI / Making machinery configurable</h1><p class="case-lead">In the DVCI editor, operators could recreate a production line by dragging machines into place. I kept the layout and live machine data separate in NgRx.</p><p>Front-End Engineer</p><h2>Context</h2><p>Two factories can use the same machines in different arrangements. I built the editor so both could start from the same set of components.</p><h2>Contribution</h2><ul><li>I designed the Angular frontend and modelled the state of the editor and machines in NgRx.</li><li>Operators build a line by dragging the components I developed into place and configuring their properties.</li><li>The links between components and nodes drive status indicators, alerts and reports.</li></ul><h2>Architecture</h2><p>The Angular frontend received data from a platform built with NestJS, Redis, MongoDB and AWS. I used Nebular and Tailwind CSS for the interface.</p><p><a class="text-link" href="archive.html">All projects</a></p></article>
   </main>
   <footer class="shell footer"><span>© <span data-name>ENGINEERING / PORTFOLIO</span></span><span data-i18n="footer.tagline">Software, systems &amp; applied research</span><a href="index.html#home" data-home="#home"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a></footer>
 </body>

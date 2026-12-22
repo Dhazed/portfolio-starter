@@ -276,7 +276,7 @@ for (const project of copy.projects) {
     const index = copy.projects.findIndex((item) => item.id === project.id);
     if (!article) fail(project.id + ' ' + lang + ' missing article');
     if (h1 !== project[lang].title) fail(project.id + ' ' + lang + ' title ' + h1);
-    const brief = ['banking','meedox'].includes(project.id);
+    const brief = ['banking','meedox','autocat','concurrent','ai'].includes(project.id);
     const expectedHeadings = brief
       ? ['case.context','case.contribution','case.related'].map(k => copy.ui[lang][k])
       : demoIds.includes(project.id) ? [copy.ui[lang]['case.demo'], ...headings[lang]] : [...headings[lang]];
@@ -332,7 +332,7 @@ for (const project of copy.projects) {
     const related = document.querySelector('.case-related').querySelectorAll('a').map((link) => link.href);
     if (!related.length || related.some((link) => link === projectUrl(project.id))) fail(project.id + ' related');
     if (document.querySelector('.tags')) fail(project.id + ' badges');
-    if (!brief && (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || !document.querySelector('.case-perspective'))) fail(project.id+' detailed narrative');
+    if (!brief && (!text(document.querySelector('.case-context-text')).includes(project[lang].detail.context) || !document.querySelector('.case-walkthrough') || Boolean(document.querySelector('.case-perspective')) !== Boolean(project[lang].detail.value))) fail(project.id+' detailed narrative');
     if (!text(document.querySelector('.case-role')).includes(project[lang].role)) fail(project.id + ' role');
     const tags = project[lang].tags || project.tags || [];
     const stack = document.querySelector('.case-stack');
@@ -405,7 +405,7 @@ for (const lang of ['en', 'it']) {
       const record = project[lang];
       const featured = section === 'featured-work';
       const summary = text(cards[i].querySelector('.feature-summary'));
-      if (summary !== (featured ? record.spot : record.summary)) fail('selection text ' + id);
+      if (summary !== record.spot) fail('selection text ' + id);
       if (featured) {
         const title = cards[i].querySelector('a.feature-title');
         if (title?.href !== cards[i].querySelector('a.feature-link').href) fail('heading destination ' + id);
@@ -548,20 +548,20 @@ for (const lang of ['en', 'it']) {
     const found = document.querySelectorAll('article.project').some(row => !row.hidden && row.dataset.id === 'identity');
     if (!found) fail('Infocert search ' + lang + ' ' + term);
   }
-  const identity = copy.projects.filter(p => p[lang].title.includes('Infocert'));
+  const identity = copy.projects.filter(p => p[lang].title.includes('InfoCert'));
   if (identity.length !== 1 || identity[0].id !== 'identity') fail('Infocert case');
   const study = boot('http://localhost/project.html?lang=' + lang + '#identity', 'project');
   const story = text(study.document.querySelector('.case'));
-  const sole = lang === 'it' ? 'unico ingegnere frontend' : 'sole frontend engineer';
-  for (const phrase of [sole, '2024 – 2026', '20', 'Innovation', 'Identity', 'SPID', 'rebrand', 'audit', 'DevOps']) {
+  const scope = lang === 'it' ? ['4–5', 'circa 20'] : ['four or five', 'about 20'];
+  for (const phrase of [...scope, 'Innovation', 'Identity', 'SPID', 'IdP', 'QR', 'callback', 'WebSocket', 'polling', 'rebrand', 'audit', 'DevOps']) {
     if (!story.includes(phrase)) fail('Infocert scope ' + phrase + ' ' + lang);
   }
   const captions = lang === 'it' ? ['Audit esterni', 'Librerie condivise'] : ['External audits','Shared libraries'];
   if (!captions.every(label => text(study.document.querySelector('.study')).includes(label))) fail('responsibility diagram ' + lang);
   if (identity[0].tags.join('|') !== 'Frontend architecture|Application security|Dependency management|Release automation') fail('Infocert responsibilities');
-  if (/Angular|WebSocket|GitLab|Kubernetes|OIDC|OTP|polling/i.test(JSON.stringify(identity[0]))) fail('Infocert implementation details');
+  if (/Angular|GitLab|Kubernetes|OIDC|OTP/i.test(JSON.stringify(identity[0]))) fail('Infocert implementation details');
   const job = copy.roles.find(r => r.project === 'identity')[lang];
-  if (job.date !== '2024 – 2026' || !job.description.includes('20')) fail('Infocert timeline');
+  if ('date' in job || !scope.every(part => job.description.includes(part))) fail('Infocert timeline');
 }
 if (failed) process.exit(1);
 console.log('case ok: archive, bilingual case studies, technical details and four interactive models');

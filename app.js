@@ -105,7 +105,7 @@ function renderProjects() {
     if(!card.hidden) visible++;
     const link=el('a','project-button',text.title);link.href=projectHref(p.id);link.setAttribute('aria-label',fill(t('project.viewLabel'),{title:text.title}));
     const body=el('div','archive-name');
-    const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.summary));
+    const category=el('span','project-label archive-category');if(studies?.projectIcon)category.append(studies.projectIcon(p.id));category.append(document.createTextNode(text.label));body.append(category,link,el('p','archive-summary',text.archive));
     if (related.length && !card.hidden) {
       body.append(el('p','topic-match', t('archive.topic') + ' · ' + related.join(' ')));
     }
@@ -154,7 +154,7 @@ function projectDrawing(project) {
   const text = project[lang];
   svg.removeAttribute('aria-hidden');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', text.detail?.diagram || text.title);
+  svg.setAttribute('aria-label', text.detail?.diagram || text.diagram || text.title);
   return svg;
 }
 
@@ -173,7 +173,7 @@ function renderSelection(target, section, selection = projects.filter(p => secti
     const title = el('h3');
     if (research) title.textContent = text.title;
     else title.append(makeLink(text.title, projectHref(project.id), 'feature-title', false));
-    const summary = research ? text.summary : text.spot || text.summary;
+    const summary = text.spot || text.summary;
     content.append(lead, title, el('p', 'feature-summary', summary));
     if (research) {
       const key = 'research.' + project.id;
@@ -691,16 +691,18 @@ function renderProjectPage() {
       const body=el('div','walkthrough-body');body.append(el('h3','',step.title),el('p','',step.text));
       row.append(mark,body);walkthrough.append(row);
     });
-    const conclusion=el('section','case-perspective');
-    const perspective = project.id === 'myca' ? 'case.rethink' : project.id === 'fpga' ? 'case.results' : 'case.value';
-    conclusion.append(el('p','index',t(perspective)),el('p','perspective-text',detail.value));
     technicalBody.append(walkthrough);
     if (detail.scope) {
       const boundary = el('aside', 'case-boundary');
       boundary.append(el('p', 'index', t('case.scope')), el('p', '', detail.scope));
       technicalBody.append(boundary);
     }
-    story.append(conclusion);
+    if (detail.value) {
+      const conclusion = el('section', 'case-perspective');
+      const perspective = project.id === 'myca' ? 'case.rethink' : project.id === 'fpga' ? 'case.results' : 'case.value';
+      conclusion.append(el('p', 'index', t(perspective)), el('p', 'perspective-text', detail.value));
+      story.append(conclusion);
+    }
   }
   if (project.url) {
     const label = project.id === 'fpga' ? t('about.pub.link') + ' ↗' : t('case.reference');
