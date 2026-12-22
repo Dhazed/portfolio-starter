@@ -96,3 +96,9 @@ for (const lang of ['en','it']) {
   assert.ok(ai[lang].title.startsWith('CircuitGPT'));
   assert.equal((JSON.stringify(ai[lang]).match(/MastroGPT/g)||[]).length,1);
 }
+
+const metal = sandbox.window.PORTFOLIO_DATA.projects.find(p=>p.id==='metallens');
+for (const lang of ['en','it']) assert.match(metal[lang].summary,/USB/);
+assert.ok(!/data-i18n="hero\.figure">FIG\./.test(home));
+assert.ok(!/"hero\.figure(?:\.\w+)?": "FIG\./.test(read('i18n.js')));
+assert.ok(!read('studies.js').includes('USB · Future goal'));

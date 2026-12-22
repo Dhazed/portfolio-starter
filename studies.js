@@ -1534,7 +1534,7 @@
     label(s,724,354,'React UI','name','middle');
     label(s,724,386,it?'Sola lettura':'Read-only','sub','middle');
     line(s,'M215 424H676','guide dash');
-    label(s,440,458,it?'USB · Obiettivo futuro':'USB · Future goal','sub','middle');
+    label(s,440,458,it?'USB · Avviabile':'USB · Bootable','sub','middle');
     return s;
   }
   function identityAtlas(it=false) {

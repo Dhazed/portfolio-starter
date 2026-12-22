@@ -1270,19 +1270,20 @@
       "en": {
         "label": "INDEPENDENT / PROTOTYPE",
         "title": "MetalLens / Hardware inventory",
-        "summary": "What can Linux tell you about the hardware it runs on? MetalLens is my desktop prototype for exploring that inventory.",
+        "summary": "MetalLens is an independent hardware inventory and diagnostics prototype that can boot from a Linux USB drive, without relying on the installed operating system.",
         "role": "Independent project · Prototype",
         "challenge": "Explore hardware information independently of a conventional installed operating system.",
         "contribution": [
-          "I built the Linux inventory component in Rust and connected it to the React interface through Tauri."
+          "I built the Linux inventory component in Rust and connected it to the React interface through Tauri.",
+          "I made the diagnostic environment bootable from USB."
         ],
-        "architecture": "Rust, Tauri and React; Linux-oriented hardware access.",
+        "architecture": "Rust, Tauri and React running in a bootable Linux USB environment.",
         "decisions": [
           "Separate hardware access from the interface.",
-          "A bootable product is an intended direction, not a released feature."
+          "Boot from USB to inspect hardware independently of the installed operating system."
         ],
         "detail": {
-          "context": "MetalLens is an independent hardware-inventory and diagnostics prototype. Its longer-term concept is a bootable Linux USB diagnostic environment independent of the installed operating system. The implementation so far is a desktop prototype using Tauri, Rust and React.",
+          "context": "MetalLens starts from a USB drive and provides a Linux environment for hardware inventory and diagnostics, independent of the operating system installed on the machine.",
           "steps": [
             {
               "title": "Hardware access",
@@ -1293,8 +1294,8 @@
               "text": "Rust handles system-facing operations while React exposes the results. Tauri connects the desktop interface to the native implementation."
             },
             {
-              "title": "Current milestone",
-              "text": "Linux inventory is the implemented direction; Windows behavior is mocked. The bootable USB environment is a future goal rather than a completed feature."
+              "title": "Booting from USB",
+              "text": "The Linux inventory runs on actual hardware and can be accessed by booting from USB. Windows behavior remains simulated."
             }
           ],
           "value": "Keeping data collection separate from display lets me work on the interface with simulated data. The prototype reads actual hardware on Linux.",
@@ -1304,19 +1305,20 @@
       "it": {
         "label": "INDIPENDENTE / PROTOTIPO",
         "title": "MetalLens / Inventario hardware",
-        "summary": "Quali informazioni sull’hardware si possono ricavare direttamente da Linux? MetalLens è il mio prototipo desktop per esplorarle.",
+        "summary": "MetalLens è un prototipo indipendente per inventario e diagnostica hardware, già avviabile da una chiavetta USB Linux, senza dipendere dal sistema operativo installato.",
         "role": "Progetto indipendente · Prototipo",
         "challenge": "Esplorare le informazioni hardware indipendentemente da un sistema operativo convenzionale installato.",
         "contribution": [
-          "Con Rust ho realizzato la parte che raccoglie i dati su Linux. Tauri la collega all’interfaccia React."
+          "Con Rust ho realizzato la parte che raccoglie i dati su Linux. Tauri la collega all’interfaccia React.",
+          "Ho reso l’ambiente diagnostico avviabile da USB."
         ],
-        "architecture": "Rust, Tauri e React; accesso hardware orientato a Linux.",
+        "architecture": "Rust, Tauri e React in un ambiente Linux avviabile da USB.",
         "decisions": [
           "Separare accesso hardware e interfaccia.",
-          "Il prodotto avviabile è un obiettivo, non una funzionalità rilasciata."
+          "Avviare da USB per ispezionare l’hardware indipendentemente dal sistema operativo installato."
         ],
         "detail": {
-          "context": "MetalLens è un prototipo indipendente per inventario e diagnostica hardware. Il concetto a lungo termine è un ambiente diagnostico Linux avviabile da USB, indipendente dal sistema operativo installato. L’implementazione attuale è un prototipo desktop con Tauri, Rust e React.",
+          "context": "MetalLens si avvia da una chiavetta USB e mette a disposizione un ambiente Linux per inventario e diagnostica hardware, indipendente dal sistema operativo presente sulla macchina.",
           "steps": [
             {
               "title": "Accesso hardware",
@@ -1327,8 +1329,8 @@
               "text": "Rust gestisce le operazioni vicine al sistema, React presenta i risultati e Tauri collega la UI desktop all’implementazione nativa."
             },
             {
-              "title": "Milestone attuale",
-              "text": "L’inventario Linux è la direzione implementata; Windows è simulato. L’ambiente avviabile da USB resta un obiettivo futuro."
+              "title": "Avvio da USB",
+              "text": "L’inventario Linux legge l’hardware reale ed è accessibile avviando il sistema da USB. Il comportamento su Windows rimane simulato."
             }
           ],
           "value": "Separare la raccolta dei dati dalla loro visualizzazione mi permette di lavorare sull’interfaccia anche con dati simulati. Nel prototipo la lettura effettiva dell’hardware avviene su Linux.",
