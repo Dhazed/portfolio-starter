@@ -19,7 +19,7 @@ The language switch remembers the choice in local storage when available. Projec
 ## Content and layout
 
 - `i18n.js` contains UI translations; `portfolio.js` contains 18 bilingual project records, professional history, disciplines and search topics. Edit the English and Italian text together. The HTML includes English fallback copy. Use a short `brief` with contributions for concise assignments and a full `detail` narrative for longer studies.
-- `index.html` and `project.html` share navigation, profile settings and styles. Keep the menu destinations in sync. The default profile is intentionally anonymous. Leave the optional fields in `profile.js` empty to keep the contact section hidden. The publication link is public.
+- `index.html` and `project.html` share navigation, profile settings and styles. Keep the menu destinations in sync. Leave the optional fields in `profile.js` empty to keep the contact section hidden. The publication link is public.
 - `app.js` renders the three featured professional cases, two applied research studies, searchable archive and dedicated case pages. The dedicated `archive.html` shows all 18 projects and supports search and filters. The homepage retains an archive entry link. The home hero hosts all five mathematical models.
 - Teaching is a single timeline entry linked from the hero. The optional `stores` field on a project lists verified iOS and/or Android links for the mobile discipline, featured cards and case pages. Omit an unavailable platform. Use a bilingual `storeNote` when the current product differs from the period described.
 - `styles.css` and `studio.css` define the responsive layout. Technology hints live in `tech.js`. They support hover, touch and keyboard navigation with arrow keys and Escape.
@@ -29,7 +29,7 @@ The [FPGA study in Energies](https://doi.org/10.3390/en11040739) compares hardwa
 
 ## Public profile
 
-The default `profile.js` remains anonymous. Only populate the optional `name`, `email`, `linkedin` and `cv` fields when ready to publish. Empty contact fields hide contact links.
+The public profile uses LinkedIn only. Keep static HTML, social metadata and `profile.js` in sync. Regenerate case pages when changing the name. Empty contact fields hide contact links.
 
 ## Checks
 

@@ -1,7 +1,6 @@
-// Optional public fields. Leave blank for the anonymous portfolio.
 window.PORTFOLIO_PROFILE = {
-  name: "",
+  name: "Dario Billeci",
   email: "",
-  linkedin: "",
-  cv: "" // e.g. "cv.pdf" — add a sanitized, up-to-date CV to this folder first.
+  linkedin: "https://www.linkedin.com/in/dario-billeci/",
+  cv: ""
 };

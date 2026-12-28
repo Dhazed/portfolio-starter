@@ -746,11 +746,8 @@ function renderProjectPage() {
 function renderRoles() {
   const previous = el('details', 'earlier-roles');
   previous.open = Boolean(timeline.querySelector('.earlier-roles')?.open);
-  const visible = [
-    ...roles.filter(role => role.teaching),
-    ...roles.filter(role => role.current)
-  ];
-  const earlier = roles.filter(role => !visible.includes(role) && !role.engagement && role.project !== 'identity');
+  const visible = roles.filter(role => role.current || role.teaching || role.project === 'identity');
+  const earlier = roles.filter(role => !visible.includes(role) && !role.engagement);
   previous.append(el('summary', '', fill(t('experience.earlier'), {count: earlier.length})));
 
   function roleEntry(role) {
@@ -763,7 +760,8 @@ function renderRoles() {
       row.classList.add('teaching');
       heading.append(el('p', 'index teaching-label', t('teaching.label')));
     }
-    heading.append(el('h3', '', text.title), el('p', 'org', text.org));
+    const period = role.current ? role.period + '–' + t('experience.present') : role.period;
+    heading.append(el('h3', '', text.title), el('p', 'org', [text.org, period].filter(Boolean).join(' · ')));
     details.append(el('p', '', text.description));
     if (text.workshop) {
       details.append(el('h4', 'index', t('teaching.course')), el('p', '', text.workshop));
@@ -820,7 +818,8 @@ function applyStatic() {
   const named = profile.name && profile.name !== 'YOUR NAME';
   document.title = named ? fill(t('meta.titleNamed'), {name: profile.name}) : t('meta.title');
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute('content', t('meta.description'));
+  if (isArchive) document.title = t('meta.archive') + ' | ' + profile.name;
+  if (meta) meta.setAttribute('content', t(isArchive ? 'meta.archiveDescription' : 'meta.description'));
   if (window.LIVING_GEOMETRY && typeof window.LIVING_GEOMETRY.syncLabels === 'function') window.LIVING_GEOMETRY.syncLabels();
 }
 let activeDiscipline = 'frontend';

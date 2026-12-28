@@ -20,14 +20,15 @@
         "label": "Enterprise & freelance / Innovation · Identity",
         "title": "InfoCert / Digital identity",
         "archive": "Sign-in, SPID registration and a portal for trying out InfoCert’s digital identity services.",
-        "summary": "As frontend lead for two teams, I worked mainly on four or five projects. I contributed to about 20 in total, including shared libraries, the localisation and translation project and the applications that used them.",
-        "role": "Front-End Engineer",
+        "summary": "As frontend lead for two teams, I worked mainly on four or five projects. I contributed to over 20 in total, including shared libraries, the localisation and translation project and the applications that used them.",
+        "role": "Frontend Lead",
         "teams": [
           {
             "title": "Innovation / Demo portal",
             "work": [
               "I rebuilt the frontend of the portal where customers try InfoCert services, from registration to digital signatures.",
-              "I built a form editor so the person preparing a demo could choose the fields and validation rules for each service."
+              "I built a form editor so the person preparing a demo could choose the fields and validation rules for each service.",
+              "The B2B platform used reactive forms. Each person’s role determined which fields they could see. Permissions were organised by company and user."
             ]
           },
           {
@@ -35,11 +36,12 @@
             "work": [
               "I proposed the design for the new step and built the component that displayed a QR code on the desktop. Scanning it opened a web widget on the phone. Another team built that widget to capture and validate the documents.",
               "Back on the desktop, I handled the callback with the verification result so the user could continue in the same browser window.",
-              "I also built passwordless sign-in screens. During the rebrand I made logos, colours, text and tooltips configurable for each customer."
+              "I also built passwordless sign-in screens. During the rebrand I made logos, colours, text and tooltips configurable for each customer.",
+              "The platform used OCR to read identity documents and face matching to verify the holder. Sign-in options included OpenID Connect (OIDC), one-time passwords (OTP), two-factor authentication (2FA) and biometrics."
             ]
           }
         ],
-        "architecture": "On other features, backend engineers and I worked out how the application would receive updates. We chose WebSockets or polling to suit the feature and took our proposal to the team.",
+        "architecture": "The white-label interface supported more than 10 languages. We used Angular (16–18 and 20), Vue, a shared UI kit, Tailwind CSS and Bootstrap. Our delivery tools included GitLab CI/CD, Jenkins, Kubernetes and Helm. On other features, backend engineers and I worked out how the application would receive updates. We chose WebSockets or polling to suit the feature and took our proposal to the team.",
         "decisions": [
           "I checked which framework versions the libraries supported before upgrading an application. I decided whether a targeted fix was enough or the frontend needed a broader change.",
           "When we used just one function from an unmaintained library, I weighed rewriting it against adding another dependency."
@@ -71,14 +73,15 @@
         "label": "Enterprise e freelance / Innovation · Identity",
         "title": "InfoCert / Identità digitale",
         "archive": "Accesso ai servizi di identità digitale, registrazione SPID e portale demo di InfoCert.",
-        "summary": "Ero il referente frontend di due team e seguivo con continuità 4–5 progetti. Contando anche le librerie condivise, il progetto di localizzazione e traduzione e gli interventi sulle altre applicazioni, ho lavorato a circa 20 progetti in tutto.",
-        "role": "Front-End Engineer",
+        "summary": "Ero il referente frontend di due team e seguivo con continuità 4–5 progetti. Contando anche le librerie condivise, il progetto di localizzazione e traduzione e gli interventi sulle altre applicazioni, ho lavorato a oltre 20 progetti in tutto.",
+        "role": "Responsabile frontend",
         "teams": [
           {
             "title": "Innovation / Portale demo",
             "work": [
               "Ho ricostruito il frontend del portale in cui i clienti provano i servizi di InfoCert, dalla registrazione alla firma digitale.",
-              "Con l’editor che ho sviluppato, chi prepara una demo sceglie i campi del modulo e le regole di validazione."
+              "Con l’editor che ho sviluppato, chi prepara una demo sceglie i campi del modulo e le regole di validazione.",
+              "Nella piattaforma B2B il ruolo di ciascun utente determinava quali campi dei moduli reattivi poteva vedere. I permessi erano organizzati per azienda e utente."
             ]
           },
           {
@@ -86,11 +89,12 @@
             "work": [
               "Ho proposto il design del nuovo passaggio, poi ho sviluppato e integrato il componente che mostrava il codice QR sul desktop. Inquadrando il codice si apriva sul telefono il widget web di un altro team per acquisire e validare i documenti.",
               "Sul desktop ho gestito la callback con l’esito della verifica, così la persona poteva proseguire dalla schermata che aveva lasciato aperta.",
-              "Ho sviluppato anche le schermate di accesso senza password. Durante il rebranding ho reso configurabili loghi, colori, testi e suggerimenti per ciascun cliente."
+              "Ho sviluppato anche le schermate di accesso senza password. Durante il rebranding ho reso configurabili loghi, colori, testi e suggerimenti per ciascun cliente.",
+              "La piattaforma leggeva i documenti tramite OCR e confrontava il volto con la foto del documento. Per l’accesso supportava OpenID Connect (OIDC), codici monouso (OTP), autenticazione a due fattori (2FA) e biometria."
             ]
           }
         ],
-        "architecture": "Su altre funzionalità lavoravo direttamente con gli sviluppatori backend. Progettavamo insieme lo scambio di dati, con WebSocket o polling a seconda del caso, e presentavamo la proposta al team.",
+        "architecture": "L’interfaccia white label supportava oltre 10 lingue. Usavamo Angular (16–18 e 20), Vue, un kit di componenti condiviso, Tailwind CSS e Bootstrap. Per i rilasci usavamo GitLab CI/CD, Jenkins, Kubernetes e Helm. Su altre funzionalità lavoravo direttamente con gli sviluppatori backend. Progettavamo insieme lo scambio di dati, con WebSocket o polling a seconda del caso, e presentavamo la proposta al team.",
         "decisions": [
           "Prima di aggiornare un’applicazione controllavo quali versioni del framework supportavano le sue librerie. Decidevo se bastava una modifica mirata o se conveniva rivedere il frontend.",
           "Se una dipendenza non era più mantenuta e usavamo una sola funzione, valutavo se riscriverla o adottare un altro pacchetto."
@@ -1460,18 +1464,32 @@
   ];
   const roles = [
     {
-      "project": "identity",
-      "engagement": true,
+      "current": true,
       "en": {
-        "title": "Front-End Engineer",
-        "org": "InfoCert · Innovation / Identity",
-        "description": "As frontend lead for two teams, I worked mainly on four or five projects. The total came to about 20 including shared libraries, localisation and changes to other applications."
+        "title": "Freelance IT Engineer",
+        "org": "Independent consulting",
+        "description": "I work fully remotely on frontend, backend and full-stack projects. I led development for RTM Play and Psicologia.io and worked on mobile apps for Carrefour and Neostar."
       },
       "it": {
-        "title": "Front-End Engineer",
+        "title": "Ingegnere informatico freelance",
+        "org": "Consulenza indipendente",
+        "description": "Lavoro da remoto su progetti frontend, backend e full stack. Ho guidato lo sviluppo di RTM Play e Psicologia.io e lavorato alle app mobile di Carrefour e Neostar."
+      },
+      "period": "2021"
+    },
+    {
+      "project": "identity",
+      "en": {
+        "title": "Frontend Lead",
         "org": "InfoCert · Innovation / Identity",
-        "description": "Come referente frontend di due team seguivo soprattutto 4–5 progetti. Contando anche le librerie, la localizzazione e gli interventi sulle altre applicazioni, ho lavorato a circa 20 progetti in tutto."
-      }
+        "description": "I led frontend work for Innovation and Identity, focusing on 4–5 core projects. Across more than 20 projects I worked on SPID registration, shared components and localisation."
+      },
+      "it": {
+        "title": "Responsabile frontend",
+        "org": "InfoCert · Innovation / Identity",
+        "description": "Ero responsabile frontend per Innovation e Identity. Seguivo stabilmente 4–5 progetti e ho contribuito a oltre 20 in totale, tra registrazione SPID, componenti condivisi e localizzazione."
+      },
+      "period": "2024–2026"
     },
     {
       "en": {
@@ -1486,7 +1504,104 @@
         "description": "Ho insegnato a sviluppare applicazioni lato server in JavaScript. Con gli studenti abbiamo seguito il percorso di una richiesta HTTP attraverso i middleware e le rotte di Express fino alla risposta del server.",
         "workshop": "Ogni gruppo ha sviluppato un backend in Node.js con un’API REST. Gli studenti hanno implementato le quattro operazioni CRUD per creare, leggere, modificare ed eliminare dati."
       },
-      "teaching": true
+      "teaching": true,
+      "period": "2024"
+    },
+    {
+      "period": "2024",
+      "en": {
+        "title": "AI applications volunteer",
+        "org": "MastroGPT",
+        "description": "I tested and helped develop AI applications as part of a research project."
+      },
+      "it": {
+        "title": "Volontariato in ambito IA",
+        "org": "MastroGPT",
+        "description": "Ho contribuito allo sviluppo e al test di applicazioni di intelligenza artificiale in un progetto di ricerca."
+      }
+    },
+    {
+      "period": "2023",
+      "project": "leonardo",
+      "en": {
+        "title": "Tech Lead & Scrum Master",
+        "org": "Leonardo",
+        "description": "I coordinated the team adapting Bit2Win for Leonardo."
+      },
+      "it": {
+        "title": "Tech Lead e Scrum Master",
+        "org": "Leonardo",
+        "description": "Ho coordinato il team che ha adattato Bit2Win per Leonardo."
+      }
+    },
+    {
+      "period": "2022",
+      "en": {
+        "title": "Software Engineer & Team Leader",
+        "org": "Coderpillar",
+        "description": "Freelance software development and team coordination."
+      },
+      "it": {
+        "title": "Software Engineer e Team Leader",
+        "org": "Coderpillar",
+        "description": "Sviluppo software e coordinamento del team come freelance."
+      }
+    },
+    {
+      "period": "2020–2022",
+      "project": "myca",
+      "en": {
+        "title": "CTO & IT Director",
+        "org": "MYCA · My Creative Agency",
+        "description": "I led the development team and managed the agency’s web applications and server infrastructure."
+      },
+      "it": {
+        "title": "CTO e direttore IT",
+        "org": "MYCA · My Creative Agency",
+        "description": "Ho guidato il team di sviluppo e gestito le applicazioni web e i server dell’agenzia."
+      }
+    },
+    {
+      "en": {
+        "title": "Senior Full Stack Web Developer",
+        "org": "OTO Travel Technology",
+        "description": "Alongside full-stack development, I reviewed code, planned projects and coordinated the team as Scrum Master.",
+        "assignments": [
+          "Costa Crociere",
+          "Welcome Travel Group"
+        ]
+      },
+      "it": {
+        "title": "Sviluppatore web full stack senior",
+        "org": "OTO Travel Technology",
+        "description": "Accanto allo sviluppo full stack seguivo la revisione del codice, la pianificazione dei progetti e il coordinamento del team come Scrum Master.",
+        "assignments": [
+          "Costa Crociere",
+          "Welcome Travel Group"
+        ]
+      },
+      "project": "travel",
+      "period": "2018–2021"
+    },
+    {
+      "en": {
+        "title": "Full Stack Developer",
+        "org": "Reply S.p.A.",
+        "description": "My first assignment was in risk management at UniCredit Business Integrated Solution, working on the frontend and Java services.",
+        "assignments": [
+          "UniCredit Services"
+        ]
+      },
+      "it": {
+        "title": "Sviluppatore full stack",
+        "org": "Reply S.p.A.",
+        "description": "Il mio primo incarico riguardava il software per la gestione del rischio di UniCredit Business Integrated Solution. Lavoravo sia sul frontend sia sui servizi Java.",
+        "assignments": [
+          "UniCredit Services"
+        ]
+      },
+      "project": "banking",
+      "period": "2017–2018"
     },
     {
       "en": {
@@ -1514,20 +1629,8 @@
         "description": "Per alcuni mesi ho seguito la carta fedeltà e le offerte nell’app per i clienti, oltre alla ricerca degli ordini sui palmari dei negozi."
       },
       "project": "retail",
-      "engagement": true
-    },
-    {
-      "current": true,
-      "en": {
-        "title": "Freelance IT Engineer",
-        "org": "Independent consulting",
-        "description": "As Technical Lead and Scrum Master, I coordinated the adaptation of Bit2Win for Leonardo. I carried out most of the development for RTM Play and Psicologia.io and managed applications and infrastructure at MYCA."
-      },
-      "it": {
-        "title": "Ingegnere informatico freelance",
-        "org": "Consulenza indipendente",
-        "description": "Come Tech Lead e Scrum Master ho coordinato l’adattamento di Bit2Win per Leonardo. Ho realizzato la gran parte dello sviluppo di RTM Play e Psicologia.io e gestito le applicazioni e l’infrastruttura di MYCA."
-      }
+      "engagement": true,
+      "period": "2021–2022"
     },
     {
       "en": {
@@ -1542,46 +1645,6 @@
       },
       "project": "industry",
       "engagement": true
-    },
-    {
-      "en": {
-        "title": "Senior Full Stack Web Developer",
-        "org": "OTO Travel Technology",
-        "description": "Alongside full-stack development, I reviewed code, planned projects and coordinated the team as Scrum Master.",
-        "assignments": [
-          "Costa Crociere",
-          "Welcome Travel Group"
-        ]
-      },
-      "it": {
-        "title": "Sviluppatore web full stack senior",
-        "org": "OTO Travel Technology",
-        "description": "Accanto allo sviluppo full stack seguivo la revisione del codice, la pianificazione dei progetti e il coordinamento del team come Scrum Master.",
-        "assignments": [
-          "Costa Crociere",
-          "Welcome Travel Group"
-        ]
-      },
-      "project": "travel"
-    },
-    {
-      "en": {
-        "title": "Full Stack Developer",
-        "org": "Reply S.p.A.",
-        "description": "My first assignment was in risk management at UniCredit Business Integrated Solution, working on the frontend and Java services.",
-        "assignments": [
-          "UniCredit Services"
-        ]
-      },
-      "it": {
-        "title": "Sviluppatore full stack",
-        "org": "Reply S.p.A.",
-        "description": "Il mio primo incarico riguardava il software per la gestione del rischio di UniCredit Business Integrated Solution. Lavoravo sia sul frontend sia sui servizi Java.",
-        "assignments": [
-          "UniCredit Services"
-        ]
-      },
-      "project": "banking"
     }
   ];
   const disciplines = [

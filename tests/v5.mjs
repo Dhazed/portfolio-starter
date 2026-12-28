@@ -15,6 +15,16 @@ for (const p of sandbox.window.PORTFOLIO_DATA.projects) {
   assert.match(html, /<article class="shell static-case">/);
   assert.match(html, /<h1>[^<]+<\/h1>/);
 }
+vm.runInNewContext(read("profile.js"), sandbox);
+const profile = sandbox.window.PORTFOLIO_PROFILE;
+assert.equal(profile.linkedin, "https://www.linkedin.com/in/dario-billeci/");
+assert.ok(!profile.email && !profile.cv);
+for (const file of ["index.html", "archive.html", ...sandbox.window.PORTFOLIO_DATA.projects.map(p => "case-"+p.id+".html")]) {
+  const html = read(file);
+  assert.match(html, /<title>[^<]*Dario Billeci/);
+  assert.ok(html.includes('property="og:image" content="https://dariobilleci.dev/social.png"'));
+  assert.ok(html.includes('rel="canonical" href="https://dariobilleci.dev/' + (file === "index.html" ? "" : file) + '"'));
+}
 const home=read('index.html');
 assert.ok(home.includes('href="archive.html"'));
 assert.ok(!home.includes('id="project-grid"'));
@@ -27,7 +37,8 @@ const education = home.match(/<section [^>]+id="about"[^]*?<\/section>/)[0];
 for (const key of ['edu.title','cert.index','pub.index']) {
   assert.ok(education.includes('data-i18n="about.'+key+'"'), key);
 }
-assert.ok(!/about\.(languages|diploma|coderful|more)/.test(education));
+assert.ok(!/about\.(diploma|coderful|more)/.test(education));
+assert.ok(education.includes("about.languages"));
 assert.ok(home.indexOf('id="principles-title"') < home.indexOf('id="about"'));
 const lab = home.match(/<section class="laboratory"[^]*?<\/section>/)[0];
 const entries = [...lab.matchAll(/<a class="lab-entry"[^]*?<\/a>/g)].map(m=>m[0]);
@@ -69,11 +80,14 @@ for (const p of sandbox.window.PORTFOLIO_DATA.projects) for (const lang of ['en'
 
 assert.ok(sandbox.window.PORTFOLIO_DATA.projects.find(p => p.id === 'travel').en.role.includes('Team Lead'));
 
-// Teaching is first; InfoCert remains a case study, not a timeline entry.
-const roleSelection = read('app.js').match(/const visible = \[[\s\S]*?const earlier = [^;]+;/)[0];
-const experience = new Function('roles', roleSelection + 'return {visible, earlier};')(sandbox.window.PORTFOLIO_DATA.roles);
-assert.ok(experience.visible[0].teaching);
-assert.ok(![...experience.visible, ...experience.earlier].some(role => role.project === 'identity'));
+// Current freelance work, InfoCert and teaching are visible on the homepage.
+const roleSelection = read("app.js").match(/const visible = roles[\s\S]*?const earlier = [^;]+;/)[0];
+const experience = new Function("roles", roleSelection + "return {visible, earlier};")(sandbox.window.PORTFOLIO_DATA.roles);
+assert.ok(experience.visible[0].current);
+assert.ok(experience.visible.some(role => role.teaching));
+assert.equal(experience.visible.find(role => role.project === "identity").period, "2024–2026");
+assert.ok(experience.earlier.some(role => role.project === "myca" && role.it.title.includes("CTO")));
+assert.ok(experience.earlier.some(role => role.en.org === "Coderpillar"));
 assert.ok(sandbox.window.PORTFOLIO_DATA.projects.some(project => project.id === 'identity'));
 
 assert.ok(read('app.js').includes("projectHref(a.getAttribute('data-project-link'))"));
@@ -89,6 +103,10 @@ for (const id of ['rtm','psicologia']) {
   }
 }
 const identity = projectData.find(p=>p.id==='identity');
+for (const lang of ["en","it"]) {
+  const work = identity[lang].teams.flatMap(team => team.work).join(" ");
+  for (const term of ["OCR","OIDC","OTP","2FA"]) assert.ok(work.includes(term));
+}
 assert.ok(identity.category.includes('enterprise') && identity.category.includes('freelance'));
 for (const p of projectData.filter(p=>p.tags.includes('Scrum'))) assert.ok(p.tags.includes('Agile'));
 const ai = projectData.find(p=>p.id==='ai');
